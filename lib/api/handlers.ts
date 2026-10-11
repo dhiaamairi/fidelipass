@@ -1,9 +1,14 @@
 // Enveloppes de routes (SPEC §2). Une route = une enveloppe + un schéma Zod + un appel de service.
+import { randomUUID } from "node:crypto";
 import { unstable_rethrow } from "next/navigation";
 import { z, type ZodType } from "zod";
 import { readCustomerSession, type CustomerSession } from "@/lib/auth/customer";
 import { authenticateDevice, touchDevice, type AuthenticatedDevice } from "@/lib/auth/device";
+import { resolveOwnerSession, type OwnerUser } from "@/lib/auth/owner";
+import { assertCan, type Permission, type Role } from "@/lib/auth/permissions";
 import { findStaffSession, type StaffIdentity } from "@/lib/auth/staff";
+import { assertDashboardWritable } from "@/lib/billing/subscription";
+import { findMerchantByOwnerUserId } from "@/lib/db/admin";
 import { withMerchant } from "@/lib/db/tenant";
 import { assertRateLimit, rateLimitKeys } from "@/lib/fraud/rateLimit";
 import { ApiError, invalidInput, toErrorResponse } from "./errors";
@@ -183,31 +188,84 @@ export function publicHandler<S extends ZodType>(
 }
 
 // ---------------------------------------------------------------------
-// Tableau de bord (patron) — squelette, branché à l'étape 8
+// Tableau de bord (patron) — SPEC §2
 // ---------------------------------------------------------------------
-export type DashboardCtx = { merchantId: string; userId: string; ip: string };
+export type DashboardCtx = {
+  merchantId: string;
+  userId: string;
+  role: Role;
+  ip: string;
+  // En-tête Idempotency-Key s'il est fourni (UUID), sinon une clé neuve : le tableau de bord ne l'exige pas.
+  idempotencyKey: string;
+};
 
-// Étape 8 : session Supabase (@supabase/ssr) → user.id → findMerchantByOwnerUserId.
-// D'ici là, toute route du tableau de bord répond 401.
-async function resolveDashboardSession(): Promise<{ merchantId: string; userId: string }> {
-  throw new ApiError(401, "UNAUTHENTICATED");
+// Les cookies rafraîchis par Supabase sont reposés sur la réponse, quelle qu'elle soit.
+function withCookies(response: Response, setCookies: string[]): Response {
+  try {
+    for (const cookie of setCookies) response.headers.append("Set-Cookie", cookie);
+    return response;
+  } catch {
+    return response; // en-têtes figés (redirection) : la session sera rafraîchie au prochain appel
+  }
 }
 
 export function dashboardHandler<S extends ZodType>(
   schema: S,
   fn: (ctx: DashboardCtx, input: z.output<S>) => Promise<unknown>,
-  options: { permission: string },
+  options: {
+    permission: Permission;
+    // Écriture permise même si l'abonnement est paused/canceled : payer (facturation) et
+    // anonymiser un client (obligation RGPD) ne doivent jamais être bloqués par un impayé.
+    allowWhenInactive?: boolean;
+  },
 ): RouteHandler {
   return async (request, context) => {
+    let setCookies: string[] = [];
     try {
-      const session = await resolveDashboardSession();
-      // Étape 8 : assertCan(rôle, options.permission) puis abonnement paused/canceled → 402 en écriture.
-      void options.permission;
+      // Session Supabase → utilisateur → commerce (recherche hors RLS) → tout le reste dans withMerchant.
+      const session = await resolveOwnerSession(request);
+      setCookies = session.setCookies;
+      if (!session.user) throw new ApiError(401, "UNAUTHENTICATED");
+      const merchant = await findMerchantByOwnerUserId(session.user.id);
+      if (!merchant) throw new ApiError(401, "UNAUTHENTICATED");
+      const role: Role = "owner"; // MVP : seul le propriétaire a un compte sur le tableau de bord
+      assertCan(role, options.permission);
+      if (WRITE_METHODS.has(request.method) && !options.allowWhenInactive) {
+        await assertDashboardWritable(merchant.merchantId);
+      }
+      const key = idempotencyKeySchema.safeParse(request.headers.get("idempotency-key"));
       const input = parseInput(schema, await readInput(request, context));
-      return toResponse(await fn({ ...session, ip: clientIp(request) }, input));
+      const ctx: DashboardCtx = {
+        merchantId: merchant.merchantId,
+        userId: session.user.id,
+        role,
+        ip: clientIp(request),
+        idempotencyKey: key.success ? key.data.toLowerCase() : randomUUID(),
+      };
+      return withCookies(toResponse(await fn(ctx, input)), setCookies);
     } catch (error) {
       unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
-      return toErrorResponse(error);
+      return withCookies(toErrorResponse(error), setCookies);
+    }
+  };
+}
+
+// Création du compte commerçant : session Supabase obligatoire, mais pas encore de commerce.
+export function accountHandler<S extends ZodType>(
+  schema: S,
+  fn: (user: OwnerUser, input: z.output<S>) => Promise<unknown>,
+): RouteHandler {
+  return async (request, context) => {
+    let setCookies: string[] = [];
+    try {
+      const session = await resolveOwnerSession(request);
+      setCookies = session.setCookies;
+      if (!session.user) throw new ApiError(401, "UNAUTHENTICATED");
+      const input = parseInput(schema, await readInput(request, context));
+      return withCookies(toResponse(await fn(session.user, input)), setCookies);
+    } catch (error) {
+      unstable_rethrow(error);
+      return withCookies(toErrorResponse(error), setCookies);
     }
   };
 }

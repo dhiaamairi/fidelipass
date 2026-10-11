@@ -37,5 +37,15 @@
     "rewardBody": "{reward} : montrez votre carte au comptoir.",
     "redeemHeader": "Récompense utilisée",
     "redeemBody": "Merci ! Votre carte repart pour un tour."
+  },
+  "email": {
+    "payment_failed": {
+      "subject": "{merchant} : le paiement de votre abonnement FidéliPass a échoué",
+      "text": "Bonjour,\n\nLe dernier paiement de votre abonnement FidéliPass n'a pas pu être effectué. Votre comptoir et les cartes de vos clients continuent de fonctionner normalement.\n\nPour éviter que votre tableau de bord passe en lecture seule, mettez à jour votre moyen de paiement depuis l'onglet Abonnement.\n\nL'équipe FidéliPass"
+    },
+    "trial_will_end": {
+      "subject": "{merchant} : votre essai FidéliPass se termine le {trialEnd}",
+      "text": "Bonjour,\n\nVotre essai gratuit de FidéliPass se termine le {trialEnd}. Pour continuer sans interruption, ajoutez un moyen de paiement depuis l'onglet Abonnement de votre tableau de bord.\n\nSans moyen de paiement, votre abonnement sera mis en pause : le comptoir et les cartes de vos clients continueront de fonctionner, mais le tableau de bord passera en lecture seule.\n\nL'équipe FidéliPass"
+    }
   }
 }

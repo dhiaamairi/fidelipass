@@ -296,7 +296,8 @@ Règles complémentaires :
 - **PIN unique par commerce.** Le comptoir identifie l'employé par son seul PIN : deux employés
   actifs du même commerce ne peuvent donc pas avoir le même. À la création ou au changement d'un
   PIN, le comparer (argon2 `verify`) à tous les employés actifs du commerce → 409
-  `PIN_ALREADY_USED`. Réactiver un employé fait la même vérification.
+  `PIN_ALREADY_USED`. Réactiver un employé exige un nouveau PIN (l'ancien n'est connu que haché, son
+  unicité ne peut plus être vérifiée).
 - **Création du compte commerçant.** Après le premier lien magique : vérifier le slug avec
   `findMerchantBySlug`, générer l'`id` du commerce côté serveur (`randomUUID()`), puis
   `withMerchant(id)` pour insérer `merchants` (avec `owner_email` = email de la session Supabase),

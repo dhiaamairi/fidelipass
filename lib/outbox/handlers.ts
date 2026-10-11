@@ -5,6 +5,7 @@ import { unseal } from "@/lib/crypto/seal";
 import { merchants } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { logInfo } from "@/lib/log";
+import { renderEmail, sendEmail } from "@/lib/messaging/email";
 import { sendSms } from "@/lib/messaging/sms";
 import { renderSms } from "@/lib/messaging/templates";
 import { pushAppleUpdate, setWelcomeMessage } from "@/lib/wallet/apple-updates";
@@ -80,6 +81,14 @@ const googleClass: OutboxHandler<"wallet.google.class"> = {
   run: (payload, ctx) => syncGoogleClass(ctx.merchantId, payload.programId),
 };
 
+const emailSend: OutboxHandler<"email.send"> = {
+  schema: outboxPayloadSchemas["email.send"],
+  run: async (payload) => {
+    const { subject, text } = renderEmail(payload.template, payload.vars);
+    await sendEmail(payload.to, subject, text);
+  },
+};
+
 export const outboxHandlers: OutboxHandlers = {
   "wallet.update": walletUpdate,
   "wallet.google.create": googleCreate,
@@ -87,5 +96,5 @@ export const outboxHandlers: OutboxHandlers = {
   "message.welcome": messageWelcome,
   "campaign.batch": stub("campaign.batch"), // campagnes (tableau de bord)
   "sms.send": smsSend,
-  "email.send": stub("email.send"), // étape 8
+  "email.send": emailSend,
 };
