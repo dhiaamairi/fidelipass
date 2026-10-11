@@ -15,6 +15,10 @@ const testEnv = {
   DATABASE_URL: appUrl.toString(),
   DATABASE_URL_ADMIN: adminUrl,
   DATABASE_URL_DIRECT: adminUrl,
+  CUSTOMER_COOKIE_SECRET: "secret-de-test-uniquement-0123456789abcdef", // jamais utilisé hors des tests
+  CRON_SECRET: "",
+  TURNSTILE_SECRET_KEY: "",
+  SMS_PROVIDER_API_KEY: "",
 };
 // Écrase toute vraie connexion présente dans le shell : les tests ne visent que la base _test.
 // Visible par globalSetup (processus principal) et hérité par les workers.

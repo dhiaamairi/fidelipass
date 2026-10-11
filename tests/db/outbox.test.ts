@@ -2,6 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { seal } from "@/lib/crypto/seal";
 import { outboxEvents, notificationQuota } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { earn } from "@/lib/loyalty/transactions";
@@ -153,9 +154,16 @@ describe("données personnelles", () => {
   });
 
   it("un SMS envoyé ne garde que son gabarit (le numéro est effacé)", async () => {
-    const event = await insertEvent("sms.send", { phone: "+33612345678", template: "otp", vars: {}, sealed: "x" });
+    const sealed = seal(JSON.stringify({ code: "123456" }));
+    const event = await insertEvent("sms.send", { phone: "+33612345678", template: "otp", vars: {}, sealed });
     await dispatchOutbox();
     expect(await eventRow(event.id)).toMatchObject({ status: "done", payload: { template: "otp" } });
+  });
+
+  it("un SMS abandonné (contenu chiffré illisible) est effacé lui aussi", async () => {
+    const event = await insertEvent("sms.send", { phone: "+33612345678", template: "otp", vars: {}, sealed: "x" });
+    await dispatchOutbox();
+    expect(await eventRow(event.id)).toMatchObject({ status: "failed", payload: { template: "otp" } });
   });
 });
 

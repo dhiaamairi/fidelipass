@@ -56,7 +56,7 @@ function actorLabel(actor: TransactionActor): string {
 // ---------------------------------------------------------------------
 type LockedCard = typeof cards.$inferSelect;
 
-async function cardView(tx: Tx, cardId: string): Promise<CardView> {
+export async function cardView(tx: Tx, cardId: string): Promise<CardView> {
   const [row] = await tx
     .select({
       firstName: customers.firstName,
@@ -199,6 +199,30 @@ export async function earnWithinTx(tx: Tx, actor: TransactionActor, input: EarnI
     reason: rewardJustUnlocked(card.balance, balance, card.goal) ? "reward" : "earn",
   });
   return { transactionId: row.id, card: await cardView(tx, card.id), replay: false };
+}
+
+// Tampons de bienvenue à l'inscription (SPEC §5.5) : un `earn` méthode `enroll`, clé
+// `enroll:<cardId>`, dans la transaction qui crée la carte. Ni délai ni plafond (décision 2A),
+// pas d'outbox : la création de la carte Google et le message de bienvenue envoient l'état complet.
+export async function grantWelcomeStampsWithinTx(
+  tx: Tx,
+  actor: Omit<TransactionActor, "idempotencyKey">,
+  card: { id: string; customerId: string },
+  stamps: number,
+): Promise<void> {
+  await tx.insert(transactions).values({
+    merchantId: actor.merchantId,
+    storeId: actor.storeId,
+    cardId: card.id,
+    type: "earn",
+    delta: stamps,
+    method: "enroll",
+    staffId: actor.staff?.id ?? null,
+    deviceId: actor.deviceId,
+    idempotencyKey: `enroll:${card.id}`,
+  });
+  await applyDelta(tx, card.id, stamps);
+  await touchCustomer(tx, card.customerId);
 }
 
 export function earn(actor: TransactionActor, input: EarnInput): Promise<OperationResult> {

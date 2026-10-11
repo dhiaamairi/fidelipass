@@ -96,6 +96,7 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | SUBSCRIPTION_INACTIVE | 402 | Écriture dashboard avec abonnement inactif |
 | FORBIDDEN | 403 | Rôle insuffisant, ou employé qui annule l'opération d'un autre employé |
 | PIN_ALREADY_USED | 409 | PIN déjà attribué à un autre employé actif du commerce |
+| MERCHANT_NOT_FOUND | 404 | Slug inconnu, ou commerce sans programme actif |
 | CARD_NOT_FOUND | 404 | QR inconnu **ou d'un autre commerçant** (ne rien révéler) |
 | CUSTOMER_NOT_FOUND | 404 | Recherche par téléphone sans résultat |
 | COOLDOWN_ACTIVE | 409 | Délai minimum non écoulé (renvoie `retryAfter`) |
@@ -198,6 +199,19 @@ visites. Idempotence : la clé de l'annulation est enregistrée dans l'audit log
 5. Si `welcome_stamps > 0` : transaction `earn` méthode `enroll` (idempotency key = `enroll:<cardId>`).
 6. Outbox : `wallet.google.create` (objet Google), `message.welcome`.
 7. Poser le cookie `fp_customer`. Réponse : `{ cardId, status: 'created' }`.
+
+Précisions d'implémentation (étape 5) :
+- Inscription au comptoir d'un numéro déjà connu : l'employé reçoit la carte existante
+  (`status: 'existing'`), puisqu'il peut déjà la retrouver par le téléphone.
+- Deux inscriptions simultanées du même numéro : la contrainte unique tranche, la seconde
+  répond comme pour un client existant.
+- Codes SMS : HMAC-SHA256 avec une clé dérivée de `CUSTOMER_COOKIE_SECRET` (un code à 6 chiffres
+  haché sans clé se retrouverait par force brute) ; le code voyage chiffré (AES-256-GCM) dans
+  l'outbox. Envoi : Brevo `POST /v3/transactionalSMS/send` (l'ancien `/transactionalSMS/sms` est
+  déprécié) ; sans clé en développement, le SMS s'affiche dans le terminal (numéro masqué).
+- `otp/send` ne crée un code que pour un client existant, mais répond toujours `{ status: 'sent' }`.
+- Limite connue : un navigateur ne garde qu'**un** cookie `fp_customer`, donc un seul commerce à
+  la fois ; le code SMS permet de récupérer une carte d'un autre commerce.
 
 ---
 
@@ -378,7 +392,9 @@ attend le lendemain.
 - `customers` : `first_name = 'Client supprimé'`, `phone_e164 = 'deleted:<id>'`, `birthday = NULL`,
   `consent_marketing_at = NULL`, `deleted_at = now()`.
 - `cards` : `status = 'expired'` ; outbox `wallet.update` (la carte Apple/Google passe en expirée).
-- Supprimer `wallet_registrations` et `otp_codes` du client.
+- Supprimer les `otp_codes` du client et ses SMS encore en attente dans l'outbox.
+- `wallet_registrations` : supprimés par le handler `wallet.update` (reason `expire`) **juste après**
+  le signal APNs. Les supprimer dans la transaction empêcherait l'iPhone d'apprendre l'expiration.
 - `audit_logs` : `customer.erase`.
 - Les `transactions` restent (statistiques justes, personne non identifiable).
 Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.

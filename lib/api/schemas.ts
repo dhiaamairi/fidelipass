@@ -15,3 +15,21 @@ export const amountSchema = z
   .positive()
   .max(100_000)
   .refine((value) => Math.abs(value * 100 - Math.round(value * 100)) < 1e-6, "Deux décimales maximum");
+
+export const slugSchema = z.string().regex(/^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/, "Adresse de commerce invalide");
+
+export const phoneInputSchema = z.string().trim().min(6).max(32);
+
+export const firstNameSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(50)
+  .regex(/^[\p{L}\p{M}][\p{L}\p{M}' -]*$/u, "Prénom invalide");
+
+// Ce que le client saisit pour s'inscrire (prénom + téléphone, consentement jamais coché par défaut).
+export const enrollmentSchema = z.object({
+  firstName: firstNameSchema,
+  phone: phoneInputSchema,
+  consentMarketing: z.boolean().default(false),
+});

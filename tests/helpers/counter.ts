@@ -7,6 +7,7 @@ import { superDb } from "./db";
 
 export type CounterFixture = {
   merchantId: string;
+  slug: string;
   storeId: string;
   otherStoreId: string;
   deviceId: string;
@@ -17,10 +18,11 @@ export type CounterFixture = {
 export async function createCounterFixture(): Promise<CounterFixture> {
   const merchantId = randomUUID();
   const suffix = randomBytes(4).toString("hex");
+  const slug = `comptoir-${suffix}`;
   await superDb.insert(schema.merchants).values({
     id: merchantId,
     name: "Comptoir Test",
-    slug: `comptoir-${suffix}`,
+    slug,
     ownerUserId: randomUUID(),
     ownerEmail: `comptoir-${suffix}@fidelipass.test`,
   });
@@ -56,5 +58,5 @@ export async function createCounterFixture(): Promise<CounterFixture> {
     .returning({ id: schema.devices.id });
   if (!device) throw new Error("fixture incomplète");
 
-  return { merchantId, storeId: store.id, otherStoreId: otherStore.id, deviceId: device.id, deviceToken, staff };
+  return { merchantId, slug, storeId: store.id, otherStoreId: otherStore.id, deviceId: device.id, deviceToken, staff };
 }

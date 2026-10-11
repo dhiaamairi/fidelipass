@@ -14,6 +14,7 @@ export type LoyaltyOptions = {
   pointsPerUnit?: string;
   balance?: number;
   timezone?: string;
+  welcomeStamps?: number;
 };
 
 type StaffKey = keyof CounterFixture["staff"];
@@ -49,6 +50,7 @@ export async function createLoyaltyFixture(options: LoyaltyOptions = {}): Promis
       pointsPerUnit: options.pointsPerUnit ?? "1",
       cooldownMinutes: options.cooldownMinutes ?? 120,
       maxPerDay: options.maxPerDay ?? 3,
+      welcomeStamps: options.welcomeStamps ?? 0,
       rewardLabel: "Coupe offerte",
     })
     .returning({ id: schema.programs.id });

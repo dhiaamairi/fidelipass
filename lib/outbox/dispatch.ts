@@ -2,7 +2,8 @@
 // différé (10 s, 1 min, 5 min, 30 min, 2 h, 12 h) ; au 8e échec, status failed.
 import { claimOutboxEvents, completeOutboxEvent, failOutboxEvent, type ClaimedOutboxEvent } from "@/lib/db/admin";
 import { logError } from "@/lib/log";
-import { outboxHandlers, PermanentOutboxError, type OutboxHandlerContext, type OutboxHandlers } from "./handlers";
+import { PermanentOutboxError } from "./errors";
+import { outboxHandlers, type OutboxHandlerContext, type OutboxHandlers } from "./handlers";
 import { isOutboxKind } from "./payloads";
 
 export const MAX_OUTBOX_ATTEMPTS = 8;

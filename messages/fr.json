@@ -12,6 +12,7 @@
     "SUBSCRIPTION_INACTIVE": "Abonnement inactif : tableau de bord en lecture seule",
     "FORBIDDEN": "Action réservée au patron ou au manager",
     "PIN_ALREADY_USED": "Ce code PIN est déjà utilisé par un autre employé",
+    "MERCHANT_NOT_FOUND": "Commerce introuvable",
     "CARD_NOT_FOUND": "Carte inconnue",
     "CUSTOMER_NOT_FOUND": "Aucun client avec ce numéro",
     "COOLDOWN_ACTIVE": "Tampon déjà donné récemment",
@@ -25,5 +26,16 @@
     "OTP_EXPIRED": "Code expiré, demandez-en un nouveau",
     "RATE_LIMITED": "Trop de tentatives, patientez",
     "INTERNAL_ERROR": "Erreur inattendue, réessayez"
+  },
+  "sms": {
+    "otp": "{merchant} : votre code est {code}. Valable 10 minutes. Ne le communiquez à personne."
+  },
+  "wallet": {
+    "welcomeHeader": "Bienvenue chez {merchant}",
+    "welcomeBody": "Votre carte de fidélité est prête : {reward} au bout de {goal} {unit}.",
+    "rewardHeader": "Récompense disponible",
+    "rewardBody": "{reward} : montrez votre carte au comptoir.",
+    "redeemHeader": "Récompense utilisée",
+    "redeemBody": "Merci ! Votre carte repart pour un tour."
   }
 }

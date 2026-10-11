@@ -1,6 +1,7 @@
 // Enveloppes de routes (SPEC §2). Une route = une enveloppe + un schéma Zod + un appel de service.
 import { unstable_rethrow } from "next/navigation";
 import { z, type ZodType } from "zod";
+import { readCustomerSession, type CustomerSession } from "@/lib/auth/customer";
 import { authenticateDevice, touchDevice, type AuthenticatedDevice } from "@/lib/auth/device";
 import { findStaffSession, type StaffIdentity } from "@/lib/auth/staff";
 import { withMerchant } from "@/lib/db/tenant";
@@ -138,19 +139,29 @@ export function counterHandler<S extends ZodType>(
 // ---------------------------------------------------------------------
 export type PublicCtx = {
   ip: string;
-  // Cookie fp_customer : branché à l'étape 5.
-  customer: { customerId: string; merchantId: string } | null;
+  // Session du cookie fp_customer signé (null si absent, altéré ou expiré).
+  customer: CustomerSession | null;
 };
+export type CustomerCtx = PublicCtx & { customer: CustomerSession };
 
 type PublicOptions = {
   rateLimit?: { scope: string; limit: number; windowSeconds: number };
-  requireCustomer?: boolean;
 };
 
 export function publicHandler<S extends ZodType>(
   schema: S,
+  fn: (ctx: CustomerCtx, input: z.output<S>) => Promise<unknown>,
+  options: PublicOptions & { requireCustomer: true },
+): RouteHandler;
+export function publicHandler<S extends ZodType>(
+  schema: S,
   fn: (ctx: PublicCtx, input: z.output<S>) => Promise<unknown>,
-  options: PublicOptions = {},
+  options?: PublicOptions & { requireCustomer?: false },
+): RouteHandler;
+export function publicHandler<S extends ZodType>(
+  schema: S,
+  fn: (ctx: CustomerCtx, input: z.output<S>) => Promise<unknown>,
+  options: PublicOptions & { requireCustomer?: boolean } = {},
 ): RouteHandler {
   return async (request, context) => {
     try {
@@ -159,10 +170,11 @@ export function publicHandler<S extends ZodType>(
         const { scope, limit, windowSeconds } = options.rateLimit;
         await assertRateLimit({ key: rateLimitKeys.ip(scope, ip), limit, windowSeconds });
       }
-      const customer = null; // étape 5 : lecture et vérification du cookie fp_customer
+      const customer = await readCustomerSession(request);
       if (options.requireCustomer && !customer) throw new ApiError(401, "UNAUTHENTICATED");
       const input = parseInput(schema, await readInput(request, context));
-      return toResponse(await fn({ ip, customer }, input));
+      // Sans requireCustomer, la surcharge publique type `customer` comme nullable.
+      return toResponse(await fn({ ip, customer } as CustomerCtx, input));
     } catch (error) {
       unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
       return toErrorResponse(error);
