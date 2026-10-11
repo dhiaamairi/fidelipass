@@ -3,7 +3,7 @@
 // (« Accès hors RLS »). Interdit d'y ajouter de la logique métier ou une fonction absente de
 // cette liste sans accord explicite. Les recherches ne renvoient que des identifiants
 // (et l'état strictement nécessaire) ; tout le reste se fait ensuite dans withMerchant.
-import { and, asc, eq, gt, isNotNull, sql } from "drizzle-orm";
+import { and, asc, eq, isNotNull, sql } from "drizzle-orm";
 import { createConnection, requireEnv, type Db } from "./client";
 import { cards, devices, merchants, outboxEvents, pairingCodes, walletRegistrations } from "./schema";
 
@@ -93,7 +93,8 @@ export async function listUpdatedSerialsForDevice(
   since: Date | null,
 ): Promise<{ serialNumbers: string[]; lastUpdated: Date | null }> {
   const conditions = [eq(walletRegistrations.deviceLibraryId, deviceLibraryId), isNotNull(cards.appleSerial)];
-  if (since) conditions.push(gt(cards.updatedAt, since));
+  // updated_at est en microsecondes, l'étiquette renvoyée à Apple en millisecondes : on compare à la ms.
+  if (since) conditions.push(sql`date_trunc('milliseconds', ${cards.updatedAt}) > ${since.toISOString()}::timestamptz`);
   const rows = await adminDb()
     .select({ serial: cards.appleSerial, updatedAt: cards.updatedAt })
     .from(walletRegistrations)

@@ -264,6 +264,14 @@ Base déclarée dans la carte : `webServiceURL = ${APP_URL}/api/wallet/apple`.
 | GET | `/v1/passes/{passTypeId}/{serial}` | `.pkpass` à jour + `Last-Modified` ; 304 si `If-Modified-Since` ≥ `updated_at` |
 | POST | `/v1/log` | journaliser les messages (sans données perso) |
 
+Précisions d'implémentation (étape 6) :
+- `lastUpdated` est un horodatage en millisecondes ; la comparaison avec `cards.updated_at`
+  (microsecondes en base) se fait à la milliseconde, sinon la carte paraîtrait toujours modifiée.
+- `pushToken` (hexadécimal) et les identifiants d'URL sont contrôlés avant tout accès à la base.
+- Les fichiers de `wallet-models/` sont déclarés dans `outputFileTracingIncludes` (next.config.ts)
+  pour être embarqués dans les fonctions Vercel.
+- Icônes du modèle : **provisoires** (fond bleu, anneau blanc), à remplacer avant la mise en ligne.
+
 ### 6.4 Dashboard (patron) — MVP
 | Méthode | Route | Permission |
 | --- | --- | --- |

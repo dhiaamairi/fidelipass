@@ -7,6 +7,7 @@ import { withMerchant } from "@/lib/db/tenant";
 import { logInfo } from "@/lib/log";
 import { sendSms } from "@/lib/messaging/sms";
 import { renderSms } from "@/lib/messaging/templates";
+import { pushAppleUpdate, setWelcomeMessage } from "@/lib/wallet/apple-updates";
 import { PermanentOutboxError } from "./errors";
 import { outboxPayloadSchemas, type OutboxKind, type OutboxPayloads } from "./payloads";
 
@@ -48,11 +49,29 @@ const smsSend: OutboxHandler<"sms.send"> = {
   },
 };
 
+// Apple : signal APNs à chaque iPhone abonné (carte expirée → abonnements supprimés après le signal).
+const walletUpdate: OutboxHandler<"wallet.update"> = {
+  schema: outboxPayloadSchemas["wallet.update"],
+  run: async (payload, ctx) => {
+    await pushAppleUpdate(ctx.merchantId, payload.cardId, { removeRegistrationsAfter: payload.reason === "expire" });
+  },
+};
+
+// Message de bienvenue au dos de la carte Apple (champ « Actualité »).
+const messageWelcome: OutboxHandler<"message.welcome"> = {
+  schema: outboxPayloadSchemas["message.welcome"],
+  run: async (payload, ctx) => {
+    if ((await setWelcomeMessage(ctx.merchantId, payload.cardId)) !== null) {
+      await pushAppleUpdate(ctx.merchantId, payload.cardId);
+    }
+  },
+};
+
 export const outboxHandlers: OutboxHandlers = {
-  "wallet.update": stub("wallet.update"), // étapes 6 (Apple) et 7 (Google)
+  "wallet.update": walletUpdate, // Google : étape 7
   "wallet.google.create": stub("wallet.google.create"), // étape 7
   "wallet.google.class": stub("wallet.google.class"), // étape 7
-  "message.welcome": stub("message.welcome"), // étapes 6 et 7
+  "message.welcome": messageWelcome, // Google : étape 7
   "campaign.batch": stub("campaign.batch"), // campagnes (tableau de bord)
   "sms.send": smsSend,
   "email.send": stub("email.send"), // étape 8

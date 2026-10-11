@@ -24,6 +24,7 @@
     "libphonenumber-js": "^1.13.15",
     "nanoid": "^6.0.2",
     "next": "16.4.0",
+    "passkit-generator": "^3.6.1",
     "postgres": "^3.4.9",
     "react": "19.3.0",
     "react-dom": "19.3.0",

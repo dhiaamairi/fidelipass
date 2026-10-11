@@ -30,6 +30,8 @@ export type LoyaltyFixture = CounterFixture & {
   customerId: string;
   cardId: string;
   cardToken: string;
+  appleSerial: string;
+  appleAuthToken: string;
   phone: string;
   actor: (who?: StaffKey, idempotencyKey?: string) => TransactionActor;
 };
@@ -62,10 +64,21 @@ export async function createLoyaltyFixture(options: LoyaltyOptions = {}): Promis
   if (!program || !customer) throw new Error("fixture incomplète");
 
   const cardToken = randomBytes(16).toString("base64url");
+  const appleSerial = randomUUID();
+  const appleAuthToken = randomBytes(24).toString("base64url");
   const balance = options.balance ?? 0;
   const [card] = await superDb
     .insert(schema.cards)
-    .values({ merchantId: base.merchantId, programId: program.id, customerId: customer.id, qrToken: cardToken, goal, balance })
+    .values({
+      merchantId: base.merchantId,
+      programId: program.id,
+      customerId: customer.id,
+      qrToken: cardToken,
+      goal,
+      balance,
+      appleSerial,
+      appleAuthToken,
+    })
     .returning({ id: schema.cards.id });
   if (!card) throw new Error("fixture incomplète");
   // Le solde de départ est justifié par le journal, pour que le contrôle des soldes reste juste.
@@ -87,6 +100,8 @@ export async function createLoyaltyFixture(options: LoyaltyOptions = {}): Promis
     customerId: customer.id,
     cardId: card.id,
     cardToken,
+    appleSerial,
+    appleAuthToken,
     phone,
     actor: (who = "employee", idempotencyKey = randomUUID()) => ({
       merchantId: base.merchantId,
