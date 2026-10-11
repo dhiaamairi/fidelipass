@@ -4,7 +4,7 @@ import { and, asc, eq, ne, sql } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
 import { normalizePairingCode, revokeDevice } from "@/lib/auth/device";
 import { hashPin, sha256Hex, verifyPin } from "@/lib/auth/hashing";
-import { auditLogs, devices, pairingCodes, staff, stores, transactions } from "@/lib/db/schema";
+import { auditLogs, devices, pairingCodes, staff, stores } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 
 type StaffRole = (typeof staff.$inferSelect)["role"];
@@ -190,30 +190,32 @@ export async function createPairingCode(merchantId: string, storeId: string, use
 }
 
 // ---------------------------------------------------------------------
-// Activité des employés : tampons donnés sur N jours, alerte au-delà de 3 × la moyenne de l'équipe
+// Activité des employés : tampons donnés sur N jours, alerte au-delà de 3 × la moyenne des autres
 // ---------------------------------------------------------------------
 export async function staffActivity(merchantId: string, days: number) {
   return withMerchant(merchantId, async (tx) => {
-    const rows = await tx
-      .select({
-        id: staff.id,
-        name: staff.name,
-        role: staff.role,
-        earns: sql<number>`(SELECT count(*) FROM ${transactions} t
-          WHERE t.staff_id = ${staff.id} AND t.type = 'earn' AND t.method <> 'enroll' AND t.voided_at IS NULL
-            AND t.created_at >= now() - make_interval(days => ${days}))::int`,
-        voids: sql<number>`(SELECT count(*) FROM ${transactions} t
-          WHERE t.voided_by = ${staff.id} AND t.voided_at >= now() - make_interval(days => ${days}))::int`,
-      })
-      .from(staff)
-      .where(eq(staff.active, true))
-      .orderBy(asc(staff.name));
-    // Moyenne sur les employés actifs ; pas d'alerte sans activité d'équipe.
-    const average = rows.length > 0 ? rows.reduce((sum, r) => sum + r.earns, 0) / rows.length : 0;
+    // Sous-requêtes corrélées écrites en SQL : Drizzle n'y préfixe pas les colonnes par leur table.
+    const rows = await tx.execute<{ id: string; name: string; role: StaffRole; earns: number; voids: number }>(sql`
+      SELECT s.id, s.name, s.role,
+        (SELECT count(*) FROM transactions t
+          WHERE t.staff_id = s.id AND t.type = 'earn' AND t.method <> 'enroll' AND t.voided_at IS NULL
+            AND t.created_at >= now() - make_interval(days => ${days}))::int AS earns,
+        (SELECT count(*) FROM transactions t
+          WHERE t.voided_by = s.id AND t.voided_at >= now() - make_interval(days => ${days}))::int AS voids
+      FROM staff s
+      WHERE s.active
+      ORDER BY s.name`);
+    // Chacun est comparé à la moyenne des AUTRES employés actifs : en l'incluant dans la moyenne,
+    // l'alerte serait impossible dans une équipe de 3 personnes ou moins (e > 3·(e+o)/n exige n > 3).
+    const total = rows.reduce((sum, r) => sum + r.earns, 0);
+    const average = rows.length > 0 ? total / rows.length : 0;
     return {
       days,
       average: Math.round(average * 10) / 10,
-      staff: rows.map((r) => ({ ...r, alert: average > 0 && r.earns > 3 * average })),
+      staff: rows.map((r) => {
+        const othersAverage = rows.length > 1 ? (total - r.earns) / (rows.length - 1) : 0;
+        return { ...r, othersAverage: Math.round(othersAverage * 10) / 10, alert: othersAverage > 0 && r.earns > 3 * othersAverage };
+      }),
     };
   });
 }

@@ -52,7 +52,8 @@ export async function listCustomers(
         consentMarketingAt: customers.consentMarketingAt,
         lastVisitAt: customers.lastVisitAt,
         createdAt: customers.createdAt,
-        balance: sql<number | null>`(SELECT c.balance FROM cards c WHERE c.customer_id = ${customers.id} AND c.status = 'active' ORDER BY c.created_at DESC LIMIT 1)`,
+        // Colonne qualifiée en clair : dans une sous-requête, Drizzle écrirait « "id" », lu comme c.id.
+        balance: sql<number | null>`(SELECT c.balance FROM cards c WHERE c.customer_id = "customers"."id" AND c.status = 'active' ORDER BY c.created_at DESC LIMIT 1)`,
       })
       .from(customers)
       .where(and(...conditions))
@@ -155,10 +156,11 @@ export async function listAtRiskCustomers(merchantId: string, days: number) {
 }
 
 // Export CSV (owner) tracé dans l'audit. Les cellules commençant par = + - @ sont neutralisées
-// (injection de formules dans un tableur).
+// (injection de formules dans un tableur). Exception : un numéro au format E.164 (« + » suivi de
+// chiffres seulement) ne peut rien exécuter et reste intact.
 function csvCell(value: string | number | null): string {
   const text = value === null ? "" : String(value);
-  const safe = /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
+  const safe = /^[=+\-@\t\r]/.test(text) && !/^\+\d{6,15}$/.test(text) ? `'${text}` : text;
   return `"${safe.replace(/"/g, '""')}"`;
 }
 

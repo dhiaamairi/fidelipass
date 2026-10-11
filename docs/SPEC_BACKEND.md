@@ -287,12 +287,19 @@ Précisions d'implémentation (étape 6) :
 | GET/POST/PATCH | `/api/v1/dashboard/stores` | owner |
 | GET/PATCH | `/api/v1/dashboard/devices` (révocation) | owner |
 | POST | `/api/v1/dashboard/devices/pairing-codes` | owner |
-| GET | `/api/v1/dashboard/staff-activity?days=7` | owner, manager |
+| GET | `/api/v1/dashboard/staff-activity?days=7` | owner, manager (alerte : plus de 3 × la moyenne des **autres** employés actifs) |
 | POST | `/api/v1/dashboard/campaigns` | owner, manager (2/semaine max) |
 | POST | `/api/v1/dashboard/billing/checkout` | owner |
 | POST | `/api/v1/dashboard/billing/portal` | owner |
+| GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent) ; GET : commerce + abonnement |
+| GET | `/auth/callback?code=` | retour du lien magique : session Supabase posée, redirection fixe vers `/dashboard` |
 
 Règles complémentaires :
+- **Précisions d'implémentation (étape 8).** Le tableau de bord n'exige pas `Idempotency-Key` ; si
+  l'en-tête est fourni (UUID), il sert de clé aux ajustements. Les cookies rafraîchis par Supabase
+  sont reposés sur chaque réponse. Liste des clients : curseur à la milliseconde, numéros masqués
+  (complets dans la fiche et l'export). Export CSV : BOM UTF-8, séparateur `;`, cellules commençant
+  par `= + - @` neutralisées sauf un numéro E.164. Campagnes (`POST /campaigns`) : pas encore codées.
 - **PIN unique par commerce.** Le comptoir identifie l'employé par son seul PIN : deux employés
   actifs du même commerce ne peuvent donc pas avoir le même. À la création ou au changement d'un
   PIN, le comparer (argon2 `verify`) à tous les employés actifs du commerce → 409
@@ -440,6 +447,15 @@ Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.
   `customer.subscription.created|updated|deleted` (upsert `subscriptions`), `invoice.paid`,
   `invoice.payment_failed` (outbox email à `merchants.owner_email`),
   `customer.subscription.trial_will_end` (outbox email à `merchants.owner_email`).
+- Statuts Stripe → `sub_status` : `incomplete` → `past_due`, `unpaid` → `paused`,
+  `incomplete_expired` → `canceled`. Fin de période lue sur la ligne d'abonnement (API Stripe récente).
+- Essai de 30 jours offert une seule fois (pas d'essai si le commerce a déjà eu un abonnement).
+- Webhook : marquage `processed_webhooks` et traitement dans la **même transaction** ; événement d'un
+  client Stripe inconnu ou non géré → ignoré (200), pour que Stripe ne réessaie pas indéfiniment.
+- Emails au patron : Brevo `POST /v3/smtp/email` (`EMAIL_PROVIDER_API_KEY`, expéditeur `EMAIL_FROM`).
+- Commerce **sans abonnement** (Checkout pas encore fait) : écritures autorisées (à confirmer).
+- Écritures toujours permises même `paused|canceled` : facturation (pour régulariser) et
+  suppression d'un client (obligation RGPD).
 - Droits : `trialing|active|past_due` → tout ; `paused|canceled` → dashboard en lecture seule,
   campagnes bloquées ; **comptoir et cartes toujours actifs**.
 
