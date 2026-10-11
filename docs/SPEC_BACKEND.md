@@ -283,7 +283,7 @@ Règles complémentaires :
 ### 6.5 Interne
 | Méthode | Route | Rôle |
 | --- | --- | --- |
-| POST | `/api/internal/outbox/dispatch` | traite jusqu'à 50 événements dus (cron chaque minute) |
+| GET/POST | `/api/internal/outbox/dispatch` | traite jusqu'à 50 événements dus (cron Vercel chaque minute, en GET) |
 | GET | `/api/health` | `SELECT 1`, renvoie `{ ok: true, time }` |
 | POST | `/api/webhooks/stripe` | webhooks Stripe |
 | GET/POST/PUT | `/api/inngest` | fonctions Inngest |
@@ -333,6 +333,16 @@ commercial). En local, `after()` suffit ; on peut aussi appeler la route à la m
 | `email.send` | `{ to, template, vars }` | fournisseur email |
 
 Règle : chaque handler est **rejouable sans risque** (envoie l'état complet, jamais « +1 »).
+
+Précisions d'implémentation :
+- Le contenu de chaque type est validé par un schéma Zod (`lib/outbox/payloads.ts`) ; contenu
+  invalide, type inconnu ou `PermanentOutboxError` → `failed` immédiatement, sans nouvel essai.
+- `sms.send` et `email.send` : une fois l'événement terminé (`done` ou `failed`), le contenu est
+  réduit au gabarit (le téléphone ou l'adresse ne restent pas dans la base). Les variables
+  sensibles (code SMS) voyagent chiffrées dans `sealed`, jamais en clair.
+- `last_error` est tronqué à 500 caractères et masque numéros de téléphone et emails.
+- La route du cron accepte **GET** (c'est ainsi que Vercel Cron l'appelle, avec
+  `Authorization: Bearer <CRON_SECRET>`) et POST.
 
 ### 7.4 Quota Google (3 notifications / carte / 24 h)
 Avant `TEXT_AND_NOTIFY` : compter `notification_quota` sur 24 h glissantes. ≥ 3 → envoyer `TEXT`

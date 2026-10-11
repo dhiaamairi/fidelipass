@@ -3,9 +3,9 @@
 // (« Accès hors RLS »). Interdit d'y ajouter de la logique métier ou une fonction absente de
 // cette liste sans accord explicite. Les recherches ne renvoient que des identifiants
 // (et l'état strictement nécessaire) ; tout le reste se fait ensuite dans withMerchant.
-import { and, asc, eq, gt, isNotNull } from "drizzle-orm";
+import { and, asc, eq, gt, isNotNull, sql } from "drizzle-orm";
 import { createConnection, requireEnv, type Db } from "./client";
-import { cards, devices, merchants, pairingCodes, walletRegistrations } from "./schema";
+import { cards, devices, merchants, outboxEvents, pairingCodes, walletRegistrations } from "./schema";
 
 const cache = globalThis as unknown as { fidelipassAdminConnection?: ReturnType<typeof createConnection> };
 
@@ -107,4 +107,73 @@ export async function listUpdatedSerialsForDevice(
 export async function listMerchantIds(): Promise<string[]> {
   const rows = await adminDb().select({ id: merchants.id }).from(merchants).orderBy(asc(merchants.createdAt));
   return rows.map((r) => r.id);
+}
+
+// ---------------------------------------------------------------------
+// Outbox (SPEC §7.2) : opérations système, tous commerces confondus.
+// ---------------------------------------------------------------------
+export type ClaimedOutboxEvent = {
+  id: number;
+  merchantId: string;
+  kind: string;
+  payload: unknown;
+  attempts: number;
+};
+
+// Réserve jusqu'à `limit` événements dus. SKIP LOCKED : deux traitements simultanés ne prennent
+// jamais la même ligne. Le bail de 2 minutes fait réessayer un événement dont le traitement a planté.
+export async function claimOutboxEvents(limit: number): Promise<ClaimedOutboxEvent[]> {
+  const rows = await adminDb().execute<{
+    id: string | number;
+    merchant_id: string;
+    kind: string;
+    payload: unknown;
+    attempts: number;
+  }>(sql`
+    UPDATE outbox_events
+       SET attempts = attempts + 1, next_run_at = now() + interval '2 minutes'
+     WHERE id IN (SELECT id FROM outbox_events
+                   WHERE status = 'pending' AND next_run_at <= now()
+                   ORDER BY next_run_at
+                   LIMIT ${limit}
+                   FOR UPDATE SKIP LOCKED)
+    RETURNING id, merchant_id, kind, payload, attempts`);
+  return rows.map((r) => ({
+    id: Number(r.id),
+    merchantId: r.merchant_id,
+    kind: r.kind,
+    payload: r.payload,
+    attempts: r.attempts,
+  }));
+}
+
+// `scrubPayload` : ne garder que le gabarit (SMS, email) pour ne pas conserver téléphone ou adresse.
+const scrubbed = sql`jsonb_build_object('template', ${outboxEvents.payload}->'template')`;
+
+export async function completeOutboxEvent(id: number, options: { scrubPayload: boolean }): Promise<void> {
+  await adminDb()
+    .update(outboxEvents)
+    .set({
+      status: "done",
+      doneAt: sql`now()`,
+      lastError: null,
+      ...(options.scrubPayload ? { payload: scrubbed } : {}),
+    })
+    .where(eq(outboxEvents.id, id));
+}
+
+// `retryInSeconds` null : abandon définitif (status failed).
+export async function failOutboxEvent(
+  id: number,
+  options: { retryInSeconds: number | null; error: string; scrubPayload: boolean },
+): Promise<void> {
+  const retry = options.retryInSeconds;
+  await adminDb()
+    .update(outboxEvents)
+    .set(
+      retry === null
+        ? { status: "failed", lastError: options.error, ...(options.scrubPayload ? { payload: scrubbed } : {}) }
+        : { status: "pending", lastError: options.error, nextRunAt: sql`now() + make_interval(secs => ${retry})` },
+    )
+    .where(eq(outboxEvents.id, id));
 }
