@@ -36,7 +36,7 @@ describe("ouverture de session par PIN", () => {
     expect(res.body).toMatchObject({ staff: { id: f.staff.employee.id, name: "Employé", role: "staff" } });
     const hours = (new Date(String(res.body.expiresAt)).getTime() - Date.now()) / 3_600_000;
     expect(hours).toBeGreaterThan(7.9);
-    expect(hours).toBeLessThanOrEqual(8);
+    expect(hours).toBeLessThanOrEqual(8.01); // horloges Node et PostgreSQL
     const [session] = await superDb.select().from(staffSessions);
     expect(session?.tokenHash).toBe(sha256Hex(String(res.body.sessionToken)));
   });

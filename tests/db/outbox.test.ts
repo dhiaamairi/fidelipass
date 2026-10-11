@@ -71,7 +71,7 @@ describe("traitement (SPEC §13 test 11)", () => {
     const row = await eventRow(event.id);
     expect(row).toMatchObject({ status: "pending", attempts: 1, lastError: "Error: Apple indisponible" });
     expect(secondsUntil(row.nextRunAt)).toBeGreaterThan(8);
-    expect(secondsUntil(row.nextRunAt)).toBeLessThanOrEqual(10);
+    expect(secondsUntil(row.nextRunAt)).toBeLessThanOrEqual(11); // horloges Node et PostgreSQL
   });
 
   it("délais 10 s, 1 min, 5 min, 30 min, 2 h, 12 h, 12 h puis failed au 8e échec", async () => {
@@ -86,7 +86,7 @@ describe("traitement (SPEC §13 test 11)", () => {
         expect(row.status).toBe("pending");
         const delay = expected[attempt - 1] ?? 0;
         expect(secondsUntil(row.nextRunAt)).toBeGreaterThan(delay - 3);
-        expect(secondsUntil(row.nextRunAt)).toBeLessThanOrEqual(delay);
+        expect(secondsUntil(row.nextRunAt)).toBeLessThanOrEqual(delay + 1); // horloges Node et PostgreSQL
         await superDb.update(outboxEvents).set({ nextRunAt: sql`now() - interval '1 second'` }).where(eq(outboxEvents.id, event.id));
       } else {
         expect(row.status).toBe("failed");

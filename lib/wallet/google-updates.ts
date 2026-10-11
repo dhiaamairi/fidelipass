@@ -1,0 +1,119 @@
+// Côté outbox : synchronisation des cartes Google Wallet. Aucun appel à Google dans une transaction.
+import { and, eq } from "drizzle-orm";
+import { ApiError } from "@/lib/api/errors";
+import type { CustomerSession } from "@/lib/auth/customer";
+import { cards } from "@/lib/db/schema";
+import { withMerchant } from "@/lib/db/tenant";
+import { logInfo } from "@/lib/log";
+import { renderMessage } from "@/lib/messaging/templates";
+import { PermanentOutboxError } from "@/lib/outbox/errors";
+import type { WalletUpdateReason } from "@/lib/outbox/payloads";
+import {
+  addMessage,
+  createLoyaltyObject,
+  googleSaveUrl,
+  loadGoogleCardData,
+  loadGoogleProgramData,
+  saveGoogleObjectId,
+  updateLoyaltyObject,
+  upsertLoyaltyClass,
+} from "./google";
+import { createGoogleWalletHttp, googleWalletConfigured, type GoogleWalletHttp } from "./google-http";
+import { tryConsumeNotificationQuota } from "./quota";
+
+// Sans compte Google en local : on saute ; en production, c'est une configuration manquante.
+function googleReady(event: string, context: Record<string, string>): boolean {
+  if (googleWalletConfigured()) return true;
+  if (process.env.NODE_ENV === "production") throw new PermanentOutboxError("Google Wallet non configuré");
+  logInfo(`${event}_dev_skip`, context);
+  return false;
+}
+
+export async function syncGoogleClass(
+  merchantId: string,
+  programId: string,
+  http: GoogleWalletHttp = createGoogleWalletHttp(),
+): Promise<void> {
+  if (!googleReady("google_class", { programId })) return;
+  const program = await withMerchant(merchantId, (tx) => loadGoogleProgramData(tx, programId));
+  if (program) await upsertLoyaltyClass(http, program);
+}
+
+export async function createGoogleCard(
+  merchantId: string,
+  cardId: string,
+  http: GoogleWalletHttp = createGoogleWalletHttp(),
+): Promise<void> {
+  if (!googleReady("google_create", { cardId })) return;
+  const card = await withMerchant(merchantId, (tx) => loadGoogleCardData(tx, cardId));
+  if (!card || card.expired) return;
+  await createLoyaltyObject(http, card);
+  await withMerchant(merchantId, (tx) => saveGoogleObjectId(tx, cardId));
+}
+
+// Solde complet ; récompense débloquée ou utilisée → message, avec notification si le quota
+// (3 / carte / 24 h) le permet, sinon sans notification (SPEC §7.4).
+export async function updateGoogleCard(
+  merchantId: string,
+  cardId: string,
+  reason: WalletUpdateReason,
+  eventId: number,
+  http: GoogleWalletHttp = createGoogleWalletHttp(),
+): Promise<void> {
+  if (!googleReady("google_update", { cardId })) return;
+  const card = await withMerchant(merchantId, (tx) => loadGoogleCardData(tx, cardId));
+  // Objet pas encore créé : sa création (wallet.google.create) enverra l'état complet.
+  if (!card?.googleObjectId) return;
+  await updateLoyaltyObject(http, card);
+  if (reason !== "reward" && reason !== "redeem") return;
+  const notify = await withMerchant(merchantId, (tx) => tryConsumeNotificationQuota(tx, cardId));
+  const vars = { reward: card.program.rewardLabel };
+  await addMessage(http, cardId, {
+    id: `evt-${eventId}`, // même identifiant si l'événement est rejoué
+    header: renderMessage(reason === "reward" ? "rewardHeader" : "redeemHeader", vars),
+    body: renderMessage(reason === "reward" ? "rewardBody" : "redeemBody", vars),
+    notify,
+  });
+}
+
+// Le message de bienvenue a besoin de l'objet : s'il n'est pas encore créé, l'outbox réessaiera.
+export async function welcomeGoogleCard(
+  merchantId: string,
+  cardId: string,
+  eventId: number,
+  http: GoogleWalletHttp = createGoogleWalletHttp(),
+): Promise<void> {
+  if (!googleReady("google_welcome", { cardId })) return;
+  const card = await withMerchant(merchantId, (tx) => loadGoogleCardData(tx, cardId));
+  if (!card || card.expired) return;
+  if (!card.googleObjectId) throw new Error("carte Google pas encore créée");
+  const unit = card.program.type === "stamps" ? "tampons" : "points";
+  await addMessage(http, cardId, {
+    id: `evt-${eventId}`,
+    header: renderMessage("welcomeHeader", { merchant: card.program.merchant.name }),
+    body: renderMessage("welcomeBody", { reward: card.program.rewardLabel, goal: String(card.goal), unit }),
+    notify: false,
+  });
+}
+
+// GET /public/cards/{id}/google : si l'objet n'existe pas encore (outbox en retard), il est créé
+// ici, car le lien d'ajout ne contient que { id, classId }.
+export async function customerGoogleSaveUrl(
+  session: CustomerSession,
+  cardId: string,
+  http: GoogleWalletHttp = createGoogleWalletHttp(),
+): Promise<string> {
+  const card = await withMerchant(session.merchantId, async (tx) => {
+    const [owned] = await tx
+      .select({ id: cards.id })
+      .from(cards)
+      .where(and(eq(cards.id, cardId), eq(cards.customerId, session.customerId), eq(cards.status, "active")));
+    return owned ? loadGoogleCardData(tx, cardId) : null;
+  });
+  if (!card) throw new ApiError(404, "CARD_NOT_FOUND");
+  if (!card.googleObjectId) {
+    await createLoyaltyObject(http, card);
+    await withMerchant(session.merchantId, (tx) => saveGoogleObjectId(tx, cardId));
+  }
+  return googleSaveUrl(cardId, card.program.programId);
+}

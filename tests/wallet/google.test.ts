@@ -1,0 +1,242 @@
+// Google Wallet (SPEC §7.3, §7.4, §8.2) — API Google simulée : aucun appel réseau.
+import { generateKeyPairSync } from "node:crypto";
+import { eq, sql } from "drizzle-orm";
+import { importSPKI, jwtVerify } from "jose";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { GET as googleRoute } from "@/app/api/v1/public/cards/[id]/google/route";
+import { signCustomerToken } from "@/lib/auth/customer";
+import { cards, notificationQuota, outboxEvents } from "@/lib/db/schema";
+import { enrollFromPublicPage } from "@/lib/loyalty/enroll";
+import { earn, redeem } from "@/lib/loyalty/transactions";
+import { dispatchOutbox } from "@/lib/outbox/dispatch";
+import { PermanentOutboxError } from "@/lib/outbox/errors";
+import { seedDemo } from "@/scripts/seed/demo";
+import {
+  buildLoyaltyClass,
+  buildLoyaltyObject,
+  googleClassId,
+  googleObjectId,
+  googleSaveUrl,
+  loadGoogleCardData,
+} from "@/lib/wallet/google";
+import type { GoogleWalletRequest } from "@/lib/wallet/google-http";
+import { createGoogleCard, updateGoogleCard, welcomeGoogleCard } from "@/lib/wallet/google-updates";
+import { withMerchant } from "@/lib/db/tenant";
+import { superDb, setupTestDatabase } from "../helpers/db";
+import { createLoyaltyFixture, type LoyaltyFixture } from "../helpers/loyalty";
+
+const { google } = vi.hoisted(() => ({
+  google: {
+    requests: [] as GoogleWalletRequest[],
+    respond: (() => 200) as (request: GoogleWalletRequest) => number,
+  },
+}));
+vi.mock("@/lib/wallet/google-http", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/wallet/google-http")>()),
+  createGoogleWalletHttp: () => async (request: GoogleWalletRequest) => {
+    google.requests.push(request);
+    return { status: google.respond(request), data: {} };
+  },
+}));
+
+setupTestDatabase();
+
+const ISSUER = "3388000000012345678";
+const { privateKey, publicKey } = generateKeyPairSync("rsa", {
+  modulusLength: 2048,
+  privateKeyEncoding: { type: "pkcs8", format: "pem" },
+  publicKeyEncoding: { type: "spki", format: "pem" },
+});
+let f: LoyaltyFixture;
+
+beforeEach(async () => {
+  google.requests.length = 0;
+  google.respond = () => 200;
+  vi.stubEnv("GOOGLE_WALLET_ISSUER_ID", ISSUER);
+  vi.stubEnv("GOOGLE_SA_EMAIL", "wallet@fidelipass-test.iam.gserviceaccount.com");
+  vi.stubEnv("GOOGLE_SA_PRIVATE_KEY", privateKey.replace(/\n/g, "\\n")); // format « une ligne »
+  vi.stubEnv("APP_URL", "https://fidelipass.test");
+  vi.spyOn(console, "info").mockImplementation(() => {});
+  f = await createLoyaltyFixture({ goal: 3, balance: 1, cooldownMinutes: 0, maxPerDay: 100 });
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  vi.restoreAllMocks();
+});
+
+const loadCard = () => withMerchant(f.merchantId, async (tx) => (await loadGoogleCardData(tx, f.cardId))!);
+const markCreated = () => superDb.update(cards).set({ googleObjectId: googleObjectId(f.cardId) }).where(eq(cards.id, f.cardId));
+const paths = () => google.requests.map((r) => `${r.method} ${r.path}`);
+const messages = () =>
+  google.requests
+    .filter((r) => r.path.endsWith("/addMessage"))
+    .map((r) => (r.body as { message: { messageType: string; header: string } }).message);
+
+describe("identifiants et contenu", () => {
+  it("classe par programme et objet par carte, préfixés par l'émetteur", () => {
+    expect(googleClassId(f.programId)).toBe(`${ISSUER}.program_${f.programId.replaceAll("-", "")}`);
+    expect(googleObjectId(f.cardId)).toMatch(new RegExp(`^${ISSUER}\\.card_[0-9a-f]{32}$`));
+  });
+
+  it("objet : solde complet, objectif, QR fp:, état et prénom", async () => {
+    expect(buildLoyaltyObject(await loadCard())).toMatchObject({
+      classId: googleClassId(f.programId),
+      state: "ACTIVE",
+      accountName: "Karim",
+      loyaltyPoints: { label: "Tampons", balance: { int: 1 } },
+      secondaryLoyaltyPoints: { balance: { int: 3 } },
+      barcode: { type: "QR_CODE", value: `fp:${f.cardToken}` },
+    });
+  });
+
+  it("classe : logo par défaut en HTTPS faute de logo du commerce, relecture demandée", async () => {
+    const card = await loadCard();
+    expect(buildLoyaltyClass(card.program)).toMatchObject({
+      issuerName: "Comptoir Test",
+      programName: "Carte de fidélité",
+      programLogo: { sourceUri: { uri: "https://fidelipass.test/wallet/logo.png" } },
+      hexBackgroundColor: "#1F3A5F",
+      reviewStatus: "UNDER_REVIEW",
+    });
+  });
+});
+
+describe("création de l'objet", () => {
+  it("POST /loyaltyObject puis l'identifiant est enregistré sur la carte", async () => {
+    await createGoogleCard(f.merchantId, f.cardId);
+    expect(paths()).toEqual(["POST /loyaltyObject"]);
+    expect((await loadCard()).googleObjectId).toBe(googleObjectId(f.cardId));
+  });
+
+  it("409 (déjà créé) n'est pas une erreur", async () => {
+    google.respond = () => 409;
+    await expect(createGoogleCard(f.merchantId, f.cardId)).resolves.toBeUndefined();
+    expect((await loadCard()).googleObjectId).not.toBeNull();
+  });
+
+  it("classe absente (404) : la classe est créée puis l'objet", async () => {
+    let objectAttempts = 0;
+    google.respond = (r) => (r.path === "/loyaltyObject" && objectAttempts++ === 0 ? 404 : 200);
+    await createGoogleCard(f.merchantId, f.cardId);
+    expect(paths()).toEqual(["POST /loyaltyObject", "POST /loyaltyClass", "POST /loyaltyObject"]);
+  });
+
+  it("classe déjà existante (409) : mise à jour par PATCH, sans l'identifiant dans le corps", async () => {
+    google.respond = (r) => (r.path === "/loyaltyClass" ? 409 : 200);
+    await dispatchAfter(() => superDb.insert(outboxEvents).values({ merchantId: f.merchantId, kind: "wallet.google.class", payload: { programId: f.programId } }));
+    expect(paths()).toEqual(["POST /loyaltyClass", `PATCH /loyaltyClass/${googleClassId(f.programId)}`]);
+    expect(google.requests[1]?.body).not.toHaveProperty("id");
+  });
+
+  it("refus 400 : échec définitif ; 503 : nouvel essai", async () => {
+    google.respond = () => 400;
+    await expect(createGoogleCard(f.merchantId, f.cardId)).rejects.toBeInstanceOf(PermanentOutboxError);
+    google.respond = () => 503;
+    const error = await createGoogleCard(f.merchantId, f.cardId).catch((e: unknown) => e);
+    expect(error).toBeInstanceOf(Error);
+    expect(error).not.toBeInstanceOf(PermanentOutboxError);
+  });
+});
+
+async function dispatchAfter(action: () => Promise<unknown>) {
+  await action();
+  return dispatchOutbox();
+}
+
+describe("mise à jour et messages (quota 3 / carte / 24 h)", () => {
+  it("objet pas encore créé : rien n'est envoyé (la création enverra l'état complet)", async () => {
+    await updateGoogleCard(f.merchantId, f.cardId, "earn", 1);
+    expect(google.requests).toEqual([]);
+  });
+
+  it("tampon : PATCH du solde complet, sans message", async () => {
+    await markCreated();
+    await dispatchAfter(() => earn(f.actor(), { cardToken: f.cardToken, method: "scan" }));
+    expect(paths()).toEqual([`PATCH /loyaltyObject/${googleObjectId(f.cardId)}`]);
+    expect(google.requests[0]?.body).toMatchObject({ state: "ACTIVE", loyaltyPoints: { balance: { int: 2 } } });
+  });
+
+  it("récompense débloquée : message avec notification", async () => {
+    await markCreated();
+    await dispatchAfter(async () => {
+      await earn(f.actor(), { cardToken: f.cardToken, method: "scan" });
+      await earn(f.actor(), { cardToken: f.cardToken, method: "scan" }); // 3 / 3
+    });
+    expect(messages()).toEqual([expect.objectContaining({ messageType: "TEXT_AND_NOTIFY", header: "Récompense disponible" })]);
+    expect(await superDb.select().from(notificationQuota)).toHaveLength(1);
+  });
+
+  it("quota atteint : le message part sans notification", async () => {
+    await markCreated();
+    await superDb.insert(notificationQuota).values([1, 2, 3].map(() => ({ cardId: f.cardId, merchantId: f.merchantId })));
+    await superDb.update(cards).set({ balance: 3 }).where(eq(cards.id, f.cardId));
+    await dispatchAfter(() => redeem(f.actor(), { cardToken: f.cardToken, method: "scan" }));
+    expect(messages()).toEqual([expect.objectContaining({ messageType: "TEXT", header: "Récompense utilisée" })]);
+  });
+
+  it("message de bienvenue : attend que l'objet existe, puis part sans notification", async () => {
+    await expect(welcomeGoogleCard(f.merchantId, f.cardId, 7)).rejects.toThrow("pas encore créée");
+    await markCreated();
+    await welcomeGoogleCard(f.merchantId, f.cardId, 7);
+    expect(messages()).toEqual([expect.objectContaining({ messageType: "TEXT", header: "Bienvenue chez Comptoir Test" })]);
+  });
+});
+
+describe("lien d'ajout", () => {
+  it("JWT RS256 signé par le compte de service, ne contenant que { id, classId }", async () => {
+    const url = await googleSaveUrl(f.cardId, f.programId);
+    expect(url.startsWith("https://pay.google.com/gp/v/save/")).toBe(true);
+    const token = url.slice("https://pay.google.com/gp/v/save/".length);
+    const { payload, protectedHeader } = await jwtVerify(token, await importSPKI(publicKey, "RS256"), { audience: "google" });
+    expect(protectedHeader.alg).toBe("RS256");
+    expect(payload).toMatchObject({
+      iss: "wallet@fidelipass-test.iam.gserviceaccount.com",
+      typ: "savetowallet",
+      origins: ["https://fidelipass.test"],
+      payload: { loyaltyObjects: [{ id: googleObjectId(f.cardId), classId: googleClassId(f.programId) }] },
+    });
+    const objects = (payload.payload as { loyaltyObjects: Record<string, unknown>[] }).loyaltyObjects;
+    expect(Object.keys(objects[0] ?? {}).sort()).toEqual(["classId", "id"]);
+  });
+
+  it("GET /public/cards/{id}/google : 302 vers Google, objet créé s'il manquait ; carte d'un autre → 404", async () => {
+    const cookie = `fp_customer=${await signCustomerToken({ customerId: f.customerId, merchantId: f.merchantId })}`;
+    const call = (id: string) => googleRoute(new Request("http://localhost/", { headers: { cookie } }), { params: Promise.resolve({ id }) });
+    const res = await call(f.cardId);
+    expect(res.status).toBe(302);
+    expect(res.headers.get("location")).toMatch(/^https:\/\/pay\.google\.com\/gp\/v\/save\//);
+    expect(paths()).toEqual(["POST /loyaltyObject"]);
+    expect((await loadCard()).googleObjectId).not.toBeNull();
+
+    const other = await createLoyaltyFixture();
+    expect((await call(other.cardId)).status).toBe(404);
+  });
+});
+
+describe("parcours complet par l'outbox", () => {
+  it("inscription : objet créé puis message de bienvenue (réessayé si l'objet n'existait pas encore)", async () => {
+    const created = await enrollFromPublicPage(f.merchantId, { firstName: "Inès", phone: "06 98 76 54 32", consentMarketing: false });
+    if (created.status !== "created") throw new Error("inscription attendue");
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await dispatchOutbox();
+    await superDb.update(outboxEvents).set({ nextRunAt: sql`now() - interval '1 second'` }).where(eq(outboxEvents.status, "pending"));
+    await dispatchOutbox();
+    const statuses = (await superDb.select().from(outboxEvents)).map((e) => e.status);
+    expect(statuses).toEqual(["done", "done"]);
+    expect(paths()).toContain("POST /loyaltyObject");
+    expect(messages()).toEqual([expect.objectContaining({ header: "Bienvenue chez Comptoir Test" })]);
+  });
+
+  it("le seed demande la création de la classe Google de son programme", async () => {
+    await seedDemo();
+    await dispatchOutbox();
+    expect(paths()).toContain("POST /loyaltyClass");
+  });
+
+  it("sans compte Google en local : les événements passent sans appel", async () => {
+    vi.stubEnv("GOOGLE_WALLET_ISSUER_ID", "");
+    await createGoogleCard(f.merchantId, f.cardId);
+    await updateGoogleCard(f.merchantId, f.cardId, "reward", 1);
+    expect(google.requests).toEqual([]);
+  });
+});

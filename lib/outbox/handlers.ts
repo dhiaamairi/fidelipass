@@ -8,6 +8,7 @@ import { logInfo } from "@/lib/log";
 import { sendSms } from "@/lib/messaging/sms";
 import { renderSms } from "@/lib/messaging/templates";
 import { pushAppleUpdate, setWelcomeMessage } from "@/lib/wallet/apple-updates";
+import { createGoogleCard, syncGoogleClass, updateGoogleCard, welcomeGoogleCard } from "@/lib/wallet/google-updates";
 import { PermanentOutboxError } from "./errors";
 import { outboxPayloadSchemas, type OutboxKind, type OutboxPayloads } from "./payloads";
 
@@ -50,28 +51,40 @@ const smsSend: OutboxHandler<"sms.send"> = {
 };
 
 // Apple : signal APNs à chaque iPhone abonné (carte expirée → abonnements supprimés après le signal).
+// Google : solde complet, et message (notifié selon le quota) si récompense débloquée ou utilisée.
 const walletUpdate: OutboxHandler<"wallet.update"> = {
   schema: outboxPayloadSchemas["wallet.update"],
   run: async (payload, ctx) => {
     await pushAppleUpdate(ctx.merchantId, payload.cardId, { removeRegistrationsAfter: payload.reason === "expire" });
+    await updateGoogleCard(ctx.merchantId, payload.cardId, payload.reason, ctx.eventId);
   },
 };
 
-// Message de bienvenue au dos de la carte Apple (champ « Actualité »).
+// Message de bienvenue : au dos de la carte Apple (« Actualité ») et dans la carte Google.
 const messageWelcome: OutboxHandler<"message.welcome"> = {
   schema: outboxPayloadSchemas["message.welcome"],
   run: async (payload, ctx) => {
-    if ((await setWelcomeMessage(ctx.merchantId, payload.cardId)) !== null) {
-      await pushAppleUpdate(ctx.merchantId, payload.cardId);
-    }
+    if ((await setWelcomeMessage(ctx.merchantId, payload.cardId)) === null) return;
+    await pushAppleUpdate(ctx.merchantId, payload.cardId);
+    await welcomeGoogleCard(ctx.merchantId, payload.cardId, ctx.eventId);
   },
 };
 
+const googleCreate: OutboxHandler<"wallet.google.create"> = {
+  schema: outboxPayloadSchemas["wallet.google.create"],
+  run: (payload, ctx) => createGoogleCard(ctx.merchantId, payload.cardId),
+};
+
+const googleClass: OutboxHandler<"wallet.google.class"> = {
+  schema: outboxPayloadSchemas["wallet.google.class"],
+  run: (payload, ctx) => syncGoogleClass(ctx.merchantId, payload.programId),
+};
+
 export const outboxHandlers: OutboxHandlers = {
-  "wallet.update": walletUpdate, // Google : étape 7
-  "wallet.google.create": stub("wallet.google.create"), // étape 7
-  "wallet.google.class": stub("wallet.google.class"), // étape 7
-  "message.welcome": messageWelcome, // Google : étape 7
+  "wallet.update": walletUpdate,
+  "wallet.google.create": googleCreate,
+  "wallet.google.class": googleClass,
+  "message.welcome": messageWelcome,
   "campaign.batch": stub("campaign.batch"), // campagnes (tableau de bord)
   "sms.send": smsSend,
   "email.send": stub("email.send"), // étape 8

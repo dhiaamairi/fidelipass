@@ -392,6 +392,18 @@ attend le lendemain.
   `origins: [APP_URL]`, payload contenant seulement `{ id, classId }` (objet déjà créé).
 - Mise à jour : `PATCH loyaltyObject/{id}` avec le solde complet.
 
+Précisions d'implémentation (étape 7) :
+- Classe : `reviewStatus: 'UNDER_REVIEW'` ; logo du commerce s'il est en HTTPS, sinon le logo par
+  défaut `${APP_URL}/wallet/logo.png` (**provisoire**, Google exige une image publique en HTTPS).
+  Classe déjà existante (409) → `PATCH`.
+- Objet : création idempotente (409 = déjà créé) ; classe absente (404) → classe créée puis
+  nouvel essai ; objet absent lors d'un `PATCH` (404) → recréé avec l'état courant.
+- `GET /public/cards/{id}/google` : si l'outbox n'a pas encore créé l'objet, il est créé à ce
+  moment-là (route publique, pas le comptoir), car le lien ne contient que `{ id, classId }`.
+- `message.welcome` attend que l'objet existe (sinon nouvel essai par l'outbox) ; les messages
+  portent l'identifiant `evt-<id de l'événement>` pour qu'un nouvel essai ne crée pas de doublon.
+- Sans compte Google configuré : événements sautés en local, échec définitif en production.
+
 ---
 
 ## 9. RGPD — anonymisation d'un client

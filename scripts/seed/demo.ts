@@ -6,6 +6,7 @@ import { hashPin, sha256Hex } from "@/lib/auth/hashing";
 import { findMerchantBySlug } from "@/lib/db/admin";
 import { merchants, pairingCodes, programs, staff, stores } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
+import { notifyProgramChanged } from "@/lib/loyalty/programs";
 
 export const DEMO = {
   slug: "barbier-demo",
@@ -34,16 +35,21 @@ export async function seedDemo(): Promise<SeedResult> {
         .values({ merchantId, name: "Barbier Démo — Centre", address: "1 rue de la Démo, 75001 Paris" })
         .returning({ id: stores.id });
       if (!store) throw new Error("seed : boutique non créée");
-      await tx.insert(programs).values({
-        merchantId,
-        name: "Carte de fidélité",
-        type: "stamps",
-        goal: 10,
-        welcomeStamps: 1,
-        cooldownMinutes: 120,
-        maxPerDay: 3,
-        rewardLabel: "Coupe offerte",
-      });
+      const [program] = await tx
+        .insert(programs)
+        .values({
+          merchantId,
+          name: "Carte de fidélité",
+          type: "stamps",
+          goal: 10,
+          welcomeStamps: 1,
+          cooldownMinutes: 120,
+          maxPerDay: 3,
+          rewardLabel: "Coupe offerte",
+        })
+        .returning({ id: programs.id });
+      if (!program) throw new Error("seed : programme non créé");
+      await notifyProgramChanged(tx, program.id); // classe Google Wallet créée par l'outbox
       await tx.insert(staff).values([
         { merchantId, name: "Patron Démo", role: "owner", pinHash: await hashPin(DEMO.pins.owner) },
         { merchantId, name: "Employé Démo", role: "staff", pinHash: await hashPin(DEMO.pins.staff) },
