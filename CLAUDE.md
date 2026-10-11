@@ -143,9 +143,10 @@ npm run dev                 # serveur local
 npm run typecheck           # tsc --noEmit
 npm run lint
 npx vitest run              # tests (base de test locale)
-npx drizzle-kit generate    # générer une migration depuis lib/db/schema.ts
-npx drizzle-kit migrate     # appliquer les migrations
-npx tsx scripts/seed.ts     # données de démonstration
+npm run db:generate         # générer une migration depuis lib/db/schema.ts (jamais drizzle-kit push)
+npm run db:migrate          # appliquer les migrations (DATABASE_URL_DIRECT)
+npm run db:app-role         # créer/mettre à jour le rôle fidelipass_app, à relancer après chaque migration
+npm run db:seed             # données de démonstration (refusé si NODE_ENV=production)
 npx inngest-cli@latest dev  # serveur Inngest local
 stripe listen --forward-to localhost:3000/api/webhooks/stripe
 ```

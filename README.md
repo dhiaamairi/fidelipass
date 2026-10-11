@@ -26,6 +26,15 @@ Claude Code peut lire et suivre pour construire le **backend** de la plateforme.
 6. Passez au prompt suivant **seulement** quand Claude Code annonce que typecheck, lint et tests
    passent.
 
+### Base locale (à partir de l'étape 1)
+
+```bash
+docker compose up -d        # PostgreSQL 16 de test (port 5433), utilisé par npx vitest run
+npm run db:migrate          # sur la base de DATABASE_URL_DIRECT (.env.local)
+npm run db:app-role         # rôle fidelipass_app, mot de passe repris de DATABASE_URL
+npm run db:seed             # Barbier Démo : PIN 1234 / 5678, code d'appairage DEMO2026 (10 min)
+```
+
 ## Ordre de travail
 
 | Étape | Contenu | Pourquoi dans cet ordre |

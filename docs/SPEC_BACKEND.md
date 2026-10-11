@@ -66,7 +66,7 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | `findDeviceByTokenHash(hash)` | `{ deviceId, merchantId, storeId, revokedAt }` | `counterHandler` |
 | `findPairingCodeByHash(hash)` | `{ merchantId }` | activation d'un appareil (§6.1) |
 | `findCardByAppleSerial(serial)` | `{ cardId, merchantId }` | web service Apple (routes avec jeton `ApplePass`) |
-| `listUpdatedSerialsForDevice(deviceLibraryId, passTypeId, since)` | `{ serialNumbers, lastUpdated }` | web service Apple, liste des cartes modifiées (Apple n'envoie pas de jeton et un iPhone peut porter les cartes de plusieurs commerces) |
+| `listUpdatedSerialsForDevice(deviceLibraryId, since)` | `{ serialNumbers, lastUpdated }` | web service Apple, liste des cartes modifiées (Apple n'envoie pas de jeton et un iPhone peut porter les cartes de plusieurs commerces ; la route vérifie elle-même que `passTypeId` = `APPLE_PASS_TYPE_ID`) |
 | `listMerchantIds()` | `merchantId[]` | tâches planifiées (une boucle `withMerchant` par commerce) |
 | `claimOutboxEvents(limit)`, `completeOutboxEvent(id)`, `failOutboxEvent(id, error)` | lignes de l'outbox | `dispatchOutbox` (§7.2) |
 | `purgeTechnical()` | nombre de lignes supprimées par table | tâche `purge-technical` (§11) |

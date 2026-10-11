@@ -1,0 +1,166 @@
+// SPEC §13 test 1 : isolation entre commerçants, avec le rôle applicatif fidelipass_app.
+import { randomUUID } from "node:crypto";
+import { eq, sql } from "drizzle-orm";
+import { beforeEach, describe, expect, it } from "vitest";
+import { appDb } from "@/lib/db/client";
+import { cards, customers, outboxEvents, transactions } from "@/lib/db/schema";
+import { withMerchant, type Tx } from "@/lib/db/tenant";
+import { createMerchantFixture, superDb, setupTestDatabase, type MerchantFixture } from "../helpers/db";
+import { catchPgError, PG } from "../helpers/pg-error";
+
+setupTestDatabase();
+
+// Tables que la fixture remplit pour chaque commerce, avec leur colonne de rattachement.
+const TABLES: [table: string, column: string][] = [
+  ["merchants", "id"],
+  ["stores", "merchant_id"],
+  ["staff", "merchant_id"],
+  ["devices", "merchant_id"],
+  ["programs", "merchant_id"],
+  ["customers", "merchant_id"],
+  ["cards", "merchant_id"],
+  ["transactions", "merchant_id"],
+  ["outbox_events", "merchant_id"],
+  ["audit_logs", "merchant_id"],
+  ["subscriptions", "merchant_id"],
+];
+
+async function countRows(tx: Tx, table: string, column: string, merchantId?: string): Promise<number> {
+  const where = merchantId ? sql` WHERE ${sql.identifier(column)} = ${merchantId}` : sql``;
+  const rows = await tx.execute<{ n: number }>(sql`SELECT count(*)::int AS n FROM ${sql.identifier(table)}${where}`);
+  return rows[0]?.n ?? -1;
+}
+
+let a: MerchantFixture;
+let b: MerchantFixture;
+
+beforeEach(async () => {
+  a = await createMerchantFixture("a");
+  b = await createMerchantFixture("b");
+});
+
+describe("rôle applicatif", () => {
+  it("les tests s'exécutent avec fidelipass_app, ni superutilisateur ni BYPASSRLS", async () => {
+    const rows = await appDb().execute<{ usr: string; rolsuper: boolean; rolbypassrls: boolean }>(
+      sql`SELECT current_user AS usr, rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user`,
+    );
+    expect(rows[0]).toEqual({ usr: "fidelipass_app", rolsuper: false, rolbypassrls: false });
+  });
+});
+
+describe("lecture", () => {
+  it.each(TABLES)("dans withMerchant(A), %s ne contient que les lignes de A", async (table, column) => {
+    await withMerchant(a.merchantId, async (tx) => {
+      expect(await countRows(tx, table, column, b.merchantId)).toBe(0);
+      const visible = await countRows(tx, table, column);
+      expect(visible).toBeGreaterThan(0);
+      expect(visible).toBe(await countRows(tx, table, column, a.merchantId));
+    });
+  });
+
+  it.each(TABLES)("sans contexte, %s est vide", async (table) => {
+    const rows = await appDb().execute<{ n: number }>(sql`SELECT count(*)::int AS n FROM ${sql.identifier(table)}`);
+    expect(rows[0]?.n).toBe(0);
+  });
+
+  it("le contexte d'une transaction ne fuit pas vers les requêtes suivantes du pool", async () => {
+    for (let i = 0; i < 10; i++) {
+      await withMerchant(a.merchantId, async (tx) => {
+        expect(await countRows(tx, "cards", "merchant_id")).toBe(1);
+      });
+      const rows = await appDb().select({ id: cards.id }).from(cards);
+      expect(rows).toEqual([]);
+    }
+  });
+});
+
+describe("écriture", () => {
+  it("dans withMerchant(A), modifier ou supprimer les données de B ne touche aucune ligne", async () => {
+    await withMerchant(a.merchantId, async (tx) => {
+      const updatedCards = await tx.update(cards).set({ balance: 99 }).where(eq(cards.merchantId, b.merchantId)).returning();
+      const updatedCustomers = await tx
+        .update(customers)
+        .set({ firstName: "Piraté" })
+        .where(eq(customers.merchantId, b.merchantId))
+        .returning();
+      const voided = await tx
+        .update(transactions)
+        .set({ voidedAt: new Date() })
+        .where(eq(transactions.merchantId, b.merchantId))
+        .returning({ id: transactions.id });
+      const deleted = await tx.delete(customers).where(eq(customers.merchantId, b.merchantId)).returning();
+      expect([updatedCards.length, updatedCustomers.length, voided.length, deleted.length]).toEqual([0, 0, 0, 0]);
+    });
+    const [cardB] = await superDb.select().from(cards).where(eq(cards.id, b.cardId));
+    const [customerB] = await superDb.select().from(customers).where(eq(customers.id, b.customerId));
+    const [txB] = await superDb.select().from(transactions).where(eq(transactions.id, b.transactionId));
+    expect(cardB?.balance).toBe(1);
+    expect(customerB?.firstName).toBe("Client");
+    expect(txB?.voidedAt).toBeNull();
+  });
+
+  it("dans withMerchant(A), insérer une ligne pour B est refusé par la RLS", async () => {
+    const code = await catchPgError(() =>
+      withMerchant(a.merchantId, (tx) =>
+        tx.insert(outboxEvents).values({ merchantId: b.merchantId, kind: "wallet.update", payload: {} }),
+      ),
+    );
+    expect(code).toBe(PG.insufficientPrivilege);
+  });
+
+  it("dans withMerchant(A), insérer une ligne pour A est accepté", async () => {
+    await withMerchant(a.merchantId, (tx) =>
+      tx.insert(outboxEvents).values({ merchantId: a.merchantId, kind: "wallet.update", payload: {} }),
+    );
+    const rows = await superDb.select().from(outboxEvents).where(eq(outboxEvents.merchantId, a.merchantId));
+    expect(rows).toHaveLength(2);
+  });
+
+  it("sans contexte, aucune insertion n'est possible", async () => {
+    const code = await catchPgError(() =>
+      appDb().insert(outboxEvents).values({ merchantId: a.merchantId, kind: "wallet.update", payload: {} }),
+    );
+    expect(code).toBe(PG.insufficientPrivilege);
+  });
+});
+
+describe("journal immuable (CLAUDE.md règle 2)", () => {
+  it("DELETE sur transactions est refusé au rôle applicatif", async () => {
+    const code = await catchPgError(() =>
+      withMerchant(a.merchantId, (tx) => tx.delete(transactions).where(eq(transactions.id, a.transactionId))),
+    );
+    expect(code).toBe(PG.insufficientPrivilege);
+  });
+
+  it("UPDATE d'une autre colonne que voided_at/voided_by est refusé", async () => {
+    const code = await catchPgError(() =>
+      withMerchant(a.merchantId, (tx) =>
+        tx.update(transactions).set({ delta: 5 }).where(eq(transactions.id, a.transactionId)),
+      ),
+    );
+    expect(code).toBe(PG.insufficientPrivilege);
+  });
+
+  it("UPDATE de voided_at et voided_by est accepté", async () => {
+    const rows = await withMerchant(a.merchantId, (tx) =>
+      tx
+        .update(transactions)
+        .set({ voidedAt: new Date(), voidedBy: a.staffId })
+        .where(eq(transactions.id, a.transactionId))
+        .returning({ id: transactions.id }),
+    );
+    expect(rows).toHaveLength(1);
+  });
+});
+
+describe("withMerchant", () => {
+  it("refuse un identifiant de commerce invalide", async () => {
+    await expect(withMerchant("pas-un-uuid", async () => 1)).rejects.toThrow("merchantId invalide");
+  });
+
+  it("un commerce inconnu ne voit rien", async () => {
+    await withMerchant(randomUUID(), async (tx) => {
+      expect(await countRows(tx, "cards", "merchant_id")).toBe(0);
+    });
+  });
+});
