@@ -12,7 +12,8 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:app-role": "tsx --env-file-if-exists=.env.local scripts/create-app-role.ts",
-    "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts"
+    "db:seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
+    "db:reconcile": "tsx --env-file-if-exists=.env.local scripts/reconcile.ts"
   },
   "dependencies": {
     "@node-rs/argon2": "^2.2.2",

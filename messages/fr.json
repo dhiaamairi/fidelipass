@@ -17,6 +17,7 @@
     "COOLDOWN_ACTIVE": "Tampon déjà donné récemment",
     "DAILY_LIMIT_REACHED": "Limite quotidienne atteinte pour cette carte",
     "REWARD_NOT_AVAILABLE": "Solde insuffisant pour cette récompense",
+    "TRANSACTION_NOT_FOUND": "Opération introuvable",
     "ALREADY_VOIDED": "Opération déjà annulée",
     "VOID_WINDOW_EXPIRED": "Annulation impossible, demandez au manager",
     "PAIRING_CODE_INVALID": "Code d'appairage invalide, expiré ou déjà utilisé",

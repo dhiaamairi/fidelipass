@@ -91,7 +91,7 @@ export async function createMerchantFixture(label: string): Promise<MerchantFixt
       merchantId,
       programId: program.id,
       customerId: customer.id,
-      qrToken: `qr-${suffix}`,
+      qrToken: randomBytes(16).toString("base64url"),
       goal: 10,
       balance: 1,
       appleSerial,

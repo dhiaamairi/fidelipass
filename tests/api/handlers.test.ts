@@ -1,5 +1,6 @@
 // Enveloppes de routes (SPEC §2) testées avec des services factices.
 import { randomUUID } from "node:crypto";
+import { notFound } from "next/navigation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { counterHandler, dashboardHandler, publicHandler } from "@/lib/api/handlers";
@@ -108,6 +109,11 @@ describe("squelettes publicHandler et dashboardHandler", () => {
     const route = publicHandler(z.object({ slug: z.string() }), async (ctx, input) => ({ ip: ctx.ip, slug: input.slug }));
     const res = await call(route, { params: { slug: "barbier-demo" }, headers: { "x-forwarded-for": "192.0.2.4" } });
     expect(res.body).toEqual({ ip: "192.0.2.4", slug: "barbier-demo" });
+  });
+
+  it("les signaux internes de Next.js (notFound, pré-calcul…) sont relancés, pas convertis en 500", async () => {
+    const route = publicHandler(z.object({}), async () => notFound());
+    await expect(call(route)).rejects.toThrow();
   });
 
   it("dashboardHandler : 401 tant que la session Supabase n'est pas branchée (étape 8)", async () => {

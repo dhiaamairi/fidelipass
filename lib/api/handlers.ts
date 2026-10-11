@@ -1,4 +1,5 @@
 // Enveloppes de routes (SPEC §2). Une route = une enveloppe + un schéma Zod + un appel de service.
+import { unstable_rethrow } from "next/navigation";
 import { z, type ZodType } from "zod";
 import { authenticateDevice, touchDevice, type AuthenticatedDevice } from "@/lib/auth/device";
 import { findStaffSession, type StaffIdentity } from "@/lib/auth/staff";
@@ -126,6 +127,7 @@ export function counterHandler<S extends ZodType>(
       return toResponse(await fn(ctx as StaffCounterCtx, input));
     } catch (error) {
       // 8. Format d'erreur unique ; toute erreur inattendue → 500 INTERNAL_ERROR.
+      unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
       return toErrorResponse(error);
     }
   };
@@ -162,6 +164,7 @@ export function publicHandler<S extends ZodType>(
       const input = parseInput(schema, await readInput(request, context));
       return toResponse(await fn({ ip, customer }, input));
     } catch (error) {
+      unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
       return toErrorResponse(error);
     }
   };
@@ -191,6 +194,7 @@ export function dashboardHandler<S extends ZodType>(
       const input = parseInput(schema, await readInput(request, context));
       return toResponse(await fn({ ...session, ip: clientIp(request) }, input));
     } catch (error) {
+      unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
       return toErrorResponse(error);
     }
   };

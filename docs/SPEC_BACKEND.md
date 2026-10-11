@@ -101,6 +101,7 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | COOLDOWN_ACTIVE | 409 | Délai minimum non écoulé (renvoie `retryAfter`) |
 | DAILY_LIMIT_REACHED | 409 | Plafond du jour atteint |
 | REWARD_NOT_AVAILABLE | 409 | Solde < objectif ou coût |
+| TRANSACTION_NOT_FOUND | 404 | Transaction à annuler inconnue ou d'un autre commerçant |
 | ALREADY_VOIDED | 409 | Transaction déjà annulée |
 | VOID_WINDOW_EXPIRED | 409 | Annulation > 5 min sans rôle manager/owner |
 | PAIRING_CODE_INVALID | 400 | Code d'appairage faux, expiré ou utilisé |
@@ -144,6 +145,9 @@ Toutes les fonctions s'exécutent dans `withMerchant(ctx.merchantId, tx => …)`
      `cooldown_minutes` ? → `COOLDOWN_ACTIVE` avec `retryAfter` en secondes ;
    - plafond : nombre de `earn` non annulées depuis minuit (fuseau du commerce) ≥ `max_per_day`
      → `DAILY_LIMIT_REACHED` ;
+   - décision du 11 octobre 2026 : le tampon de bienvenue (`method = 'enroll'`) ne compte **ni**
+     dans le délai **ni** dans le plafond, pour que la visite du jour de l'inscription soit
+     tamponnée normalement ;
    - montant > 1 000 € → écrire un `audit_logs` d'alerte (ne bloque pas).
 5. INSERT `transactions` (type `earn`, staff, device, store, method, idempotency_key).
 6. `UPDATE cards SET balance = balance + delta, updated_at = now()`.
@@ -174,6 +178,12 @@ Verrou carte de la transaction. Déjà annulée → `ALREADY_VOIDED`. Règles, d
   Employé : la sienne »).
 
 Puis `voided_at = now(), voided_by = staff`, `balance = balance - delta`, audit log, outbox.
+Transaction inconnue (ou d'un autre commerçant) → 404 `TRANSACTION_NOT_FOUND`.
+
+Décision du 11 octobre 2026 : le solde **peut devenir négatif** (annuler un tampon déjà utilisé
+pour une récompense). Le journal reste exact ; le client récupère le retard à ses prochaines
+visites. Idempotence : la clé de l'annulation est enregistrée dans l'audit log
+(`metadata.idempotencyKey`) ; la rejouer renvoie la même réponse avec `replay: true`.
 
 ### 5.4 `adjust(ctx, { cardId, delta, reason })` (dashboard, owner/manager)
 `reason` obligatoire (min 5 caractères). Transaction `adjust`, audit log, outbox.
