@@ -1,0 +1,20 @@
+# Base PostgreSQL 16 pour les tests locaux (Vitest).
+# Démarrer : docker compose up -d   ·   Arrêter : docker compose down
+# URL : postgres://postgres:postgres@localhost:5433/fidelipass_test
+# Données en mémoire (tmpfs) : la base repart vide à chaque redémarrage du conteneur.
+services:
+  postgres-test:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres # base de test locale uniquement
+      POSTGRES_DB: fidelipass_test
+    ports:
+      - "5433:5432" # 5433 pour ne pas gêner un PostgreSQL déjà installé
+    tmpfs:
+      - /var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d fidelipass_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 15

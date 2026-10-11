@@ -1,0 +1,452 @@
+# FidéliPass — spécification du backend
+
+Version 1.1 · 11 octobre 2026 (relecture : accès hors RLS listés, RLS étendue, règles
+d'annulation et de PIN précisées, Stripe corrigé). Ce document décrit **ce que le backend doit faire** (règles métier,
+API, flux, sécurité). Le **comment** (stack, structure, conventions) est dans `CLAUDE.md`.
+Le schéma SQL de référence est dans `db/schema.sql`.
+
+Périmètre de ce document : le **MVP backend**. Les fonctions marquées V2/V3 sont à prévoir dans
+le schéma mais pas à coder maintenant.
+
+---
+
+## 1. Acteurs et authentification
+
+| Acteur | Comment il s'authentifie | Durée | Accès |
+| --- | --- | --- | --- |
+| Patron | Supabase Auth, lien magique, cookie de session | 30 jours | `/api/v1/dashboard/*` |
+| Appareil comptoir | `Authorization: Bearer <device_token>` (32 octets aléatoires, base64url) remis à l'activation ; stocké en base sous forme de SHA-256 | Jusqu'à révocation | `/api/v1/counter/*` |
+| Employé | `X-Staff-Session: <token>` obtenu par PIN, en plus du jeton d'appareil | 8 h | `/api/v1/counter/*` |
+| Client final | Cookie `fp_customer` (JWT HS256 signé avec `CUSTOMER_COOKIE_SECRET`, contient `customerId` et `merchantId`), `httpOnly`, `Secure`, `SameSite=Lax`, 1 an. Code SMS si cookie absent | 1 an | `/api/v1/public/*`, `/c/*` |
+| Apple (iPhone) | `Authorization: ApplePass <apple_auth_token>` | — | `/api/wallet/apple/v1/*` |
+| Stripe | Signature `stripe-signature` | — | `/api/webhooks/stripe` |
+| Cron interne | `Authorization: Bearer <CRON_SECRET>` | — | `/api/internal/*` |
+
+Règle absolue : le `merchant_id` est **toujours** déduit du jeton/cookie/session, jamais de la requête.
+
+---
+
+## 2. Enveloppes de routes (`lib/api/handlers.ts`)
+
+Chaque route utilise une enveloppe qui, dans l'ordre :
+
+### `counterHandler(schema, fn, options)`
+1. Lit `Authorization: Bearer`, hache le jeton, retrouve l'appareil via `lib/db/admin.ts`.
+   Inconnu → 401 `DEVICE_UNKNOWN` ; révoqué → 401 `DEVICE_REVOKED`.
+2. Met à jour `devices.last_seen_at` (au plus une fois par minute).
+3. Si `options.requireStaff` (par défaut `true`) : lit `X-Staff-Session`, vérifie la session
+   (même appareil, non expirée, employé actif). Sinon → 401 `STAFF_SESSION_EXPIRED`.
+4. Limite de débit : 120 appels/minute par appareil → 429 `RATE_LIMITED`.
+5. Pour les écritures : exige `Idempotency-Key` (UUID) → sinon 400 `IDEMPOTENCY_KEY_REQUIRED`.
+6. Valide le corps avec Zod → 400 `INVALID_INPUT` (avec la liste des champs fautifs).
+7. Appelle `fn(ctx, body)` où `ctx = { merchantId, storeId, device, staff, idempotencyKey }`.
+8. Transforme les erreurs en réponse JSON au format standard ; toute autre erreur → 500
+   `INTERNAL_ERROR` + Sentry.
+
+### `dashboardHandler(schema, fn, { permission })`
+Session Supabase → `user.id` → `findMerchantByOwnerUserId` (`lib/db/admin.ts`, car la RLS de
+`merchants` empêche de chercher sans contexte) → `merchant_id`. Puis tout se fait dans
+`withMerchant`. Vérifie la permission (`lib/auth/permissions.ts`). Abonnement
+`paused`/`canceled` → écriture refusée 402 `SUBSCRIPTION_INACTIVE` (lecture autorisée).
+Pas de commerce pour cet utilisateur → 401 `UNAUTHENTICATED` (sauf la route de création de compte).
+
+### `publicHandler(schema, fn, { requireCustomer })`
+Lit le cookie `fp_customer` si présent. Limites de débit par IP. Les routes publiques qui
+reçoivent un `slug` résolvent le commerce via `lib/db/admin.ts`.
+
+### Accès hors RLS (`lib/db/admin.ts`) — liste exhaustive
+Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute autre lecture ou
+écriture passe par `withMerchant`. Ajouter une fonction ici demande un accord explicite.
+
+| Fonction | Renvoie | Utilisée par |
+| --- | --- | --- |
+| `findMerchantBySlug(slug)` | `{ merchantId }` | routes publiques avec `slug`, unicité du slug à la création |
+| `findMerchantByOwnerUserId(userId)` | `{ merchantId }` | `dashboardHandler` |
+| `findMerchantByStripeCustomerId(customerId)` | `{ merchantId }` | webhook Stripe (événements `invoice.*`) |
+| `findDeviceByTokenHash(hash)` | `{ deviceId, merchantId, storeId, revokedAt }` | `counterHandler` |
+| `findPairingCodeByHash(hash)` | `{ merchantId }` | activation d'un appareil (§6.1) |
+| `findCardByAppleSerial(serial)` | `{ cardId, merchantId }` | web service Apple (routes avec jeton `ApplePass`) |
+| `listUpdatedSerialsForDevice(deviceLibraryId, passTypeId, since)` | `{ serialNumbers, lastUpdated }` | web service Apple, liste des cartes modifiées (Apple n'envoie pas de jeton et un iPhone peut porter les cartes de plusieurs commerces) |
+| `listMerchantIds()` | `merchantId[]` | tâches planifiées (une boucle `withMerchant` par commerce) |
+| `claimOutboxEvents(limit)`, `completeOutboxEvent(id)`, `failOutboxEvent(id, error)` | lignes de l'outbox | `dispatchOutbox` (§7.2) |
+| `purgeTechnical()` | nombre de lignes supprimées par table | tâche `purge-technical` (§11) |
+
+---
+
+## 3. Format des erreurs
+
+```json
+{ "error": { "code": "COOLDOWN_ACTIVE", "message": "Tampon déjà donné il y a moins de 2 heures", "retryAfter": 5400 } }
+```
+
+| Code | HTTP | Quand |
+| --- | --- | --- |
+| INVALID_INPUT | 400 | Zod refuse le corps |
+| IDEMPOTENCY_KEY_REQUIRED | 400 | Écriture comptoir sans clé |
+| AMOUNT_REQUIRED | 400 | Programme à points sans montant |
+| UNAUTHENTICATED | 401 | Pas de session |
+| DEVICE_UNKNOWN / DEVICE_REVOKED | 401 | Appareil inconnu ou révoqué |
+| STAFF_SESSION_EXPIRED | 401 | Session employé absente ou expirée |
+| INVALID_PIN | 401 | PIN faux (renvoie `attemptsLeft`) |
+| DEVICE_LOCKED | 423 | 5 PIN faux, bloqué 15 min (renvoie `retryAfter`) |
+| SUBSCRIPTION_INACTIVE | 402 | Écriture dashboard avec abonnement inactif |
+| FORBIDDEN | 403 | Rôle insuffisant, ou employé qui annule l'opération d'un autre employé |
+| PIN_ALREADY_USED | 409 | PIN déjà attribué à un autre employé actif du commerce |
+| CARD_NOT_FOUND | 404 | QR inconnu **ou d'un autre commerçant** (ne rien révéler) |
+| CUSTOMER_NOT_FOUND | 404 | Recherche par téléphone sans résultat |
+| COOLDOWN_ACTIVE | 409 | Délai minimum non écoulé (renvoie `retryAfter`) |
+| DAILY_LIMIT_REACHED | 409 | Plafond du jour atteint |
+| REWARD_NOT_AVAILABLE | 409 | Solde < objectif ou coût |
+| ALREADY_VOIDED | 409 | Transaction déjà annulée |
+| VOID_WINDOW_EXPIRED | 409 | Annulation > 5 min sans rôle manager/owner |
+| PAIRING_CODE_INVALID | 400 | Code d'appairage faux, expiré ou utilisé |
+| OTP_INVALID / OTP_EXPIRED | 400 | Code SMS faux ou expiré |
+| RATE_LIMITED | 429 | Trop d'appels (renvoie `retryAfter`) |
+| INTERNAL_ERROR | 500 | Erreur inattendue |
+
+Note : le dossier initial prévoyait `CARD_OTHER_MERCHANT` ; on renvoie volontairement
+`CARD_NOT_FOUND` pour ne pas révéler l'existence d'une carte d'un autre commerce.
+
+---
+
+## 4. Moteur de règles (`lib/loyalty/engine.ts`) — fonctions pures
+
+```ts
+computeDelta(program, { amount?, at }): number
+// stamps : 1 ; points : floor(amount * pointsPerUnit), amount > 0 obligatoire (AMOUNT_REQUIRED)
+// bonus (V2) : multiplicateur max parmi les règles applicables au jour de la semaine
+
+rewardAvailable(card): boolean          // card.balance >= card.goal  (goal FIGÉ sur la carte)
+progress(card): { current, goal, remaining }
+```
+
+Aucun accès base dans ce fichier : il se teste en unitaire.
+
+---
+
+## 5. Service de transaction (`lib/loyalty/transactions.ts`)
+
+Toutes les fonctions s'exécutent dans `withMerchant(ctx.merchantId, tx => …)`.
+
+### 5.1 `earn(ctx, { cardToken, amount?, method })`
+Étapes, **dans une seule transaction SQL** :
+1. Idempotence : si une transaction existe avec `(merchant_id, idempotency_key)`, renvoyer la
+   réponse calculée à partir de cette ligne et de la carte (`replay: true`), sans rien écrire.
+2. `SELECT * FROM cards WHERE qr_token = $1 FOR UPDATE` (la RLS garantit le bon commerçant).
+   Absente → `CARD_NOT_FOUND`. Statut `expired` → `CARD_NOT_FOUND`.
+3. Charger le programme ; `delta = computeDelta(...)`.
+4. Anti-fraude :
+   - délai : existe-t-il une transaction `earn` non annulée sur cette carte depuis
+     `cooldown_minutes` ? → `COOLDOWN_ACTIVE` avec `retryAfter` en secondes ;
+   - plafond : nombre de `earn` non annulées depuis minuit (fuseau du commerce) ≥ `max_per_day`
+     → `DAILY_LIMIT_REACHED` ;
+   - montant > 1 000 € → écrire un `audit_logs` d'alerte (ne bloque pas).
+5. INSERT `transactions` (type `earn`, staff, device, store, method, idempotency_key).
+6. `UPDATE cards SET balance = balance + delta, updated_at = now()`.
+7. `UPDATE customers SET last_visit_at = now()`.
+8. `enqueueOutbox(tx, 'wallet.update', { cardId, reason: rewardJustUnlocked ? 'reward' : 'earn' })`.
+9. COMMIT. Puis `after(() => dispatchOutboxSoon())`.
+
+Réponse :
+```json
+{ "transactionId": "…", "card": { "firstName": "Karim", "balance": 7, "goal": 10, "rewardAvailable": false, "rewardLabel": "Coupe offerte" }, "replay": false }
+```
+
+### 5.2 `redeem(ctx, { cardToken })`
+Même structure. Verrou carte ; `balance < goal` → `REWARD_NOT_AVAILABLE`. INSERT `redeem` avec
+`delta = -goal`. Le solde repart à `balance - goal` (le surplus est conservé). Outbox
+`wallet.update` reason `redeem`. **Jamais hors ligne.**
+
+Décision MVP : une seule récompense par programme (`programs.reward_label`), au coût
+`cards.goal`, pour les programmes à tampons **comme à points**. La table `rewards` (plusieurs
+récompenses avec un `cost` chacune) est réservée à la V2 et n'est pas utilisée dans le MVP.
+
+### 5.3 `voidTransaction(ctx, { transactionId })`
+Verrou carte de la transaction. Déjà annulée → `ALREADY_VOIDED`. Règles, dans cet ordre :
+- rôle `owner` ou `manager` : peut annuler n'importe quelle transaction, sans limite de temps ;
+- rôle `staff` : seulement **ses propres** transactions (`staff_id` = employé courant), sinon
+  403 `FORBIDDEN` ; et seulement dans les 5 minutes, sinon 409 `VOID_WINDOW_EXPIRED`
+  (règle du dossier initial, tableau des rôles : « Annuler une opération de moins de 5 min →
+  Employé : la sienne »).
+
+Puis `voided_at = now(), voided_by = staff`, `balance = balance - delta`, audit log, outbox.
+
+### 5.4 `adjust(ctx, { cardId, delta, reason })` (dashboard, owner/manager)
+`reason` obligatoire (min 5 caractères). Transaction `adjust`, audit log, outbox.
+
+### 5.5 `enroll(publicCtx, { slug, firstName, phone, consentMarketing })`
+1. Résoudre le commerce par slug (admin), puis `withMerchant`.
+2. Normaliser le téléphone (`libphonenumber-js`, pays par défaut du commerce) → E.164.
+3. Client existant (même téléphone) : **ne pas révéler** ; répondre comme une inscription mais
+   déclencher un code SMS pour récupérer la carte (`status: 'otp_required'`).
+4. Sinon : créer `customers`, puis `cards` avec `qr_token = randomBytes(16).toString('base64url')`,
+   `goal = program.goal`, `apple_serial`, `apple_auth_token` aléatoires.
+5. Si `welcome_stamps > 0` : transaction `earn` méthode `enroll` (idempotency key = `enroll:<cardId>`).
+6. Outbox : `wallet.google.create` (objet Google), `message.welcome`.
+7. Poser le cookie `fp_customer`. Réponse : `{ cardId, status: 'created' }`.
+
+---
+
+## 6. Endpoints du MVP
+
+### 6.1 Comptoir
+| Méthode | Route | Staff requis | Rôle |
+| --- | --- | --- | --- |
+| POST | `/api/v1/devices/activate` | non (pas d'appareil encore) | `{ pairingCode }` → crée l'appareil, renvoie le jeton **une seule fois** (déroulé ci-dessous) |
+| POST | `/api/v1/counter/staff-session` | non | `{ pin }` → teste le PIN contre les employés actifs du commerce (boutique de l'appareil ou sans boutique) ; 5 échecs → `locked_until = now()+15 min` ; si plusieurs employés correspondent (ne doit pas arriver, voir §6.4) → refus `INVALID_PIN` + audit log |
+| DELETE | `/api/v1/counter/staff-session` | oui | déconnexion |
+| GET | `/api/v1/counter/cards/{cardToken}` | oui | fiche : prénom, solde, objectif, récompense disponible, 5 dernières opérations |
+| GET | `/api/v1/counter/customers?phone=` | oui | recherche exacte par téléphone (E.164) ; renvoie prénom + `cardToken` |
+| POST | `/api/v1/counter/transactions` | oui | `earn` |
+| POST | `/api/v1/counter/transactions/{id}/void` | oui | annulation |
+| POST | `/api/v1/counter/redemptions` | oui | `redeem` |
+| POST | `/api/v1/counter/enrollments` | oui | inscription par l'employé (prénom + téléphone, consentement demandé oralement → false par défaut) |
+
+Activation d'un appareil (la RLS de `pairing_codes` empêche de lire le code sans connaître le
+commerce) :
+1. Limite de débit par IP (10 / heure), puis `codeHash = sha256(pairingCode)`.
+2. `findPairingCodeByHash(codeHash)` (`lib/db/admin.ts`) → `{ merchantId }`, sinon
+   400 `PAIRING_CODE_INVALID`.
+3. `withMerchant(merchantId)` : `UPDATE pairing_codes SET used_at = now() WHERE code_hash = $1
+   AND used_at IS NULL AND expires_at > now() RETURNING store_id`. Aucune ligne →
+   `PAIRING_CODE_INVALID` (code expiré ou déjà utilisé, y compris par une requête concurrente).
+4. Dans la même transaction : générer le jeton, INSERT `devices` (`token_hash`), audit log.
+5. Renvoyer le jeton en clair **une seule fois**.
+
+### 6.2 Public (client final)
+| Méthode | Route | Rôle |
+| --- | --- | --- |
+| GET | `/api/v1/public/merchants/{slug}` | nom, logo, couleurs, récompense (pour la page d'inscription) |
+| POST | `/api/v1/public/enroll` | inscription (CAPTCHA Turnstile vérifié côté serveur) |
+| POST | `/api/v1/public/otp/send` | `{ slug, phone }` : 3/h et 10/j par numéro, code 6 chiffres haché, 10 min |
+| POST | `/api/v1/public/otp/verify` | `{ slug, phone, code }` : 5 essais, pose le cookie |
+| GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) |
+| GET | `/api/v1/public/cards/{id}/apple` | `.pkpass` (cookie obligatoire) |
+| GET | `/api/v1/public/cards/{id}/google` | redirection vers `pay.google.com/gp/v/save/<jwt>` |
+| DELETE | `/api/v1/public/me` | anonymisation du client du cookie (voir §9) |
+
+### 6.3 Web service Apple (imposé, chemins exacts)
+Base déclarée dans la carte : `webServiceURL = ${APP_URL}/api/wallet/apple`.
+| Méthode | Route | Réponse |
+| --- | --- | --- |
+| POST | `/v1/devices/{deviceLibraryId}/registrations/{passTypeId}/{serial}` | 201 créé, 200 existant, 401 mauvais jeton |
+| DELETE | idem | 200 |
+| GET | `/v1/devices/{deviceLibraryId}/registrations/{passTypeId}?passesUpdatedSince=` | `{ serialNumbers, lastUpdated }` ou 204 (via `listUpdatedSerialsForDevice`, sans jeton) |
+| GET | `/v1/passes/{passTypeId}/{serial}` | `.pkpass` à jour + `Last-Modified` ; 304 si `If-Modified-Since` ≥ `updated_at` |
+| POST | `/v1/log` | journaliser les messages (sans données perso) |
+
+### 6.4 Dashboard (patron) — MVP
+| Méthode | Route | Permission |
+| --- | --- | --- |
+| GET | `/api/v1/dashboard/overview?from=&to=` | owner, manager |
+| GET/PATCH | `/api/v1/dashboard/program` | lecture owner/manager, écriture owner |
+| GET | `/api/v1/dashboard/customers?search=&cursor=&limit=` | owner, manager |
+| GET | `/api/v1/dashboard/customers/{id}` | owner, manager |
+| POST | `/api/v1/dashboard/customers/{id}/adjustments` | owner, manager |
+| DELETE | `/api/v1/dashboard/customers/{id}` | owner |
+| GET | `/api/v1/dashboard/customers/export` (CSV) | owner (audit log) |
+| GET | `/api/v1/dashboard/customers/at-risk` | owner, manager |
+| GET/POST/PATCH | `/api/v1/dashboard/staff` | owner |
+| GET/POST/PATCH | `/api/v1/dashboard/stores` | owner |
+| GET/PATCH | `/api/v1/dashboard/devices` (révocation) | owner |
+| POST | `/api/v1/dashboard/devices/pairing-codes` | owner |
+| GET | `/api/v1/dashboard/staff-activity?days=7` | owner, manager |
+| POST | `/api/v1/dashboard/campaigns` | owner, manager (2/semaine max) |
+| POST | `/api/v1/dashboard/billing/checkout` | owner |
+| POST | `/api/v1/dashboard/billing/portal` | owner |
+
+Règles complémentaires :
+- **PIN unique par commerce.** Le comptoir identifie l'employé par son seul PIN : deux employés
+  actifs du même commerce ne peuvent donc pas avoir le même. À la création ou au changement d'un
+  PIN, le comparer (argon2 `verify`) à tous les employés actifs du commerce → 409
+  `PIN_ALREADY_USED`. Réactiver un employé fait la même vérification.
+- **Création du compte commerçant.** Après le premier lien magique : vérifier le slug avec
+  `findMerchantBySlug`, générer l'`id` du commerce côté serveur (`randomUUID()`), puis
+  `withMerchant(id)` pour insérer `merchants` (avec `owner_email` = email de la session Supabase),
+  la première boutique et le programme par défaut, dans une seule transaction. La politique RLS de `merchants` exige que l'`id` soit connu avant l'insertion.
+
+### 6.5 Interne
+| Méthode | Route | Rôle |
+| --- | --- | --- |
+| POST | `/api/internal/outbox/dispatch` | traite jusqu'à 50 événements dus (cron chaque minute) |
+| GET | `/api/health` | `SELECT 1`, renvoie `{ ok: true, time }` |
+| POST | `/api/webhooks/stripe` | webhooks Stripe |
+| GET/POST/PUT | `/api/inngest` | fonctions Inngest |
+
+---
+
+## 7. Outbox (`lib/outbox/`)
+
+### 7.1 Écriture
+`enqueueOutbox(tx, kind, payload, { runAt? })` insère dans `outbox_events` **avec la transaction
+courante**. Jamais d'appel externe dans une transaction métier.
+
+### 7.2 Traitement
+`dispatchOutbox(limit = 50)` :
+```sql
+UPDATE outbox_events
+   SET attempts = attempts + 1, next_run_at = now() + interval '2 minutes'
+ WHERE id IN (SELECT id FROM outbox_events
+               WHERE status = 'pending' AND next_run_at <= now()
+               ORDER BY next_run_at LIMIT $1
+               FOR UPDATE SKIP LOCKED)
+RETURNING *;
+```
+Cette requête s'exécute avec la connexion admin (`claimOutboxEvents` dans `lib/db/admin.ts`),
+car elle porte sur tous les commerces et `outbox_events` est sous RLS.
+Pour chaque ligne : `handlers[kind](payload, { merchantId })`, où le handler lit et écrit les
+données métier dans `withMerchant(event.merchant_id)` (connexion applicative, RLS active).
+Succès → `completeOutboxEvent` (`status='done', done_at=now()`).
+Échec → `failOutboxEvent` : `next_run_at = now() + backoff(attempts)` avec backoff 10 s, 1 min,
+5 min, 30 min, 2 h, 12 h ; après 8 tentatives → `status='failed'` + Sentry. `last_error` ne
+contient jamais de données personnelles.
+
+Déclenchement : `after()` juste après la réponse d'une route qui a écrit dans l'outbox, + cron
+Vercel chaque minute sur `/api/internal/outbox/dispatch` (filet de sécurité). Ce cron exige
+**Vercel Pro** (le plan Hobby limite les crons à une exécution par jour et interdit l'usage
+commercial). En local, `after()` suffit ; on peut aussi appeler la route à la main.
+
+### 7.3 Types d'événements (MVP)
+| kind | Payload | Handler |
+| --- | --- | --- |
+| `wallet.update` | `{ cardId, reason }` | Apple : signal APNs à chaque `wallet_registrations` de la carte ; Google : PATCH du solde ; si `reason in (reward, redeem)` et quota OK → `addMessage TEXT_AND_NOTIFY` |
+| `wallet.google.create` | `{ cardId }` | création de l'objet Google (idempotent : 409 = déjà créé) |
+| `wallet.google.class` | `{ programId }` | création/mise à jour de la classe Google |
+| `message.welcome` | `{ cardId }` | message de bienvenue sur la carte |
+| `campaign.batch` | `{ campaignId, cardIds[] }` | lot de 100 cartes ; `campaign_deliveries` ON CONFLICT DO NOTHING |
+| `sms.send` | `{ phone, template, vars }` | fournisseur SMS |
+| `email.send` | `{ to, template, vars }` | fournisseur email |
+
+Règle : chaque handler est **rejouable sans risque** (envoie l'état complet, jamais « +1 »).
+
+### 7.4 Quota Google (3 notifications / carte / 24 h)
+Avant `TEXT_AND_NOTIFY` : compter `notification_quota` sur 24 h glissantes. ≥ 3 → envoyer `TEXT`
+(sans notification). Priorité : reward/redeem > campagne. Une campagne qui n'a pas de quota
+attend le lendemain.
+
+---
+
+## 8. Cartes Wallet
+
+### 8.1 Apple (`lib/wallet/apple.ts`)
+- `buildApplePass(card)` : `PKPass.from({ model: 'wallet-models/loyalty.pass', certificates }, {...})`,
+  `storeCard`, champs : primaire `balance` (« 7 / 10 », `changeMessage: 'Votre carte : %@'`),
+  secondaire `reward`, dos `rules`, `news` (`changeMessage: '%@'`), `address`. Code-barres QR
+  `fp:<qr_token>`. `webServiceURL`, `authenticationToken = card.apple_auth_token`,
+  `serialNumber = card.apple_serial`. Logo du commerce ajouté en buffer.
+- `pushApple(cardId)` : connexion HTTP/2 unique vers `api.push.apple.com`, `apns-topic =
+  APPLE_PASS_TYPE_ID`, corps `{}`. Réponse 410 → supprimer l'enregistrement.
+
+### 8.2 Google (`lib/wallet/google.ts`)
+- Classe par programme : `${ISSUER}.program_<uuid sans tirets>`.
+- Objet par carte : `${ISSUER}.card_<uuid sans tirets>`, `loyaltyPoints.balance.int`,
+  `barcode { type: QR_CODE, value: fp:<qr_token> }`.
+- Lien d'ajout : JWT RS256 signé avec la clé du compte de service, `typ: savetowallet`,
+  `origins: [APP_URL]`, payload contenant seulement `{ id, classId }` (objet déjà créé).
+- Mise à jour : `PATCH loyaltyObject/{id}` avec le solde complet.
+
+---
+
+## 9. RGPD — anonymisation d'un client
+
+`eraseCustomer(merchantId, customerId, actor)` dans une transaction :
+- `customers` : `first_name = 'Client supprimé'`, `phone_e164 = 'deleted:<id>'`, `birthday = NULL`,
+  `consent_marketing_at = NULL`, `deleted_at = now()`.
+- `cards` : `status = 'expired'` ; outbox `wallet.update` (la carte Apple/Google passe en expirée).
+- Supprimer `wallet_registrations` et `otp_codes` du client.
+- `audit_logs` : `customer.erase`.
+- Les `transactions` restent (statistiques justes, personne non identifiable).
+Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.
+
+---
+
+## 10. Stripe
+
+- Produits : `essential` (29 €/mois, 288 €/an HT), `pro` (49 €/mois, 468 €/an HT). Prix lus depuis
+  les variables `STRIPE_PRICE_*`.
+- Checkout : `mode: subscription`, `payment_method_collection: 'if_required'`,
+  `subscription_data: { trial_period_days: 30, trial_settings: { end_behavior: {
+  missing_payment_method: 'pause' } }, metadata: { merchant_id } }`, et `metadata.merchant_id`
+  sur la session aussi. Attention : le `metadata` de la session Checkout **n'est pas recopié**
+  sur l'abonnement ; seul `subscription_data.metadata` arrive dans les événements
+  `customer.subscription.*`. Réutiliser `merchants.stripe_customer_id` s'il existe, sinon créer
+  le client Stripe et l'enregistrer avant d'ouvrir la session.
+- Webhook : `await req.text()` puis `stripe.webhooks.constructEvent`. Si `event.id` déjà dans
+  `processed_webhooks` → 200 sans rien faire. Retrouver le commerce : `subscription.metadata.merchant_id`
+  pour `customer.subscription.*`, `findMerchantByStripeCustomerId(event.data.object.customer)`
+  pour `invoice.*` ; puis tout écrire dans `withMerchant(merchantId)`. Événements :
+  `customer.subscription.created|updated|deleted` (upsert `subscriptions`), `invoice.paid`,
+  `invoice.payment_failed` (outbox email à `merchants.owner_email`),
+  `customer.subscription.trial_will_end` (outbox email à `merchants.owner_email`).
+- Droits : `trialing|active|past_due` → tout ; `paused|canceled` → dashboard en lecture seule,
+  campagnes bloquées ; **comptoir et cartes toujours actifs**.
+
+---
+
+## 11. Tâches planifiées (Inngest, fuseau Europe/Paris)
+
+| Fonction | Planning | Rôle |
+| --- | --- | --- |
+| `winback-30d` | tous les jours 10:00 | clients consentants absents depuis 30 j, une fois par période → outbox |
+| `weekly-report` | lundi 08:00 | email au patron : visites semaine (vs semaine -1), nouveaux inscrits, clients relancés revenus, clients à relancer |
+| `balance-reconcile` | tous les jours 03:00 | requête de contrôle (db/schema.sql §5) ; écart → Sentry, jamais de correction auto |
+| `purge-technical` | tous les jours 04:00 | outbox `done` > 30 j, otp/pairing expirés, rate_limits > 1 j |
+| `anonymize-inactive` | le 1er du mois | clients sans visite depuis 3 ans |
+
+Les tâches par commerce (`winback-30d`, `weekly-report`, `balance-reconcile`,
+`anonymize-inactive`) récupèrent la liste avec `listMerchantIds()` puis traitent chaque commerce
+dans son propre `step.run` + `withMerchant`. Seule `purge-technical` passe par la connexion
+admin (`purgeTechnical()`). Le rapport du lundi part à `merchants.owner_email`.
+
+---
+
+## 12. Limites de débit (`lib/fraud/rateLimit.ts`)
+
+Compteur à fenêtre fixe dans `rate_limits` (`INSERT … ON CONFLICT DO UPDATE SET count = count + 1
+RETURNING count`). Le téléphone et l'IP n'apparaissent jamais en clair dans les clés :
+`h(x) = sha256(x)` en hexadécimal.
+| Clé | Limite |
+| --- | --- |
+| `device:<id>` | 120 / minute |
+| `activate:ip:<h(ip)>` | 10 / heure |
+| `enroll:ip:<h(ip)>` | 10 / heure |
+| `otp:phone:<h(e164)>` | 3 / heure et 10 / jour |
+| `otp:ip:<h(ip)>` | 20 / heure |
+| PIN | 5 échecs → `devices.locked_until` +15 min |
+
+---
+
+## 13. Tests obligatoires (Vitest, base PostgreSQL réelle)
+
+1. Isolation : avec `withMerchant(A)`, aucune ligne de B n'est lisible ni modifiable (cards,
+   customers, transactions, outbox_events, audit_logs, subscriptions) ; sans contexte, aucune
+   ligne n'est visible ; le rôle `fidelipass_app` ne peut ni DELETE une transaction ni modifier
+   une autre colonne que `voided_at`/`voided_by`.
+2. `earn` simple : solde = 1, outbox contient une ligne `wallet.update`.
+3. Idempotence : même clé deux fois → une seule transaction, même réponse, `replay: true`.
+4. Délai : second `earn` dans le délai → `COOLDOWN_ACTIVE` avec `retryAfter` > 0.
+5. Plafond : 4e `earn` du jour avec `max_per_day = 3` → `DAILY_LIMIT_REACHED`.
+6. Autre commerçant : QR d'une carte de B scanné par un appareil de A → `CARD_NOT_FOUND`.
+7. `redeem` : solde insuffisant refusé ; solde 12/10 → 2 après.
+8. `void` : retire le delta, garde la ligne, refusé après 5 min pour un `staff`
+   (`VOID_WINDOW_EXPIRED`), refusé pour la transaction d'un autre employé (`FORBIDDEN`), accepté
+   pour un `manager`/`owner` après 5 min.
+9. Concurrence : 20 `earn` simultanés (délai 0, plafond 100) → solde 20 = somme des transactions.
+10. Objectif figé : modifier `programs.goal` ne change pas `cards.goal` des cartes existantes.
+11. Outbox : un handler qui échoue repasse `pending` avec `next_run_at` futur ; après 8 échecs →
+    `failed`. Deux dispatchs simultanés ne traitent jamais la même ligne.
+12. Webhook Stripe : même `event.id` deux fois → traité une fois.
+13. Anonymisation : client anonymisé, transactions conservées, carte `expired`.
+14. PIN : 5 erreurs → `DEVICE_LOCKED`.
+15. PIN unique : créer un employé avec le PIN d'un employé actif du même commerce →
+    `PIN_ALREADY_USED` ; le même PIN dans un autre commerce est accepté.
+16. Activation : deux activations simultanées avec le même code → une seule réussit.
+
+---
+
+## 14. Hors périmètre du MVP (ne pas coder maintenant)
+
+Programme à points avancé et règles bonus, QR dynamique comptoir, présentoir NFC (simple puis
+NTAG 424 DNA), mode hors ligne, segments RFM, multi-boutiques avancé et rôle manager complet,
+intégrations caisse, WhatsApp, assistant de suggestions, langues autres que le français.
+Le schéma les prévoit déjà (tables `checkin_requests`, colonnes `nfc_*`, `feature_flags`).
