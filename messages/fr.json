@@ -36,7 +36,9 @@
     "rewardHeader": "Récompense disponible",
     "rewardBody": "{reward} : montrez votre carte au comptoir.",
     "redeemHeader": "Récompense utilisée",
-    "redeemBody": "Merci ! Votre carte repart pour un tour."
+    "redeemBody": "Merci ! Votre carte repart pour un tour.",
+    "winbackHeader": "Vous nous manquez !",
+    "winbackBody": "Revenez chez {merchant} : votre carte vous attend ({balance} / {goal})."
   },
   "email": {
     "payment_failed": {
@@ -46,6 +48,10 @@
     "trial_will_end": {
       "subject": "{merchant} : votre essai FidéliPass se termine le {trialEnd}",
       "text": "Bonjour,\n\nVotre essai gratuit de FidéliPass se termine le {trialEnd}. Pour continuer sans interruption, ajoutez un moyen de paiement depuis l'onglet Abonnement de votre tableau de bord.\n\nSans moyen de paiement, votre abonnement sera mis en pause : le comptoir et les cartes de vos clients continueront de fonctionner, mais le tableau de bord passera en lecture seule.\n\nL'équipe FidéliPass"
+    },
+    "weekly_report": {
+      "subject": "{merchant} : votre semaine FidéliPass ({visits} visites)",
+      "text": "Bonjour,\n\nVoici votre semaine du {weekStart} au {weekEnd} :\n\n- Visites : {visits} ({trend} par rapport à la semaine précédente, {visitsPrevious} visites)\n- Nouveaux clients : {newCustomers}\n- Récompenses offertes : {rewards}\n- Clients relancés revenus : {winbackReturned}\n- Clients à relancer (absents depuis 30 jours) : {atRisk}\n\nRetrouvez le détail dans votre tableau de bord.\n\nL'équipe FidéliPass"
     }
   }
 }

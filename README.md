@@ -12,6 +12,7 @@ Claude Code peut lire et suivre pour construire le **backend** de la plateforme.
 | `db/schema.sql` | Le schéma PostgreSQL de référence, avec l'isolation entre commerçants (testé sur PostgreSQL 16) | Claude Code, pour écrire le schéma Drizzle |
 | `.env.example` | La liste des variables d'environnement (clés, certificats, secrets) | Vous, pour créer `.env.local` |
 | `PROMPTS.md` | 10 prompts à copier-coller dans Claude Code, de l'étape 0 à l'étape 9 | Vous |
+| `docs/RUNBOOK.md` | Procédures d'incident : base indisponible, certificat Apple, quota Google, webhook Stripe, sauvegarde, rotation des secrets | Vous |
 | `docs/reference/` | Le dossier initial et l'analyse WeLoyal (PDF), et le zip du kit d'origine. Antérieurs au kit : en cas de contradiction, les fichiers ci-dessus font foi | Vous |
 
 ## Comment démarrer (15 minutes)

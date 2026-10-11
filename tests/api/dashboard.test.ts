@@ -18,7 +18,7 @@ import { GET as getProgram, PATCH as patchProgram } from "@/app/api/v1/dashboard
 import { GET as staffActivity } from "@/app/api/v1/dashboard/staff-activity/route";
 import { GET as listStaff, PATCH as patchStaff, POST as createStaff } from "@/app/api/v1/dashboard/staff/route";
 import { PATCH as patchStore, POST as createStore } from "@/app/api/v1/dashboard/stores/route";
-import { verifyPin } from "@/lib/auth/hashing";
+import { hashPin, verifyPin } from "@/lib/auth/hashing";
 import { auditLogs, cards, customers, merchants, outboxEvents, programs, staff, subscriptions, transactions } from "@/lib/db/schema";
 import { earn, redeem } from "@/lib/loyalty/transactions";
 import { superDb, setupTestDatabase } from "../helpers/db";
@@ -242,7 +242,7 @@ describe("équipe, boutiques, appareils", () => {
 
   it("le même PIN dans un autre commerce est accepté", async () => {
     const other = await createLoyaltyFixture();
-    void other;
+    await superDb.insert(staff).values({ merchantId: other.merchantId, name: "Ailleurs", pinHash: await hashPin("1357") });
     expect((await call(createStaff, { method: "POST", body: { name: "Homonyme", pin: "1357" } })).status).toBe(201);
   });
 

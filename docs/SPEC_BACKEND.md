@@ -476,6 +476,21 @@ Les tâches par commerce (`winback-30d`, `weekly-report`, `balance-reconcile`,
 dans son propre `step.run` + `withMerchant`. Seule `purge-technical` passe par la connexion
 admin (`purgeTechnical()`). Le rapport du lundi part à `merchants.owner_email`.
 
+Précisions d'implémentation (étape 9) :
+- `winback-30d` : une relance par **période d'absence** (aucune livraison de relance postérieure à
+  la dernière visite). Les livraisons (`campaign_deliveries`) sont enregistrées dès la création de
+  la campagne : la tâche du lendemain ne relance jamais les mêmes cartes. Envoi par lots de 100
+  (`campaign.batch`) ; carte sans quota Google → reportée de 24 h.
+- `weekly-report` : semaine écoulée lundi → lundi dans le fuseau du commerce, comparée à la
+  précédente ; « relancés revenus » = cartes relancées puis revenues pendant la semaine.
+- `purge-technical` supprime aussi les sessions employé expirées.
+- `anonymize-inactive` : au plus 500 clients par commerce et par passage (dernière visite, ou
+  inscription sans visite, il y a plus de 3 ans).
+- Surveillance : Sentry reçoit les erreurs 500, les événements outbox `failed` et les écarts de
+  solde, sans cookies, en-têtes, corps, paramètres d'URL ni utilisateur (`dataCollection` coupé et
+  filtre `scrubEvent`). Les erreurs Drizzle sont réduites à l'erreur PostgreSQL d'origine (leur
+  message recopie les paramètres SQL). Journal : une ligne JSON par requête.
+
 ---
 
 ## 12. Limites de débit (`lib/fraud/rateLimit.ts`)

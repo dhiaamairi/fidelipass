@@ -4,11 +4,11 @@ import type { z } from "zod";
 import { unseal } from "@/lib/crypto/seal";
 import { merchants } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
-import { logInfo } from "@/lib/log";
 import { renderEmail, sendEmail } from "@/lib/messaging/email";
 import { sendSms } from "@/lib/messaging/sms";
 import { renderSms } from "@/lib/messaging/templates";
 import { pushAppleUpdate, setWelcomeMessage } from "@/lib/wallet/apple-updates";
+import { deliverCampaignBatch } from "@/lib/wallet/campaigns";
 import { createGoogleCard, syncGoogleClass, updateGoogleCard, welcomeGoogleCard } from "@/lib/wallet/google-updates";
 import { PermanentOutboxError } from "./errors";
 import { outboxPayloadSchemas, type OutboxKind, type OutboxPayloads } from "./payloads";
@@ -22,14 +22,6 @@ export type OutboxHandler<K extends OutboxKind> = {
   run: (payload: OutboxPayloads[K], ctx: OutboxHandlerContext) => Promise<void>;
 };
 export type OutboxHandlers = { [K in OutboxKind]: OutboxHandler<K> };
-
-// Provisoire : journalise sans le contenu (qui peut contenir un téléphone).
-function stub<K extends OutboxKind>(kind: K): OutboxHandler<K> {
-  return {
-    schema: outboxPayloadSchemas[kind] as unknown as z.ZodType<OutboxPayloads[K]>,
-    run: async (_payload, ctx) => logInfo("outbox_stub", { kind, eventId: ctx.eventId, merchantId: ctx.merchantId }),
-  };
-}
 
 const smsSend: OutboxHandler<"sms.send"> = {
   schema: outboxPayloadSchemas["sms.send"],
@@ -81,6 +73,13 @@ const googleClass: OutboxHandler<"wallet.google.class"> = {
   run: (payload, ctx) => syncGoogleClass(ctx.merchantId, payload.programId),
 };
 
+const campaignBatch: OutboxHandler<"campaign.batch"> = {
+  schema: outboxPayloadSchemas["campaign.batch"],
+  run: async (payload, ctx) => {
+    await deliverCampaignBatch(ctx.merchantId, payload.campaignId, payload.cardIds);
+  },
+};
+
 const emailSend: OutboxHandler<"email.send"> = {
   schema: outboxPayloadSchemas["email.send"],
   run: async (payload) => {
@@ -94,7 +93,7 @@ export const outboxHandlers: OutboxHandlers = {
   "wallet.google.create": googleCreate,
   "wallet.google.class": googleClass,
   "message.welcome": messageWelcome,
-  "campaign.batch": stub("campaign.batch"), // campagnes (tableau de bord)
+  "campaign.batch": campaignBatch,
   "sms.send": smsSend,
   "email.send": emailSend,
 };

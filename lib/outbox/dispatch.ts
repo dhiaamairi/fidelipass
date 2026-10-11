@@ -2,6 +2,8 @@
 // différé (10 s, 1 min, 5 min, 30 min, 2 h, 12 h) ; au 8e échec, status failed.
 import { claimOutboxEvents, completeOutboxEvent, failOutboxEvent, type ClaimedOutboxEvent } from "@/lib/db/admin";
 import { logError } from "@/lib/log";
+import { reportError } from "@/lib/monitoring";
+import { maskPersonalData, safeErrorDetails } from "@/lib/privacy/redact";
 import { PermanentOutboxError } from "./errors";
 import { outboxHandlers, type OutboxHandlerContext, type OutboxHandlers } from "./handlers";
 import { isOutboxKind } from "./payloads";
@@ -21,13 +23,11 @@ export function retryDelaySeconds(attempts: number): number | null {
   return OUTBOX_BACKOFF_SECONDS[index] ?? null;
 }
 
-// Message stocké dans last_error : court, sans numéro de téléphone ni adresse email (CLAUDE.md règle 9).
+// Message stocké dans last_error : court, sans paramètres SQL, numéro de téléphone ni email.
 export function describeError(error: unknown): string {
-  const text = error instanceof Error ? `${error.name}: ${error.message}` : String(error);
-  return text
-    .replace(/\+?\d[\d\s.-]{6,}\d/g, "[numéro masqué]")
-    .replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, "[email masqué]")
-    .slice(0, 500);
+  if (typeof error === "string") return maskPersonalData(error).slice(0, 500);
+  const details = safeErrorDetails(error);
+  return `${details.name}: ${details.message}`.slice(0, 500);
 }
 
 async function runHandler(handlers: OutboxHandlers, event: ClaimedOutboxEvent): Promise<void> {
@@ -59,7 +59,8 @@ async function processEvent(handlers: OutboxHandlers, event: ClaimedOutboxEvent,
     }
     if (retryInSeconds === null) {
       report.failed++;
-      logError("outbox_failed", describeError(error), context); // Sentry à l'étape 9
+      logError("outbox_failed", describeError(error), context);
+      reportError(error, "outbox_failed", { kind: event.kind, merchantId: event.merchantId, eventId: event.id });
     } else {
       report.retried++;
     }

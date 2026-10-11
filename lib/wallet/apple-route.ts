@@ -3,6 +3,7 @@
 import { unstable_rethrow } from "next/navigation";
 import { z } from "zod";
 import { logError } from "@/lib/log";
+import { reportError } from "@/lib/monitoring";
 
 export const appleIds = {
   deviceLibraryId: z.string().regex(/^[A-Za-z0-9_-]{1,128}$/),
@@ -27,6 +28,7 @@ export function appleRoute<P extends Record<string, string>>(
     } catch (error) {
       unstable_rethrow(error);
       logError("apple_webservice_error", error);
+      reportError(error, "apple_webservice_error");
       return status(500);
     }
   };

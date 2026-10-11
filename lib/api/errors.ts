@@ -1,6 +1,7 @@
 import { ZodError } from "zod";
 import messages from "@/messages/fr.json";
 import { logError } from "@/lib/log";
+import { reportError } from "@/lib/monitoring";
 
 // Codes de SPEC §3 et statut HTTP attendu pour chacun.
 export const ERROR_STATUS = {
@@ -65,7 +66,10 @@ export function toErrorResponse(error: unknown): Response {
       : error instanceof ZodError
         ? invalidInput(error)
         : new ApiError(500, "INTERNAL_ERROR");
-  if (apiError.code === "INTERNAL_ERROR") logError("unhandled_error", error);
+  if (apiError.code === "INTERNAL_ERROR") {
+    logError("unhandled_error", error);
+    reportError(error, "unhandled_error");
+  }
 
   const headers = new Headers();
   if (apiError.extra.retryAfter !== undefined) headers.set("Retry-After", String(apiError.extra.retryAfter));

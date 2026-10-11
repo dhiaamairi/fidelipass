@@ -163,6 +163,20 @@ export async function completeOutboxEvent(id: number, options: { scrubPayload: b
     .where(eq(outboxEvents.id, id));
 }
 
+// Purge technique quotidienne (SPEC §11) : outbox terminée depuis 30 jours, codes SMS et codes
+// d'appairage expirés, compteurs de débit de plus d'un jour, sessions employé expirées.
+export async function purgeTechnical(): Promise<Record<string, number>> {
+  const db = adminDb();
+  const count = (rows: unknown[]) => rows.length;
+  return {
+    outbox: count(await db.execute(sql`DELETE FROM outbox_events WHERE status = 'done' AND done_at < now() - interval '30 days' RETURNING 1`)),
+    otpCodes: count(await db.execute(sql`DELETE FROM otp_codes WHERE expires_at < now() - interval '1 day' RETURNING 1`)),
+    pairingCodes: count(await db.execute(sql`DELETE FROM pairing_codes WHERE expires_at < now() - interval '1 day' RETURNING 1`)),
+    rateLimits: count(await db.execute(sql`DELETE FROM rate_limits WHERE window_start < now() - interval '1 day' RETURNING 1`)),
+    staffSessions: count(await db.execute(sql`DELETE FROM staff_sessions WHERE expires_at < now() RETURNING 1`)),
+  };
+}
+
 // `retryInSeconds` null : abandon définitif (status failed).
 export async function failOutboxEvent(
   id: number,

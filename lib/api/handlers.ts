@@ -13,6 +13,7 @@ import { withMerchant } from "@/lib/db/tenant";
 import { assertRateLimit, rateLimitKeys } from "@/lib/fraud/rateLimit";
 import { ApiError, invalidInput, toErrorResponse } from "./errors";
 import { clientIp } from "./request";
+import { errorCodeOf, instrumented } from "./request-log";
 
 z.config(z.locales.fr());
 
@@ -94,10 +95,12 @@ export function counterHandler<S extends ZodType>(
   options: CounterOptions & { requireStaff?: boolean } = {},
 ): RouteHandler {
   const requireStaff = options.requireStaff !== false;
-  return async (request, context) => {
+  return instrumented(async (request, context, meta) => {
     try {
       // 1. Appareil (jeton haché, recherche hors RLS) : inconnu ou révoqué → 401.
       const device = await authenticateDevice(request.headers.get("authorization"));
+      meta.merchantId = device.merchantId;
+      meta.actor = `device:${device.id}`;
 
       // 2 + 3. last_seen_at (≤ 1 fois/min) et session employé, dans le contexte du commerce.
       const staffToken = request.headers.get("x-staff-session");
@@ -106,6 +109,7 @@ export function counterHandler<S extends ZodType>(
         return requireStaff && staffToken ? findStaffSession(tx, device.id, staffToken) : null;
       });
       if (requireStaff && !staff) throw new ApiError(401, "STAFF_SESSION_EXPIRED");
+      if (staff) meta.actor = `staff:${staff.id}`;
 
       // 4. Limite de débit par appareil.
       await assertRateLimit({ key: rateLimitKeys.device(device.id), limit: 120, windowSeconds: 60 });
@@ -134,9 +138,10 @@ export function counterHandler<S extends ZodType>(
     } catch (error) {
       // 8. Format d'erreur unique ; toute erreur inattendue → 500 INTERNAL_ERROR.
       unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
+      meta.errorCode = errorCodeOf(error);
       return toErrorResponse(error);
     }
-  };
+  });
 }
 
 // ---------------------------------------------------------------------
@@ -168,7 +173,7 @@ export function publicHandler<S extends ZodType>(
   fn: (ctx: CustomerCtx, input: z.output<S>) => Promise<unknown>,
   options: PublicOptions & { requireCustomer?: boolean } = {},
 ): RouteHandler {
-  return async (request, context) => {
+  return instrumented(async (request, context, meta) => {
     try {
       const ip = clientIp(request);
       if (options.rateLimit) {
@@ -176,15 +181,20 @@ export function publicHandler<S extends ZodType>(
         await assertRateLimit({ key: rateLimitKeys.ip(scope, ip), limit, windowSeconds });
       }
       const customer = await readCustomerSession(request);
+      if (customer) {
+        meta.actor = `customer:${customer.customerId}`;
+        meta.merchantId = customer.merchantId;
+      }
       if (options.requireCustomer && !customer) throw new ApiError(401, "UNAUTHENTICATED");
       const input = parseInput(schema, await readInput(request, context));
       // Sans requireCustomer, la surcharge publique type `customer` comme nullable.
       return toResponse(await fn({ ip, customer } as CustomerCtx, input));
     } catch (error) {
       unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
+      meta.errorCode = errorCodeOf(error);
       return toErrorResponse(error);
     }
-  };
+  });
 }
 
 // ---------------------------------------------------------------------
@@ -219,7 +229,7 @@ export function dashboardHandler<S extends ZodType>(
     allowWhenInactive?: boolean;
   },
 ): RouteHandler {
-  return async (request, context) => {
+  return instrumented(async (request, context, meta) => {
     let setCookies: string[] = [];
     try {
       // Session Supabase → utilisateur → commerce (recherche hors RLS) → tout le reste dans withMerchant.
@@ -228,6 +238,8 @@ export function dashboardHandler<S extends ZodType>(
       if (!session.user) throw new ApiError(401, "UNAUTHENTICATED");
       const merchant = await findMerchantByOwnerUserId(session.user.id);
       if (!merchant) throw new ApiError(401, "UNAUTHENTICATED");
+      meta.actor = `owner:${session.user.id}`;
+      meta.merchantId = merchant.merchantId;
       const role: Role = "owner"; // MVP : seul le propriétaire a un compte sur le tableau de bord
       assertCan(role, options.permission);
       if (WRITE_METHODS.has(request.method) && !options.allowWhenInactive) {
@@ -245,9 +257,10 @@ export function dashboardHandler<S extends ZodType>(
       return withCookies(toResponse(await fn(ctx, input)), setCookies);
     } catch (error) {
       unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
+      meta.errorCode = errorCodeOf(error);
       return withCookies(toErrorResponse(error), setCookies);
     }
-  };
+  });
 }
 
 // Création du compte commerçant : session Supabase obligatoire, mais pas encore de commerce.
@@ -255,17 +268,19 @@ export function accountHandler<S extends ZodType>(
   schema: S,
   fn: (user: OwnerUser, input: z.output<S>) => Promise<unknown>,
 ): RouteHandler {
-  return async (request, context) => {
+  return instrumented(async (request, context, meta) => {
     let setCookies: string[] = [];
     try {
       const session = await resolveOwnerSession(request);
       setCookies = session.setCookies;
       if (!session.user) throw new ApiError(401, "UNAUTHENTICATED");
+      meta.actor = `owner:${session.user.id}`;
       const input = parseInput(schema, await readInput(request, context));
       return withCookies(toResponse(await fn(session.user, input)), setCookies);
     } catch (error) {
       unstable_rethrow(error);
+      meta.errorCode = errorCodeOf(error);
       return withCookies(toErrorResponse(error), setCookies);
     }
-  };
+  });
 }
