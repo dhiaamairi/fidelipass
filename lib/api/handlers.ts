@@ -1,0 +1,197 @@
+// Enveloppes de routes (SPEC §2). Une route = une enveloppe + un schéma Zod + un appel de service.
+import { z, type ZodType } from "zod";
+import { authenticateDevice, touchDevice, type AuthenticatedDevice } from "@/lib/auth/device";
+import { findStaffSession, type StaffIdentity } from "@/lib/auth/staff";
+import { withMerchant } from "@/lib/db/tenant";
+import { assertRateLimit, rateLimitKeys } from "@/lib/fraud/rateLimit";
+import { ApiError, invalidInput, toErrorResponse } from "./errors";
+import { clientIp } from "./request";
+
+z.config(z.locales.fr());
+
+type HandlerRouteContext = { params: Promise<Record<string, string | string[] | undefined>> };
+export type RouteHandler = (request: Request, context: HandlerRouteContext) => Promise<Response>;
+
+const WRITE_METHODS = new Set(["POST", "PUT", "PATCH", "DELETE"]);
+const BODY_METHODS = new Set(["POST", "PUT", "PATCH"]);
+
+export function json(data: unknown, status = 200): Response {
+  return Response.json(data, { status, headers: { "Cache-Control": "no-store" } });
+}
+
+function toResponse(result: unknown): Response {
+  return result instanceof Response ? result : json(result ?? { ok: true });
+}
+
+// Entrée validée = paramètres de requête, puis corps JSON, puis paramètres d'URL (prioritaires).
+// Les schémas ne contiennent jamais de merchant_id (CLAUDE.md règle 4) ; Zod retire les clés inconnues.
+async function readInput(request: Request, context: HandlerRouteContext): Promise<Record<string, unknown>> {
+  const query = Object.fromEntries(new URL(request.url).searchParams);
+  let body: unknown = {};
+  if (BODY_METHODS.has(request.method)) {
+    const text = await request.text();
+    if (text.trim()) {
+      try {
+        body = JSON.parse(text);
+      } catch {
+        throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "", message: "Corps JSON invalide" }] });
+      }
+    }
+  }
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "", message: "Objet JSON attendu" }] });
+  }
+  return { ...query, ...body, ...(await context.params) };
+}
+
+function parseInput<S extends ZodType>(schema: S, raw: unknown): z.output<S> {
+  const result = schema.safeParse(raw);
+  if (!result.success) throw invalidInput(result.error);
+  return result.data;
+}
+
+const idempotencyKeySchema = z.uuid();
+
+// ---------------------------------------------------------------------
+// Comptoir
+// ---------------------------------------------------------------------
+export type CounterCtx = {
+  merchantId: string;
+  storeId: string;
+  device: AuthenticatedDevice;
+  staff: StaffIdentity | null;
+  idempotencyKey: string | null;
+  ip: string;
+};
+export type StaffCounterCtx = CounterCtx & { staff: StaffIdentity };
+
+type CounterOptions = {
+  // « none » réservé aux routes sans écriture métier (ouverture/fermeture de session) :
+  // pour elles, rejouer une clé n'a pas de sens (le jeton de session n'est jamais stocké en clair).
+  idempotency?: "required" | "none";
+};
+
+export function counterHandler<S extends ZodType>(
+  schema: S,
+  fn: (ctx: StaffCounterCtx, input: z.output<S>) => Promise<unknown>,
+  options?: CounterOptions & { requireStaff?: true },
+): RouteHandler;
+export function counterHandler<S extends ZodType>(
+  schema: S,
+  fn: (ctx: CounterCtx, input: z.output<S>) => Promise<unknown>,
+  options: CounterOptions & { requireStaff: false },
+): RouteHandler;
+export function counterHandler<S extends ZodType>(
+  schema: S,
+  fn: (ctx: StaffCounterCtx, input: z.output<S>) => Promise<unknown>,
+  options: CounterOptions & { requireStaff?: boolean } = {},
+): RouteHandler {
+  const requireStaff = options.requireStaff !== false;
+  return async (request, context) => {
+    try {
+      // 1. Appareil (jeton haché, recherche hors RLS) : inconnu ou révoqué → 401.
+      const device = await authenticateDevice(request.headers.get("authorization"));
+
+      // 2 + 3. last_seen_at (≤ 1 fois/min) et session employé, dans le contexte du commerce.
+      const staffToken = request.headers.get("x-staff-session");
+      const staff = await withMerchant(device.merchantId, async (tx) => {
+        await touchDevice(tx, device.id);
+        return requireStaff && staffToken ? findStaffSession(tx, device.id, staffToken) : null;
+      });
+      if (requireStaff && !staff) throw new ApiError(401, "STAFF_SESSION_EXPIRED");
+
+      // 4. Limite de débit par appareil.
+      await assertRateLimit({ key: rateLimitKeys.device(device.id), limit: 120, windowSeconds: 60 });
+
+      // 5. Idempotency-Key obligatoire pour les écritures.
+      let idempotencyKey: string | null = null;
+      if (WRITE_METHODS.has(request.method) && options.idempotency !== "none") {
+        const parsed = idempotencyKeySchema.safeParse(request.headers.get("idempotency-key"));
+        if (!parsed.success) throw new ApiError(400, "IDEMPOTENCY_KEY_REQUIRED");
+        idempotencyKey = parsed.data.toLowerCase();
+      }
+
+      // 6. Validation Zod.
+      const input = parseInput(schema, await readInput(request, context));
+
+      // 7. Service métier. Si requireStaff est faux, la surcharge publique type `staff` comme nullable.
+      const ctx: CounterCtx = {
+        merchantId: device.merchantId,
+        storeId: device.storeId,
+        device,
+        staff,
+        idempotencyKey,
+        ip: clientIp(request),
+      };
+      return toResponse(await fn(ctx as StaffCounterCtx, input));
+    } catch (error) {
+      // 8. Format d'erreur unique ; toute erreur inattendue → 500 INTERNAL_ERROR.
+      return toErrorResponse(error);
+    }
+  };
+}
+
+// ---------------------------------------------------------------------
+// Public (client final, activation d'appareil)
+// ---------------------------------------------------------------------
+export type PublicCtx = {
+  ip: string;
+  // Cookie fp_customer : branché à l'étape 5.
+  customer: { customerId: string; merchantId: string } | null;
+};
+
+type PublicOptions = {
+  rateLimit?: { scope: string; limit: number; windowSeconds: number };
+  requireCustomer?: boolean;
+};
+
+export function publicHandler<S extends ZodType>(
+  schema: S,
+  fn: (ctx: PublicCtx, input: z.output<S>) => Promise<unknown>,
+  options: PublicOptions = {},
+): RouteHandler {
+  return async (request, context) => {
+    try {
+      const ip = clientIp(request);
+      if (options.rateLimit) {
+        const { scope, limit, windowSeconds } = options.rateLimit;
+        await assertRateLimit({ key: rateLimitKeys.ip(scope, ip), limit, windowSeconds });
+      }
+      const customer = null; // étape 5 : lecture et vérification du cookie fp_customer
+      if (options.requireCustomer && !customer) throw new ApiError(401, "UNAUTHENTICATED");
+      const input = parseInput(schema, await readInput(request, context));
+      return toResponse(await fn({ ip, customer }, input));
+    } catch (error) {
+      return toErrorResponse(error);
+    }
+  };
+}
+
+// ---------------------------------------------------------------------
+// Tableau de bord (patron) — squelette, branché à l'étape 8
+// ---------------------------------------------------------------------
+export type DashboardCtx = { merchantId: string; userId: string; ip: string };
+
+// Étape 8 : session Supabase (@supabase/ssr) → user.id → findMerchantByOwnerUserId.
+// D'ici là, toute route du tableau de bord répond 401.
+async function resolveDashboardSession(): Promise<{ merchantId: string; userId: string }> {
+  throw new ApiError(401, "UNAUTHENTICATED");
+}
+
+export function dashboardHandler<S extends ZodType>(
+  schema: S,
+  fn: (ctx: DashboardCtx, input: z.output<S>) => Promise<unknown>,
+  options: { permission: string },
+): RouteHandler {
+  return async (request, context) => {
+    try {
+      const session = await resolveDashboardSession();
+      // Étape 8 : assertCan(rôle, options.permission) puis abonnement paused/canceled → 402 en écriture.
+      void options.permission;
+      const input = parseInput(schema, await readInput(request, context));
+      return toResponse(await fn({ ...session, ip: clientIp(request) }, input));
+    } catch (error) {
+      return toErrorResponse(error);
+    }
+  };
+}

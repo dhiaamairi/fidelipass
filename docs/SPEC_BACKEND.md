@@ -38,7 +38,11 @@ Chaque route utilise une enveloppe qui, dans l'ordre :
    (même appareil, non expirée, employé actif). Sinon → 401 `STAFF_SESSION_EXPIRED`.
 4. Limite de débit : 120 appels/minute par appareil → 429 `RATE_LIMITED`.
 5. Pour les écritures : exige `Idempotency-Key` (UUID) → sinon 400 `IDEMPOTENCY_KEY_REQUIRED`.
-6. Valide le corps avec Zod → 400 `INVALID_INPUT` (avec la liste des champs fautifs).
+   Seules exceptions : l'ouverture et la fermeture de session employé (aucune écriture métier, et
+   un jeton de session ne peut pas être rejoué puisqu'il n'est jamais stocké en clair).
+6. Valide l'entrée avec Zod → 400 `INVALID_INPUT` (avec la liste des champs fautifs). Entrée =
+   paramètres de requête, puis corps JSON, puis paramètres d'URL (prioritaires) ; les schémas ne
+   contiennent jamais de `merchant_id` et Zod retire les clés inconnues.
 7. Appelle `fn(ctx, body)` où `ctx = { merchantId, storeId, device, staff, idempotencyKey }`.
 8. Transforme les erreurs en réponse JSON au format standard ; toute autre erreur → 500
    `INTERNAL_ERROR` + Sentry.
@@ -193,7 +197,7 @@ Puis `voided_at = now(), voided_by = staff`, `balance = balance - delta`, audit 
 | Méthode | Route | Staff requis | Rôle |
 | --- | --- | --- | --- |
 | POST | `/api/v1/devices/activate` | non (pas d'appareil encore) | `{ pairingCode }` → crée l'appareil, renvoie le jeton **une seule fois** (déroulé ci-dessous) |
-| POST | `/api/v1/counter/staff-session` | non | `{ pin }` → teste le PIN contre les employés actifs du commerce (boutique de l'appareil ou sans boutique) ; 5 échecs → `locked_until = now()+15 min` ; si plusieurs employés correspondent (ne doit pas arriver, voir §6.4) → refus `INVALID_PIN` + audit log |
+| POST | `/api/v1/counter/staff-session` | non | `{ pin }` (4 chiffres, comme le pavé numérique du dossier initial) → teste le PIN contre les employés actifs du commerce (boutique de l'appareil ou sans boutique) ; 5 échecs → `locked_until = now()+15 min` ; si plusieurs employés correspondent (ne doit pas arriver, voir §6.4) → refus `INVALID_PIN` + audit log |
 | DELETE | `/api/v1/counter/staff-session` | oui | déconnexion |
 | GET | `/api/v1/counter/cards/{cardToken}` | oui | fiche : prénom, solde, objectif, récompense disponible, 5 dernières opérations |
 | GET | `/api/v1/counter/customers?phone=` | oui | recherche exacte par téléphone (E.164) ; renvoie prénom + `cardToken` |
@@ -204,7 +208,8 @@ Puis `voided_at = now(), voided_by = staff`, `balance = balance - delta`, audit 
 
 Activation d'un appareil (la RLS de `pairing_codes` empêche de lire le code sans connaître le
 commerce) :
-1. Limite de débit par IP (10 / heure), puis `codeHash = sha256(pairingCode)`.
+1. Limite de débit par IP (10 / heure), puis `codeHash = sha256(code normalisé)` (majuscules, sans
+   espaces ni tirets, pour tolérer la saisie sur tablette).
 2. `findPairingCodeByHash(codeHash)` (`lib/db/admin.ts`) → `{ merchantId }`, sinon
    400 `PAIRING_CODE_INVALID`.
 3. `withMerchant(merchantId)` : `UPDATE pairing_codes SET used_at = now() WHERE code_hash = $1

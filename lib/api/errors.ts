@@ -1,0 +1,74 @@
+import { ZodError } from "zod";
+import messages from "@/messages/fr.json";
+import { logError } from "@/lib/log";
+
+// Codes de SPEC §3 et statut HTTP attendu pour chacun.
+export const ERROR_STATUS = {
+  INVALID_INPUT: 400,
+  IDEMPOTENCY_KEY_REQUIRED: 400,
+  AMOUNT_REQUIRED: 400,
+  UNAUTHENTICATED: 401,
+  DEVICE_UNKNOWN: 401,
+  DEVICE_REVOKED: 401,
+  STAFF_SESSION_EXPIRED: 401,
+  INVALID_PIN: 401,
+  DEVICE_LOCKED: 423,
+  SUBSCRIPTION_INACTIVE: 402,
+  FORBIDDEN: 403,
+  PIN_ALREADY_USED: 409,
+  CARD_NOT_FOUND: 404,
+  CUSTOMER_NOT_FOUND: 404,
+  COOLDOWN_ACTIVE: 409,
+  DAILY_LIMIT_REACHED: 409,
+  REWARD_NOT_AVAILABLE: 409,
+  ALREADY_VOIDED: 409,
+  VOID_WINDOW_EXPIRED: 409,
+  PAIRING_CODE_INVALID: 400,
+  OTP_INVALID: 400,
+  OTP_EXPIRED: 400,
+  RATE_LIMITED: 429,
+  INTERNAL_ERROR: 500,
+} as const;
+
+export type ErrorCode = keyof typeof ERROR_STATUS;
+
+export type ApiErrorExtra = {
+  retryAfter?: number; // secondes
+  attemptsLeft?: number;
+  fields?: { path: string; message: string }[];
+};
+
+export class ApiError extends Error {
+  constructor(
+    readonly status: number,
+    readonly code: ErrorCode,
+    readonly extra: ApiErrorExtra = {},
+  ) {
+    super(code);
+    this.name = "ApiError";
+  }
+}
+
+export function invalidInput(error: ZodError): ApiError {
+  return new ApiError(400, "INVALID_INPUT", {
+    fields: error.issues.map((issue) => ({ path: issue.path.join("."), message: issue.message })),
+  });
+}
+
+// Format unique : { "error": { "code", "message", ...extra } }. Jamais de détail interne au client.
+export function toErrorResponse(error: unknown): Response {
+  const apiError =
+    error instanceof ApiError
+      ? error
+      : error instanceof ZodError
+        ? invalidInput(error)
+        : new ApiError(500, "INTERNAL_ERROR");
+  if (apiError.code === "INTERNAL_ERROR") logError("unhandled_error", error);
+
+  const headers = new Headers();
+  if (apiError.extra.retryAfter !== undefined) headers.set("Retry-After", String(apiError.extra.retryAfter));
+  return Response.json(
+    { error: { code: apiError.code, message: messages.errors[apiError.code], ...apiError.extra } },
+    { status: apiError.status, headers },
+  );
+}
