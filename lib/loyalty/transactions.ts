@@ -92,6 +92,20 @@ async function lockActiveCard(tx: Tx, where: { qrToken: string } | { id: string 
   return card;
 }
 
+// Verrou de la carte, PUIS nouvelle vérification de la clé d'idempotence : une requête identique
+// a pu être validée pendant l'attente du verrou. Sans cette relecture, la copie appliquerait les
+// règles (délai, solde) à l'écriture de l'original et répondrait COOLDOWN_ACTIVE ou
+// REWARD_NOT_AVAILABLE au lieu de rejouer la même réponse.
+async function lockCardOrReplay(
+  tx: Tx,
+  where: { qrToken: string } | { id: string },
+  idempotencyKey: string,
+): Promise<{ card: LockedCard; replay: null } | { card: null; replay: OperationResult }> {
+  const card = await lockActiveCard(tx, where);
+  const replay = await findReplay(tx, idempotencyKey);
+  return replay ? { card: null, replay } : { card, replay: null };
+}
+
 async function applyDelta(tx: Tx, cardId: string, delta: number): Promise<number> {
   const [updated] = await tx
     .update(cards)
@@ -151,7 +165,9 @@ export async function earnWithinTx(tx: Tx, actor: TransactionActor, input: EarnI
   const replay = await findReplay(tx, actor.idempotencyKey);
   if (replay) return replay;
 
-  const card = await lockActiveCard(tx, { qrToken: input.cardToken });
+  const locked = await lockCardOrReplay(tx, { qrToken: input.cardToken }, actor.idempotencyKey);
+  if (locked.replay) return locked.replay;
+  const card = locked.card;
   const [program] = await tx
     .select({
       type: programs.type,
@@ -232,37 +248,41 @@ export function earn(actor: TransactionActor, input: EarnInput): Promise<Operati
 // ---------------------------------------------------------------------
 // 5.2 redeem — une récompense par programme, au coût cards.goal (décision MVP). Jamais hors ligne.
 // ---------------------------------------------------------------------
-export function redeem(actor: TransactionActor, input: { cardToken: string; method: TxMethod }): Promise<OperationResult> {
-  return retryOnIdempotencyConflict(() =>
-    withMerchant(actor.merchantId, async (tx) => {
-      const replay = await findReplay(tx, actor.idempotencyKey);
-      if (replay) return replay;
+export type RedeemInput = { cardToken: string; method: TxMethod };
 
-      const card = await lockActiveCard(tx, { qrToken: input.cardToken });
-      if (!rewardAvailable(card)) throw new ApiError(409, "REWARD_NOT_AVAILABLE");
+export async function redeemWithinTx(tx: Tx, actor: TransactionActor, input: RedeemInput): Promise<OperationResult> {
+  const replay = await findReplay(tx, actor.idempotencyKey);
+  if (replay) return replay;
 
-      const [row] = await tx
-        .insert(transactions)
-        .values({
-          merchantId: actor.merchantId,
-          storeId: actor.storeId,
-          cardId: card.id,
-          type: "redeem",
-          delta: -card.goal,
-          method: input.method,
-          staffId: actor.staff?.id ?? null,
-          deviceId: actor.deviceId,
-          idempotencyKey: actor.idempotencyKey,
-        })
-        .returning({ id: transactions.id });
-      if (!row) throw new Error("transaction non créée");
+  const locked = await lockCardOrReplay(tx, { qrToken: input.cardToken }, actor.idempotencyKey);
+  if (locked.replay) return locked.replay;
+  const card = locked.card;
+  if (!rewardAvailable(card)) throw new ApiError(409, "REWARD_NOT_AVAILABLE");
 
-      await applyDelta(tx, card.id, -card.goal); // le surplus au-delà de l'objectif est conservé
-      await touchCustomer(tx, card.customerId);
-      await enqueueOutbox(tx, "wallet.update", { cardId: card.id, reason: "redeem" });
-      return { transactionId: row.id, card: await cardView(tx, card.id), replay: false };
-    }),
-  );
+  const [row] = await tx
+    .insert(transactions)
+    .values({
+      merchantId: actor.merchantId,
+      storeId: actor.storeId,
+      cardId: card.id,
+      type: "redeem",
+      delta: -card.goal,
+      method: input.method,
+      staffId: actor.staff?.id ?? null,
+      deviceId: actor.deviceId,
+      idempotencyKey: actor.idempotencyKey,
+    })
+    .returning({ id: transactions.id });
+  if (!row) throw new Error("transaction non créée");
+
+  await applyDelta(tx, card.id, -card.goal); // le surplus au-delà de l'objectif est conservé
+  await touchCustomer(tx, card.customerId);
+  await enqueueOutbox(tx, "wallet.update", { cardId: card.id, reason: "redeem" });
+  return { transactionId: row.id, card: await cardView(tx, card.id), replay: false };
+}
+
+export function redeem(actor: TransactionActor, input: RedeemInput): Promise<OperationResult> {
+  return retryOnIdempotencyConflict(() => withMerchant(actor.merchantId, (tx) => redeemWithinTx(tx, actor, input)));
 }
 
 // ---------------------------------------------------------------------
@@ -359,7 +379,9 @@ export async function adjust(
       const replay = await findReplay(tx, actor.idempotencyKey);
       if (replay) return replay;
 
-      const card = await lockActiveCard(tx, { id: input.cardId });
+      const locked = await lockCardOrReplay(tx, { id: input.cardId }, actor.idempotencyKey);
+      if (locked.replay) return locked.replay;
+      const card = locked.card;
       const [row] = await tx
         .insert(transactions)
         .values({

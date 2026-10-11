@@ -4,8 +4,9 @@ import { describe, expect, it } from "vitest";
 import { ApiError, type ErrorCode } from "@/lib/api/errors";
 import { auditLogs, cards, customers, outboxEvents, programs, transactions } from "@/lib/db/schema";
 import { findBalanceDiscrepancies } from "@/lib/loyalty/reconcile";
-import { adjust, earn, redeem, voidTransaction } from "@/lib/loyalty/transactions";
-import { superDb, setupTestDatabase } from "../helpers/db";
+import { adjust, earn, earnWithinTx, redeem, redeemWithinTx, voidTransaction } from "@/lib/loyalty/transactions";
+import { withMerchant, type Tx } from "@/lib/db/tenant";
+import { superDb, superSql, setupTestDatabase } from "../helpers/db";
 import { createLoyaltyFixture, type LoyaltyFixture } from "../helpers/loyalty";
 
 setupTestDatabase();
@@ -179,6 +180,56 @@ describe("programme à points", () => {
     const alerts = await superDb.select().from(auditLogs).where(eq(auditLogs.action, "fraud.high_amount"));
     expect(alerts).toHaveLength(1);
     expect(alerts[0]?.metadata).toEqual({ amount: 1500 });
+  });
+});
+
+describe("copie d'une requête arrivée pendant l'attente du verrou", () => {
+  // L'original tient le verrou de la carte sans valider ; la copie (même clé) arrive, ne voit encore
+  // rien et attend le verrou ; l'original valide. La copie doit rejouer la réponse au lieu
+  // d'appliquer les règles à l'écriture de l'original (défaut trouvé par la CI GitHub).
+  async function waitForBlockedQuery(): Promise<void> {
+    for (let i = 0; i < 100; i++) {
+      const [row] = await superSql<{ waiting: number }[]>`SELECT count(*)::int AS waiting FROM pg_locks WHERE NOT granted`;
+      if ((row?.waiting ?? 0) > 0) return;
+      await new Promise((resolve) => setTimeout(resolve, 20));
+    }
+    throw new Error("la copie n'a jamais attendu le verrou");
+  }
+
+  async function raceWithHeldLock<T>(original: (tx: Tx) => Promise<T>, copy: () => Promise<T>, merchantId: string): Promise<[T, T]> {
+    let lockHeld!: () => void;
+    const held = new Promise<void>((resolve) => (lockHeld = resolve));
+    let release!: () => void;
+    const gate = new Promise<void>((resolve) => (release = resolve));
+    const first = withMerchant(merchantId, async (tx) => {
+      const result = await original(tx);
+      lockHeld();
+      await gate; // verrou toujours tenu, écriture pas encore validée
+      return result;
+    });
+    await held;
+    const second = copy();
+    await waitForBlockedQuery(); // la copie est bien bloquée derrière le verrou de l'original
+    release();
+    return Promise.all([first, second]);
+  }
+
+  it("earn : la copie rejoue la réponse au lieu de répondre COOLDOWN_ACTIVE", async () => {
+    const f = await createLoyaltyFixture({ cooldownMinutes: 120 });
+    const actor = f.actor();
+    const input = { cardToken: f.cardToken, method: "scan" as const };
+    const [original, copy] = await raceWithHeldLock((tx) => earnWithinTx(tx, actor, input), () => earn(actor, input), f.merchantId);
+    expect(copy).toEqual({ ...original, replay: true });
+    expect(await superDb.select().from(transactions)).toHaveLength(1);
+  });
+
+  it("redeem : la copie rejoue la réponse au lieu de répondre REWARD_NOT_AVAILABLE", async () => {
+    const f = await createLoyaltyFixture({ balance: 10 });
+    const actor = f.actor();
+    const input = { cardToken: f.cardToken, method: "scan" as const };
+    const [original, copy] = await raceWithHeldLock((tx) => redeemWithinTx(tx, actor, input), () => redeem(actor, input), f.merchantId);
+    expect(copy).toEqual({ ...original, replay: true });
+    expect((await cardRow(f)).balance).toBe(0);
   });
 });
 
