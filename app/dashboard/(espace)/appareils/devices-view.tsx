@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Alert, Button, Card, Field, Input, PageSpinner } from "@/components/ui";
+import { TabletIcon } from "@/components/icons";
+import { Alert, Button, Card, Field, Input, Select, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import { formatDateTime, lastVisitLabel, type Device, type Store } from "@/lib/client/dashboard";
 import { useApiData } from "@/lib/client/use-api-data";
@@ -16,13 +17,16 @@ export function DevicesView() {
   return (
     <>
       <div>
-        <h1 className="text-2xl font-bold">Appareils et boutiques</h1>
-        <p className="text-muted">Les tablettes ou téléphones du comptoir, et vos points de vente.</p>
+        <h1 className="text-3xl font-bold">Appareils et boutiques</h1>
+        <p className="mt-1 text-muted">Les tablettes ou téléphones du comptoir, et vos points de vente.</p>
       </div>
       {devices.error || stores.error ? (
         <Alert>{errorText(devices.error ?? stores.error)}</Alert>
       ) : !devices.data || !stores.data ? (
-        <PageSpinner />
+        <div className="flex flex-col gap-6" aria-hidden>
+          <Skeleton className="h-36 w-full rounded-2xl" />
+          <Skeleton className="h-32 w-full rounded-2xl" />
+        </div>
       ) : (
         <>
           <PairDevice stores={stores.data} onPaired={devices.reload} />
@@ -58,15 +62,15 @@ function PairDevice({ stores, onPaired }: { stores: Store[]; onPaired: () => voi
 
   return (
     <Card className="flex flex-col gap-4">
-      <h2 className="text-lg font-semibold">Ajouter une tablette ou un téléphone</h2>
+      <h2 className="text-xl font-semibold">Ajouter une tablette ou un téléphone</h2>
       {code && secondsLeft > 0 ? (
-        <div className="flex flex-col items-center gap-3 rounded-xl bg-brand-soft p-6 text-center">
+        <div className="flex animate-fade-up flex-col items-center gap-3 rounded-2xl bg-brand-soft p-6 text-center">
           <p className="text-sm text-muted">
-            Sur l&apos;appareil du comptoir, ouvrez <strong className="text-ink">{typeof window === "undefined" ? "" : window.location.host}/counter</strong>{" "}
-            puis saisissez :
+            Sur l&apos;appareil du comptoir, ouvrez <strong className="text-ink">{typeof window === "undefined" ? "" : window.location.host}/counter</strong> puis
+            saisissez :
           </p>
-          <p className="font-mono text-4xl font-bold tracking-[0.2em] text-brand">{code.code}</p>
-          <p className="text-sm text-muted">
+          <p className="font-mono text-4xl font-bold tracking-[0.2em] text-brand select-all">{code.code}</p>
+          <p className="text-sm text-muted tabular-nums">
             Valable encore {Math.floor(secondsLeft / 60)} min {String(secondsLeft % 60).padStart(2, "0")} s, une seule fois.
           </p>
           <Button
@@ -83,17 +87,13 @@ function PairDevice({ stores, onPaired }: { stores: Store[]; onPaired: () => voi
         <div className="flex flex-wrap items-end gap-3">
           {stores.length > 1 && (
             <Field label="Boutique">
-              <select
-                value={storeId}
-                onChange={(e) => setStoreId(e.target.value)}
-                className="h-12 rounded-xl border border-line bg-surface px-3 text-base text-ink focus:border-brand"
-              >
+              <Select value={storeId} onChange={(e) => setStoreId(e.target.value)}>
                 {stores.map((s) => (
                   <option key={s.id} value={s.id}>
                     {s.name}
                   </option>
                 ))}
-              </select>
+              </Select>
             </Field>
           )}
           <Button onClick={create} loading={loading} disabled={readOnly || !storeId}>
@@ -110,21 +110,23 @@ function DeviceList({ devices, stores, onChanged }: { devices: Device[]; stores:
   const active = devices.filter((d) => !d.revokedAt);
   const revoked = devices.filter((d) => d.revokedAt);
   return (
-    <Card className="flex flex-col gap-2">
-      <h2 className="text-lg font-semibold">Appareils actifs</h2>
-      {active.length === 0 ? (
-        <p className="text-sm text-muted">Aucun appareil pour l&apos;instant.</p>
-      ) : (
-        <ul className="divide-y divide-line">
-          {active.map((d) => (
-            <DeviceRow key={d.id} device={d} stores={stores} onChanged={onChanged} />
-          ))}
-        </ul>
-      )}
+    <section className="flex flex-col gap-2">
+      <h2 className="px-1 text-xl font-semibold">Appareils actifs</h2>
+      <Card className="p-0">
+        {active.length === 0 ? (
+          <p className="p-5 text-sm text-muted">Aucun appareil pour l&apos;instant.</p>
+        ) : (
+          <ul className="divide-y divide-line">
+            {active.map((d) => (
+              <DeviceRow key={d.id} device={d} stores={stores} onChanged={onChanged} />
+            ))}
+          </ul>
+        )}
+      </Card>
       {revoked.length > 0 && (
-        <details className="text-sm text-muted">
-          <summary className="cursor-pointer">Appareils désactivés ({revoked.length})</summary>
-          <ul className="mt-2 flex flex-col gap-1">
+        <details className="px-1 text-sm text-muted">
+          <summary className="cursor-pointer py-1">Appareils désactivés ({revoked.length})</summary>
+          <ul className="mt-1 flex flex-col gap-1">
             {revoked.map((d) => (
               <li key={d.id}>
                 {d.label ?? "Sans nom"} · désactivé le {formatDateTime(d.revokedAt)}
@@ -133,7 +135,7 @@ function DeviceList({ devices, stores, onChanged }: { devices: Device[]; stores:
           </ul>
         </details>
       )}
-    </Card>
+    </section>
   );
 }
 
@@ -161,21 +163,24 @@ function DeviceRow({ device, stores, onChanged }: { device: Device; stores: Stor
 
   const store = stores.find((s) => s.id === device.storeId);
   return (
-    <li className="flex flex-col gap-2 py-3">
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <p className="font-semibold">{device.label ?? "Appareil sans nom"}</p>
+    <li className="flex flex-col gap-3 px-5 py-4">
+      <div className="flex flex-wrap items-center gap-3">
+        <span className="flex size-10 items-center justify-center rounded-xl bg-fill text-muted">
+          <TabletIcon className="size-5" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="truncate font-semibold">{device.label ?? "Appareil sans nom"}</p>
           <p className="text-sm text-muted">
             {stores.length > 1 && store ? `${store.name} · ` : ""}
             Dernière activité : {device.lastSeenAt ? lastVisitLabel(device.lastSeenAt, now).toLowerCase() : "jamais"}
           </p>
         </div>
         {mode === "view" && (
-          <div className="flex gap-2">
+          <div className="flex gap-1">
             <Button variant="ghost" onClick={() => setMode("rename")} disabled={readOnly}>
               Renommer
             </Button>
-            <Button variant="ghost" onClick={() => setMode("revoke")}>
+            <Button variant="ghost" onClick={() => setMode("revoke")} className="text-danger hover:bg-danger-soft">
               Désactiver
             </Button>
           </div>
@@ -187,22 +192,21 @@ function DeviceRow({ device, stores, onChanged }: { device: Device; stores: Stor
             e.preventDefault();
             void patch({ label });
           }}
-          className="flex gap-2"
+          className="flex animate-fade-up gap-2"
         >
           <Input value={label} onChange={(e) => setLabel(e.target.value)} maxLength={60} className="flex-1" autoFocus />
           <Button type="submit" loading={loading} disabled={!label.trim()}>
             Enregistrer
           </Button>
-          <Button type="button" variant="ghost" onClick={() => setMode("view")}>
+          <Button variant="ghost" onClick={() => setMode("view")}>
             Annuler
           </Button>
         </form>
       )}
       {mode === "revoke" && (
-        <div className="flex flex-wrap items-center gap-2 rounded-xl bg-danger-soft p-3">
-          <p className="flex-1 text-sm text-danger">
-            Désactiver cet appareil ? Il ne pourra plus ajouter de tampons (perte, vol, départ d&apos;un employé).
-          </p>
+        // Définitif : confirmation sur place, à côté de l'appareil concerné.
+        <div className="flex animate-fade-up flex-wrap items-center gap-2 rounded-xl bg-danger-soft p-3">
+          <p className="flex-1 text-sm text-danger">Désactiver cet appareil ? Il ne pourra plus ajouter de tampons (perte, vol, départ d&apos;un employé).</p>
           <Button variant="secondary" onClick={() => setMode("view")} disabled={loading}>
             Annuler
           </Button>
@@ -220,30 +224,34 @@ function StoreList({ stores, onChanged }: { stores: Store[]; onChanged: () => vo
   const { readOnly } = useDashboard();
   const [adding, setAdding] = useState(false);
   return (
-    <Card className="flex flex-col gap-2">
-      <div className="flex items-center justify-between gap-3">
-        <h2 className="text-lg font-semibold">Boutiques</h2>
+    <section className="flex flex-col gap-2">
+      <div className="flex items-center justify-between gap-3 px-1">
+        <h2 className="text-xl font-semibold">Boutiques</h2>
         {!adding && (
           <Button variant="ghost" onClick={() => setAdding(true)} disabled={readOnly}>
             Ajouter une boutique
           </Button>
         )}
       </div>
-      <ul className="divide-y divide-line">
-        {stores.map((s) => (
-          <StoreRow key={s.id} store={s} onChanged={onChanged} />
-        ))}
-      </ul>
-      {adding && (
-        <StoreForm
-          onCancel={() => setAdding(false)}
-          onSaved={() => {
-            setAdding(false);
-            onChanged();
-          }}
-        />
-      )}
-    </Card>
+      <Card className="p-0">
+        <ul className="divide-y divide-line">
+          {stores.map((s) => (
+            <StoreRow key={s.id} store={s} onChanged={onChanged} />
+          ))}
+        </ul>
+        {adding && (
+          <div className="border-t border-line p-4">
+            <StoreForm
+              onCancel={() => setAdding(false)}
+              onSaved={() => {
+                setAdding(false);
+                onChanged();
+              }}
+            />
+          </div>
+        )}
+      </Card>
+    </section>
   );
 }
 
@@ -252,7 +260,7 @@ function StoreRow({ store, onChanged }: { store: Store; onChanged: () => void })
   const [editing, setEditing] = useState(false);
   if (editing) {
     return (
-      <li className="py-3">
+      <li className="p-4">
         <StoreForm
           store={store}
           onCancel={() => setEditing(false)}
@@ -265,7 +273,7 @@ function StoreRow({ store, onChanged }: { store: Store; onChanged: () => void })
     );
   }
   return (
-    <li className="flex items-center justify-between gap-3 py-3">
+    <li className="flex items-center justify-between gap-3 px-5 py-4">
       <div>
         <p className="font-semibold">{store.name}</p>
         <p className="text-sm text-muted">{store.address ?? "Adresse non renseignée"}</p>
@@ -300,13 +308,13 @@ function StoreForm({ store, onCancel, onSaved }: { store?: Store; onCancel: () =
   }
 
   return (
-    <form onSubmit={submit} className="flex flex-col gap-3 rounded-xl bg-canvas p-3">
-      <div className="grid gap-3 sm:grid-cols-2">
+    <form onSubmit={submit} className="flex animate-fade-up flex-col gap-4 rounded-2xl bg-fill p-4" noValidate>
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Nom" error={error?.fieldMessage("name")}>
-          <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} />
+          <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={80} autoFocus />
         </Field>
         <Field label="Adresse" error={error?.fieldMessage("address")}>
-          <Input value={address} onChange={(e) => setAddress(e.target.value)} maxLength={200} />
+          <Input value={address} onChange={(e) => setAddress(e.target.value)} maxLength={200} autoComplete="street-address" />
         </Field>
       </div>
       {error && !error.details.fields?.length && <Alert>{errorText(error)}</Alert>}
@@ -314,7 +322,7 @@ function StoreForm({ store, onCancel, onSaved }: { store?: Store; onCancel: () =
         <Button type="submit" loading={loading} disabled={!name.trim()}>
           Enregistrer
         </Button>
-        <Button type="button" variant="ghost" onClick={onCancel}>
+        <Button variant="ghost" onClick={onCancel}>
           Annuler
         </Button>
       </div>

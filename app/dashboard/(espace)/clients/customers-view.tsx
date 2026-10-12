@@ -1,8 +1,11 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useEffectEvent, useState, type FormEvent } from "react";
-import { Alert, Button, Card, Input, PageSpinner } from "@/components/ui";
+import { ChevronRightIcon, SearchIcon, XMarkIcon } from "@/components/icons";
+import { SegmentedControl } from "@/components/segmented-control";
+import { Alert, Badge, Button, Card, PRESSABLE, Skeleton } from "@/components/ui";
 import { api, errorText } from "@/lib/client/api";
 import { lastVisitLabel, type AtRiskCustomer, type CustomerListItem, type CustomerPage } from "@/lib/client/dashboard";
 import { useApiData } from "@/lib/client/use-api-data";
@@ -10,36 +13,27 @@ import { useDashboard } from "../dashboard-context";
 import { useNow } from "../use-now";
 
 const PAGE_SIZE = 25;
+const TABS = [
+  { value: "all", label: "Tous les clients" },
+  { value: "at-risk", label: "À relancer" },
+] as const;
 
 export function CustomersView({ initialTab }: { initialTab: "all" | "at-risk" }) {
-  const [tab, setTab] = useState(initialTab);
+  const [tab, setTab] = useState<"all" | "at-risk">(initialTab);
   return (
     <>
       <div className="flex flex-wrap items-end justify-between gap-3">
-        <h1 className="text-2xl font-bold">Clients</h1>
+        <h1 className="text-3xl font-bold">Clients</h1>
         {/* Export réservé au patron, tracé dans le journal d'audit (numéros complets). */}
-        <a href="/api/v1/dashboard/customers/export" download className="text-sm font-medium text-brand underline">
+        <a
+          href="/api/v1/dashboard/customers/export"
+          download
+          className={`inline-flex h-9 items-center rounded-full px-3 text-sm font-medium text-brand hover:bg-brand-soft ${PRESSABLE}`}
+        >
           Exporter (CSV)
         </a>
       </div>
-      <div className="flex gap-1 border-b border-line">
-        {(
-          [
-            ["all", "Tous les clients"],
-            ["at-risk", "À relancer"],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            type="button"
-            onClick={() => setTab(id)}
-            aria-pressed={tab === id}
-            className={`-mb-px border-b-2 px-3 py-2 text-sm font-medium ${tab === id ? "border-brand text-brand" : "border-transparent text-muted hover:text-ink"}`}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
+      <SegmentedControl label="Vue" options={TABS} value={tab} onChange={setTab} className="w-full sm:w-80" />
       {tab === "all" ? <AllCustomers /> : <AtRiskCustomers />}
     </>
   );
@@ -54,6 +48,14 @@ function AllCustomers() {
   const [cursor, setCursor] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loadingMore, setLoadingMore] = useState(false);
+
+  // Recherche pendant la frappe : le texte s'affiche aussitôt, la requête part après une courte
+  // pause (pas une requête par lettre). Entrée lance la recherche tout de suite.
+  useEffect(() => {
+    const term = query.trim();
+    const timer = setTimeout(() => setSearch(term.length >= 2 ? term : null), term ? 250 : 0);
+    return () => clearTimeout(timer);
+  }, [query]);
 
   // Recherche en POST : ni prénom ni numéro dans l'URL (journaux de requêtes).
   function fetchPage(term: string | null, after: string | null): Promise<CustomerPage> {
@@ -100,34 +102,36 @@ function AllCustomers() {
 
   function submit(event: FormEvent) {
     event.preventDefault();
-    setItems(null);
     setSearch(query.trim() || null);
   }
 
   return (
     <>
-      <form onSubmit={submit} className="flex gap-2" role="search">
-        <Input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Prénom ou numéro de téléphone" className="flex-1" aria-label="Rechercher un client" />
-        <Button type="submit" variant="secondary">
-          Rechercher
-        </Button>
-        {search && (
-          <Button
+      <form onSubmit={submit} role="search" className="relative">
+        <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 size-5 -translate-y-1/2 text-muted" />
+        <input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder="Prénom ou numéro de téléphone"
+          aria-label="Rechercher un client"
+          enterKeyHint="search"
+          className="h-11 w-full rounded-xl bg-fill pr-11 pl-11 text-base text-ink outline-none placeholder:text-muted focus:ring-4 focus:ring-brand/15"
+        />
+        {query && (
+          <button
             type="button"
-            variant="ghost"
-            onClick={() => {
-              setQuery("");
-              setItems(null);
-              setSearch(null);
-            }}
+            onClick={() => setQuery("")}
+            aria-label="Effacer la recherche"
+            className="absolute top-1/2 right-2.5 flex size-6 -translate-y-1/2 items-center justify-center rounded-full bg-muted/40 text-surface"
           >
-            Effacer
-          </Button>
+            <XMarkIcon className="size-3.5" strokeWidth={3} />
+          </button>
         )}
       </form>
+
       {error && <Alert>{error}</Alert>}
       {!items ? (
-        !error && <PageSpinner />
+        !error && <TableSkeleton />
       ) : items.length === 0 ? (
         <Card>
           <p className="text-muted">
@@ -135,34 +139,17 @@ function AllCustomers() {
           </p>
         </Card>
       ) : (
-        <Card className="overflow-x-auto p-0">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
-              <tr>
-                <th className="px-4 py-3 font-semibold">Client</th>
-                <th className="px-4 py-3 font-semibold">Téléphone</th>
-                <th className="px-4 py-3 font-semibold">Solde</th>
-                <th className="px-4 py-3 font-semibold">Dernière visite</th>
-                <th className="px-4 py-3 font-semibold">Offres</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {items.map((c) => (
-                <tr key={c.id} className="hover:bg-canvas">
-                  <td className="px-4 py-3 font-medium">
-                    <Link href={`/dashboard/clients/${c.id}`} className="hover:text-brand hover:underline">
-                      {c.firstName}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-3 font-mono text-muted">{c.phone}</td>
-                  <td className="px-4 py-3">{c.balance ?? "—"}</td>
-                  <td className="px-4 py-3 text-muted">{lastVisitLabel(c.lastVisitAt, now)}</td>
-                  <td className="px-4 py-3">{c.consentMarketing ? "Oui" : <span className="text-muted">Non</span>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Card>
+        <CustomerList
+          rows={items.map((c) => ({
+            id: c.id,
+            firstName: c.firstName,
+            detail: `${lastVisitLabel(c.lastVisitAt, now)} · ${c.phone}`,
+            columns: [c.phone, String(c.balance ?? "—"), lastVisitLabel(c.lastVisitAt, now)],
+            balance: c.balance === null ? "—" : String(c.balance),
+            consent: c.consentMarketing,
+          }))}
+          headers={["Téléphone", "Solde", "Dernière visite"]}
+        />
       )}
       {cursor && (
         <Button variant="secondary" onClick={loadMore} loading={loadingMore} className="self-center">
@@ -173,69 +160,117 @@ function AllCustomers() {
   );
 }
 
+const DAY_OPTIONS = [
+  { value: 30, label: "30 jours" },
+  { value: 60, label: "60 jours" },
+  { value: 90, label: "90 jours" },
+] as const;
+
 function AtRiskCustomers() {
   const { onAuthError } = useDashboard();
   const now = useNow();
-  const [days, setDays] = useState(30);
+  const [days, setDays] = useState<(typeof DAY_OPTIONS)[number]["value"]>(30);
   const list = useApiData<AtRiskCustomer[]>(`/api/v1/dashboard/customers/at-risk?days=${days}`, onAuthError);
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-2 text-sm">
+      <div className="flex flex-wrap items-center gap-3 text-sm">
         <span className="text-muted">Pas revenus depuis plus de</span>
-        {[30, 60, 90].map((d) => (
-          <button
-            key={d}
-            type="button"
-            onClick={() => setDays(d)}
-            aria-pressed={days === d}
-            className={`rounded-lg px-3 py-1.5 font-medium ${days === d ? "bg-brand text-white" : "border border-line bg-surface hover:bg-canvas"}`}
-          >
-            {d} jours
-          </button>
-        ))}
+        <SegmentedControl label="Absence" options={DAY_OPTIONS} value={days} onChange={setDays} className="w-full sm:w-72" />
       </div>
       {list.error ? (
         <Alert>{errorText(list.error)}</Alert>
       ) : !list.data ? (
-        <PageSpinner />
+        <TableSkeleton />
       ) : list.data.length === 0 ? (
         <Card>
           <p className="text-muted">Aucun client absent depuis {days} jours.</p>
         </Card>
       ) : (
-        <Card className="overflow-x-auto p-0">
-          <table className="w-full text-left text-sm">
-            <thead className="border-b border-line text-xs uppercase tracking-wide text-muted">
-              <tr>
-                <th className="px-4 py-3 font-semibold">Client</th>
-                <th className="px-4 py-3 font-semibold">Dernière visite</th>
-                <th className="px-4 py-3 font-semibold">Solde</th>
-                <th className="px-4 py-3 font-semibold">Accepte les offres</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-line">
-              {list.data.map((c) => (
-                <tr key={c.id} className="hover:bg-canvas">
-                  <td className="px-4 py-3 font-medium">
-                    <Link href={`/dashboard/clients/${c.id}`} className="hover:text-brand hover:underline">
-                      {c.firstName}
-                    </Link>
-                  </td>
-                  <td className="px-4 py-3 text-muted">{lastVisitLabel(c.lastVisitAt, now)}</td>
-                  <td className="px-4 py-3">
-                    {c.balance} / {c.goal}
-                  </td>
-                  <td className="px-4 py-3">{c.consentMarketing ? "Oui" : <span className="text-muted">Non</span>}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </Card>
+        <CustomerList
+          rows={list.data.map((c) => ({
+            id: c.id,
+            firstName: c.firstName,
+            detail: lastVisitLabel(c.lastVisitAt, now),
+            columns: [lastVisitLabel(c.lastVisitAt, now), `${c.balance} / ${c.goal}`],
+            balance: `${c.balance}/${c.goal}`,
+            consent: c.consentMarketing,
+          }))}
+          headers={["Dernière visite", "Solde"]}
+        />
       )}
       <p className="text-xs text-muted">
-        Relance automatique : chaque jour à 10 h, un message arrive sur la carte des clients absents depuis 30 jours qui ont accepté les offres (une fois par absence).
+        Relance automatique : chaque jour à 10 h, un message arrive sur la carte des clients absents depuis 30 jours qui ont accepté les offres (une fois par
+        absence).
       </p>
     </>
+  );
+}
+
+type Row = { id: string; firstName: string; detail: string; columns: string[]; balance: string; consent: boolean };
+
+// Téléphone : liste à toucher (une ligne = un client). Ordinateur : tableau.
+function CustomerList({ rows, headers }: { rows: Row[]; headers: string[] }) {
+  const router = useRouter();
+  return (
+    <Card className="overflow-hidden p-0">
+      <ul className="divide-y divide-line md:hidden">
+        {rows.map((row) => (
+          <li key={row.id}>
+            <Link href={`/dashboard/clients/${row.id}`} className="flex items-center gap-3 px-4 py-3 active:bg-fill">
+              <div className="min-w-0 flex-1">
+                <p className="truncate font-medium">{row.firstName}</p>
+                <p className="truncate text-sm text-muted">{row.detail}</p>
+              </div>
+              <span className="font-semibold tabular-nums">{row.balance}</span>
+              <ChevronRightIcon className="size-4 text-muted" />
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <table className="hidden w-full text-left text-sm md:table">
+        <thead className="text-xs tracking-wide text-muted uppercase">
+          <tr className="border-b border-line">
+            <th className="px-5 py-3 font-semibold">Client</th>
+            {headers.map((header) => (
+              <th key={header} className="px-5 py-3 font-semibold">
+                {header}
+              </th>
+            ))}
+            <th className="px-5 py-3 font-semibold">Offres</th>
+          </tr>
+        </thead>
+        <tbody className="divide-y divide-line">
+          {rows.map((row) => (
+            <tr key={row.id} onClick={() => router.push(`/dashboard/clients/${row.id}`)} className="cursor-pointer hover:bg-fill">
+              <td className="px-5 py-3.5 font-medium">
+                <Link href={`/dashboard/clients/${row.id}`} onClick={(e) => e.stopPropagation()} className="hover:text-brand">
+                  {row.firstName}
+                </Link>
+              </td>
+              {row.columns.map((value, i) => (
+                <td key={i} className="px-5 py-3.5 text-muted tabular-nums">
+                  {value}
+                </td>
+              ))}
+              <td className="px-5 py-3.5">{row.consent ? <Badge tone="success">Oui</Badge> : <Badge>Non</Badge>}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </Card>
+  );
+}
+
+function TableSkeleton() {
+  return (
+    <Card className="flex flex-col gap-4" aria-hidden>
+      {[0, 1, 2, 3].map((i) => (
+        <div key={i} className="flex items-center gap-4">
+          <Skeleton className="h-5 flex-1" />
+          <Skeleton className="h-5 w-16" />
+        </div>
+      ))}
+    </Card>
   );
 }

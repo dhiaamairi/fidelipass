@@ -3,11 +3,13 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
+import { GiftIcon } from "@/components/icons";
 import { LoyaltyCard } from "@/components/loyalty-card";
 import { Turnstile } from "@/components/turnstile";
-import { Alert, Button, Card, Field, Input, PageSpinner } from "@/components/ui";
+import { Alert, Button, Card, Field, Input, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import type { PublicMerchant } from "@/lib/client/card";
+import { firstNameError, phoneError } from "@/lib/client/validation";
 
 type Step = { name: "form" } | { name: "recover" } | { name: "code"; phone: string; known: boolean };
 
@@ -28,24 +30,30 @@ export function EnrollFlow({ slug }: { slug: string }) {
   const openCard = useCallback((cardId: string) => router.push(`/c/${cardId}`), [router]);
 
   if (loadError) return <Alert>{loadError}</Alert>;
-  if (!merchant) return <PageSpinner />;
+  if (!merchant) {
+    return (
+      <div className="flex flex-col items-center gap-4 pt-2" role="status" aria-label="Chargement">
+        <Skeleton className="h-9 w-48" />
+        <Skeleton className="h-5 w-64" />
+        <Skeleton className="mt-2 h-80 w-full rounded-[28px]" />
+      </div>
+    );
+  }
 
   const { program } = merchant;
+  const unit = program.type === "stamps" ? "tampon" : "point";
   return (
     <div className="flex flex-col gap-6">
-      <header className="text-center">
-        <h1 className="text-2xl font-bold">{merchant.name}</h1>
-        <p className="mt-1 text-muted">
-          Votre carte de fidélité dans votre téléphone, sans application.
-          {program.welcomeStamps > 0 && (
-            <>
-              {" "}
-              <strong className="text-ink">
-                {program.welcomeStamps} {program.type === "stamps" ? (program.welcomeStamps > 1 ? "tampons offerts" : "tampon offert") : "points offerts"} à l&apos;inscription.
-              </strong>
-            </>
-          )}
-        </p>
+      <header className="flex flex-col items-center gap-2 pt-2 text-center">
+        <h1 className="text-3xl font-bold">{merchant.name}</h1>
+        <p className="text-muted">Votre carte de fidélité dans votre téléphone, sans application.</p>
+        {program.welcomeStamps > 0 && (
+          <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">
+            <GiftIcon className="size-4" />
+            {program.welcomeStamps} {unit}
+            {program.welcomeStamps > 1 ? "s offerts" : " offert"} à l&apos;inscription
+          </span>
+        )}
       </header>
 
       <LoyaltyCard
@@ -58,15 +66,14 @@ export function EnrollFlow({ slug }: { slug: string }) {
         design={program.design}
       />
 
-      {step.name === "form" && (
-        <EnrollForm slug={slug} onCreated={openCard} onKnownPhone={(phone) => setStep({ name: "code", phone, known: true })} onRecover={() => setStep({ name: "recover" })} />
-      )}
-      {step.name === "recover" && (
-        <RecoverForm slug={slug} onSent={(phone) => setStep({ name: "code", phone, known: false })} onBack={() => setStep({ name: "form" })} />
-      )}
-      {step.name === "code" && (
-        <CodeForm slug={slug} phone={step.phone} known={step.known} onVerified={openCard} onBack={() => setStep({ name: "form" })} />
-      )}
+      {/* Chaque étape apparaît en douceur, au même endroit (pas de saut de page). */}
+      <div key={step.name} className="animate-fade-up">
+        {step.name === "form" && (
+          <EnrollForm slug={slug} onCreated={openCard} onKnownPhone={(phone) => setStep({ name: "code", phone, known: true })} onRecover={() => setStep({ name: "recover" })} />
+        )}
+        {step.name === "recover" && <RecoverForm slug={slug} onSent={(phone) => setStep({ name: "code", phone, known: false })} onBack={() => setStep({ name: "form" })} />}
+        {step.name === "code" && <CodeForm slug={slug} phone={step.phone} known={step.known} onVerified={openCard} onBack={() => setStep({ name: "form" })} />}
+      </div>
     </div>
   );
 }
@@ -84,14 +91,22 @@ function EnrollForm({
 }) {
   const [firstName, setFirstName] = useState("");
   const [phone, setPhone] = useState("");
+  const [touched, setTouched] = useState({ firstName: false, phone: false });
   const [consent, setConsent] = useState(false); // jamais coché par défaut (RGPD)
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [error, setError] = useState<ApiClientError | null>(null);
   const [loading, setLoading] = useState(false);
   const needsTurnstile = Boolean(process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY);
 
+  // Erreurs affichées dès que le champ est quitté, pas seulement à l'envoi.
+  const firstNameIssue = error?.fieldMessage("firstName") ?? (touched.firstName ? firstNameError(firstName) : null);
+  const phoneIssue = error?.fieldMessage("phone") ?? (touched.phone ? phoneError(phone) : null);
+  const ready = !firstNameError(firstName) && !phoneError(phone) && (!needsTurnstile || Boolean(turnstileToken));
+
   async function submit(event: FormEvent) {
     event.preventDefault();
+    setTouched({ firstName: true, phone: true });
+    if (!ready) return;
     setLoading(true);
     setError(null);
     try {
@@ -102,76 +117,115 @@ function EnrollForm({
       if (result.status === "created") onCreated(result.cardId);
       else onKnownPhone(phone);
     } catch (caught) {
-      setError(caught instanceof ApiClientError ? caught : null);
+      setError(caught instanceof ApiClientError ? caught : new ApiClientError(0, "UNKNOWN", errorText(caught)));
       setLoading(false);
     }
   }
 
   return (
-    <Card>
-      <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
-        <h2 className="text-lg font-semibold">Créer ma carte</h2>
-        <Field label="Prénom" error={error?.fieldMessage("firstName")}>
-          <Input value={firstName} onChange={(e) => setFirstName(e.target.value)} autoComplete="given-name" required maxLength={50} />
-        </Field>
-        <Field label="Téléphone" hint="Pour retrouver votre carte si vous changez de téléphone." error={error?.fieldMessage("phone")}>
-          <Input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" inputMode="tel" autoComplete="tel" placeholder="06 12 34 56 78" required />
-        </Field>
-        <label className="flex items-start gap-3 text-sm text-muted">
-          <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-5 accent-brand" />
-          <span>J&apos;accepte de recevoir les offres de ce commerce sur ma carte (facultatif, désactivable à tout moment).</span>
-        </label>
-        <Turnstile onToken={setTurnstileToken} />
-        {error && !error.details.fields?.some((f) => f.path === "firstName" || f.path === "phone") && <Alert>{errorText(error)}</Alert>}
-        <Button type="submit" size="lg" loading={loading} disabled={!firstName.trim() || !phone.trim() || (needsTurnstile && !turnstileToken)}>
-          Obtenir ma carte
-        </Button>
-        <p className="text-center text-xs text-muted">
-          Données utilisées uniquement par ce commerce pour votre carte.{" "}
-          <Link href="/confidentialite" className="underline">
-            Confidentialité
-          </Link>
-        </p>
-      </form>
-      <div className="mt-4 border-t border-line pt-4 text-center">
-        <Button variant="ghost" onClick={onRecover}>
-          J&apos;ai déjà une carte
-        </Button>
-      </div>
-    </Card>
+    <div className="flex flex-col gap-3">
+      <Card>
+        <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
+          <h2 className="text-xl font-semibold">Créer ma carte</h2>
+          <Field label="Prénom" error={firstNameIssue}>
+            <Input
+              value={firstName}
+              onChange={(e) => {
+                setFirstName(e.target.value);
+                setError(null);
+              }}
+              onBlur={() => setTouched((t) => ({ ...t, firstName: true }))}
+              invalid={Boolean(firstNameIssue)}
+              autoComplete="given-name"
+              maxLength={50}
+            />
+          </Field>
+          <Field label="Téléphone" hint="Pour retrouver votre carte si vous changez de téléphone." error={phoneIssue}>
+            <Input
+              value={phone}
+              onChange={(e) => {
+                setPhone(e.target.value);
+                setError(null);
+              }}
+              onBlur={() => setTouched((t) => ({ ...t, phone: true }))}
+              invalid={Boolean(phoneIssue)}
+              type="tel"
+              inputMode="tel"
+              autoComplete="tel"
+              placeholder="06 12 34 56 78"
+            />
+          </Field>
+          <label className="flex items-start gap-3 text-sm text-muted">
+            <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-brand" />
+            <span>J&apos;accepte de recevoir les offres de ce commerce sur ma carte (facultatif, désactivable à tout moment).</span>
+          </label>
+          <Turnstile onToken={setTurnstileToken} />
+          {error && !error.details.fields?.some((f) => f.path === "firstName" || f.path === "phone") && <Alert>{errorText(error)}</Alert>}
+          <Button type="submit" size="lg" loading={loading} disabled={!ready}>
+            Obtenir ma carte
+          </Button>
+          <p className="text-center text-xs text-muted">
+            Données utilisées uniquement par ce commerce pour votre carte.{" "}
+            <Link href="/confidentialite" className="underline underline-offset-2">
+              Confidentialité
+            </Link>
+          </p>
+        </form>
+      </Card>
+      <Button variant="ghost" onClick={onRecover} className="self-center">
+        J&apos;ai déjà une carte
+      </Button>
+    </div>
   );
 }
 
 function RecoverForm({ slug, onSent, onBack }: { slug: string; onSent: (phone: string) => void; onBack: () => void }) {
   const [phone, setPhone] = useState("");
+  const [touched, setTouched] = useState(false);
   const [error, setError] = useState<ApiClientError | null>(null);
   const [loading, setLoading] = useState(false);
+  const phoneIssue = error?.fieldMessage("phone") ?? (touched ? phoneError(phone) : null);
 
   async function submit(event: FormEvent) {
     event.preventDefault();
+    setTouched(true);
+    if (phoneError(phone)) return;
     setLoading(true);
     setError(null);
     try {
       await api("/api/v1/public/otp/send", { method: "POST", body: { slug, phone } });
       onSent(phone);
     } catch (caught) {
-      setError(caught instanceof ApiClientError ? caught : null);
+      setError(caught instanceof ApiClientError ? caught : new ApiClientError(0, "UNKNOWN", errorText(caught)));
       setLoading(false);
     }
   }
 
   return (
     <Card>
-      <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
-        <h2 className="text-lg font-semibold">Retrouver ma carte</h2>
-        <Field label="Téléphone utilisé à l'inscription" error={error?.fieldMessage("phone")}>
-          <Input value={phone} onChange={(e) => setPhone(e.target.value)} type="tel" inputMode="tel" autoComplete="tel" placeholder="06 12 34 56 78" />
+      <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
+        <h2 className="text-xl font-semibold">Retrouver ma carte</h2>
+        <Field label="Téléphone utilisé à l'inscription" error={phoneIssue}>
+          <Input
+            value={phone}
+            onChange={(e) => {
+              setPhone(e.target.value);
+              setError(null);
+            }}
+            onBlur={() => setTouched(true)}
+            invalid={Boolean(phoneIssue)}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel"
+            placeholder="06 12 34 56 78"
+            autoFocus
+          />
         </Field>
         {error && !error.fieldMessage("phone") && <Alert>{errorText(error)}</Alert>}
-        <Button type="submit" size="lg" loading={loading} disabled={!phone.trim()}>
+        <Button type="submit" size="lg" loading={loading} disabled={Boolean(phoneError(phone))}>
           Recevoir un code par SMS
         </Button>
-        <Button type="button" variant="ghost" onClick={onBack}>
+        <Button variant="ghost" onClick={onBack}>
           Retour
         </Button>
       </form>
@@ -212,6 +266,7 @@ function CodeForm({
 
   async function resend() {
     setError(null);
+    setInfo(null);
     try {
       await api("/api/v1/public/otp/send", { method: "POST", body: { slug, phone } });
       setInfo("Un nouveau code vient d'être envoyé.");
@@ -222,20 +277,23 @@ function CodeForm({
 
   return (
     <Card>
-      <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
-        <h2 className="text-lg font-semibold">Code reçu par SMS</h2>
-        <p className="text-sm text-muted">
-          {known ? "Ce numéro a déjà une carte chez ce commerce. " : ""}
-          Si ce numéro est enregistré, un code à 6 chiffres vient de lui être envoyé. Il est valable 10 minutes.
-        </p>
+      <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
+        <div>
+          <h2 className="text-xl font-semibold">Code reçu par SMS</h2>
+          <p className="mt-1 text-sm text-muted">
+            {known ? "Ce numéro a déjà une carte chez ce commerce. " : ""}
+            Si ce numéro est enregistré, un code à 6 chiffres vient de lui être envoyé. Il est valable 10 minutes.
+          </p>
+        </div>
         <Field label="Code à 6 chiffres">
           <Input
             value={code}
             onChange={(e) => setCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
             inputMode="numeric"
             autoComplete="one-time-code"
-            className="text-center text-2xl tracking-[0.5em]"
+            className="h-14 text-center font-mono text-2xl tracking-[0.5em]"
             maxLength={6}
+            autoFocus
           />
         </Field>
         {error && <Alert>{error}</Alert>}
@@ -244,10 +302,10 @@ function CodeForm({
           Valider
         </Button>
         <div className="flex justify-between">
-          <Button type="button" variant="ghost" onClick={onBack}>
+          <Button variant="ghost" onClick={onBack}>
             Retour
           </Button>
-          <Button type="button" variant="ghost" onClick={resend}>
+          <Button variant="ghost" onClick={resend}>
             Renvoyer le code
           </Button>
         </div>

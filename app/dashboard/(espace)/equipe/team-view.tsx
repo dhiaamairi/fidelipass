@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Alert, Button, Card, Field, Input, PageSpinner } from "@/components/ui";
+import { Alert, Badge, Button, Card, Field, Input, Select, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import { ROLE_LABELS, type StaffMember, type StaffRole, type Store } from "@/lib/client/dashboard";
 import { useApiData } from "@/lib/client/use-api-data";
+import { pinError } from "@/lib/client/validation";
 import { useDashboard } from "../dashboard-context";
 
 const ROLES: StaffRole[] = ["staff", "manager", "owner"];
@@ -22,18 +23,21 @@ export function TeamView() {
   return (
     <>
       <div>
-        <h1 className="text-2xl font-bold">Équipe</h1>
-        <p className="text-muted">Chaque employé a son code PIN à 4 chiffres : ses opérations au comptoir sont signées de son nom.</p>
+        <h1 className="text-3xl font-bold">Équipe</h1>
+        <p className="mt-1 text-muted">Chaque employé a son code PIN à 4 chiffres : ses opérations au comptoir sont signées de son nom.</p>
       </div>
       {staff.error || stores.error ? (
         <Alert>{errorText(staff.error ?? stores.error)}</Alert>
       ) : !staff.data || !stores.data ? (
-        <PageSpinner />
+        <div className="grid gap-6 lg:grid-cols-[1fr_20rem]" aria-hidden>
+          <Skeleton className="h-48 w-full rounded-2xl" />
+          <Skeleton className="h-72 w-full rounded-2xl" />
+        </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
           <Card className="min-w-0 p-0">
             {staff.data.length === 0 ? (
-              <p className="p-4 text-muted">Aucun employé pour l&apos;instant.</p>
+              <p className="p-5 text-muted">Aucun employé pour l&apos;instant.</p>
             ) : (
               <ul className="divide-y divide-line">
                 {staff.data.map((member) => (
@@ -53,11 +57,11 @@ function StaffRow({ member, stores, onChanged }: { member: StaffMember; stores: 
   const [editing, setEditing] = useState(false);
   const storeName = member.storeId ? (stores.find((s) => s.id === member.storeId)?.name ?? "Boutique supprimée") : "Toutes les boutiques";
   return (
-    <li className="flex flex-col gap-3 p-4">
+    <li className="flex flex-col gap-3 px-5 py-4">
       <div className="flex items-center justify-between gap-3">
         <div className={member.active ? "" : "text-muted"}>
-          <p className="font-semibold">
-            {member.name} {!member.active && <span className="text-xs font-normal">(désactivé)</span>}
+          <p className="flex items-center gap-2 font-semibold">
+            {member.name} {!member.active && <Badge>Désactivé</Badge>}
           </p>
           <p className="text-sm text-muted">
             {ROLE_LABELS[member.role]}
@@ -112,6 +116,7 @@ function EditStaff({ member, stores, onClose, onSaved }: { member: StaffMember; 
   const [storeId, setStoreId] = useState(member.storeId ?? "");
   const [pin, setPin] = useState("");
   const { error, loading, run } = useSubmit(onSaved);
+  const pinIssue = pin ? pinError(pin) : null;
 
   function patch(body: Record<string, unknown>) {
     return run(() => api("/api/v1/dashboard/staff", { method: "PATCH", body: { id: member.id, ...body } }));
@@ -123,32 +128,32 @@ function EditStaff({ member, stores, onClose, onSaved }: { member: StaffMember; 
   }
 
   return (
-    <form onSubmit={save} className="flex flex-col gap-3 rounded-xl bg-canvas p-3">
-      <div className="grid gap-3 sm:grid-cols-2">
+    <form onSubmit={save} className="flex animate-fade-up flex-col gap-4 rounded-2xl bg-fill p-4" noValidate>
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Nom" error={error?.fieldMessage("name")}>
           <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} disabled={readOnly} />
         </Field>
         <RoleSelect value={role} onChange={setRole} disabled={readOnly} />
         {stores.length > 1 && <StoreSelect stores={stores} value={storeId} onChange={setStoreId} disabled={readOnly} />}
-        <Field label="Nouveau PIN" hint={member.active ? "Laisser vide pour garder l'actuel." : "Obligatoire pour réactiver."} error={error?.fieldMessage("pin")}>
-          <PinInput value={pin} onChange={setPin} disabled={readOnly} />
+        <Field label="Nouveau PIN" hint={member.active ? "Laisser vide pour garder l'actuel." : "Obligatoire pour réactiver."} error={error?.fieldMessage("pin") ?? pinIssue}>
+          <PinInput value={pin} onChange={setPin} invalid={Boolean(pinIssue)} disabled={readOnly} />
         </Field>
       </div>
       {error && !error.details.fields?.length && <Alert>{errorText(error)}</Alert>}
       <div className="flex flex-wrap gap-2">
-        <Button type="submit" loading={loading} disabled={readOnly || !name.trim() || (pin !== "" && pin.length !== 4)}>
+        <Button type="submit" loading={loading} disabled={readOnly || !name.trim() || Boolean(pinIssue)}>
           Enregistrer
         </Button>
         {member.active ? (
-          <Button type="button" variant="secondary" onClick={() => patch({ active: false })} disabled={readOnly || loading}>
+          <Button variant="secondary" onClick={() => patch({ active: false })} disabled={readOnly || loading}>
             Désactiver
           </Button>
         ) : (
-          <Button type="button" variant="secondary" onClick={() => patch({ active: true, pin })} disabled={readOnly || loading || pin.length !== 4}>
+          <Button variant="secondary" onClick={() => patch({ active: true, pin })} disabled={readOnly || loading || pin.length !== 4}>
             Réactiver avec ce PIN
           </Button>
         )}
-        <Button type="button" variant="ghost" onClick={onClose}>
+        <Button variant="ghost" onClick={onClose}>
           Fermer
         </Button>
       </div>
@@ -162,13 +167,16 @@ function AddStaff({ stores, onAdded }: { stores: Store[]; onAdded: () => void })
   const [role, setRole] = useState<StaffRole>("staff");
   const [storeId, setStoreId] = useState("");
   const [pin, setPin] = useState("");
+  const [pinTouched, setPinTouched] = useState(false);
   const [added, setAdded] = useState<string | null>(null);
   const { error, loading, run } = useSubmit(() => {
     setAdded(name.trim());
     setName("");
     setPin("");
+    setPinTouched(false);
     onAdded();
   });
+  const pinIssue = pinTouched ? pinError(pin) : null;
 
   function submit(event: FormEvent) {
     event.preventDefault();
@@ -178,19 +186,19 @@ function AddStaff({ stores, onAdded }: { stores: Store[]; onAdded: () => void })
 
   return (
     <Card className="min-w-0 lg:self-start">
-      <form onSubmit={submit} className="flex flex-col gap-3">
-        <h2 className="text-lg font-semibold">Ajouter un employé</h2>
+      <form onSubmit={submit} className="flex flex-col gap-4" noValidate>
+        <h2 className="text-xl font-semibold">Ajouter un employé</h2>
         <Field label="Nom" error={error?.fieldMessage("name")}>
           <Input value={name} onChange={(e) => setName(e.target.value)} maxLength={60} placeholder="Lina" disabled={readOnly} />
         </Field>
         <RoleSelect value={role} onChange={setRole} disabled={readOnly} />
         {stores.length > 1 && <StoreSelect stores={stores} value={storeId} onChange={setStoreId} disabled={readOnly} />}
-        <Field label="Code PIN (4 chiffres)" hint="Communiquez-le à l'employé de vive voix." error={error?.fieldMessage("pin")}>
-          <PinInput value={pin} onChange={setPin} disabled={readOnly} />
+        <Field label="Code PIN (4 chiffres)" hint="Communiquez-le à l'employé de vive voix." error={error?.fieldMessage("pin") ?? pinIssue}>
+          <PinInput value={pin} onChange={setPin} onBlur={() => setPinTouched(true)} invalid={Boolean(pinIssue)} disabled={readOnly} />
         </Field>
         {error && !error.details.fields?.length && <Alert>{errorText(error)}</Alert>}
         {added && <Alert tone="success">{added} peut maintenant se connecter au comptoir avec son PIN.</Alert>}
-        <Button type="submit" loading={loading} disabled={readOnly || !name.trim() || pin.length !== 4}>
+        <Button type="submit" loading={loading} disabled={readOnly || !name.trim() || Boolean(pinError(pin))}>
           Ajouter
         </Button>
       </form>
@@ -201,18 +209,13 @@ function AddStaff({ stores, onAdded }: { stores: Store[]; onAdded: () => void })
 function RoleSelect({ value, onChange, disabled }: { value: StaffRole; onChange: (role: StaffRole) => void; disabled: boolean }) {
   return (
     <Field label="Rôle" hint={ROLE_HINTS[value]}>
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value as StaffRole)}
-        disabled={disabled}
-        className="h-12 rounded-xl border border-line bg-surface px-3 text-base text-ink focus:border-brand"
-      >
+      <Select value={value} onChange={(e) => onChange(e.target.value as StaffRole)} disabled={disabled}>
         {ROLES.map((r) => (
           <option key={r} value={r}>
             {ROLE_LABELS[r]}
           </option>
         ))}
-      </select>
+      </Select>
     </Field>
   );
 }
@@ -220,28 +223,37 @@ function RoleSelect({ value, onChange, disabled }: { value: StaffRole; onChange:
 function StoreSelect({ stores, value, onChange, disabled }: { stores: Store[]; value: string; onChange: (id: string) => void; disabled: boolean }) {
   return (
     <Field label="Boutique">
-      <select
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        disabled={disabled}
-        className="h-12 rounded-xl border border-line bg-surface px-3 text-base text-ink focus:border-brand"
-      >
+      <Select value={value} onChange={(e) => onChange(e.target.value)} disabled={disabled}>
         <option value="">Toutes les boutiques</option>
         {stores.map((s) => (
           <option key={s.id} value={s.id}>
             {s.name}
           </option>
         ))}
-      </select>
+      </Select>
     </Field>
   );
 }
 
-function PinInput({ value, onChange, disabled }: { value: string; onChange: (pin: string) => void; disabled: boolean }) {
+function PinInput({
+  value,
+  onChange,
+  onBlur,
+  invalid,
+  disabled,
+}: {
+  value: string;
+  onChange: (pin: string) => void;
+  onBlur?: () => void;
+  invalid: boolean;
+  disabled: boolean;
+}) {
   return (
     <Input
       value={value}
       onChange={(e) => onChange(e.target.value.replace(/\D/g, "").slice(0, 4))}
+      onBlur={onBlur}
+      invalid={invalid}
       inputMode="numeric"
       autoComplete="off"
       maxLength={4}

@@ -3,17 +3,21 @@
 import { useState, type FormEvent } from "react";
 import { Alert, Button, Card, Field, Input } from "@/components/ui";
 import { supabaseBrowser } from "@/lib/client/supabase";
+import { emailError } from "@/lib/client/validation";
 
 export function LoginForm({ linkError }: { linkError: boolean }) {
   const [email, setEmail] = useState("");
+  const [touched, setTouched] = useState(false);
   const [sentTo, setSentTo] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
   const supabase = supabaseBrowser();
+  const emailIssue = touched && email ? emailError(email) : null;
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (!supabase) return;
+    setTouched(true);
+    if (!supabase || emailError(email)) return;
     setLoading(true);
     setError(null);
     // Le retour du lien passe par /auth/callback, qui pose la session puis ouvre le tableau de bord.
@@ -32,8 +36,8 @@ export function LoginForm({ linkError }: { linkError: boolean }) {
   return (
     <>
       <div className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand">FidéliPass</p>
-        <h1 className="mt-2 text-2xl font-bold">Espace commerçant</h1>
+        <p className="text-sm font-semibold tracking-wide text-brand uppercase">FidéliPass</p>
+        <h1 className="mt-2 text-3xl font-bold">Espace commerçant</h1>
         <p className="mt-2 text-muted">Pas de mot de passe : recevez un lien de connexion par email.</p>
       </div>
       {linkError && <Alert tone="warning">Ce lien de connexion a expiré ou a déjà servi. Demandez-en un nouveau.</Alert>}
@@ -45,23 +49,31 @@ export function LoginForm({ linkError }: { linkError: boolean }) {
       )}
       <Card>
         {sentTo ? (
-          <div className="flex flex-col gap-3 text-center">
-            <p className="text-lg font-semibold">Vérifiez votre boîte mail</p>
+          <div className="flex animate-fade-up flex-col gap-3 text-center">
+            <p className="text-xl font-semibold">Vérifiez votre boîte mail</p>
             <p className="text-muted">
-              Un lien de connexion vient d&apos;être envoyé à <strong className="text-ink">{sentTo}</strong>. Ouvrez-le sur cet appareil,
-              dans ce navigateur.
+              Un lien de connexion vient d&apos;être envoyé à <strong className="text-ink">{sentTo}</strong>. Ouvrez-le sur cet appareil, dans ce navigateur.
             </p>
             <Button variant="ghost" onClick={() => setSentTo(null)}>
               Utiliser une autre adresse
             </Button>
           </div>
         ) : (
-          <form onSubmit={submit} className="flex flex-col gap-4">
-            <Field label="Adresse email">
-              <Input value={email} onChange={(e) => setEmail(e.target.value)} type="email" autoComplete="email" inputMode="email" required />
+          <form onSubmit={submit} className="flex flex-col gap-5" noValidate>
+            <Field label="Adresse email" error={emailIssue}>
+              <Input
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                onBlur={() => setTouched(true)}
+                invalid={Boolean(emailIssue)}
+                type="email"
+                autoComplete="email"
+                inputMode="email"
+                autoFocus
+              />
             </Field>
             {error && <Alert>{error}</Alert>}
-            <Button type="submit" size="lg" loading={loading} disabled={!supabase || !/^\S+@\S+\.\S+$/.test(email.trim())}>
+            <Button type="submit" size="lg" loading={loading} disabled={!supabase || Boolean(emailError(email))}>
               Recevoir mon lien de connexion
             </Button>
             <p className="text-center text-xs text-muted">Nouveau sur FidéliPass ? Le même lien crée votre compte, 30 jours d&apos;essai offerts.</p>

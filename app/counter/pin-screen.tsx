@@ -1,17 +1,22 @@
 "use client";
 
 import { useEffect, useEffectEvent, useState } from "react";
-import { Alert, Spinner } from "@/components/ui";
+import { DeleteLeftIcon } from "@/components/icons";
+import { Spinner } from "@/components/ui";
 import { ApiClientError, errorText, formatDelay } from "@/lib/client/api";
 import { counterApi, type StaffSession } from "@/lib/client/counter";
+import { haptic } from "@/lib/client/haptics";
 
-const KEYS = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "", "0", "⌫"] as const;
+const DIGITS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"] as const;
 
-// Pavé numérique : chaque employé a son PIN à 4 chiffres (il signe ainsi ses opérations).
+// Pavé numérique façon écran de verrouillage : touches rondes qui s'éclairent dès l'appui, points
+// qui se remplissent, et secousse quand le code est refusé. Chaque employé a son PIN à 4 chiffres
+// (il signe ainsi ses opérations).
 export function PinScreen({ onSession, onAuthError }: { onSession: (session: StaffSession) => void; onAuthError: (error: unknown) => boolean }) {
   const [pin, setPin] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [refusals, setRefusals] = useState(0); // relance la secousse à chaque refus
 
   async function submit(value: string) {
     setLoading(true);
@@ -20,6 +25,8 @@ export function PinScreen({ onSession, onAuthError }: { onSession: (session: Sta
       onSession(await counterApi<StaffSession>("/api/v1/counter/staff-session", { method: "POST", body: { pin: value } }));
     } catch (caught) {
       if (onAuthError(caught)) return;
+      haptic("error");
+      setRefusals((n) => n + 1);
       setPin("");
       setLoading(false);
       if (caught instanceof ApiClientError && caught.code === "INVALID_PIN" && caught.details.attemptsLeft !== undefined) {
@@ -33,9 +40,9 @@ export function PinScreen({ onSession, onAuthError }: { onSession: (session: Sta
     }
   }
 
-  function press(key: (typeof KEYS)[number]) {
-    if (loading || key === "") return;
-    if (key === "⌫") return setPin((p) => p.slice(0, -1));
+  function press(key: string) {
+    if (loading) return;
+    if (key === "delete") return setPin((p) => p.slice(0, -1));
     if (pin.length >= 4) return;
     const next = pin + key;
     setPin(next);
@@ -44,8 +51,8 @@ export function PinScreen({ onSession, onAuthError }: { onSession: (session: Sta
 
   // Clavier physique (tablette avec clavier, ordinateur de caisse).
   const onKey = useEffectEvent((event: KeyboardEvent) => {
-    if (/^\d$/.test(event.key)) press(event.key as (typeof KEYS)[number]);
-    else if (event.key === "Backspace") press("⌫");
+    if (/^\d$/.test(event.key)) press(event.key);
+    else if (event.key === "Backspace") press("delete");
   });
   useEffect(() => {
     const listener = (event: KeyboardEvent) => onKey(event);
@@ -53,37 +60,44 @@ export function PinScreen({ onSession, onAuthError }: { onSession: (session: Sta
     return () => window.removeEventListener("keydown", listener);
   }, []);
 
+  // Touche : s'éclaire instantanément à l'appui, s'éteint en douceur au relâchement.
+  const key = "flex size-[4.75rem] items-center justify-center rounded-full text-3xl tabular-nums transition-colors duration-300 select-none active:duration-0 disabled:opacity-40";
+
   return (
-    <main className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center gap-6 px-4 py-8">
+    <main className="flex min-h-dvh flex-col items-center justify-center gap-8 px-6 pt-[max(2.5rem,env(safe-area-inset-top))] pb-[max(2.5rem,env(safe-area-inset-bottom))]">
       <div className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand">FidéliPass · Comptoir</p>
-        <h1 className="mt-2 text-2xl font-bold">Votre code PIN</h1>
+        <p className="text-xs font-semibold tracking-wide text-muted uppercase">FidéliPass · Comptoir</p>
+        <h1 className="mt-2 text-2xl font-semibold">Entrez votre code</h1>
       </div>
-      <div className="flex justify-center gap-4" aria-label={`${pin.length} chiffres saisis sur 4`}>
+
+      <div key={refusals} className={`flex gap-5 ${refusals > 0 ? "animate-shake" : ""}`} role="img" aria-label={`${pin.length} chiffres saisis sur 4`}>
         {[0, 1, 2, 3].map((i) => (
-          <span key={i} className={`size-5 rounded-full border-2 border-brand ${i < pin.length ? "bg-brand" : ""}`} />
+          <span
+            key={i}
+            className={`size-3.5 rounded-full border-[1.5px] transition-colors duration-100 ${
+              i < pin.length ? "border-ink bg-ink" : error ? "border-danger" : "border-ink/60"
+            }`}
+          />
         ))}
       </div>
-      <div className="flex min-h-16 items-center justify-center">
-        {loading ? <Spinner className="size-6 text-brand" /> : error && <Alert>{error}</Alert>}
+
+      <div className="flex min-h-10 max-w-xs items-center justify-center text-center text-sm" aria-live="polite">
+        {loading ? <Spinner className="size-5 text-muted" /> : error && <span className="text-danger">{error}</span>}
       </div>
-      <div className="grid grid-cols-3 gap-3">
-        {KEYS.map((key, i) =>
-          key === "" ? (
-            <span key={i} />
-          ) : (
-            <button
-              key={i}
-              type="button"
-              onClick={() => press(key)}
-              disabled={loading}
-              aria-label={key === "⌫" ? "Effacer" : key}
-              className="h-16 rounded-2xl border border-line bg-surface text-2xl font-semibold text-ink active:bg-brand-soft disabled:opacity-50"
-            >
-              {key}
-            </button>
-          ),
-        )}
+
+      <div className="grid grid-cols-3 gap-x-7 gap-y-4">
+        {DIGITS.map((digit) => (
+          <button key={digit} type="button" onClick={() => press(digit)} disabled={loading} className={`${key} bg-fill active:bg-fill-strong`}>
+            {digit}
+          </button>
+        ))}
+        <span aria-hidden />
+        <button type="button" onClick={() => press("0")} disabled={loading} className={`${key} bg-fill active:bg-fill-strong`}>
+          0
+        </button>
+        <button type="button" onClick={() => press("delete")} disabled={loading || pin.length === 0} aria-label="Effacer" className={`${key} text-ink active:opacity-50`}>
+          <DeleteLeftIcon className="size-7" />
+        </button>
       </div>
     </main>
   );

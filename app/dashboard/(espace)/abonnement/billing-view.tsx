@@ -1,10 +1,17 @@
 "use client";
 
 import { useEffect, useEffectEvent, useState } from "react";
+import { CheckIcon } from "@/components/icons";
+import { SegmentedControl } from "@/components/segmented-control";
 import { Alert, Button, Card } from "@/components/ui";
 import { api, errorText } from "@/lib/client/api";
 import { formatDate, PLANS, subscriptionLabel, type BillingInterval, type Plan } from "@/lib/client/dashboard";
 import { useDashboard } from "../dashboard-context";
+
+const INTERVALS = [
+  { value: "month", label: "Mensuel" },
+  { value: "year", label: "Annuel" },
+] as const;
 
 export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
   const { account, reloadAccount, onAuthError } = useDashboard();
@@ -41,15 +48,15 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
   return (
     <>
       <div>
-        <h1 className="text-2xl font-bold">Abonnement</h1>
-        <p className="text-muted">Le comptoir et les cartes de vos clients fonctionnent toujours, même en cas d&apos;impayé.</p>
+        <h1 className="text-3xl font-bold">Abonnement</h1>
+        <p className="mt-1 text-muted">Le comptoir et les cartes de vos clients fonctionnent toujours, même en cas d&apos;impayé.</p>
       </div>
       {checkoutDone && <Alert tone="success">Merci ! Votre abonnement est enregistré ; son statut s&apos;actualise dans quelques secondes.</Alert>}
       {error && <Alert>{error}</Alert>}
 
       <Card className="flex flex-col gap-2">
-        <p className="text-sm text-muted">Offre actuelle</p>
-        <p className="text-xl font-semibold">{subscriptionLabel(subscription)}</p>
+        <p className="text-sm font-medium text-muted">Offre actuelle</p>
+        <p className="text-2xl font-semibold">{subscriptionLabel(subscription)}</p>
         {subscription?.status === "trialing" && subscription.trialEnd && <p className="text-sm">Essai gratuit jusqu&apos;au {formatDate(subscription.trialEnd)}.</p>}
         {subscription && subscription.status !== "trialing" && subscription.currentPeriodEnd && (
           <p className="text-sm">
@@ -57,7 +64,7 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
           </p>
         )}
         {!choosing && (
-          <Button variant="secondary" className="self-start" onClick={() => go("portal")} loading={pending === "portal"}>
+          <Button variant="secondary" className="mt-2 self-start" onClick={() => go("portal")} loading={pending === "portal"}>
             Gérer mon abonnement (paiement, factures, offre)
           </Button>
         )}
@@ -65,38 +72,31 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
 
       {choosing && (
         <>
-          <div className="flex items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold">{subscription ? "Se réabonner" : "Choisir une offre"}</h2>
-            <div className="flex rounded-xl border border-line bg-surface p-1" role="group" aria-label="Facturation">
-              {(
-                [
-                  ["month", "Mensuel"],
-                  ["year", "Annuel"],
-                ] as const
-              ).map(([id, label]) => (
-                <button
-                  key={id}
-                  type="button"
-                  onClick={() => setBillingInterval(id)}
-                  aria-pressed={interval === id}
-                  className={`rounded-lg px-3 py-1.5 text-sm font-medium ${interval === id ? "bg-brand text-white" : "text-ink hover:bg-canvas"}`}
-                >
-                  {label}
-                </button>
-              ))}
-            </div>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <h2 className="text-xl font-semibold">{subscription ? "Se réabonner" : "Choisir une offre"}</h2>
+            <SegmentedControl label="Facturation" options={INTERVALS} value={interval} onChange={setBillingInterval} className="w-full sm:w-56" />
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {PLANS.map((plan) => (
-              <Card key={plan.id} className="flex flex-col gap-3">
+              <Card key={plan.id} className="flex flex-col gap-4">
                 <p className="text-lg font-semibold">{plan.name}</p>
-                <p>
-                  <span className="text-3xl font-bold">{interval === "month" ? plan.month : plan.year} €</span>{" "}
-                  <span className="text-muted">HT / {interval === "month" ? "mois" : "an"}</span>
-                </p>
-                {interval === "year" && <p className="text-sm text-success">Soit {Math.round((plan.year / 12) * 100) / 100} € HT par mois</p>}
-                <Button onClick={() => go(plan.id)} loading={pending === plan.id} disabled={pending !== null}>
-                  {subscription ? "Choisir" : "Essayer 30 jours gratuitement"}
+                <div>
+                  <p>
+                    <span className="text-4xl font-bold tabular-nums">{interval === "month" ? plan.month : plan.year} €</span>{" "}
+                    <span className="text-muted">HT / {interval === "month" ? "mois" : "an"}</span>
+                  </p>
+                  {interval === "year" && (
+                    <p className="mt-1 text-sm text-success tabular-nums">Soit {(Math.round((plan.year / 12) * 100) / 100).toLocaleString("fr-FR")} € HT par mois</p>
+                  )}
+                </div>
+                {!subscription && (
+                  <p className="flex items-center gap-2 text-sm text-muted">
+                    <CheckIcon className="size-4 text-success" strokeWidth={2.5} />
+                    30 jours d&apos;essai, sans carte bancaire
+                  </p>
+                )}
+                <Button size="lg" onClick={() => go(plan.id)} loading={pending === plan.id} disabled={pending !== null} className="mt-auto">
+                  {subscription ? "Choisir" : "Essayer gratuitement"}
                 </Button>
               </Card>
             ))}
@@ -104,7 +104,7 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
           <p className="text-xs text-muted">
             {subscription
               ? "Paiement par carte ou prélèvement SEPA, sur la page sécurisée de Stripe."
-              : "Sans carte bancaire pour l'essai. Paiement par carte ou prélèvement SEPA ensuite, sur la page sécurisée de Stripe. Sans moyen de paiement à la fin de l'essai, le tableau de bord passe en lecture seule (le comptoir continue)."}
+              : "Paiement par carte ou prélèvement SEPA après l'essai, sur la page sécurisée de Stripe. Sans moyen de paiement à la fin de l'essai, le tableau de bord passe en lecture seule (le comptoir continue)."}
           </p>
         </>
       )}

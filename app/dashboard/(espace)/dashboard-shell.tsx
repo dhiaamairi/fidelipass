@@ -3,7 +3,18 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
-import { Alert, Button, PageSpinner } from "@/components/ui";
+import {
+  ArrowUpRightIcon,
+  ChartIcon,
+  CreditCardIcon,
+  ExitIcon,
+  IdBadgeIcon,
+  PeopleIcon,
+  QrCodeIcon,
+  TabletIcon,
+  TicketIcon,
+} from "@/components/icons";
+import { Alert, Button, PageSpinner, PRESSABLE } from "@/components/ui";
 import { ApiClientError, errorText } from "@/lib/client/api";
 import { isReadOnly, subscriptionLabel, type Account } from "@/lib/client/dashboard";
 import { supabaseBrowser } from "@/lib/client/supabase";
@@ -11,13 +22,14 @@ import { useApiData } from "@/lib/client/use-api-data";
 import { CreateAccount } from "./create-account";
 import { DashboardContext } from "./dashboard-context";
 
+// Libellés précis plutôt qu'« Accueil » : on sait ce qu'on trouvera avant de cliquer.
 const NAV = [
-  { href: "/dashboard", label: "Accueil" },
-  { href: "/dashboard/clients", label: "Clients" },
-  { href: "/dashboard/programme", label: "Programme" },
-  { href: "/dashboard/equipe", label: "Équipe" },
-  { href: "/dashboard/appareils", label: "Appareils" },
-  { href: "/dashboard/abonnement", label: "Abonnement" },
+  { href: "/dashboard", label: "Activité", Icon: ChartIcon },
+  { href: "/dashboard/clients", label: "Clients", Icon: PeopleIcon },
+  { href: "/dashboard/programme", label: "Programme", Icon: TicketIcon },
+  { href: "/dashboard/equipe", label: "Équipe", Icon: IdBadgeIcon },
+  { href: "/dashboard/appareils", label: "Appareils", Icon: TabletIcon },
+  { href: "/dashboard/abonnement", label: "Abonnement", Icon: CreditCardIcon },
 ] as const;
 
 export function DashboardShell({ children }: { children: ReactNode }) {
@@ -54,34 +66,35 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <DashboardContext value={{ account: data, readOnly, reloadAccount: account.reload, onAuthError }}>
       <div className="flex flex-1 flex-col md:flex-row">
-        <Sidebar merchantName={data.merchant.name} slug={data.merchant.slug} />
+        <Navigation merchantName={data.merchant.name} slug={data.merchant.slug} footer={subscriptionLabel(data.subscription)} />
         <div className="flex min-w-0 flex-1 flex-col">
           {readOnly && (
-            <div className="border-b border-warning/30 bg-warning-soft px-4 py-3 text-sm text-warning print:hidden">
+            <div className="bg-warning-soft px-4 py-3 text-sm text-warning print:hidden md:px-8">
               Abonnement {data.subscription?.status === "paused" ? "en pause" : "résilié"} : le tableau de bord est en lecture seule. Le comptoir et
               les cartes de vos clients continuent de fonctionner.{" "}
-              <Link href="/dashboard/abonnement" className="font-semibold underline">
+              <Link href="/dashboard/abonnement" className="font-semibold underline underline-offset-2">
                 Réactiver
               </Link>
             </div>
           )}
           {data.subscription?.status === "past_due" && (
-            <div className="border-b border-warning/30 bg-warning-soft px-4 py-3 text-sm text-warning print:hidden">
+            <div className="bg-warning-soft px-4 py-3 text-sm text-warning print:hidden md:px-8">
               Le dernier paiement a échoué.{" "}
-              <Link href="/dashboard/abonnement" className="font-semibold underline">
+              <Link href="/dashboard/abonnement" className="font-semibold underline underline-offset-2">
                 Mettre à jour le moyen de paiement
               </Link>
             </div>
           )}
-          <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 md:px-8">{children}</main>
-          <p className="px-4 pb-6 text-center text-xs text-muted print:hidden md:px-8">{subscriptionLabel(data.subscription)}</p>
+          <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-6 px-4 py-6 md:px-8 md:py-10">{children}</main>
         </div>
       </div>
     </DashboardContext>
   );
 }
 
-function Sidebar({ merchantName, slug }: { merchantName: string; slug: string }) {
+// Ordinateur : barre latérale translucide (matière plus dense, elle structure la page).
+// Téléphone : barre du haut translucide, le contenu défile dessous ; un filet n'apparaît qu'au défilement.
+function Navigation({ merchantName, slug, footer }: { merchantName: string; slug: string; footer: string }) {
   const pathname = usePathname();
   const router = useRouter();
 
@@ -90,42 +103,53 @@ function Sidebar({ merchantName, slug }: { merchantName: string; slug: string })
     router.replace("/dashboard/connexion");
   }
 
+  const links = NAV.map(({ href, label, Icon }) => {
+    const active = href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(href);
+    return (
+      <Link
+        key={href}
+        href={href}
+        aria-current={active ? "page" : undefined}
+        className={`flex h-11 shrink-0 items-center gap-2.5 rounded-xl px-3 text-[0.9375rem] font-medium md:h-10 ${PRESSABLE} ${
+          active ? "bg-brand-soft text-brand" : "text-ink hover:bg-fill"
+        }`}
+      >
+        <Icon className="size-5 shrink-0" />
+        {label}
+      </Link>
+    );
+  });
+
   return (
-    <aside className="border-b border-line bg-surface print:hidden md:sticky md:top-0 md:flex md:h-dvh md:w-60 md:flex-col md:border-r md:border-b-0">
-      <div className="flex items-center justify-between gap-3 px-4 py-4">
+    <aside className="material-bar scroll-edge sticky top-0 z-30 print:hidden md:flex md:h-dvh md:w-64 md:shrink-0 md:flex-col md:shadow-[inset_-1px_0_0_var(--color-line)] md:after:hidden">
+      <div className="flex items-center justify-between gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 md:px-5 md:pt-6 md:pb-4">
         <div className="min-w-0">
-          <p className="text-xs font-semibold uppercase tracking-wide text-brand">FidéliPass</p>
-          <p className="truncate font-semibold">{merchantName}</p>
+          <p className="text-xs font-semibold tracking-wide text-brand uppercase">FidéliPass</p>
+          <p className="truncate text-lg font-semibold">{merchantName}</p>
         </div>
-        <Button variant="ghost" className="md:hidden" onClick={signOut}>
-          Déconnexion
-        </Button>
+        <button type="button" onClick={signOut} aria-label="Déconnexion" className={`flex size-10 items-center justify-center rounded-full text-muted hover:bg-fill hover:text-ink md:hidden ${PRESSABLE}`}>
+          <ExitIcon className="size-5" />
+        </button>
       </div>
-      <nav className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-1 md:flex-col md:overflow-visible md:pb-0">
-        {NAV.map((item) => {
-          const active = item.href === "/dashboard" ? pathname === "/dashboard" : pathname.startsWith(item.href);
-          return (
-            <Link
-              key={item.href}
-              href={item.href}
-              aria-current={active ? "page" : undefined}
-              className={`shrink-0 rounded-lg px-3 py-2 text-sm font-medium ${active ? "bg-brand-soft text-brand" : "text-ink hover:bg-canvas"}`}
-            >
-              {item.label}
-            </Link>
-          );
-        })}
+
+      <nav aria-label="Navigation du tableau de bord" className="scroller-x flex gap-1 px-2 pb-2 md:flex-1 md:flex-col md:overflow-visible md:px-3 md:pe-3 md:[mask-image:none]">
+        {links}
       </nav>
-      <div className="hidden flex-col gap-1 border-t border-line p-2 md:flex">
-        <a href={`/${slug}`} target="_blank" rel="noreferrer" className="rounded-lg px-3 py-2 text-sm text-muted hover:bg-canvas">
-          Ma page d&apos;inscription ↗
+
+      <div className="hidden flex-col gap-0.5 px-3 pb-5 md:flex">
+        <a href={`/${slug}`} target="_blank" rel="noreferrer" className={`flex h-10 items-center gap-2.5 rounded-xl px-3 text-sm text-muted hover:bg-fill hover:text-ink ${PRESSABLE}`}>
+          <ArrowUpRightIcon className="size-5" />
+          Ma page d&apos;inscription
         </a>
-        <Link href="/dashboard/affiche" className="rounded-lg px-3 py-2 text-sm text-muted hover:bg-canvas">
+        <Link href="/dashboard/affiche" className={`flex h-10 items-center gap-2.5 rounded-xl px-3 text-sm text-muted hover:bg-fill hover:text-ink ${PRESSABLE}`}>
+          <QrCodeIcon className="size-5" />
           Affiche QR à imprimer
         </Link>
-        <button type="button" onClick={signOut} className="rounded-lg px-3 py-2 text-left text-sm text-muted hover:bg-canvas">
+        <button type="button" onClick={signOut} className={`flex h-10 items-center gap-2.5 rounded-xl px-3 text-left text-sm text-muted hover:bg-fill hover:text-ink ${PRESSABLE}`}>
+          <ExitIcon className="size-5" />
           Déconnexion
         </button>
+        <p className="mt-3 px-3 text-xs text-muted">{footer}</p>
       </div>
     </aside>
   );

@@ -1,14 +1,21 @@
-// Composants d'interface communs (Tailwind). Volontairement peu nombreux et sans dépendance.
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode } from "react";
+// Composants d'interface communs, dans l'esprit des contrôles d'Apple (skill apple-design) :
+// retour visuel dès l'appui, cibles d'au moins 44 px, états lisibles, mouvements doux.
+import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import { CheckCircleIcon, ExclamationCircleIcon, ExclamationTriangleIcon, InfoCircleIcon } from "./icons";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 
 const VARIANTS: Record<Variant, string> = {
-  primary: "bg-brand text-white hover:bg-brand-strong disabled:bg-brand/50",
-  secondary: "bg-surface text-ink border border-line hover:bg-canvas disabled:text-muted",
-  ghost: "text-brand hover:bg-brand-soft disabled:text-muted",
-  danger: "bg-danger text-white hover:brightness-95 disabled:bg-danger/50",
+  primary: "bg-brand text-on-brand hover:bg-brand-strong",
+  secondary: "bg-fill text-ink hover:bg-fill-strong",
+  ghost: "text-brand hover:bg-brand-soft",
+  danger: "bg-danger text-on-danger hover:brightness-110",
 };
+
+// Appui : l'élément s'enfonce dès le toucher (sans attendre le relâchement). Avec « Réduire les
+// animations », seule la luminosité change.
+export const PRESSABLE =
+  "select-none transition-[transform,background-color,color,filter,opacity] duration-150 ease-out active:scale-[0.97] active:brightness-95 motion-reduce:active:scale-100";
 
 export function Button({
   variant = "primary",
@@ -18,12 +25,14 @@ export function Button({
   children,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: "md" | "lg"; loading?: boolean }) {
-  const sizes = size === "lg" ? "h-14 px-6 text-lg" : "h-11 px-4 text-base";
+  const sizes = size === "lg" ? "h-14 rounded-2xl px-6 text-lg" : "h-11 rounded-xl px-4 text-base";
   return (
     <button
+      type="button"
       {...props}
+      aria-busy={loading || undefined}
       disabled={props.disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition-colors disabled:cursor-not-allowed ${sizes} ${VARIANTS[variant]} ${className}`}
+      className={`inline-flex items-center justify-center gap-2 font-semibold ${PRESSABLE} disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 ${sizes} ${VARIANTS[variant]} ${className}`}
     >
       {loading && <Spinner />}
       {children}
@@ -31,66 +40,94 @@ export function Button({
   );
 }
 
-export function Spinner({ className = "" }: { className?: string }) {
+// Bouton rond à icône (fermer, effacer…). La zone sensible déborde le cercle visible.
+export function IconButton({ label, className = "", children, ...props }: ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {
   return (
-    <span
-      aria-hidden
-      className={`inline-block size-4 animate-spin rounded-full border-2 border-current border-r-transparent ${className}`}
-    />
+    <button
+      type="button"
+      aria-label={label}
+      title={label}
+      {...props}
+      className={`relative inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-fill text-muted before:absolute before:-inset-1.5 before:content-[''] hover:bg-fill-strong hover:text-ink ${PRESSABLE} ${className}`}
+    >
+      {children}
+    </button>
   );
 }
 
-export function Field({
-  label,
-  hint,
-  error,
-  children,
-}: {
-  label: string;
-  hint?: string;
-  error?: string;
-  children: ReactNode;
-}) {
+export function Spinner({ className = "" }: { className?: string }) {
+  return <span aria-hidden className={`inline-block size-4 animate-spin rounded-full border-2 border-current border-r-transparent ${className}`} />;
+}
+
+export function Field({ label, hint, error, children }: { label: string; hint?: string; error?: string | null; children: ReactNode }) {
+  const message = error || hint;
   return (
     <label className="flex flex-col gap-1.5">
       <span className="text-sm font-medium text-ink">{label}</span>
       {children}
-      {error ? (
-        <span role="alert" className="text-sm text-danger">
-          {error}
+      {message && (
+        <span aria-live="polite" className={`text-sm ${error ? "text-danger" : "text-muted"}`}>
+          {message}
         </span>
-      ) : hint ? (
-        <span className="text-sm text-muted">{hint}</span>
-      ) : null}
+      )}
     </label>
   );
 }
 
-export function Input({ className = "", ...props }: InputHTMLAttributes<HTMLInputElement>) {
+const CONTROL =
+  "w-full rounded-xl border bg-surface text-base text-ink outline-none transition-[border-color,box-shadow] duration-150 placeholder:text-muted/60 focus:ring-4 disabled:opacity-50";
+
+function controlState(invalid?: boolean): string {
+  return invalid ? "border-danger focus:border-danger focus:ring-danger/15" : "border-line focus:border-brand focus:ring-brand/15";
+}
+
+export function Input({ className = "", invalid, ...props }: InputHTMLAttributes<HTMLInputElement> & { invalid?: boolean }) {
+  return <input {...props} aria-invalid={invalid || undefined} className={`h-12 px-4 ${CONTROL} ${controlState(invalid)} ${className}`} />;
+}
+
+export function Select({ className = "", children, ...props }: SelectHTMLAttributes<HTMLSelectElement>) {
   return (
-    <input
-      {...props}
-      className={`h-12 rounded-xl border border-line bg-surface px-4 text-base text-ink placeholder:text-muted/70 focus:border-brand ${className}`}
-    />
+    <select {...props} className={`h-12 px-3 ${CONTROL} ${controlState(false)} ${className}`}>
+      {children}
+    </select>
   );
 }
 
-export function Alert({ tone = "danger", children }: { tone?: "danger" | "success" | "warning" | "info"; children: ReactNode }) {
-  const tones = {
-    danger: "bg-danger-soft text-danger",
-    success: "bg-success-soft text-success",
-    warning: "bg-warning-soft text-warning",
-    info: "bg-brand-soft text-brand",
-  };
+export function TextArea({ className = "", ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+  return <textarea {...props} className={`px-4 py-3 ${CONTROL} ${controlState(false)} ${className}`} />;
+}
+
+const TONES = {
+  danger: { className: "bg-danger-soft text-danger", Icon: ExclamationCircleIcon },
+  success: { className: "bg-success-soft text-success", Icon: CheckCircleIcon },
+  warning: { className: "bg-warning-soft text-warning", Icon: ExclamationTriangleIcon },
+  info: { className: "bg-brand-soft text-brand", Icon: InfoCircleIcon },
+} as const;
+
+// Bandeau d'état : statut, réussite, avertissement ou erreur, toujours près de ce qui l'a causé.
+export function Alert({ tone = "danger", children, action }: { tone?: keyof typeof TONES; children: ReactNode; action?: ReactNode }) {
+  const { className, Icon } = TONES[tone];
   return (
-    <div role={tone === "danger" ? "alert" : "status"} className={`rounded-xl px-4 py-3 text-sm ${tones[tone]}`}>
-      {children}
+    <div role={tone === "danger" ? "alert" : "status"} className={`flex animate-fade-up items-start gap-3 rounded-2xl px-4 py-3 text-sm ${className}`}>
+      <Icon className="mt-px size-5 shrink-0" />
+      <div className="min-w-0 flex-1 self-center">{children}</div>
+      {action}
     </div>
   );
 }
 
 export function Card({ className = "", children }: { className?: string; children: ReactNode }) {
-  return <div className={`rounded-2xl border border-line bg-surface p-5 shadow-sm ${className}`}>{children}</div>;
+  return <div className={`rounded-2xl bg-surface p-5 shadow-[var(--elevation-card)] ${className}`}>{children}</div>;
+}
+
+export function Badge({ tone = "neutral", children }: { tone?: "neutral" | "success" | "danger"; children: ReactNode }) {
+  const tones = { neutral: "bg-fill text-muted", success: "bg-success-soft text-success", danger: "bg-danger-soft text-danger" };
+  return <span className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium ${tones[tone]}`}>{children}</span>;
+}
+
+// Emplacement réservé pendant le chargement : la mise en page ne saute pas à l'arrivée des données.
+export function Skeleton({ className = "" }: { className?: string }) {
+  return <span aria-hidden className={`block animate-pulse rounded-lg bg-fill motion-reduce:animate-none ${className}`} />;
 }
 
 export function PageSpinner({ label = "Chargement…" }: { label?: string }) {

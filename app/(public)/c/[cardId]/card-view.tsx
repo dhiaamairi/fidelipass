@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
+import { GiftIcon } from "@/components/icons";
 import { LoyaltyCard } from "@/components/loyalty-card";
-import { Alert, Button, Card, PageSpinner } from "@/components/ui";
+import { Alert, Button, Card, PRESSABLE, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import { detectPlatform, remainingLabel, type CustomerCard, type Platform } from "@/lib/client/card";
 
@@ -21,7 +22,8 @@ export function CardView({ cardId }: { cardId: string }) {
     let active = true;
     const refresh = () => void fetchCard(cardId).then((next) => active && setState((prev) => (prev.name === "erased" ? prev : next)));
     refresh();
-    // Solde à jour quand le client revient sur la page (après un passage au comptoir).
+    // Solde à jour quand le client revient sur la page (après un passage au comptoir) : le
+    // nouveau tampon s'imprime alors sous ses yeux.
     const onVisible = () => document.visibilityState === "visible" && refresh();
     document.addEventListener("visibilitychange", onVisible);
     return () => {
@@ -30,19 +32,22 @@ export function CardView({ cardId }: { cardId: string }) {
     };
   }, [cardId]);
 
-  if (state.name === "loading") return <PageSpinner />;
-  if (state.name === "erased") {
+  if (state.name === "loading") {
     return (
-      <Alert tone="success">
-        Vos données ont été supprimées. Votre carte n&apos;est plus active ; vous pouvez la retirer de votre Wallet.
-      </Alert>
+      <div className="flex flex-col gap-5" role="status" aria-label="Chargement de la carte">
+        <Skeleton className="h-[30rem] w-full rounded-[28px]" />
+        <Skeleton className="h-14 w-full rounded-full" />
+      </div>
     );
+  }
+  if (state.name === "erased") {
+    return <Alert tone="success">Vos données ont été supprimées. Votre carte n&apos;est plus active ; vous pouvez la retirer de votre Wallet.</Alert>;
   }
   if (state.name === "error") {
     return (
       <div className="flex flex-col gap-4">
         <Alert tone={state.signedOut ? "info" : "danger"}>{state.message}</Alert>
-        <Link href="/" className="text-center text-sm text-brand underline">
+        <Link href="/" className="text-center text-sm text-brand underline underline-offset-2">
           Accueil FidéliPass
         </Link>
       </div>
@@ -51,7 +56,7 @@ export function CardView({ cardId }: { cardId: string }) {
 
   const { card } = state;
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-6">
       <LoyaltyCard
         merchantName={card.merchant.name}
         logoUrl={card.merchant.logoUrl}
@@ -64,16 +69,26 @@ export function CardView({ cardId }: { cardId: string }) {
         qrCode={card.qrCode}
       />
 
-      <Alert tone={card.rewardAvailable ? "success" : "info"}>
-        {remainingLabel({ balance: card.balance, goal: card.goal, type: card.program.type, rewardLabel: card.program.rewardLabel })}
-      </Alert>
+      {card.rewardAvailable ? (
+        <div className="flex animate-fade-up items-center gap-3 rounded-2xl bg-success-soft p-4 text-success" role="status">
+          <GiftIcon className="size-7 shrink-0" />
+          <p>
+            <strong className="block">{card.program.rewardLabel}</strong>
+            Votre récompense vous attend : présentez votre carte au comptoir.
+          </p>
+        </div>
+      ) : (
+        <p className="text-center text-lg font-medium">
+          {remainingLabel({ balance: card.balance, goal: card.goal, type: card.program.type, rewardLabel: card.program.rewardLabel })}
+        </p>
+      )}
 
       <WalletButtons cardId={card.cardId} platform={platform} />
 
       {card.lastMessage && (
         <Card>
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted">Message de {card.merchant.name}</p>
-          <p className="mt-1">{card.lastMessage}</p>
+          <p className="text-xs font-semibold tracking-wide text-muted uppercase">Message de {card.merchant.name}</p>
+          <p className="mt-1.5">{card.lastMessage}</p>
         </Card>
       )}
 
@@ -106,7 +121,11 @@ async function fetchCard(cardId: string): Promise<State> {
 // badges officiels « Ajouter à Apple Wallet » / « Ajouter à Google Wallet », obligatoires.)
 function WalletButtons({ cardId, platform }: { cardId: string; platform: Platform }) {
   const apple = (
-    <a key="apple" href={`/api/v1/public/cards/${cardId}/apple`} className="flex h-14 items-center justify-center gap-2 rounded-xl bg-black text-base font-semibold text-white">
+    <a
+      key="apple"
+      href={`/api/v1/public/cards/${cardId}/apple`}
+      className={`flex h-14 items-center justify-center rounded-full bg-black text-base font-semibold text-white dark:ring-1 dark:ring-white/25 ${PRESSABLE}`}
+    >
       Ajouter à Apple Wallet
     </a>
   );
@@ -114,7 +133,7 @@ function WalletButtons({ cardId, platform }: { cardId: string; platform: Platfor
     <a
       key="google"
       href={`/api/v1/public/cards/${cardId}/google`}
-      className="flex h-14 items-center justify-center gap-2 rounded-xl border border-line bg-surface text-base font-semibold text-ink"
+      className={`flex h-14 items-center justify-center rounded-full bg-surface text-base font-semibold text-ink ring-1 ring-line ${PRESSABLE}`}
     >
       Ajouter à Google Wallet
     </a>
@@ -141,13 +160,14 @@ function EraseMyData({ onErased }: { onErased: () => void }) {
 
   if (!confirming) {
     return (
-      <button type="button" onClick={() => setConfirming(true)} className="text-center text-sm text-muted underline">
+      <button type="button" onClick={() => setConfirming(true)} className="self-center py-2 text-sm text-muted underline underline-offset-2">
         Supprimer mes données
       </button>
     );
   }
+  // Action définitive : la confirmation apparaît à l'endroit même où on l'a demandée.
   return (
-    <Card className="flex flex-col gap-3">
+    <Card className="flex animate-fade-up flex-col gap-3">
       <p className="font-semibold">Supprimer mes données ?</p>
       <p className="text-sm text-muted">
         Votre prénom et votre numéro seront effacés et votre carte désactivée, y compris dans votre Wallet. Vos tampons seront perdus.

@@ -28,17 +28,15 @@ export function ActivateScreen({ notice, onActivated }: { notice: string | null;
   }
 
   return (
-    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-4 py-10">
+    <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-6 px-5 pt-[max(2.5rem,env(safe-area-inset-top))] pb-10">
       <div className="text-center">
-        <p className="text-sm font-semibold uppercase tracking-wide text-brand">FidéliPass · Comptoir</p>
-        <h1 className="mt-2 text-2xl font-bold">Activer cet appareil</h1>
-        <p className="mt-2 text-muted">
-          Dans votre tableau de bord, ouvrez « Appareils » et créez un code d&apos;appairage, puis saisissez-le ici.
-        </p>
+        <p className="text-xs font-semibold tracking-wide text-muted uppercase">FidéliPass · Comptoir</p>
+        <h1 className="mt-2 text-3xl font-bold">Activer cet appareil</h1>
+        <p className="mt-2 text-muted">Dans votre tableau de bord, ouvrez « Appareils » et créez un code d&apos;appairage, puis saisissez-le ici.</p>
       </div>
       {notice && <Alert tone="warning">{notice}</Alert>}
       <Card>
-        <form onSubmit={submit} className="flex flex-col gap-4">
+        <form onSubmit={submit} className="flex flex-col gap-5">
           <Field label="Code d'appairage">
             <Input
               value={code}
@@ -46,8 +44,9 @@ export function ActivateScreen({ notice, onActivated }: { notice: string | null;
               autoCapitalize="characters"
               autoComplete="off"
               spellCheck={false}
-              className="text-center text-2xl tracking-[0.3em]"
+              className="h-14 text-center font-mono text-2xl tracking-[0.3em]"
               maxLength={32}
+              autoFocus
             />
           </Field>
           <Field label="Nom de l'appareil" hint="Facultatif, par exemple « Caisse » ou « Tablette du fond ».">
