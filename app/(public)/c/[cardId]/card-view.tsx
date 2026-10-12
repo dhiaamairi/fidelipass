@@ -2,16 +2,16 @@
 
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { GiftIcon } from "@/components/icons";
+import { CheckCircleIcon, ExclamationTriangleIcon, GiftIcon, PhoneIcon, TicketIcon } from "@/components/icons";
 import { LoyaltyCard } from "@/components/loyalty-card";
-import { Alert, Button, Card, PRESSABLE, Skeleton } from "@/components/ui";
+import { Alert, Button, buttonClass, Card, EmptyState, PRESSABLE, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import { detectPlatform, remainingLabel, type CustomerCard, type Platform } from "@/lib/client/card";
 
 type State =
   | { name: "loading" }
   | { name: "ready"; card: CustomerCard }
-  | { name: "error"; message: string; signedOut: boolean }
+  | { name: "error"; reason: "signed-out" | "unknown" | "other"; message: string }
   | { name: "erased" };
 
 export function CardView({ cardId }: { cardId: string }) {
@@ -41,16 +41,46 @@ export function CardView({ cardId }: { cardId: string }) {
     );
   }
   if (state.name === "erased") {
-    return <Alert tone="success">Vos données ont été supprimées. Votre carte n&apos;est plus active ; vous pouvez la retirer de votre Wallet.</Alert>;
+    return (
+      <EmptyState icon={<CheckCircleIcon />} tone="success" title="Données supprimées">
+        Votre carte n&apos;est plus active : vous pouvez la retirer de votre Wallet.
+      </EmptyState>
+    );
   }
   if (state.name === "error") {
+    const home = (
+      <Link href="/" className={`${buttonClass("secondary", "lg")} rounded-full px-7`}>
+        Accueil FidéliPass
+      </Link>
+    );
+    if (state.reason === "signed-out") {
+      return (
+        <EmptyState icon={<PhoneIcon />} title="Carte sur un autre téléphone" action={home}>
+          Cette carte s&apos;ouvre sur le téléphone où vous vous êtes inscrit. Sur un autre téléphone, retrouvez-la depuis la page du commerce
+          avec « J&apos;ai déjà une carte ».
+        </EmptyState>
+      );
+    }
+    if (state.reason === "unknown") {
+      return (
+        <EmptyState icon={<TicketIcon />} title="Carte introuvable" action={home}>
+          Le lien est peut-être incomplet. Scannez à nouveau le QR code du commerce pour retrouver votre carte.
+        </EmptyState>
+      );
+    }
     return (
-      <div className="flex flex-col gap-4">
-        <Alert tone={state.signedOut ? "info" : "danger"}>{state.message}</Alert>
-        <Link href="/" className="text-center text-sm text-brand underline underline-offset-2">
-          Accueil FidéliPass
-        </Link>
-      </div>
+      <EmptyState
+        icon={<ExclamationTriangleIcon />}
+        tone="danger"
+        title="Carte indisponible"
+        action={
+          <Button size="lg" className="rounded-full px-7" onClick={() => void fetchCard(cardId).then(setState)}>
+            Réessayer
+          </Button>
+        }
+      >
+        {state.message}
+      </EmptyState>
     );
   }
 
@@ -105,15 +135,7 @@ async function fetchCard(cardId: string): Promise<State> {
   } catch (error) {
     const signedOut = error instanceof ApiClientError && error.status === 401;
     const unknown = error instanceof ApiClientError && (error.status === 404 || error.status === 400);
-    return {
-      name: "error",
-      signedOut,
-      message: signedOut
-        ? "Cette carte s'ouvre sur le téléphone où vous vous êtes inscrit. Sur un autre téléphone, retrouvez-la depuis la page du commerce avec « J'ai déjà une carte »."
-        : unknown
-          ? "Carte introuvable."
-          : errorText(error),
-    };
+    return { name: "error", reason: signedOut ? "signed-out" : unknown ? "unknown" : "other", message: errorText(error) };
   }
 }
 

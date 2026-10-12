@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { GiftIcon } from "@/components/icons";
+import { ExclamationTriangleIcon, GiftIcon, SignpostIcon } from "@/components/icons";
 import { LoyaltyCard } from "@/components/loyalty-card";
 import { Turnstile } from "@/components/turnstile";
-import { Alert, Button, Card, Field, Input, Skeleton } from "@/components/ui";
+import { Alert, Button, buttonClass, Card, EmptyState, Field, Input, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import type { PublicMerchant } from "@/lib/client/card";
 import { firstNameError, phoneError } from "@/lib/client/validation";
@@ -16,20 +16,57 @@ type Step = { name: "form" } | { name: "recover" } | { name: "code"; phone: stri
 export function EnrollFlow({ slug }: { slug: string }) {
   const router = useRouter();
   const [merchant, setMerchant] = useState<PublicMerchant | null>(null);
-  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loadError, setLoadError] = useState<{ unknown: boolean; message: string } | null>(null);
+  const [attempt, setAttempt] = useState(0);
   const [step, setStep] = useState<Step>({ name: "form" });
 
   useEffect(() => {
     api<PublicMerchant>(`/api/v1/public/merchants/${encodeURIComponent(slug)}`)
       .then(setMerchant)
-      .catch((error: unknown) =>
-        setLoadError(error instanceof ApiClientError && error.code === "MERCHANT_NOT_FOUND" ? "Ce commerce n'existe pas ou n'a pas encore de carte de fidélité." : errorText(error)),
-      );
-  }, [slug]);
+      // 404 : slug inconnu ; 400 : adresse mal formée (lien tronqué, faute de frappe).
+      .catch((error: unknown) => setLoadError({ unknown: error instanceof ApiClientError && (error.status === 404 || error.status === 400), message: errorText(error) }));
+  }, [slug, attempt]);
 
   const openCard = useCallback((cardId: string) => router.push(`/c/${cardId}`), [router]);
 
-  if (loadError) return <Alert>{loadError}</Alert>;
+  if (loadError?.unknown) {
+    return (
+      <EmptyState
+        icon={<SignpostIcon />}
+        title="Commerce introuvable"
+        action={
+          <Link href="/" className={`${buttonClass("secondary", "lg")} rounded-full px-7`}>
+            Accueil FidéliPass
+          </Link>
+        }
+      >
+        Ce commerce n&apos;existe pas ou n&apos;a pas encore de carte de fidélité. Vérifiez l&apos;adresse, ou scannez à nouveau le QR code au comptoir.
+      </EmptyState>
+    );
+  }
+  if (loadError) {
+    return (
+      <EmptyState
+        icon={<ExclamationTriangleIcon />}
+        tone="danger"
+        title="Page indisponible"
+        action={
+          <Button
+            size="lg"
+            className="rounded-full px-7"
+            onClick={() => {
+              setLoadError(null);
+              setAttempt((n) => n + 1);
+            }}
+          >
+            Réessayer
+          </Button>
+        }
+      >
+        {loadError.message}
+      </EmptyState>
+    );
+  }
   if (!merchant) {
     return (
       <div className="flex flex-col items-center gap-4 pt-2" role="status" aria-label="Chargement">

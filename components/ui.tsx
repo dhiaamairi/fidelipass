@@ -17,6 +17,12 @@ const VARIANTS: Record<Variant, string> = {
 export const PRESSABLE =
   "select-none transition-[transform,background-color,color,filter,opacity] duration-150 ease-out active:scale-[0.97] active:brightness-95 motion-reduce:active:scale-100";
 
+// Mêmes styles pour un lien qui a l'allure d'un bouton (<Link className={buttonClass()}>).
+export function buttonClass(variant: Variant = "primary", size: "md" | "lg" = "md"): string {
+  const sizes = size === "lg" ? "h-14 rounded-2xl px-6 text-lg" : "h-11 rounded-xl px-4 text-base";
+  return `inline-flex items-center justify-center gap-2 font-semibold ${PRESSABLE} ${sizes} ${VARIANTS[variant]}`;
+}
+
 export function Button({
   variant = "primary",
   size = "md",
@@ -25,14 +31,13 @@ export function Button({
   children,
   ...props
 }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; size?: "md" | "lg"; loading?: boolean }) {
-  const sizes = size === "lg" ? "h-14 rounded-2xl px-6 text-lg" : "h-11 rounded-xl px-4 text-base";
   return (
     <button
       type="button"
       {...props}
       aria-busy={loading || undefined}
       disabled={props.disabled || loading}
-      className={`inline-flex items-center justify-center gap-2 font-semibold ${PRESSABLE} disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 ${sizes} ${VARIANTS[variant]} ${className}`}
+      className={`${buttonClass(variant, size)} disabled:cursor-not-allowed disabled:opacity-40 disabled:active:scale-100 ${className}`}
     >
       {loading && <Spinner />}
       {children}
@@ -135,6 +140,33 @@ export function PageSpinner({ label = "Chargement…" }: { label?: string }) {
     <div className="flex flex-1 items-center justify-center gap-3 p-10 text-muted" role="status">
       <Spinner className="size-5" />
       <span>{label}</span>
+    </div>
+  );
+}
+
+// Écran sans contenu (introuvable, supprimé, erreur) : dit où l'on est et propose une sortie.
+export function EmptyState({
+  icon,
+  tone = "neutral",
+  title,
+  children,
+  action,
+}: {
+  icon: ReactNode;
+  tone?: "neutral" | "success" | "danger";
+  title: string;
+  children?: ReactNode;
+  action?: ReactNode;
+}) {
+  const tones = { neutral: "bg-fill text-muted", success: "bg-success-soft text-success", danger: "bg-danger-soft text-danger" };
+  return (
+    <div className="flex flex-1 animate-fade-up flex-col items-center justify-center gap-4 py-12 text-center">
+      <span className={`flex size-16 items-center justify-center rounded-full [&>svg]:size-8 ${tones[tone]}`}>{icon}</span>
+      <div className="flex max-w-sm flex-col gap-2">
+        <h1 className="text-2xl font-bold">{title}</h1>
+        {children && <div className="text-muted">{children}</div>}
+      </div>
+      {action && <div className="mt-2 flex flex-col items-center gap-3">{action}</div>}
     </div>
   );
 }

@@ -224,3 +224,28 @@ export function ChevronRightIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function ShieldIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3.5l7 2.6v5.4c0 4.4-2.9 7.8-7 9-4.1-1.2-7-4.6-7-9V6.1l7-2.6z" />
+      <path d="M9 12l2 2 4-4" />
+    </Icon>
+  );
+}
+
+export function BellIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M6 16.5V11a6 6 0 0112 0v5.5l1.5 2h-15l1.5-2zM10 20.5a2 2 0 004 0" />
+    </Icon>
+  );
+}
+
+export function SignpostIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3v18M12 5h6.5l2 2.5-2 2.5H12M12 12H5.5l-2 2.5 2 2.5H12" />
+    </Icon>
+  );
+}

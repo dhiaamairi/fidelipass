@@ -7,6 +7,7 @@ import {
   ArrowUpRightIcon,
   ChartIcon,
   CreditCardIcon,
+  ExclamationTriangleIcon,
   ExitIcon,
   IdBadgeIcon,
   PeopleIcon,
@@ -14,7 +15,7 @@ import {
   TabletIcon,
   TicketIcon,
 } from "@/components/icons";
-import { Alert, Button, PageSpinner, PRESSABLE } from "@/components/ui";
+import { Button, EmptyState, PageSpinner, PRESSABLE } from "@/components/ui";
 import { ApiClientError, errorText } from "@/lib/client/api";
 import { isReadOnly, subscriptionLabel, type Account } from "@/lib/client/dashboard";
 import { supabaseBrowser } from "@/lib/client/supabase";
@@ -46,9 +47,19 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   if (code === "ACCOUNT_SETUP_REQUIRED") return <CreateAccount onCreated={account.reload} />;
   if (!account.data) {
     return (
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col justify-center gap-4 px-4">
-        <Alert>{account.error ? errorText(account.error) : "Erreur inattendue, réessayez."}</Alert>
-        <Button onClick={account.reload}>Réessayer</Button>
+      <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4">
+        <EmptyState
+          icon={<ExclamationTriangleIcon />}
+          tone="danger"
+          title="Tableau de bord indisponible"
+          action={
+            <Button size="lg" className="rounded-full px-7" onClick={account.reload}>
+              Réessayer
+            </Button>
+          }
+        >
+          {account.error ? errorText(account.error) : "Erreur inattendue, réessayez."}
+        </EmptyState>
       </main>
     );
   }
