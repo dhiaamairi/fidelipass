@@ -2,7 +2,7 @@
 // et petites règles d'affichage (sans réseau, testables).
 import { api } from "./api";
 
-export type StaffRole = "owner" | "manager" | "employee";
+export type StaffRole = "owner" | "manager" | "staff";
 export type StaffSession = { sessionToken: string; expiresAt: string; staff: { id: string; name: string; role: StaffRole } };
 export type CounterMethod = "scan" | "phone" | "scanner_usb";
 

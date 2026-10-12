@@ -22,8 +22,8 @@ describe("canVoid", () => {
   const at = (msAgo: number) => new Date(now - msAgo).toISOString();
 
   it("employé : seulement dans les 5 minutes", () => {
-    expect(canVoid({ type: "earn", voided: false, createdAt: at(60_000) }, "employee", now)).toBe(true);
-    expect(canVoid({ type: "earn", voided: false, createdAt: at(VOID_WINDOW_MS + 1000) }, "employee", now)).toBe(false);
+    expect(canVoid({ type: "earn", voided: false, createdAt: at(60_000) }, "staff", now)).toBe(true);
+    expect(canVoid({ type: "earn", voided: false, createdAt: at(VOID_WINDOW_MS + 1000) }, "staff", now)).toBe(false);
   });
 
   it("manager et patron : sans limite de temps", () => {
@@ -69,7 +69,7 @@ describe("stockage et en-têtes du comptoir", () => {
     vi.unstubAllGlobals();
   });
 
-  const session = (expiresAt: string) => ({ sessionToken: "s3ss10n", expiresAt, staff: { id: "1", name: "Lina", role: "employee" as const } });
+  const session = (expiresAt: string) => ({ sessionToken: "s3ss10n", expiresAt, staff: { id: "1", name: "Lina", role: "staff" as const } });
 
   it("ignore une session employé expirée", () => {
     staffStore.set(session("2026-10-12T09:00:00Z"));
