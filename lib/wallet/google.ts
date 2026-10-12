@@ -3,11 +3,13 @@
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { importPKCS8, SignJWT } from "jose";
-import { z } from "zod";
+import { parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
+import { cardTexts } from "@/lib/card-design/texts";
 import { requireEnv } from "@/lib/db/client";
 import { cards, customers, merchants, programs } from "@/lib/db/schema";
 import type { Tx } from "@/lib/db/tenant";
 import { PermanentOutboxError } from "@/lib/outbox/errors";
+import { googleHeroUrl, googleLogoUrl } from "./card-images";
 import { googlePrivateKey, type GoogleWalletHttp, type GoogleWalletResponse } from "./google-http";
 
 export type GoogleProgramData = {
@@ -15,8 +17,8 @@ export type GoogleProgramData = {
   name: string;
   type: "stamps" | "points";
   rewardLabel: string;
-  design: unknown;
-  merchant: { name: string; logoUrl: string | null; country: string };
+  design: CardDesign;
+  merchant: { name: string; slug: string; logoUrl: string | null; country: string };
 };
 
 export type GoogleCardData = {
@@ -29,8 +31,6 @@ export type GoogleCardData = {
   googleObjectId: string | null;
   program: GoogleProgramData;
 };
-
-const designSchema = z.object({ bg: z.string().regex(/^#[0-9a-fA-F]{6}$/).catch("#1F3A5F") });
 
 const compact = (uuid: string) => uuid.replaceAll("-", "");
 export const googleClassId = (programId: string) => `${requireEnv("GOOGLE_WALLET_ISSUER_ID")}.program_${compact(programId)}`;
@@ -46,6 +46,7 @@ const programColumns = {
   rewardLabel: programs.rewardLabel,
   design: programs.design,
   merchantName: merchants.name,
+  slug: merchants.slug,
   logoUrl: merchants.logoUrl,
   country: merchants.country,
 };
@@ -57,6 +58,7 @@ function toProgram(row: {
   rewardLabel: string;
   design: unknown;
   merchantName: string;
+  slug: string;
   logoUrl: string | null;
   country: string;
 }): GoogleProgramData {
@@ -65,8 +67,8 @@ function toProgram(row: {
     name: row.name,
     type: row.type,
     rewardLabel: row.rewardLabel,
-    design: row.design,
-    merchant: { name: row.merchantName, logoUrl: row.logoUrl, country: row.country },
+    design: parseCardDesign(row.design),
+    merchant: { name: row.merchantName, slug: row.slug, logoUrl: row.logoUrl, country: row.country },
   };
 }
 
@@ -116,40 +118,56 @@ export async function saveGoogleObjectId(tx: Tx, cardId: string): Promise<void> 
 // ---------------------------------------------------------------------
 // Contenu envoyé à Google
 // ---------------------------------------------------------------------
-// Google exige un logo accessible publiquement en HTTPS : celui du commerce, sinon le logo par défaut.
+// Google exige un logo accessible publiquement en HTTPS : celui envoyé dans l'éditeur de carte,
+// sinon l'ancien logo hébergé par le commerce, sinon le logo par défaut.
 function logoUri(program: GoogleProgramData): string {
+  const uploaded = googleLogoUrl(program.merchant.slug, program.design);
+  if (uploaded) return uploaded;
   return program.merchant.logoUrl?.startsWith("https://")
     ? program.merchant.logoUrl
     : `${requireEnv("APP_URL")}/wallet/logo.png`;
 }
+
+const text = (value: string) => ({ defaultValue: { language: "fr", value } });
 
 export function buildLoyaltyClass(program: GoogleProgramData) {
   return {
     id: googleClassId(program.programId),
     issuerName: program.merchant.name,
     programName: program.name,
-    programLogo: {
-      sourceUri: { uri: logoUri(program) },
-      contentDescription: { defaultValue: { language: "fr", value: program.merchant.name } },
-    },
-    hexBackgroundColor: designSchema.parse(program.design ?? {}).bg,
+    programLogo: { sourceUri: { uri: logoUri(program) }, contentDescription: text(program.merchant.name) },
+    hexBackgroundColor: program.design.colors.background,
     countryCode: program.merchant.country,
     reviewStatus: "UNDER_REVIEW",
   };
 }
 
+// Même contenu que la carte web et Apple : compteur, bannière de tampons propre à la carte (son
+// adresse change avec le solde et le design, Google la relit), champs choisis et règles.
 export function buildLoyaltyObject(card: GoogleCardData) {
-  const unit = card.program.type === "stamps" ? "Tampons" : "Points";
+  const { program } = card;
+  const state = { type: program.type, balance: card.balance, goal: card.goal };
+  const texts = cardTexts(program.design, { ...state, rewardLabel: program.rewardLabel, firstName: card.firstName });
+  const unit = program.type === "stamps" ? "tampon" : "point";
+  const shown = Math.max(0, Math.min(card.balance, card.goal));
+  const rules = program.design.rulesText ?? `${program.rewardLabel} au bout de ${card.goal} ${unit}s. Montrez votre carte au comptoir.`;
   return {
     id: googleObjectId(card.cardId),
-    classId: googleClassId(card.program.programId),
+    classId: googleClassId(program.programId),
     state: card.expired ? "EXPIRED" : "ACTIVE",
     accountId: card.cardId,
     accountName: card.firstName,
-    loyaltyPoints: { label: unit, balance: { int: card.balance } },
-    secondaryLoyaltyPoints: { label: "Objectif", balance: { int: card.goal } },
+    loyaltyPoints: { label: texts.header.label, balance: { int: card.balance } },
+    secondaryLoyaltyPoints: { label: "OBJECTIF", balance: { int: card.goal } },
     barcode: { type: "QR_CODE", value: `fp:${card.qrToken}` },
-    textModulesData: [{ id: "reward", header: "Récompense", body: card.program.rewardLabel }],
+    heroImage: {
+      sourceUri: { uri: googleHeroUrl(program.merchant.slug, program.design, state) },
+      contentDescription: text(`${shown} ${unit}${shown > 1 ? "s" : ""} sur ${card.goal}`),
+    },
+    textModulesData: [
+      ...texts.fields.map((field) => ({ id: field.key, header: field.label, body: field.value })),
+      { id: "rules", header: "Règles", body: rules },
+    ],
   };
 }
 
@@ -187,10 +205,15 @@ export async function createLoyaltyObject(http: GoogleWalletHttp, card: GoogleCa
   if (!ok(response) && response.status !== 409) fail("création de carte", response);
 }
 
-// Solde complet (jamais « +1 ») ; objet absent chez Google (404) : recréé avec l'état courant.
+// Solde complet (jamais « +1 ») avec la bannière et les champs qui en dépendent ; objet absent
+// chez Google (404) : recréé avec l'état courant.
 export async function updateLoyaltyObject(http: GoogleWalletHttp, card: GoogleCardData): Promise<void> {
-  const { id, state, loyaltyPoints, secondaryLoyaltyPoints } = buildLoyaltyObject(card);
-  const response = await http({ method: "PATCH", path: `/loyaltyObject/${id}`, body: { state, loyaltyPoints, secondaryLoyaltyPoints } });
+  const { id, state, loyaltyPoints, secondaryLoyaltyPoints, heroImage, textModulesData } = buildLoyaltyObject(card);
+  const response = await http({
+    method: "PATCH",
+    path: `/loyaltyObject/${id}`,
+    body: { state, loyaltyPoints, secondaryLoyaltyPoints, heroImage, textModulesData },
+  });
   if (response.status === 404) return createLoyaltyObject(http, card);
   if (!ok(response)) fail("mise à jour de carte", response);
 }

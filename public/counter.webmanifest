@@ -1,0 +1,16 @@
+{
+  "name": "FidéliPass Comptoir",
+  "short_name": "Comptoir",
+  "description": "Ajouter des tampons et valider les récompenses au comptoir.",
+  "start_url": "/counter",
+  "scope": "/counter",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f6f8",
+  "theme_color": "#1f3a5f",
+  "lang": "fr",
+  "icons": [
+    { "src": "/icons/counter.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "/icons/counter-maskable.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable" }
+  ]
+}

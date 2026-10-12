@@ -5,7 +5,8 @@ import { importSPKI, jwtVerify } from "jose";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as googleRoute } from "@/app/api/v1/public/cards/[id]/google/route";
 import { signCustomerToken } from "@/lib/auth/customer";
-import { cards, notificationQuota, outboxEvents } from "@/lib/db/schema";
+import { DEFAULT_DESIGN, designHash } from "@/lib/card-design/schema";
+import { cards, media, notificationQuota, outboxEvents, programs } from "@/lib/db/schema";
 import { enrollFromPublicPage } from "@/lib/loyalty/enroll";
 import { earn, redeem } from "@/lib/loyalty/transactions";
 import { dispatchOutbox } from "@/lib/outbox/dispatch";
@@ -83,10 +84,38 @@ describe("identifiants et contenu", () => {
       classId: googleClassId(f.programId),
       state: "ACTIVE",
       accountName: "Karim",
-      loyaltyPoints: { label: "Tampons", balance: { int: 1 } },
+      loyaltyPoints: { label: "TAMPONS", balance: { int: 1 } },
       secondaryLoyaltyPoints: { balance: { int: 3 } },
       barcode: { type: "QR_CODE", value: `fp:${f.cardToken}` },
     });
+  });
+
+  it("objet : bannière de tampons propre à la carte (solde, objectif, version du design) et champs de la carte", async () => {
+    const object = buildLoyaltyObject(await loadCard());
+    expect(object.heroImage.sourceUri.uri).toBe(
+      `https://fidelipass.test/api/v1/public/merchants/${f.slug}/wallet/strip?b=1&g=3&v=${designHash(DEFAULT_DESIGN)}`,
+    );
+    expect(object.heroImage.contentDescription.defaultValue.value).toBe("1 tampon sur 3");
+    expect(object.textModulesData).toEqual([
+      { id: "field1", header: "PRÉNOM", body: "Karim" },
+      { id: "field2", header: "RÉCOMPENSE", body: "Coupe offerte" },
+      { id: "rules", header: "Règles", body: "Coupe offerte au bout de 3 tampons. Montrez votre carte au comptoir." },
+    ]);
+  });
+
+  it("design du patron : couleur de la classe, logo envoyé servi en PNG carré, libellé du compteur", async () => {
+    const [logo] = await superDb
+      .insert(media)
+      .values({ merchantId: f.merchantId, kind: "logo", contentType: "image/png", width: 64, height: 64, bytes: Buffer.from("png"), sha256: "0".repeat(64) })
+      .returning({ id: media.id });
+    const design = { ...DEFAULT_DESIGN, colors: { ...DEFAULT_DESIGN.colors, background: "#7A1F1F" }, logo: { mediaId: logo!.id, showName: true }, balanceLabel: "Coupes" };
+    await superDb.update(programs).set({ design }).where(eq(programs.id, f.programId));
+    const card = await loadCard();
+    expect(buildLoyaltyClass(card.program)).toMatchObject({
+      hexBackgroundColor: "#7A1F1F",
+      programLogo: { sourceUri: { uri: `https://fidelipass.test/api/v1/public/merchants/${f.slug}/wallet/logo?v=${designHash(design)}` } },
+    });
+    expect(buildLoyaltyObject(card).loyaltyPoints.label).toBe("COUPES");
   });
 
   it("classe : logo par défaut en HTTPS faute de logo du commerce, relecture demandée", async () => {
@@ -153,7 +182,22 @@ describe("mise à jour et messages (quota 3 / carte / 24 h)", () => {
     await markCreated();
     await dispatchAfter(() => earn(f.actor(), { cardToken: f.cardToken, method: "scan" }));
     expect(paths()).toEqual([`PATCH /loyaltyObject/${googleObjectId(f.cardId)}`]);
-    expect(google.requests[0]?.body).toMatchObject({ state: "ACTIVE", loyaltyPoints: { balance: { int: 2 } } });
+    expect(google.requests[0]?.body).toMatchObject({
+      state: "ACTIVE",
+      loyaltyPoints: { balance: { int: 2 } },
+      heroImage: { sourceUri: { uri: expect.stringContaining("/wallet/strip?b=2&g=3&") } },
+      textModulesData: expect.arrayContaining([expect.objectContaining({ id: "field1", body: "Karim" })]),
+    });
+  });
+
+  it("design changé (wallet.refresh) : la carte Google reçoit la nouvelle bannière, sans message", async () => {
+    await markCreated();
+    const design = { ...DEFAULT_DESIGN, banner: { kind: "library" as const, id: "barbier" as const, dim: 0.3 } };
+    await superDb.update(programs).set({ design }).where(eq(programs.id, f.programId));
+    await dispatchAfter(() => superDb.insert(outboxEvents).values({ merchantId: f.merchantId, kind: "wallet.refresh", payload: { cardIds: [f.cardId] } }));
+    expect(paths()).toEqual([`PATCH /loyaltyObject/${googleObjectId(f.cardId)}`]);
+    expect(google.requests[0]?.body).toMatchObject({ heroImage: { sourceUri: { uri: expect.stringContaining(`v=${designHash(design)}`) } } });
+    expect(messages()).toEqual([]);
   });
 
   it("récompense débloquée : message avec notification", async () => {
@@ -210,6 +254,15 @@ describe("lien d'ajout", () => {
 
     const other = await createLoyaltyFixture();
     expect((await call(other.cardId)).status).toBe(404);
+  });
+
+  it("GET /public/cards/{id}/google sans compte émetteur : 503 WALLET_UNAVAILABLE, aucun appel à Google", async () => {
+    vi.stubEnv("GOOGLE_WALLET_ISSUER_ID", "");
+    const cookie = `fp_customer=${await signCustomerToken({ customerId: f.customerId, merchantId: f.merchantId })}`;
+    const res = await googleRoute(new Request("http://localhost/", { headers: { cookie } }), { params: Promise.resolve({ id: f.cardId }) });
+    expect(res.status).toBe(503);
+    expect(await res.json()).toMatchObject({ error: { code: "WALLET_UNAVAILABLE" } });
+    expect(google.requests).toEqual([]);
   });
 });
 

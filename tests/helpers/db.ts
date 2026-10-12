@@ -46,7 +46,7 @@ export type MerchantFixture = {
 };
 
 // Un commerce complet (boutique, programme, employé, appareil, client, carte, transaction,
-// événement outbox, audit, abonnement), inséré hors RLS pour préparer un test.
+// événement outbox, audit, abonnement, image), inséré hors RLS pour préparer un test.
 export async function createMerchantFixture(label: string): Promise<MerchantFixture> {
   const merchantId = randomUUID();
   const suffix = randomBytes(4).toString("hex");
@@ -117,6 +117,15 @@ export async function createMerchantFixture(label: string): Promise<MerchantFixt
   await superDb.insert(schema.outboxEvents).values({ merchantId, kind: "wallet.update", payload: { cardId: card.id } });
   await superDb.insert(schema.auditLogs).values({ merchantId, actor: `staff:${member.id}`, action: "test" });
   await superDb.insert(schema.subscriptions).values({ merchantId, plan: "essential", status: "trialing" });
+  await superDb.insert(schema.media).values({
+    merchantId,
+    kind: "logo",
+    contentType: "image/png",
+    width: 1,
+    height: 1,
+    bytes: Buffer.from(`logo-${label}`),
+    sha256: "0".repeat(64),
+  });
   return {
     merchantId,
     slug,

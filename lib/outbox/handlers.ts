@@ -53,6 +53,18 @@ const walletUpdate: OutboxHandler<"wallet.update"> = {
   },
 };
 
+// Design changé : chaque iPhone abonné recharge sa carte, chaque carte Google est mise à jour.
+// Rejouable : un nouvel essai renvoie des signaux et des mises à jour identiques.
+const walletRefresh: OutboxHandler<"wallet.refresh"> = {
+  schema: outboxPayloadSchemas["wallet.refresh"],
+  run: async (payload, ctx) => {
+    for (const cardId of payload.cardIds) {
+      await pushAppleUpdate(ctx.merchantId, cardId);
+      await updateGoogleCard(ctx.merchantId, cardId, "design", ctx.eventId);
+    }
+  },
+};
+
 // Message de bienvenue : au dos de la carte Apple (« Actualité ») et dans la carte Google.
 const messageWelcome: OutboxHandler<"message.welcome"> = {
   schema: outboxPayloadSchemas["message.welcome"],
@@ -92,6 +104,7 @@ export const outboxHandlers: OutboxHandlers = {
   "wallet.update": walletUpdate,
   "wallet.google.create": googleCreate,
   "wallet.google.class": googleClass,
+  "wallet.refresh": walletRefresh,
   "message.welcome": messageWelcome,
   "campaign.batch": campaignBatch,
   "sms.send": smsSend,

@@ -4,6 +4,7 @@
     "IDEMPOTENCY_KEY_REQUIRED": "En-tête Idempotency-Key (UUID) manquant ou invalide",
     "AMOUNT_REQUIRED": "Montant obligatoire pour ce programme",
     "UNAUTHENTICATED": "Connexion requise",
+    "ACCOUNT_SETUP_REQUIRED": "Créez votre commerce pour continuer",
     "DEVICE_UNKNOWN": "Appareil inconnu",
     "DEVICE_REVOKED": "Cet appareil a été désactivé par le patron",
     "STAFF_SESSION_EXPIRED": "Entrez votre code PIN",
@@ -15,6 +16,7 @@
     "MERCHANT_NOT_FOUND": "Commerce introuvable",
     "CARD_NOT_FOUND": "Carte inconnue",
     "CUSTOMER_NOT_FOUND": "Aucun client avec ce numéro",
+    "MEDIA_NOT_FOUND": "Image introuvable",
     "COOLDOWN_ACTIVE": "Tampon déjà donné récemment",
     "DAILY_LIMIT_REACHED": "Limite quotidienne atteinte pour cette carte",
     "REWARD_NOT_AVAILABLE": "Solde insuffisant pour cette récompense",
@@ -25,6 +27,8 @@
     "OTP_INVALID": "Code incorrect",
     "OTP_EXPIRED": "Code expiré, demandez-en un nouveau",
     "RATE_LIMITED": "Trop de tentatives, patientez",
+    "WALLET_UNAVAILABLE": "Ajout au Wallet indisponible pour le moment, votre carte web fonctionne",
+    "BILLING_UNAVAILABLE": "Paiement en ligne indisponible pour le moment, réessayez plus tard",
     "INTERNAL_ERROR": "Erreur inattendue, réessayez"
   },
   "sms": {

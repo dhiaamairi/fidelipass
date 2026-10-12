@@ -6,7 +6,7 @@ import type { CustomerSession } from "@/lib/auth/customer";
 import { findCardByAppleSerial, listUpdatedSerialsForDevice } from "@/lib/db/admin";
 import { cards, walletRegistrations } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
-import { buildApplePass, loadApplePassData } from "./apple";
+import { appleWalletConfigured, buildApplePass, loadApplePassData } from "./apple";
 
 export type ApplePassAuth = { cardId: string; merchantId: string };
 
@@ -84,6 +84,7 @@ export async function latestApplePass(auth: ApplePassAuth): Promise<{ buffer: Bu
 
 // Téléchargement par le client (cookie) : seulement sa propre carte active.
 export async function customerApplePass(session: CustomerSession, cardId: string): Promise<Buffer> {
+  if (!appleWalletConfigured()) throw new ApiError(503, "WALLET_UNAVAILABLE");
   const data = await withMerchant(session.merchantId, async (tx) => {
     const [owned] = await tx
       .select({ id: cards.id })

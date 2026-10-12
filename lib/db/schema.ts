@@ -7,6 +7,7 @@ import {
   boolean,
   char,
   check,
+  customType,
   date,
   doublePrecision,
   index,
@@ -41,6 +42,10 @@ export const deviceKind = pgEnum("device_kind", ["counter", "nfc_stand"]);
 export const requestStatus = pgEnum("request_status", ["pending", "confirmed", "rejected", "expired"]);
 export const outboxStatus = pgEnum("outbox_status", ["pending", "done", "failed"]);
 export const subStatus = pgEnum("sub_status", ["trialing", "active", "past_due", "paused", "canceled"]);
+export const mediaKind = pgEnum("media_kind", ["logo", "banner"]);
+
+// Octets bruts d'une image (bytea) : Buffer côté Node, sans conversion.
+const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
 
 const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
 
@@ -415,4 +420,28 @@ export const featureFlags = pgTable(
     enabled: boolean("enabled").notNull().default(false),
   },
   (t) => [primaryKey({ columns: [t.merchantId, t.flag] })],
+);
+
+// Images envoyées par le commerçant (logo, bannière de la carte), servies publiquement.
+export const media = pgTable(
+  "media",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    kind: mediaKind("kind").notNull(),
+    contentType: text("content_type").notNull(),
+    width: integer("width").notNull(),
+    height: integer("height").notNull(),
+    bytes: bytea("bytes").notNull(),
+    sha256: char("sha256", { length: 64 }).notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    index("media_merchant").on(t.merchantId, t.createdAt),
+    check("media_content_type_check", sql`${t.contentType} IN ('image/png', 'image/jpeg')`),
+    check("media_size_check", sql`octet_length(${t.bytes}) <= 1048576`),
+    check("media_dimensions_check", sql`${t.width} BETWEEN 1 AND 4096 AND ${t.height} BETWEEN 1 AND 4096`),
+  ],
 );

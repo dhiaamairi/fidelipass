@@ -2,7 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as getCard } from "@/app/api/v1/counter/cards/[cardToken]/route";
-import { GET as findCustomer } from "@/app/api/v1/counter/customers/route";
+import { POST as findCustomer } from "@/app/api/v1/counter/customers/search/route";
 import { POST as redeemRoute } from "@/app/api/v1/counter/redemptions/route";
 import { POST as login } from "@/app/api/v1/counter/staff-session/route";
 import { POST as earnRoute } from "@/app/api/v1/counter/transactions/route";
@@ -151,16 +151,18 @@ describe("GET /api/v1/counter/cards/{cardToken}", () => {
       goal: 3,
       remaining: 2,
       rewardAvailable: false,
-      recent: [{ type: "earn", delta: 1, voided: false, staffName: "Employé" }],
+      programType: "stamps",
+      recent: [{ type: "earn", delta: 1, voided: false, staffId: f.staff.employee.id, staffName: "Employé" }],
     });
     expect(JSON.stringify(res.body)).not.toContain("612345678");
   });
 });
 
-describe("GET /api/v1/counter/customers?phone=", () => {
+describe("POST /api/v1/counter/customers/search", () => {
   const search = (phone: string) =>
     call(findCustomer, {
-      path: `/?phone=${encodeURIComponent(phone)}`,
+      method: "POST",
+      body: { phone },
       headers: counterHeaders(f.deviceToken, { session: employeeSession, idempotencyKey: false }),
     });
 

@@ -2,9 +2,13 @@
 import { and, asc, eq } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
 import type { CustomerSession } from "@/lib/auth/customer";
+import { designAssetUrls } from "@/lib/card-design/banner";
+import { parseCardDesign } from "@/lib/card-design/schema";
 import { findMerchantBySlug } from "@/lib/db/admin";
 import { cards, customers, merchants, programs } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
+import { appleWalletConfigured } from "@/lib/wallet/apple";
+import { googleWalletConfigured } from "@/lib/wallet/google-http";
 import { progress, rewardAvailable } from "./engine";
 
 export async function getPublicMerchant(slug: string) {
@@ -28,8 +32,15 @@ export async function getPublicMerchant(slug: string) {
       .orderBy(asc(programs.createdAt))
       .limit(1);
     if (!row) throw new ApiError(404, "MERCHANT_NOT_FOUND");
-    const { programName, type, goal, rewardLabel, welcomeStamps, design, ...merchant } = row;
-    return { ...merchant, program: { name: programName, type, goal, rewardLabel, welcomeStamps, design } };
+    const { programName, type, goal, rewardLabel, welcomeStamps, ...merchant } = row;
+    const design = parseCardDesign(row.design);
+    const urls = designAssetUrls(design, row.slug);
+    return {
+      name: merchant.name,
+      slug: merchant.slug,
+      logoUrl: urls.logoUrl ?? merchant.logoUrl,
+      program: { name: programName, type, goal, rewardLabel, welcomeStamps, design, bannerUrl: urls.bannerUrl },
+    };
   });
 }
 
@@ -45,6 +56,7 @@ export async function getCustomerCard(session: CustomerSession, cardId: string) 
         lastMessage: cards.lastMessage,
         firstName: customers.firstName,
         merchantName: merchants.name,
+        merchantSlug: merchants.slug,
         logoUrl: merchants.logoUrl,
         programName: programs.name,
         type: programs.type,
@@ -57,17 +69,21 @@ export async function getCustomerCard(session: CustomerSession, cardId: string) 
       .innerJoin(merchants, eq(merchants.id, cards.merchantId))
       .where(and(eq(cards.id, cardId), eq(cards.customerId, session.customerId), eq(cards.status, "active")));
     if (!row) throw new ApiError(404, "CARD_NOT_FOUND");
+    const design = parseCardDesign(row.design);
+    const urls = designAssetUrls(design, row.merchantSlug);
     return {
       cardId: row.cardId,
       firstName: row.firstName,
-      merchant: { name: row.merchantName, logoUrl: row.logoUrl },
-      program: { name: row.programName, type: row.type, rewardLabel: row.rewardLabel, design: row.design },
+      merchant: { name: row.merchantName, logoUrl: urls.logoUrl ?? row.logoUrl },
+      program: { name: row.programName, type: row.type, rewardLabel: row.rewardLabel, design, bannerUrl: urls.bannerUrl },
       balance: row.balance,
       goal: row.goal,
       remaining: progress(row).remaining,
       rewardAvailable: rewardAvailable(row),
       qrCode: `fp:${row.qrToken}`,
       lastMessage: row.lastMessage,
+      // Boutons d'ajout proposés seulement si le Wallet correspondant est configuré.
+      wallets: { apple: appleWalletConfigured(), google: googleWalletConfigured() },
     };
   });
 }

@@ -14,12 +14,14 @@ export type CounterCardSheet = {
   remaining: number;
   rewardAvailable: boolean;
   rewardLabel: string;
+  programType: "stamps" | "points"; // points : le comptoir demande le montant
   recent: {
     transactionId: string;
     type: "earn" | "redeem" | "adjust";
     delta: number;
     createdAt: Date;
     voided: boolean;
+    staffId: string | null; // auteur : un employé n'annule que ses propres opérations
     staffName: string | null;
   }[];
 };
@@ -33,6 +35,7 @@ export async function getCounterCard(merchantId: string, cardToken: string): Pro
         balance: cards.balance,
         goal: cards.goal,
         rewardLabel: programs.rewardLabel,
+        programType: programs.type,
       })
       .from(cards)
       .innerJoin(customers, eq(customers.id, cards.customerId))
@@ -47,6 +50,7 @@ export async function getCounterCard(merchantId: string, cardToken: string): Pro
         delta: transactions.delta,
         createdAt: transactions.createdAt,
         voidedAt: transactions.voidedAt,
+        staffId: transactions.staffId,
         staffName: staff.name,
       })
       .from(transactions)
@@ -63,6 +67,7 @@ export async function getCounterCard(merchantId: string, cardToken: string): Pro
       remaining: progress(card).remaining,
       rewardAvailable: rewardAvailable(card),
       rewardLabel: card.rewardLabel,
+      programType: card.programType,
       recent: recent.map(({ voidedAt, ...op }) => ({ ...op, voided: voidedAt !== null })),
     };
   });

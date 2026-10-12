@@ -52,7 +52,8 @@ Session Supabase → `user.id` → `findMerchantByOwnerUserId` (`lib/db/admin.ts
 `merchants` empêche de chercher sans contexte) → `merchant_id`. Puis tout se fait dans
 `withMerchant`. Vérifie la permission (`lib/auth/permissions.ts`). Abonnement
 `paused`/`canceled` → écriture refusée 402 `SUBSCRIPTION_INACTIVE` (lecture autorisée).
-Pas de commerce pour cet utilisateur → 401 `UNAUTHENTICATED` (sauf la route de création de compte).
+Pas de session → 401 `UNAUTHENTICATED`. Session sans commerce → 401 `ACCOUNT_SETUP_REQUIRED` (le
+tableau de bord affiche alors la création du compte ; seule la route de création l'accepte).
 
 ### `publicHandler(schema, fn, { requireCustomer })`
 Lit le cookie `fp_customer` si présent. Limites de débit par IP. Les routes publiques qui
@@ -89,6 +90,7 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | IDEMPOTENCY_KEY_REQUIRED | 400 | Écriture comptoir sans clé |
 | AMOUNT_REQUIRED | 400 | Programme à points sans montant |
 | UNAUTHENTICATED | 401 | Pas de session |
+| ACCOUNT_SETUP_REQUIRED | 401 | Session patron valide mais commerce pas encore créé |
 | DEVICE_UNKNOWN / DEVICE_REVOKED | 401 | Appareil inconnu ou révoqué |
 | STAFF_SESSION_EXPIRED | 401 | Session employé absente ou expirée |
 | INVALID_PIN | 401 | PIN faux (renvoie `attemptsLeft`) |
@@ -108,6 +110,9 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | PAIRING_CODE_INVALID | 400 | Code d'appairage faux, expiré ou utilisé |
 | OTP_INVALID / OTP_EXPIRED | 400 | Code SMS faux ou expiré |
 | RATE_LIMITED | 429 | Trop d'appels (renvoie `retryAfter`) |
+| WALLET_UNAVAILABLE | 503 | Ajout Apple ou Google Wallet demandé alors que ce Wallet n'est pas configuré |
+| BILLING_UNAVAILABLE | 503 | Checkout ou portail Stripe demandé sans Stripe configuré (signalé à Sentry en production) |
+| MEDIA_NOT_FOUND | 404 | Image (logo, bannière) inconnue ou d'un autre commerce ; image Wallet d'un commerce sans programme actif ou sans logo |
 | INTERNAL_ERROR | 500 | Erreur inattendue |
 
 Note : le dossier initial prévoyait `CARD_OTHER_MERCHANT` ; on renvoie volontairement
@@ -223,8 +228,8 @@ Précisions d'implémentation (étape 5) :
 | POST | `/api/v1/devices/activate` | non (pas d'appareil encore) | `{ pairingCode }` → crée l'appareil, renvoie le jeton **une seule fois** (déroulé ci-dessous) |
 | POST | `/api/v1/counter/staff-session` | non | `{ pin }` (4 chiffres, comme le pavé numérique du dossier initial) → teste le PIN contre les employés actifs du commerce (boutique de l'appareil ou sans boutique) ; 5 échecs → `locked_until = now()+15 min` ; si plusieurs employés correspondent (ne doit pas arriver, voir §6.4) → refus `INVALID_PIN` + audit log |
 | DELETE | `/api/v1/counter/staff-session` | oui | déconnexion |
-| GET | `/api/v1/counter/cards/{cardToken}` | oui | fiche : prénom, solde, objectif, récompense disponible, 5 dernières opérations |
-| GET | `/api/v1/counter/customers?phone=` | oui | recherche exacte par téléphone (E.164) ; renvoie prénom + `cardToken` |
+| GET | `/api/v1/counter/cards/{cardToken}` | oui | fiche : prénom, solde, objectif, récompense disponible, type de programme (points → le comptoir demande le montant), 5 dernières opérations |
+| POST | `/api/v1/counter/customers/search` | oui | `{ phone }` : recherche exacte par téléphone (E.164) ; renvoie prénom + `cardToken`. En POST (sans clé d'idempotence) : un numéro dans l'URL finirait dans les journaux de requêtes |
 | POST | `/api/v1/counter/transactions` | oui | `earn` |
 | POST | `/api/v1/counter/transactions/{id}/void` | oui | annulation |
 | POST | `/api/v1/counter/redemptions` | oui | `redeem` |
@@ -245,11 +250,14 @@ commerce) :
 ### 6.2 Public (client final)
 | Méthode | Route | Rôle |
 | --- | --- | --- |
-| GET | `/api/v1/public/merchants/{slug}` | nom, logo, couleurs, récompense (pour la page d'inscription) |
+| GET | `/api/v1/public/merchants/{slug}` | nom, logo, design complet de la carte (v2) et adresse de sa bannière, récompense (pour la page d'inscription) |
+| GET | `/api/v1/public/merchants/{slug}/media/{id}` | logo ou photo de bannière envoyés par le commerce (PNG ou JPEG, `Cache-Control` un an `immutable`, `ETag` = sha256) |
+| GET | `/api/v1/public/merchants/{slug}/wallet/strip?b=&g=&v=` | bannière Google Wallet (`heroImage`) : PNG 1032 × 338 dessiné selon le design, le solde `b` et l'objectif `g` ; `v` = empreinte du design (cache un an si elle est celle du design actuel, 60 s sinon) |
+| GET | `/api/v1/public/merchants/{slug}/wallet/logo?v=` | logo carré 660 × 660 du programme Google (logo envoyé, centré sur la couleur de la carte) |
 | POST | `/api/v1/public/enroll` | inscription (CAPTCHA Turnstile vérifié côté serveur) |
 | POST | `/api/v1/public/otp/send` | `{ slug, phone }` : 3/h et 10/j par numéro, code 6 chiffres haché, 10 min |
 | POST | `/api/v1/public/otp/verify` | `{ slug, phone, code }` : 5 essais, pose le cookie |
-| GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) |
+| GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) ; `wallets: { apple, google }` indique les Wallets configurés |
 | GET | `/api/v1/public/cards/{id}/apple` | `.pkpass` (cookie obligatoire) |
 | GET | `/api/v1/public/cards/{id}/google` | redirection vers `pay.google.com/gp/v/save/<jwt>` |
 | DELETE | `/api/v1/public/me` | anonymisation du client du cookie (voir §9) |
@@ -277,7 +285,9 @@ Précisions d'implémentation (étape 6) :
 | --- | --- | --- |
 | GET | `/api/v1/dashboard/overview?from=&to=` | owner, manager |
 | GET/PATCH | `/api/v1/dashboard/program` | lecture owner/manager, écriture owner |
-| GET | `/api/v1/dashboard/customers?search=&cursor=&limit=` | owner, manager |
+| POST | `/api/v1/dashboard/media` | owner — `{ kind: logo \| banner, data: base64 }` (image déjà cadrée et réduite par le navigateur) |
+| GET | `/api/v1/dashboard/customers?cursor=&limit=` | owner, manager |
+| POST | `/api/v1/dashboard/customers/search` | owner, manager — `{ search, cursor?, limit? }` (prénom ou téléphone) ; en POST pour que la recherche n'apparaisse jamais dans les journaux de requêtes ; lecture, donc permise abonnement inactif |
 | GET | `/api/v1/dashboard/customers/{id}` | owner, manager |
 | POST | `/api/v1/dashboard/customers/{id}/adjustments` | owner, manager |
 | DELETE | `/api/v1/dashboard/customers/{id}` | owner |
@@ -300,6 +310,36 @@ Règles complémentaires :
   sont reposés sur chaque réponse. Liste des clients : curseur à la milliseconde, numéros masqués
   (complets dans la fiche et l'export). Export CSV : BOM UTF-8, séparateur `;`, cellules commençant
   par `= + - @` neutralisées sauf un numéro E.164. Campagnes (`POST /campaigns`) : pas encore codées.
+- **Design de la carte (éditeur du patron).** `programs.design` suit `lib/card-design/schema.ts`
+  (version 2) : modèle de départ, couleurs, tampons (forme, icône au trait, tampon illustré ou logo,
+  couleurs, bordure, tampons penchés, style des cases vides — contour, pointillés, transparent,
+  plein —, numéros des cases vides, icône de la dernière case), bannière (couleur, dégradé orienté,
+  motif SVG, photo de la bibliothèque `public/card-library` ou photo envoyée, voile), logo, libellé
+  du compteur, deux champs (dont un texte libre de 30 caractères), conditions. Bibliothèque :
+  23 formes, 219 icônes Lucide en 14 thèmes, 50 tampons illustrés, 38 photos et textures,
+  10 motifs, 54 modèles en 7 familles et 24 palettes (contraste du texte vérifié par les tests).
+  Une option ajoutée a toujours une valeur par défaut : un design enregistré avant elle reste valide.
+  Icônes : 26 icônes au trait dessinées pour FidéliPass (`lib/card-design/icons-extra.ts`) pour les
+  métiers absents de Lucide, épaisseur du trait réglable (`stamp.iconWeight` : fin, normal, épais).
+  Assistant de l'éditeur : catalogue `lib/card-design/sectors.ts` (10 domaines, 55 spécialités avec
+  leurs icônes, illustrations, photo, modèles, couleur et forme conseillés) et thèmes pro calculés
+  depuis la couleur de la marque et son style (`lib/card-design/themes.ts`, contraste garanti par
+  `lib/card-design/color.ts`) ; 10 modèles « Pro et sobre ». Le choix du patron est gardé dans
+  `design.profile` (domaine, spécialité, couleur, style), sans effet sur le dessin. `PATCH /program` exige le design **complet**, validé par
+  `cardDesignSchema` ; les images citées doivent appartenir au commerce et être du bon type (sinon
+  400 `INVALID_INPUT` sur `design.logo.mediaId` ou `design.banner.mediaId`). Lecture tolérante :
+  ancien format `{ bg, fg, label, rulesText }` repris, `{}` = design FidéliPass, valeur invalide
+  remplacée par sa valeur par défaut (une carte ne casse jamais). Nom, design ou récompense
+  modifiés : dans la même transaction, toutes les cartes **actives** du programme passent à
+  `updated_at = now()` (l'iPhone ne recharge qu'une carte dont la date avance) et des événements
+  `wallet.refresh` sont créés par lots de 100, en plus de `wallet.google.class`. L'objectif seul
+  ne redessine rien (objectif figé par carte).
+- **Images envoyées (`POST /dashboard/media`).** Stockées dans PostgreSQL (table `media`, RLS
+  comme les autres tables du commerce), jamais dans un service externe. Format réel lu dans les
+  octets (PNG ou JPEG, le type annoncé est ignoré) ; logo ≤ 512 Ko, 64 à 2048 px de côté ;
+  bannière ≤ 1 Mo, 750–2400 × 240–800 px, proportion 2,6 à 3,5 (le navigateur la redessine en
+  1125 × 369, le bandeau Apple @3x). Audit `media.upload`. Une image ne change jamais : un nouvel
+  envoi crée un nouvel identifiant.
 - **PIN unique par commerce.** Le comptoir identifie l'employé par son seul PIN : deux employés
   actifs du même commerce ne peuvent donc pas avoir le même. À la création ou au changement d'un
   PIN, le comparer (argon2 `verify`) à tous les employés actifs du commerce → 409
@@ -357,6 +397,7 @@ commercial). En local, `after()` suffit ; on peut aussi appeler la route à la m
 | `wallet.update` | `{ cardId, reason }` | Apple : signal APNs à chaque `wallet_registrations` de la carte ; Google : PATCH du solde ; si `reason in (reward, redeem)` et quota OK → `addMessage TEXT_AND_NOTIFY` |
 | `wallet.google.create` | `{ cardId }` | création de l'objet Google (idempotent : 409 = déjà créé) |
 | `wallet.google.class` | `{ programId }` | création/mise à jour de la classe Google |
+| `wallet.refresh` | `{ cardIds[] }` (1 à 100) | design, nom ou récompense changés : signal APNs à chaque iPhone abonné (il recharge la carte, avec le nouveau bandeau) et PATCH de chaque objet Google (raison `design`, sans message) |
 | `message.welcome` | `{ cardId }` | message de bienvenue sur la carte |
 | `campaign.batch` | `{ campaignId, cardIds[] }` | lot de 100 cartes ; `campaign_deliveries` ON CONFLICT DO NOTHING |
 | `sms.send` | `{ phone, template, vars }` | fournisseur SMS |
@@ -385,10 +426,18 @@ attend le lendemain.
 
 ### 8.1 Apple (`lib/wallet/apple.ts`)
 - `buildApplePass(card)` : `PKPass.from({ model: 'wallet-models/loyalty.pass', certificates }, {...})`,
-  `storeCard`, champs : primaire `balance` (« 7 / 10 », `changeMessage: 'Votre carte : %@'`),
-  secondaire `reward`, dos `rules`, `news` (`changeMessage: '%@'`), `address`. Code-barres QR
-  `fp:<qr_token>`. `webServiceURL`, `authenticationToken = card.apple_auth_token`,
-  `serialNumber = card.apple_serial`. Logo du commerce ajouté en buffer.
+  `storeCard`, champs : en-tête `balance` (libellé du compteur du design, « 7 / 10 »,
+  `changeMessage: 'Votre carte : %@'`), secondaires : les deux champs choisis dans le design
+  (`field1`, `field2`, le second aligné à droite), dos `rules` (conditions du design ou texte par
+  défaut), `news` (`changeMessage: '%@'`), `address`. Code-barres QR `fp:<qr_token>`.
+  `webServiceURL`, `authenticationToken = card.apple_auth_token`, `serialNumber = card.apple_serial`.
+- Design : couleurs de fond, de texte et de libellés du design ; bandeau `strip.png` (375 × 123 pt,
+  @2x et @3x, le @3x omis au-delà de 300 Ko) dessiné côté serveur par `next/og`
+  (`lib/card-design/png.ts`) : fond (couleur, dégradé, photo recadrée et son voile) et tampons, même
+  géométrie que la carte web (`lib/card-design/render.ts`). Logo envoyé dans l'éditeur
+  (`logo.png`, 160 × 50 pt, @2x et @3x), sinon logo HTTPS du commerce ; `logoText` = nom du
+  commerce, sauf si un logo est envoyé avec « afficher le nom » désactivé. Les images de
+  `public/card-library` sont embarquées dans les fonctions concernées (`outputFileTracingIncludes`).
 - `pushApple(cardId)` : connexion HTTP/2 unique vers `api.push.apple.com`, `apns-topic =
   APPLE_PASS_TYPE_ID`, corps `{}`. Réponse 410 → supprimer l'enregistrement.
 
@@ -398,7 +447,12 @@ attend le lendemain.
   `barcode { type: QR_CODE, value: fp:<qr_token> }`.
 - Lien d'ajout : JWT RS256 signé avec la clé du compte de service, `typ: savetowallet`,
   `origins: [APP_URL]`, payload contenant seulement `{ id, classId }` (objet déjà créé).
-- Mise à jour : `PATCH loyaltyObject/{id}` avec le solde complet.
+- Mise à jour : `PATCH loyaltyObject/{id}` avec le solde complet, la bannière et les champs.
+- Design : classe `hexBackgroundColor` = fond du design, `programLogo` = logo envoyé
+  (`/public/merchants/{slug}/wallet/logo?v=`), sinon logo HTTPS du commerce, sinon logo par défaut.
+  Objet : `loyaltyPoints` (libellé du compteur), `secondaryLoyaltyPoints` (objectif), `heroImage` =
+  `/public/merchants/{slug}/wallet/strip?b=&g=&v=` (l'adresse change avec le solde et le design :
+  Google relit l'image), `textModulesData` = les deux champs du design et les règles.
 
 Précisions d'implémentation (étape 7) :
 - Classe : `reviewStatus: 'UNDER_REVIEW'` ; logo du commerce s'il est en HTTPS, sinon le logo par
@@ -505,6 +559,7 @@ RETURNING count`). Le téléphone et l'IP n'apparaissent jamais en clair dans le
 | `enroll:ip:<h(ip)>` | 10 / heure |
 | `otp:phone:<h(e164)>` | 3 / heure et 10 / jour |
 | `otp:ip:<h(ip)>` | 20 / heure |
+| `wallet-image:ip:<h(ip)>` | 300 / minute (bannière et logo Google) |
 | PIN | 5 échecs → `devices.locked_until` +15 min |
 
 ---

@@ -23,7 +23,21 @@ const TABLES: [table: string, column: string][] = [
   ["outbox_events", "merchant_id"],
   ["audit_logs", "merchant_id"],
   ["subscriptions", "merchant_id"],
+  ["media", "merchant_id"],
 ];
+// Tables d'un commerce que la fixture ne remplit pas : leur RLS est tout de même vérifiée.
+const UNSEEDED = new Set([
+  "staff_sessions",
+  "rewards",
+  "checkin_requests",
+  "wallet_registrations",
+  "notification_quota",
+  "campaigns",
+  "campaign_deliveries",
+  "otp_codes",
+  "pairing_codes",
+  "feature_flags",
+]);
 
 async function countRows(tx: Tx, table: string, column: string, merchantId?: string): Promise<number> {
   const where = merchantId ? sql` WHERE ${sql.identifier(column)} = ${merchantId}` : sql``;
@@ -45,6 +59,26 @@ describe("rôle applicatif", () => {
       sql`SELECT current_user AS usr, rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user`,
     );
     expect(rows[0]).toEqual({ usr: "fidelipass_app", rolsuper: false, rolbypassrls: false });
+  });
+});
+
+describe("RLS sur toutes les tables d'un commerce (CLAUDE.md règle 4)", () => {
+  it("chaque table portant un merchant_id a la RLS activée, forcée et la politique tenant_isolation", async () => {
+    const rows = await superDb.execute<{ table: string; enabled: boolean; forced: boolean; policies: number }>(sql`
+      SELECT c.relname AS table, c.relrowsecurity AS enabled, c.relforcerowsecurity AS forced,
+             (SELECT count(*)::int FROM pg_policies p WHERE p.schemaname = 'public' AND p.tablename = c.relname AND p.policyname = 'tenant_isolation') AS policies
+      FROM pg_class c
+      JOIN pg_namespace n ON n.oid = c.relnamespace AND n.nspname = 'public'
+      WHERE c.relkind = 'r'
+        AND (c.relname = 'merchants' OR EXISTS (
+          SELECT 1 FROM information_schema.columns col
+          WHERE col.table_schema = 'public' AND col.table_name = c.relname AND col.column_name = 'merchant_id'))
+      ORDER BY c.relname`);
+    expect(rows.length).toBeGreaterThanOrEqual(TABLES.length);
+    expect(rows.filter((r) => !r.enabled || !r.forced || r.policies !== 1).map((r) => r.table)).toEqual([]);
+    // Toute table du commerce figure aussi dans les tests de lecture ci-dessous… ou s'y ajoute.
+    const tested = new Set(TABLES.map(([table]) => table));
+    expect(rows.map((r) => r.table).filter((table) => !tested.has(table) && !UNSEEDED.has(table))).toEqual([]);
   });
 });
 

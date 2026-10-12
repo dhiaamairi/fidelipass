@@ -241,6 +241,17 @@ describe("GET /api/v1/public/cards/{id}", () => {
     expect(res.body).toMatchObject({ error: { code: "CARD_NOT_FOUND" } });
   });
 
+  it("indique les Wallets configurés (boutons d'ajout proposés seulement pour eux)", async () => {
+    const cookie = await cookieFor(f.customerId, f.merchantId);
+    const res = await call(getCard, { headers: { cookie }, params: { id: f.cardId } });
+    expect(res.body).toMatchObject({ wallets: { apple: false, google: false } });
+    vi.stubEnv("GOOGLE_WALLET_ISSUER_ID", "3388000000012345678");
+    vi.stubEnv("GOOGLE_SA_EMAIL", "wallet@test.iam.gserviceaccount.com");
+    vi.stubEnv("GOOGLE_SA_PRIVATE_KEY", "clé-de-test");
+    const configured = await call(getCard, { headers: { cookie }, params: { id: f.cardId } });
+    expect(configured.body).toMatchObject({ wallets: { apple: false, google: true } });
+  });
+
   it("la carte d'un autre client du même commerce → CARD_NOT_FOUND", async () => {
     const created = await enrollWith({});
     const res = await call(getCard, { headers: { cookie: await cookieFor(f.customerId, f.merchantId) }, params: { id: String(created.body.cardId) } });

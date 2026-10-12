@@ -237,7 +237,8 @@ export function dashboardHandler<S extends ZodType>(
       setCookies = session.setCookies;
       if (!session.user) throw new ApiError(401, "UNAUTHENTICATED");
       const merchant = await findMerchantByOwnerUserId(session.user.id);
-      if (!merchant) throw new ApiError(401, "UNAUTHENTICATED");
+      // Connecté mais sans commerce : le tableau de bord affiche la création du compte.
+      if (!merchant) throw new ApiError(401, "ACCOUNT_SETUP_REQUIRED");
       meta.actor = `owner:${session.user.id}`;
       meta.merchantId = merchant.merchantId;
       const role: Role = "owner"; // MVP : seul le propriétaire a un compte sur le tableau de bord

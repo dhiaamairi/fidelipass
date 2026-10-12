@@ -1,7 +1,9 @@
 // Apple Wallet (SPEC §6.3, §8.1) : .pkpass, web service Apple, APNs, branchement à l'outbox.
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import http2 from "node:http2";
 import type { AddressInfo } from "node:net";
+import { join } from "node:path";
 import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as publicApplePass } from "@/app/api/v1/public/cards/[id]/apple/route";
@@ -13,7 +15,9 @@ import {
 import { POST as appleLog } from "@/app/api/wallet/apple/v1/log/route";
 import { GET as getPass } from "@/app/api/wallet/apple/v1/passes/[passTypeId]/[serial]/route";
 import { signCustomerToken } from "@/lib/auth/customer";
-import { cards, programs, stores, walletRegistrations } from "@/lib/db/schema";
+import { DEFAULT_DESIGN, type CardDesign } from "@/lib/card-design/schema";
+import { cards, media, outboxEvents, programs, stores, walletRegistrations } from "@/lib/db/schema";
+import { imageInfo } from "@/lib/media/image-info";
 import { earn } from "@/lib/loyalty/transactions";
 import { dispatchOutbox } from "@/lib/outbox/dispatch";
 import { eraseCustomer } from "@/lib/privacy/erase";
@@ -64,6 +68,7 @@ afterEach(() => {
 });
 
 const auth = (token = f.appleAuthToken) => ({ authorization: `ApplePass ${token}` });
+const libraryFile = (path: string) => readFileSync(join(process.cwd(), "public", path));
 
 async function passJson(buffer: Buffer): Promise<Record<string, unknown>> {
   const files = readStoredZip(buffer);
@@ -87,7 +92,10 @@ describe("carte .pkpass", () => {
     expect(res.headers.get("content-type")).toBe("application/vnd.apple.pkpass");
     const buffer = Buffer.from(await res.arrayBuffer());
     const files = readStoredZip(buffer);
-    expect([...files.keys()]).toEqual(expect.arrayContaining(["pass.json", "manifest.json", "signature", "icon.png", "logo.png"]));
+    expect([...files.keys()]).toEqual(
+      expect.arrayContaining(["pass.json", "manifest.json", "signature", "icon.png", "logo.png", "strip.png", "strip@2x.png", "strip@3x.png"]),
+    );
+    expect(imageInfo(files.get("strip@2x.png") ?? Buffer.alloc(0))).toMatchObject({ width: 750, height: 246 });
     expect(files.get("signature")?.length).toBeGreaterThan(100);
     const manifest = JSON.parse(String(files.get("manifest.json"))) as Record<string, string>;
     expect(manifest["pass.json"]).toBe(createHash("sha1").update(files.get("pass.json") ?? "").digest("hex"));
@@ -103,11 +111,17 @@ describe("carte .pkpass", () => {
       organizationName: "Comptoir Test",
       backgroundColor: "rgb(31, 58, 95)",
       barcodes: [{ message: `fp:${f.cardToken}`, format: "PKBarcodeFormatQR" }],
+      logoText: "Comptoir Test",
       storeCard: {
-        primaryFields: [{ key: "balance", label: "TAMPONS", value: "1 / 10", changeMessage: "Votre carte : %@" }],
-        secondaryFields: [{ key: "reward", label: "RÉCOMPENSE", value: "Coupe offerte" }],
+        // Compteur en haut à droite : le bandeau (strip) montre les tampons, sans texte par-dessus.
+        headerFields: [{ key: "balance", label: "TAMPONS", value: "1 / 10", changeMessage: "Votre carte : %@" }],
+        secondaryFields: [
+          { key: "field1", label: "PRÉNOM", value: "Karim" },
+          { key: "field2", label: "RÉCOMPENSE", value: "Coupe offerte", textAlignment: "PKTextAlignmentRight" },
+        ],
       },
     });
+    expect((pass.storeCard as { primaryFields?: unknown[] }).primaryFields ?? []).toEqual([]);
     const backKeys = (pass.storeCard as { backFields: { key: string }[] }).backFields.map((b) => b.key);
     expect(backKeys).toEqual(["rules", "news", "address"]);
     expect(pass.voided).toBe(false);
@@ -120,6 +134,40 @@ describe("carte .pkpass", () => {
     expect(pass.backgroundColor).toBe("rgb(255, 0, 0)");
     expect(pass.locations).toEqual([expect.objectContaining({ latitude: 48.8566, longitude: 2.3522 })]);
   });
+
+  it("design du patron : couleurs, libellés, champs choisis, logo envoyé et bandeau photo", async () => {
+    const [logo] = await superDb
+      .insert(media)
+      .values({ merchantId: f.merchantId, kind: "logo", contentType: "image/png", width: 256, height: 256, bytes: libraryFile("/card-library/stamps/cafe.png"), sha256: "0".repeat(64) })
+      .returning({ id: media.id });
+    const design: CardDesign = {
+      ...DEFAULT_DESIGN,
+      colors: { background: "#7A1F1F", text: "#FFF8E7", label: "#F2C14E" },
+      banner: { kind: "library", id: "sushi", dim: 0.3 },
+      logo: { mediaId: logo!.id, showName: false },
+      balanceLabel: "Coupes",
+      fields: [
+        { kind: "remaining", label: "", value: "" },
+        { kind: "remaining", label: "Encore", value: "" }, // deux fois le même contenu : identifiants distincts
+      ],
+      rulesText: "Une coupe offerte toutes les 10 coupes.",
+    };
+    await superDb.update(programs).set({ design }).where(eq(programs.id, f.programId));
+    const files = readStoredZip(Buffer.from(await (await fetchPass()).arrayBuffer()));
+    const pass = JSON.parse(String(files.get("pass.json"))) as Record<string, unknown>;
+    expect(pass).toMatchObject({ backgroundColor: "rgb(122, 31, 31)", foregroundColor: "rgb(255, 248, 231)", labelColor: "rgb(242, 193, 78)" });
+    expect(pass).not.toHaveProperty("logoText"); // le logo contient déjà le nom
+    const storeCard = pass.storeCard as { headerFields: unknown[]; secondaryFields: unknown[]; backFields: { key: string; value: string }[] };
+    expect(storeCard.headerFields).toEqual([expect.objectContaining({ label: "COUPES", value: "1 / 10" })]);
+    expect(storeCard.secondaryFields).toEqual([
+      { key: "field1", label: "AVANT LA RÉCOMPENSE", value: "9 tampons" },
+      { key: "field2", label: "ENCORE", value: "9 tampons", textAlignment: "PKTextAlignmentRight" },
+    ]);
+    expect(storeCard.backFields.find((b) => b.key === "rules")?.value).toBe("Une coupe offerte toutes les 10 coupes.");
+    expect(imageInfo(files.get("logo@2x.png") ?? Buffer.alloc(0))).toMatchObject({ width: 320, height: 100 });
+    expect(imageInfo(files.get("strip@2x.png") ?? Buffer.alloc(0))).toMatchObject({ width: 750, height: 246 });
+    expect(files.has("strip@3x.png")).toBe(false); // photo trop lourde en @3x : l'iPhone prend le @2x
+  }, 30_000);
 
   it("carte expirée (client anonymisé) : voided", async () => {
     await superDb.update(cards).set({ status: "expired" }).where(eq(cards.id, f.cardId));
@@ -174,7 +222,7 @@ describe("web service Apple", () => {
     const updated = await fetchPass({ ...auth(), "if-modified-since": lastModified });
     expect(updated.status).toBe(200);
     const pass = await passJson(Buffer.from(await updated.arrayBuffer()));
-    expect((pass.storeCard as { primaryFields: { value: string }[] }).primaryFields[0]?.value).toBe("4 / 10");
+    expect((pass.storeCard as { headerFields: { value: string }[] }).headerFields[0]?.value).toBe("4 / 10");
   });
 
   it("désinscription et journal", async () => {
@@ -203,6 +251,14 @@ describe("téléchargement par le client", () => {
     expect(res.headers.get("content-disposition")).toContain(".pkpass");
     const other = await createLoyaltyFixture();
     expect((await call(other.cardId)).status).toBe(404);
+  });
+
+  it("sans certificats : 503 WALLET_UNAVAILABLE plutôt qu'une erreur 500", async () => {
+    vi.stubEnv("APPLE_PASS_CERT", "");
+    const cookie = `fp_customer=${await signCustomerToken({ customerId: f.customerId, merchantId: f.merchantId })}`;
+    const res = await publicApplePass(new Request("http://localhost/", { headers: { cookie } }), { params: Promise.resolve({ id: f.cardId }) });
+    expect(res.status).toBe(503);
+    expect(await res.json()).toMatchObject({ error: { code: "WALLET_UNAVAILABLE" } });
   });
 });
 
@@ -272,6 +328,13 @@ describe("branchement à l'outbox", () => {
   it("un tampon prévient les iPhone abonnés", async () => {
     await registerDevice();
     await earn(f.actor(), { cardToken: f.cardToken, method: "scan" });
+    expect(await dispatchOutbox()).toMatchObject({ done: 1 });
+    expect(apnsCalls).toEqual([[PUSH_TOKEN]]);
+  });
+
+  it("design changé : chaque iPhone abonné recharge la carte (wallet.refresh)", async () => {
+    await registerDevice();
+    await superDb.insert(outboxEvents).values({ merchantId: f.merchantId, kind: "wallet.refresh", payload: { cardIds: [f.cardId] } });
     expect(await dispatchOutbox()).toMatchObject({ done: 1 });
     expect(apnsCalls).toEqual([[PUSH_TOKEN]]);
   });
