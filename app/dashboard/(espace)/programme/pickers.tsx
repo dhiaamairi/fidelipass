@@ -112,7 +112,7 @@ export function ShapePicker({
   disabled: boolean;
 }) {
   return (
-    <div role="radiogroup" aria-label="Forme des tampons" className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-9">
+    <div role="radiogroup" aria-label="Forme des tampons" className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-6">
       {SHAPE_IDS.map((shape) => {
         const selected = design.stamp.shape === shape;
         return (
@@ -129,7 +129,7 @@ export function ShapePicker({
             <span className="flex size-12 items-center justify-center rounded-lg" style={{ backgroundColor: design.colors.background }}>
               <StampSwatch design={{ ...design, stamp: { ...design.stamp, shape } }} assets={assets} className="size-10" label="" />
             </span>
-            <span className="text-xs font-medium text-ink">{STAMP_SHAPES[shape].label}</span>
+            <span className="line-clamp-2 w-full text-center text-xs leading-tight font-medium text-ink">{STAMP_SHAPES[shape].label}</span>
           </button>
         );
       })}
@@ -250,7 +250,7 @@ export function IconPicker({
         (art.length === 0 ? (
           <p className="py-4 text-center text-sm text-muted">Aucune illustration pour « {query} ».</p>
         ) : (
-          <div role="radiogroup" aria-label={label} className="grid grid-cols-4 gap-2 p-1 sm:grid-cols-6 lg:grid-cols-7">
+          <div role="radiogroup" aria-label={label} className="grid max-h-[26rem] grid-cols-4 gap-2 overflow-y-auto p-1 sm:grid-cols-6 lg:grid-cols-7">
             {art.map((id: StampArtId) => {
               const artValue: StampArtValue = `art:${id}`;
               return (

@@ -2,12 +2,17 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { STAMP_ICONS, STAMP_ICON_IDS } from "@/lib/card-design/icons";
+import { bannerBackground, gradientCss } from "@/lib/card-design/banner";
+import { ICON_CATEGORIES, STAMP_ICONS, STAMP_ICON_IDS } from "@/lib/card-design/icons";
 import { BANNER_LIBRARY_IDS, bannerLibraryPath, STAMP_ART, stampArtPath, type StampArtId } from "@/lib/card-design/library";
+import { applyPalette, PALETTES } from "@/lib/card-design/palettes";
+import { PATTERN_IDS, patternTree } from "@/lib/card-design/patterns";
 import { stampGrid, STRIP, stripTree, svgToString, type RenderAssets, type SvgNode } from "@/lib/card-design/render";
 import { cardDesignSchema, DEFAULT_DESIGN, designHash, parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
 import { SHAPE_IDS, STAMP_SHAPES } from "@/lib/card-design/shapes";
-import { applyTemplate, CARD_TEMPLATES } from "@/lib/card-design/templates";
+import { applyTemplate, CARD_TEMPLATES, TEMPLATE_GROUPS } from "@/lib/card-design/templates";
+import { cardTexts } from "@/lib/card-design/texts";
+import { contrastRatio } from "@/lib/client/card-editor";
 
 const assets: RenderAssets = { art: (id, variant) => `/art/${id}-${variant}.png`, logo: "/logo.png" };
 const design = (changes: Partial<CardDesign> = {}): CardDesign => ({ ...DEFAULT_DESIGN, ...changes });
@@ -41,6 +46,26 @@ describe("parseCardDesign", () => {
     expect(parsed.stamp.icon).toBe(DEFAULT_DESIGN.stamp.icon);
   });
 
+  it("design enregistré avant les nouvelles options : tout est repris, les nouveautés prennent leur valeur par défaut", () => {
+    const oldStamp = Object.fromEntries(Object.entries(DEFAULT_DESIGN.stamp).filter(([key]) => key !== "tilt" && key !== "numbers"));
+    const stored = {
+      ...DEFAULT_DESIGN,
+      stamp: { ...oldStamp, shape: "heart" },
+      banner: { kind: "gradient", from: "#112233", to: "#445566" },
+      fields: [
+        { kind: "firstName", label: "" },
+        { kind: "reward", label: "Cadeau" },
+      ],
+    };
+    const parsed = parseCardDesign(stored);
+    expect(parsed.stamp).toMatchObject({ shape: "heart", tilt: false, numbers: false });
+    expect(parsed.banner).toEqual({ kind: "gradient", from: "#112233", to: "#445566", angle: 135 });
+    expect(parsed.fields).toEqual([
+      { kind: "firstName", label: "", value: "" },
+      { kind: "reward", label: "Cadeau", value: "" },
+    ]);
+  });
+
   it("un design valide passe tel quel", () => {
     const custom = design({ stamp: { ...DEFAULT_DESIGN.stamp, shape: "heart", icon: "art:sushi" }, banner: { kind: "library", id: "sushi", dim: 0.3 } });
     expect(parseCardDesign(custom)).toEqual(custom);
@@ -61,12 +86,55 @@ describe("cardDesignSchema (envoi par le patron)", () => {
     expect(cardDesignSchema.safeParse(design({ banner: { kind: "library", id: "cafe", dim: 0.2 } })).success).toBe(true);
     expect(cardDesignSchema.safeParse({ ...DEFAULT_DESIGN, banner: { kind: "library", id: "plage", dim: 0.2 } }).success).toBe(false);
   });
+
+  it("nouvelles options : motif, angle du dégradé, pointillés, penché, numéros, texte libre", () => {
+    const rich = design({
+      stamp: { ...DEFAULT_DESIGN.stamp, shape: "postage", empty: "dashed", tilt: true, numbers: true },
+      banner: { kind: "pattern", pattern: "confetti", background: "#FFFFFF", color: "#E91E63", strength: 0.5 },
+      fields: [
+        { kind: "custom", label: "Offre", value: "-10 % le mardi" },
+        { kind: "reward", label: "", value: "" },
+      ],
+    });
+    expect(cardDesignSchema.safeParse(rich).success).toBe(true);
+    expect(cardDesignSchema.safeParse(design({ banner: { kind: "gradient", from: "#000000", to: "#FFFFFF", angle: 400 } })).success).toBe(false);
+    expect(cardDesignSchema.safeParse({ ...rich, banner: { ...rich.banner, pattern: "léopard" } }).success).toBe(false);
+    expect(cardDesignSchema.safeParse({ ...rich, fields: [{ kind: "custom", label: "", value: "x".repeat(31) }, rich.fields[1]] }).success).toBe(false);
+  });
+});
+
+describe("textes de la carte", () => {
+  it("champ libre : le texte du patron, le même pour tous les clients", () => {
+    const texts = cardTexts(design({ fields: [{ kind: "custom", label: "Offre", value: "-10 % le mardi" }, { kind: "custom", label: "", value: "" }] }), {
+      type: "stamps",
+      balance: 2,
+      goal: 10,
+      rewardLabel: "Café offert",
+      firstName: "Lina",
+    });
+    expect(texts.fields).toEqual([
+      { key: "field1", kind: "custom", label: "OFFRE", value: "-10 % le mardi" },
+      { key: "field2", kind: "custom", label: "INFO", value: "—" },
+    ]);
+  });
 });
 
 describe("modèles", () => {
   it("chaque modèle est un design valide, avec un identifiant unique", () => {
     for (const t of CARD_TEMPLATES) expect(cardDesignSchema.safeParse(t.design).success, t.id).toBe(true);
     expect(new Set(CARD_TEMPLATES.map((t) => t.id)).size).toBe(CARD_TEMPLATES.length);
+  });
+
+  it("plus de 50 modèles, répartis dans toutes les familles", () => {
+    expect(CARD_TEMPLATES.length).toBeGreaterThanOrEqual(50);
+    for (const group of TEMPLATE_GROUPS) expect(CARD_TEMPLATES.filter((t) => t.group === group.id).length, group.id).toBeGreaterThanOrEqual(5);
+  });
+
+  it("texte lisible sur le fond de chaque modèle (contraste ≥ 4,5:1, libellés ≥ 3:1)", () => {
+    for (const t of CARD_TEMPLATES) {
+      expect(contrastRatio(t.design.colors.text, t.design.colors.background), `${t.id} texte`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(t.design.colors.label, t.design.colors.background), `${t.id} libellés`).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it("appliquer un modèle garde la photo, le logo et les textes du commerce", () => {
@@ -85,6 +153,49 @@ describe("modèles", () => {
     expect(result.logo).toEqual(mine.logo);
     expect(result.balanceLabel).toBe("COUPES");
     expect(result.rulesText).toBe(mine.rulesText);
+  });
+});
+
+describe("palettes", () => {
+  it("couleurs valides et lisibles : texte ≥ 4,5:1, libellés et icône du tampon ≥ 3:1", () => {
+    expect(PALETTES.length).toBeGreaterThanOrEqual(20);
+    expect(new Set(PALETTES.map((p) => p.id)).size).toBe(PALETTES.length);
+    for (const p of PALETTES) {
+      expect(cardDesignSchema.safeParse(applyPalette(DEFAULT_DESIGN, p)).success, p.id).toBe(true);
+      expect(contrastRatio(p.colors.text, p.colors.background), `${p.id} texte`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(p.colors.label, p.colors.background), `${p.id} libellés`).toBeGreaterThanOrEqual(3);
+      expect(contrastRatio(p.stamp.iconColor, p.stamp.fill), `${p.id} icône`).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("une palette recolore le dégradé ou le motif, jamais une photo", () => {
+    const palette = PALETTES[3]!;
+    expect(applyPalette(DEFAULT_DESIGN, palette).banner).toEqual({ kind: "gradient", from: palette.banner.from, to: palette.banner.to, angle: 135 });
+    const photo = design({ banner: { kind: "library", id: "cafe", dim: 0.3 } });
+    expect(applyPalette(photo, palette).banner).toEqual(photo.banner);
+    const pattern = applyPalette(design({ banner: { kind: "pattern", pattern: "dots", background: "#000000", color: "#FFFFFF", strength: 0.4 } }), palette);
+    expect(pattern.banner).toEqual({ kind: "pattern", pattern: "dots", background: palette.banner.from, color: palette.stamp.fill, strength: 0.4 });
+  });
+});
+
+describe("bannières à motif et dégradé orienté", () => {
+  it("chaque motif produit un SVG bien formé, opacité bornée", () => {
+    for (const id of PATTERN_IDS) {
+      const tree = patternTree(id, "#FF0000", 0.4);
+      expect(walk(tree).length, id).toBeGreaterThan(2);
+      const svg = svgToString(tree);
+      expect(svg.startsWith('<svg xmlns="http://www.w3.org/2000/svg"')).toBe(true);
+      expect(svg).not.toContain("undefined");
+      expect(svg).not.toContain("NaN");
+    }
+    expect(patternTree("dots", "#000000", 5).children?.[0]?.attrs.opacity).toBe(1);
+  });
+
+  it("fond du bandeau : motif sur sa couleur, dégradé dans sa direction", () => {
+    const pattern = bannerBackground(design({ banner: { kind: "pattern", pattern: "stars", background: "#101010", color: "#FFD700", strength: 0.3 } }), () => "");
+    expect(pattern).toMatchObject({ color: "#101010", pattern: { id: "stars", color: "#FFD700", strength: 0.3 }, image: null });
+    const gradient = bannerBackground(design({ banner: { kind: "gradient", from: "#000000", to: "#FFFFFF", angle: 90 } }), () => "");
+    expect(gradientCss(gradient.gradient!)).toBe("linear-gradient(90deg, #000000, #FFFFFF)");
   });
 });
 
@@ -148,6 +259,30 @@ describe("stripTree", () => {
     expect(hrefs).toEqual(["/art/pizza-color.png", "/art/pizza-empty.png"]);
   });
 
+  it("tampons penchés : seules les cases remplies tournent, toujours du même angle", () => {
+    const tilted = design({ stamp: { ...DEFAULT_DESIGN.stamp, tilt: true } });
+    const groups = stampGroups(stripTree(tilted, { type: "stamps", balance: 3, goal: 6 }, assets));
+    const transforms = groups.map((g) => String(g.attrs.transform));
+    expect(transforms.slice(0, 3).every((t) => /rotate\(-?\d+ 50 50\)$/.test(t))).toBe(true);
+    expect(transforms.slice(3).some((t) => t.includes("rotate"))).toBe(false);
+    expect(stampGroups(stripTree(tilted, { type: "stamps", balance: 3, goal: 6 }, assets)).map((g) => g.attrs.transform)).toEqual(transforms);
+  });
+
+  it("cases numérotées : un chiffre dessiné par case vide, la case cadeau garde son icône", () => {
+    const numbered = design({ stamp: { ...DEFAULT_DESIGN.stamp, numbers: true, rewardIcon: "art:cadeau" } });
+    const groups = stampGroups(stripTree(numbered, { type: "stamps", balance: 2, goal: 12 }, assets));
+    const digitPaths = (g: SvgNode) => walk(g).filter((n) => n.tag === "path" && String(n.attrs.transform ?? "").includes("scale")).length;
+    expect(digitPaths(groups[2]!)).toBe(1); // case 3
+    expect(digitPaths(groups[9]!)).toBe(2); // case 10 : deux chiffres
+    expect(walk(groups[11]!).some((n) => n.tag === "image" && n.attrs.href === "/art/cadeau-empty.png")).toBe(true);
+    expect(digitPaths(groups[0]!)).toBe(0); // case remplie
+  });
+
+  it("cases vides en pointillés", () => {
+    const tree = stripTree(design({ stamp: { ...DEFAULT_DESIGN.stamp, empty: "dashed" } }), { type: "stamps", balance: 0, goal: 3 }, assets);
+    expect(stampGroups(tree).every((g) => g.children?.[0]?.attrs["stroke-dasharray"] === "8 7")).toBe(true);
+  });
+
   it("programme à points : barre de progression et case de la récompense", () => {
     const tree = stripTree(design(), { type: "points", balance: 50, goal: 100 }, assets);
     const rects = (tree.children ?? []).filter((n) => n.tag === "rect");
@@ -187,5 +322,21 @@ describe("bibliothèque d'images", () => {
   it("chaque forme a un tracé et chaque icône au moins un élément", () => {
     for (const id of SHAPE_IDS) expect(STAMP_SHAPES[id].path).toMatch(/^M.*Z$/);
     for (const id of STAMP_ICON_IDS) expect(STAMP_ICONS[id].nodes.length).toBeGreaterThan(0);
+  });
+
+  it("une bibliothèque fournie : 20 formes, 200 icônes dans tous les thèmes, 50 illustrations, 35 photos", () => {
+    expect(SHAPE_IDS.length).toBeGreaterThanOrEqual(20);
+    expect(STAMP_ICON_IDS.length).toBeGreaterThanOrEqual(200);
+    for (const c of ICON_CATEGORIES) expect(STAMP_ICON_IDS.filter((id) => STAMP_ICONS[id].category === c.id).length, c.id).toBeGreaterThanOrEqual(2);
+    expect(Object.keys(STAMP_ART).length).toBeGreaterThanOrEqual(50);
+    expect(BANNER_LIBRARY_IDS.length).toBeGreaterThanOrEqual(35);
+  });
+
+  it("l'icône de chaque forme reste dans la forme (repère 100 × 100)", () => {
+    for (const id of SHAPE_IDS) {
+      const { cx, cy, size } = STAMP_SHAPES[id].icon;
+      expect(cx - size / 2, id).toBeGreaterThanOrEqual(0);
+      expect(cy + size / 2, id).toBeLessThanOrEqual(100);
+    }
   });
 });

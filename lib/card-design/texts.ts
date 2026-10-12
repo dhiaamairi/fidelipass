@@ -23,9 +23,9 @@ function plural(n: number, one: string, many: string): string {
   return `${n} ${n > 1 ? many : one}`;
 }
 
-function fieldValue(kind: FieldKind, ctx: CardTextContext): string {
+function fieldValue(field: CardDesign["fields"][number], ctx: CardTextContext): string {
   const unit = ctx.type === "stamps" ? ["tampon", "tampons"] : ["point", "points"];
-  switch (kind) {
+  switch (field.kind) {
     case "firstName":
       return ctx.firstName ?? "—";
     case "reward":
@@ -38,6 +38,8 @@ function fieldValue(kind: FieldKind, ctx: CardTextContext): string {
       const n = rewardsAvailable(ctx.balance, ctx.goal);
       return n === 0 ? "Aucune pour l'instant" : plural(n, "disponible", "disponibles");
     }
+    case "custom":
+      return field.value || "—";
     case "none":
       return "";
   }
@@ -49,7 +51,7 @@ export function cardTexts(design: CardDesign, ctx: CardTextContext): { header: {
     value: ctx.type === "stamps" ? `${ctx.balance} / ${ctx.goal}` : String(ctx.balance),
   };
   const fields = design.fields.flatMap((f, i) =>
-    f.kind === "none" ? [] : [{ key: `field${i + 1}`, kind: f.kind, label: (f.label || FIELD_LABELS[f.kind]).toUpperCase(), value: fieldValue(f.kind, ctx) }],
+    f.kind === "none" ? [] : [{ key: `field${i + 1}`, kind: f.kind, label: (f.label || FIELD_LABELS[f.kind]).toUpperCase(), value: fieldValue(f, ctx) }],
   );
   return { header, fields };
 }

@@ -147,8 +147,8 @@ describe("carte .pkpass", () => {
       logo: { mediaId: logo!.id, showName: false },
       balanceLabel: "Coupes",
       fields: [
-        { kind: "remaining", label: "" },
-        { kind: "remaining", label: "Encore" }, // deux fois le même contenu : identifiants distincts
+        { kind: "remaining", label: "", value: "" },
+        { kind: "remaining", label: "Encore", value: "" }, // deux fois le même contenu : identifiants distincts
       ],
       rulesText: "Une coupe offerte toutes les 10 coupes.",
     };

@@ -7,8 +7,9 @@ import { ImageResponse } from "next/og";
 import { createElement as h } from "react";
 import type { StoredImage } from "@/lib/dashboard/media";
 import { imageInfo } from "@/lib/media/image-info";
-import { bannerBackground } from "./banner";
+import { bannerBackground, gradientCss } from "./banner";
 import { stampArtPath, type StampArtId } from "./library";
+import { patternTree } from "./patterns";
 import { stripTree, svgToString, type CardState } from "./render";
 import type { CardDesign } from "./schema";
 
@@ -63,12 +64,16 @@ export async function renderStripPng(design: CardDesign, state: CardState, image
   const stamps = svgToString(
     stripTree(design, state, { art: (id: StampArtId, variant) => publicPicture(stampArtPath(id, variant))?.dataUri ?? "", logo: logo?.dataUri ?? null }, size),
   );
+  const svgLayer = (svg: string) =>
+    h("img", { src: dataUri("image/svg+xml", Buffer.from(svg)), width: size.width, height: size.height, style: { position: "absolute", left: 0, top: 0 } });
+  const { pattern } = background;
   const layers = [
+    pattern ? svgLayer(svgToString(patternTree(pattern.id, pattern.color, pattern.strength))) : null,
     photo ? cover(photo, size) : null,
     background.dim > 0 && photo
       ? h("div", { style: { position: "absolute", left: 0, top: 0, width: size.width, height: size.height, backgroundColor: `rgba(0,0,0,${background.dim})` } })
       : null,
-    h("img", { src: dataUri("image/svg+xml", Buffer.from(stamps)), width: size.width, height: size.height, style: { position: "absolute", left: 0, top: 0 } }),
+    svgLayer(stamps),
   ].filter((layer) => layer !== null);
   return toPng(
     h(
@@ -81,7 +86,7 @@ export async function renderStripPng(design: CardDesign, state: CardState, image
           height: size.height,
           backgroundColor: background.color,
           // satori refuse une propriété à undefined : le dégradé n'est posé que s'il existe.
-          ...(background.gradient ? { backgroundImage: `linear-gradient(135deg, ${background.gradient[0]}, ${background.gradient[1]})` } : {}),
+          ...(background.gradient ? { backgroundImage: gradientCss(background.gradient) } : {}),
         },
       },
       ...layers,

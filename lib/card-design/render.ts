@@ -90,15 +90,52 @@ function iconNode(
   };
 }
 
+// Chiffres au trait (repère 10 × 16) pour numéroter les cases vides : dessinés, pas écrits, pour
+// que l'image soit identique partout sans dépendre d'une police.
+const DIGITS = [
+  "M5 1C1.7 1 1 4.5 1 8C1 11.5 1.7 15 5 15C8.3 15 9 11.5 9 8C9 4.5 8.3 1 5 1Z",
+  "M2.5 4L5.5 1V15",
+  "M1.5 4.5C1.5 2.5 3 1 5 1C7 1 8.5 2.5 8.5 4.5C8.5 7.5 1.5 11 1.5 15H8.5",
+  "M1.5 2.5C2.3 1.5 3.6 1 5 1C7 1 8.5 2.3 8.5 4.2C8.5 6.2 7 7.6 4.5 7.6C7.3 7.6 9 9.1 9 11.3C9 13.5 7.2 15 5 15C3.4 15 2 14.3 1.2 13.2",
+  "M7 15V1L1 10.5H9",
+  "M8.5 1H2.2L1.6 7.4C2.5 6.6 3.6 6.2 4.9 6.2C7.3 6.2 9 8 9 10.6C9 13.2 7.2 15 4.8 15C3.3 15 2 14.4 1.2 13.4",
+  "M8 2C7.2 1.4 6.2 1 5 1C2.5 1 1 3.6 1 8.5C1 12.6 2.6 15 5 15C7.4 15 9 13.2 9 10.6C9 8.1 7.4 6.4 5.1 6.4C3.2 6.4 1.8 7.5 1.2 9",
+  "M1 1H9L4 15",
+  "M5 7.4C3 7.4 1.6 6.1 1.6 4.2C1.6 2.3 3 1 5 1C7 1 8.4 2.3 8.4 4.2C8.4 6.1 7 7.4 5 7.4C2.7 7.4 1 8.9 1 11.2C1 13.5 2.7 15 5 15C7.3 15 9 13.5 9 11.2C9 8.9 7.3 7.4 5 7.4Z",
+  "M8.8 7C8.2 8.5 6.8 9.6 4.9 9.6C2.6 9.6 1 7.9 1 5.4C1 2.8 2.6 1 5 1C7.4 1 9 3.4 9 7.5C9 12.4 7.5 15 5 15C3.8 15 2.8 14.6 2 14",
+];
+
+function numberNode(n: number, box: { cx: number; cy: number; size: number }, color: string, opacity: number): SvgNode {
+  const digits = String(n).split("").map(Number);
+  const scale = (box.size * 0.62) / 16;
+  const width = (digits.length * 10 + (digits.length - 1) * 2) * scale;
+  const left = box.cx - width / 2;
+  const top = box.cy - 8 * scale;
+  return {
+    tag: "g",
+    attrs: { fill: "none", stroke: color, "stroke-width": 2, "stroke-linecap": "round", "stroke-linejoin": "round", opacity },
+    children: digits.map((digit, i) => ({
+      tag: "path",
+      attrs: { d: DIGITS[digit] ?? "", transform: `translate(${round(left + i * 12 * scale)} ${round(top)}) scale(${round(scale)})` },
+    })),
+  };
+}
+
+// Tampons « penchés » : inclinaisons fixes, pour qu'une carte ne bouge pas d'un affichage à l'autre.
+const TILTS = [-12, 8, -5, 11, -9, 4, -14, 9, -6, 12, -3, 7];
+
 // Une case (100 × 100 dans son repère), remplie ou vide, posée en (x, y) avec la taille voulue.
+// `index` : position de la case (0 = la première), pour l'inclinaison et la numérotation.
 export function stampNode(
   design: CardDesign,
-  options: { x: number; y: number; size: number; filled: boolean; reward: boolean },
+  options: { x: number; y: number; size: number; filled: boolean; reward: boolean; index?: number },
   assets: RenderAssets,
 ): SvgNode {
   const { stamp } = design;
   const shape = STAMP_SHAPES[stamp.shape];
   const icon = options.reward && stamp.rewardIcon !== "none" ? stamp.rewardIcon : stamp.icon;
+  const index = options.index ?? 0;
+  const tilt = options.filled && stamp.tilt ? (TILTS[index % TILTS.length] ?? 0) : 0;
   const children: SvgNode[] = [];
   if (options.filled) {
     children.push({
@@ -111,25 +148,31 @@ export function stampNode(
     const contour: Record<string, string | number> =
       stamp.empty === "outline"
         ? { d: shape.path, fill: "none", stroke: stamp.emptyColor, "stroke-width": 4, "stroke-opacity": 0.9 }
-        : stamp.empty === "faded"
+        : stamp.empty === "dashed"
+          ? { d: shape.path, fill: "none", stroke: stamp.emptyColor, "stroke-width": 4, "stroke-opacity": 0.9, "stroke-dasharray": "8 7", "stroke-linecap": "round" }
+          : stamp.empty === "faded"
           ? { d: shape.path, fill: stamp.emptyColor, "fill-opacity": 0.22 }
           : { d: shape.path, fill: stamp.emptyColor };
     children.push({ tag: "path", attrs: contour });
-    // La case cadeau garde son icône, même vide : on sait ce qui attend au bout.
-    if (stamp.emptyIcon || (options.reward && stamp.rewardIcon !== "none")) {
-      const color = stamp.empty === "solid" ? stamp.iconColor : stamp.emptyColor;
-      const opacity = stamp.empty === "outline" ? 0.45 : stamp.empty === "faded" ? 0.55 : 0.4;
+    const color = stamp.empty === "solid" ? stamp.iconColor : stamp.emptyColor;
+    const rewardSlot = options.reward && stamp.rewardIcon !== "none";
+    if (stamp.numbers && !rewardSlot) {
+      children.push(numberNode(index + 1, shape.icon, color, stamp.empty === "faded" ? 0.8 : 0.7));
+    } else if (stamp.emptyIcon || rewardSlot) {
+      // La case cadeau garde son icône, même vide : on sait ce qui attend au bout.
+      const opacity = stamp.empty === "outline" || stamp.empty === "dashed" ? 0.45 : stamp.empty === "faded" ? 0.55 : 0.4;
       const node = iconNode(icon, shape.icon, color, opacity, true, assets);
       if (node) children.push(node);
     }
   }
-  return { tag: "g", attrs: { transform: `translate(${options.x} ${options.y}) scale(${round(options.size / 100)})` }, children };
+  const transform = `translate(${options.x} ${options.y}) scale(${round(options.size / 100)})${tilt ? ` rotate(${tilt} 50 50)` : ""}`;
+  return { tag: "g", attrs: { transform }, children };
 }
 
 function stampsChildren(design: CardDesign, state: CardState, assets: RenderAssets, width: number, height: number): SvgNode[] {
   const { size, positions } = stampGrid(state.goal, width, height);
   const filled = Math.max(0, Math.min(state.balance, state.goal));
-  return positions.map((p, i) => stampNode(design, { ...p, size, filled: i < filled, reward: i === state.goal - 1 }, assets));
+  return positions.map((p, i) => stampNode(design, { ...p, size, filled: i < filled, reward: i === state.goal - 1, index: i }, assets));
 }
 
 // Programme à points (ou objectif très élevé) : barre de progression et case de la récompense.

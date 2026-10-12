@@ -5,8 +5,9 @@
 // les cartes Apple et Google (lib/card-design), pour l'inscription, la carte web et l'aperçu.
 import { useState } from "react";
 import { renderSVG } from "uqr";
-import { bannerBackground } from "@/lib/card-design/banner";
+import { bannerBackground, gradientCss } from "@/lib/card-design/banner";
 import { stampArtPath } from "@/lib/card-design/library";
+import { patternTree } from "@/lib/card-design/patterns";
 import { stripTree, usesStampGrid, type CardState } from "@/lib/card-design/render";
 import type { CardDesign } from "@/lib/card-design/schema";
 import { cardTexts } from "@/lib/card-design/texts";
@@ -101,9 +102,12 @@ export function CardStrip({
       className={`relative w-full overflow-hidden ${className}`}
       style={{
         backgroundColor: background.color,
-        backgroundImage: background.gradient ? `linear-gradient(135deg, ${background.gradient[0]}, ${background.gradient[1]})` : undefined,
+        backgroundImage: background.gradient ? gradientCss(background.gradient) : undefined,
       }}
     >
+      {background.pattern && (
+        <SvgTree node={patternTree(background.pattern.id, background.pattern.color, background.pattern.strength)} className="absolute inset-0 size-full" />
+      )}
       {image && (
         // Photo de la bibliothèque ou du commerce, servie par FidéliPass : pas d'optimisation Next.
         // eslint-disable-next-line @next/next/no-img-element

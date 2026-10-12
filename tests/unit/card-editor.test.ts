@@ -1,6 +1,7 @@
 // Éditeur de carte (navigateur) : recherche dans la bibliothèque, cadrage et réduction des images.
 import { describe, expect, it } from "vitest";
 import { STAMP_ICON_IDS } from "@/lib/card-design/icons";
+import { STAMP_ART } from "@/lib/card-design/library";
 import {
   base64Bytes,
   CENTERED,
@@ -21,8 +22,9 @@ describe("recherche dans la bibliothèque", () => {
     expect(normalize("  Café Crème ")).toBe("cafe creme");
     expect(searchIcons("cafe", "all")).toContain("coffee");
     expect(searchIcons("CISEAUX", "all")).toContain("scissors");
-    expect(searchArt("japonais")).toEqual(["sushi"]);
-    expect(searchArt("")).toHaveLength(20);
+    expect(searchArt("japonais")).toEqual(expect.arrayContaining(["sushi", "ramen"]));
+    expect(searchArt("")).toHaveLength(Object.keys(STAMP_ART).length);
+    expect(searchIcons("pharmacie", "all")).toEqual(expect.arrayContaining(["pill", "cross"]));
   });
 
   it("filtre par thème ; recherche vide = tout le thème", () => {

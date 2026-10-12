@@ -312,9 +312,13 @@ Règles complémentaires :
   par `= + - @` neutralisées sauf un numéro E.164. Campagnes (`POST /campaigns`) : pas encore codées.
 - **Design de la carte (éditeur du patron).** `programs.design` suit `lib/card-design/schema.ts`
   (version 2) : modèle de départ, couleurs, tampons (forme, icône au trait, tampon illustré ou logo,
-  couleurs, bordure, style des cases vides, icône de la dernière case), bannière (couleur, dégradé,
-  photo de la bibliothèque `public/card-library` ou photo envoyée, voile), logo, libellé du compteur,
-  deux champs, conditions. `PATCH /program` exige le design **complet**, validé par
+  couleurs, bordure, tampons penchés, style des cases vides — contour, pointillés, transparent,
+  plein —, numéros des cases vides, icône de la dernière case), bannière (couleur, dégradé orienté,
+  motif SVG, photo de la bibliothèque `public/card-library` ou photo envoyée, voile), logo, libellé
+  du compteur, deux champs (dont un texte libre de 30 caractères), conditions. Bibliothèque :
+  23 formes, 219 icônes Lucide en 14 thèmes, 50 tampons illustrés, 38 photos et textures,
+  10 motifs, 54 modèles en 7 familles et 24 palettes (contraste du texte vérifié par les tests).
+  Une option ajoutée a toujours une valeur par défaut : un design enregistré avant elle reste valide. `PATCH /program` exige le design **complet**, validé par
   `cardDesignSchema` ; les images citées doivent appartenir au commerce et être du bon type (sinon
   400 `INVALID_INPUT` sur `design.logo.mediaId` ou `design.banner.mediaId`). Lecture tolérante :
   ancien format `{ bg, fg, label, rulesText }` repris, `{}` = design FidéliPass, valeur invalide

@@ -1,22 +1,37 @@
 // Fond du bandeau : couleur, dégradé ou photo (bibliothèque ou envoyée par le commerçant), avec
 // le voile sombre éventuel. Décrit une fois, dessiné en CSS (carte web) ou en PNG (Wallet).
 import { bannerLibraryPath } from "./library";
+import type { PatternId } from "./patterns";
 import type { CardDesign } from "./schema";
 
-export type BannerBackground = { color: string; gradient: [string, string] | null; image: string | null; dim: number };
+export type BannerBackground = {
+  color: string;
+  gradient: { from: string; to: string; angle: number } | null;
+  pattern: { id: PatternId; color: string; strength: number } | null;
+  image: string | null;
+  dim: number;
+};
 
 export function bannerBackground(design: CardDesign, mediaUrl: (mediaId: string) => string): BannerBackground {
   const { banner } = design;
+  const none = { gradient: null, pattern: null, image: null, dim: 0 };
   switch (banner.kind) {
     case "color":
-      return { color: banner.color, gradient: null, image: null, dim: 0 };
+      return { ...none, color: banner.color };
     case "gradient":
-      return { color: banner.from, gradient: [banner.from, banner.to], image: null, dim: 0 };
+      return { ...none, color: banner.from, gradient: { from: banner.from, to: banner.to, angle: banner.angle } };
+    case "pattern":
+      return { ...none, color: banner.background, pattern: { id: banner.pattern, color: banner.color, strength: banner.strength } };
     case "library":
-      return { color: design.colors.background, gradient: null, image: bannerLibraryPath(banner.id), dim: banner.dim };
+      return { ...none, color: design.colors.background, image: bannerLibraryPath(banner.id), dim: banner.dim };
     case "image":
-      return { color: design.colors.background, gradient: null, image: mediaUrl(banner.mediaId), dim: banner.dim };
+      return { ...none, color: design.colors.background, image: mediaUrl(banner.mediaId), dim: banner.dim };
   }
+}
+
+// Même écriture CSS pour la carte web et pour next/og (qui accepte linear-gradient en degrés).
+export function gradientCss(gradient: { from: string; to: string; angle: number }): string {
+  return `linear-gradient(${gradient.angle}deg, ${gradient.from}, ${gradient.to})`;
 }
 
 // Adresses des images d'un design pour un commerce : routes publiques, sans donnée personnelle.

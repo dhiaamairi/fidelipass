@@ -10,6 +10,7 @@ const REACT_NAMES: Record<string, string> = {
   "stroke-linejoin": "strokeLinejoin",
   "stroke-opacity": "strokeOpacity",
   "fill-opacity": "fillOpacity",
+  "stroke-dasharray": "strokeDasharray",
 };
 
 function props(attrs: SvgNode["attrs"]): Record<string, string | number> {
@@ -29,14 +30,21 @@ export function SvgTree({
   fresh,
 }: {
   node: SvgNode;
-  label: string;
+  label?: string; // absent : dessin décoratif, ignoré des lecteurs d'écran
   className?: string;
   fresh?: { from: number; to: number }; // cases à animer (indices des enfants directs)
 }) {
   // La taille suit le conteneur : largeur et hauteur du dessin ne sont pas reprises.
   const root = Object.fromEntries(Object.entries(node.attrs).filter(([key]) => key !== "width" && key !== "height"));
   return (
-    <svg {...props(root)} role="img" aria-label={label} className={className} preserveAspectRatio="xMidYMid meet">
+    <svg
+      preserveAspectRatio="xMidYMid meet"
+      {...props(root)}
+      role={label ? "img" : undefined}
+      aria-label={label || undefined}
+      aria-hidden={label ? undefined : true}
+      className={className}
+    >
       {node.children?.map((child, i) =>
         fresh && i >= fresh.from && i < fresh.to ? (
           <g key={i} transform={String(child.attrs.transform ?? "")}>

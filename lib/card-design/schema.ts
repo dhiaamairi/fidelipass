@@ -6,13 +6,14 @@
 import { z } from "zod";
 import { STAMP_ICON_IDS } from "./icons";
 import { BANNER_LIBRARY_IDS, STAMP_ART_VALUES } from "./library";
+import { PATTERN_IDS } from "./patterns";
 import { SHAPE_IDS } from "./shapes";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 const hex = z.string().regex(HEX, "Couleur #RRGGBB attendue");
 
-export const EMPTY_STYLES = ["outline", "faded", "solid"] as const;
-export const FIELD_KINDS = ["firstName", "reward", "remaining", "rewardsAvailable", "none"] as const;
+export const EMPTY_STYLES = ["outline", "dashed", "faded", "solid"] as const;
+export const FIELD_KINDS = ["firstName", "reward", "remaining", "rewardsAvailable", "custom", "none"] as const;
 export type FieldKind = (typeof FIELD_KINDS)[number];
 
 export const FIELD_LABELS: Record<FieldKind, string> = {
@@ -20,17 +21,21 @@ export const FIELD_LABELS: Record<FieldKind, string> = {
   reward: "Récompense",
   remaining: "Avant la récompense",
   rewardsAvailable: "Récompenses",
+  custom: "Info",
   none: "",
 };
 
 // Icône d'un tampon : tracé de la bibliothèque, tampon illustré (« art:sushi »), logo du commerce ou rien.
 const stampIcon = z.union([z.enum(STAMP_ICON_IDS), z.enum(STAMP_ART_VALUES), z.literal("logo"), z.literal("none")]);
 const rewardIcon = z.union([z.enum(STAMP_ICON_IDS), z.enum(STAMP_ART_VALUES), z.literal("none")]);
-const field = z.object({ kind: z.enum(FIELD_KINDS), label: z.string().trim().max(24) });
+// `value` : texte libre du patron (champ « custom » : offre du moment, Instagram, horaires…).
+const field = z.object({ kind: z.enum(FIELD_KINDS), label: z.string().trim().max(24), value: z.string().trim().max(30).default("") });
 
 const bannerSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("color"), color: hex }),
-  z.object({ kind: z.literal("gradient"), from: hex, to: hex }),
+  z.object({ kind: z.literal("gradient"), from: hex, to: hex, angle: z.number().int().min(0).max(359).default(135) }),
+  // Motif SVG (pois, rayures…) d'une couleur sur un fond ; `strength` : son opacité.
+  z.object({ kind: z.literal("pattern"), pattern: z.enum(PATTERN_IDS), background: hex, color: hex, strength: z.number().min(0.1).max(1).default(0.35) }),
   // `dim` : voile sombre posé sur la photo pour que les tampons restent lisibles.
   z.object({ kind: z.literal("library"), id: z.enum(BANNER_LIBRARY_IDS), dim: z.number().min(0).max(0.8) }),
   z.object({ kind: z.literal("image"), mediaId: z.uuid(), dim: z.number().min(0).max(0.8) }),
@@ -50,6 +55,8 @@ export const cardDesignSchema = z.object({
     emptyColor: hex,
     emptyIcon: z.boolean(), // icône visible, en transparence, sur les cases encore vides
     rewardIcon, // dernière case : icône de la récompense (« none » : comme les autres)
+    tilt: z.boolean().default(false), // tampons penchés, comme donnés à la main avec un tampon encreur
+    numbers: z.boolean().default(false), // numéro de chaque case vide
   }),
   banner: bannerSchema,
   logo: z.object({ mediaId: z.uuid().nullable(), showName: z.boolean() }),
@@ -77,13 +84,15 @@ export const DEFAULT_DESIGN: CardDesign = {
     emptyColor: "#FFFFFF",
     emptyIcon: false,
     rewardIcon: "gift",
+    tilt: false,
+    numbers: false,
   },
-  banner: { kind: "gradient", from: "#1F3A5F", to: "#2F5C93" },
+  banner: { kind: "gradient", from: "#1F3A5F", to: "#2F5C93", angle: 135 },
   logo: { mediaId: null, showName: true },
   balanceLabel: "",
   fields: [
-    { kind: "firstName", label: "Prénom" },
-    { kind: "reward", label: "Récompense" },
+    { kind: "firstName", label: "Prénom", value: "" },
+    { kind: "reward", label: "Récompense", value: "" },
   ],
   rulesText: null,
 };
@@ -109,6 +118,8 @@ const tolerant = z.object({
       emptyColor: hex.catch(DEFAULT_DESIGN.stamp.emptyColor),
       emptyIcon: z.boolean().catch(false),
       rewardIcon: rewardIcon.catch(DEFAULT_DESIGN.stamp.rewardIcon),
+      tilt: z.boolean().catch(false),
+      numbers: z.boolean().catch(false),
     })
     .catch(DEFAULT_DESIGN.stamp),
   banner: bannerSchema.catch(DEFAULT_DESIGN.banner),
