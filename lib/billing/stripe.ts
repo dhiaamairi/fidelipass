@@ -1,0 +1,214 @@
+// Abonnements du commerçant (SPEC §10) : Checkout, portail client, webhooks.
+import type Stripe from "stripe";
+import { eq } from "drizzle-orm";
+import { ApiError } from "@/lib/api/errors";
+import { requireEnv } from "@/lib/db/client";
+import { findMerchantByStripeCustomerId } from "@/lib/db/admin";
+import { appDb } from "@/lib/db/client";
+import { pgError } from "@/lib/db/errors";
+import { merchants, processedWebhooks, subscriptions } from "@/lib/db/schema";
+import { withMerchant, type Tx } from "@/lib/db/tenant";
+import { enqueueOutbox } from "@/lib/outbox/enqueue";
+import { stripeClient } from "./stripe-client";
+
+export type Plan = "essential" | "pro";
+export type BillingInterval = "month" | "year";
+type SubStatus = (typeof subscriptions.$inferSelect)["status"];
+
+const PRICE_ENV: Record<Plan, Record<BillingInterval, string>> = {
+  essential: { month: "STRIPE_PRICE_ESSENTIAL_MONTH", year: "STRIPE_PRICE_ESSENTIAL_YEAR" },
+  pro: { month: "STRIPE_PRICE_PRO_MONTH", year: "STRIPE_PRICE_PRO_YEAR" },
+};
+
+// Client Stripe du commerce : réutilisé s'il existe, sinon créé (clé d'idempotence Stripe :
+// deux clics simultanés ne créent pas deux clients) et enregistré AVANT d'ouvrir une session.
+async function ensureStripeCustomer(merchantId: string): Promise<{ customerId: string; hadSubscription: boolean }> {
+  const merchant = await withMerchant(merchantId, async (tx) => {
+    const [row] = await tx
+      .select({ name: merchants.name, email: merchants.ownerEmail, customerId: merchants.stripeCustomerId })
+      .from(merchants);
+    const [subscription] = await tx.select({ id: subscriptions.merchantId }).from(subscriptions);
+    return row ? { ...row, hadSubscription: Boolean(subscription) } : null;
+  });
+  if (!merchant) throw new ApiError(401, "UNAUTHENTICATED");
+  if (merchant.customerId) return { customerId: merchant.customerId, hadSubscription: merchant.hadSubscription };
+  const customer = await stripeClient().customers.create(
+    { email: merchant.email, name: merchant.name, metadata: { merchant_id: merchantId } },
+    { idempotencyKey: `customer-${merchantId}` },
+  );
+  await withMerchant(merchantId, (tx) =>
+    tx.update(merchants).set({ stripeCustomerId: customer.id }).where(eq(merchants.id, merchantId)),
+  );
+  return { customerId: customer.id, hadSubscription: merchant.hadSubscription };
+}
+
+export async function createCheckoutSession(
+  merchantId: string,
+  input: { plan: Plan; interval: BillingInterval },
+): Promise<{ url: string }> {
+  const price = requireEnv(PRICE_ENV[input.plan][input.interval]);
+  const { customerId, hadSubscription } = await ensureStripeCustomer(merchantId);
+  const appUrl = requireEnv("APP_URL");
+  const session = await stripeClient().checkout.sessions.create({
+    mode: "subscription",
+    customer: customerId,
+    line_items: [{ price, quantity: 1 }],
+    payment_method_collection: "if_required", // essai sans carte bancaire
+    locale: "fr",
+    subscription_data: {
+      // L'essai de 30 jours n'est offert qu'une fois par commerce. Sans moyen de paiement à la
+      // fin de l'essai, l'abonnement passe en pause (comptoir et cartes restent actifs).
+      ...(hadSubscription
+        ? {}
+        : { trial_period_days: 30, trial_settings: { end_behavior: { missing_payment_method: "pause" as const } } }),
+      // Le metadata de la session n'est PAS recopié sur l'abonnement : celui-ci l'est.
+      metadata: { merchant_id: merchantId, plan: input.plan, interval: input.interval },
+    },
+    metadata: { merchant_id: merchantId },
+    success_url: `${appUrl}/dashboard/abonnement?checkout=ok`,
+    cancel_url: `${appUrl}/dashboard/abonnement`,
+  });
+  if (!session.url) throw new Error("Stripe n'a pas renvoyé d'adresse de paiement");
+  return { url: session.url };
+}
+
+export async function createPortalSession(merchantId: string): Promise<{ url: string }> {
+  const { customerId } = await ensureStripeCustomer(merchantId);
+  const session = await stripeClient().billingPortal.sessions.create({
+    customer: customerId,
+    return_url: `${requireEnv("APP_URL")}/dashboard/abonnement`,
+  });
+  return { url: session.url };
+}
+
+// ---------------------------------------------------------------------
+// Webhooks
+// ---------------------------------------------------------------------
+export function mapSubscriptionStatus(status: Stripe.Subscription.Status): SubStatus {
+  switch (status) {
+    case "trialing":
+      return "trialing";
+    case "active":
+      return "active";
+    case "past_due":
+    case "incomplete":
+      return "past_due";
+    case "unpaid":
+    case "paused":
+      return "paused";
+    case "canceled":
+    case "incomplete_expired":
+      return "canceled";
+    default:
+      return "past_due"; // statut inconnu ajouté par Stripe : accès maintenu, sans le bloquer
+  }
+}
+
+function customerIdOf(value: string | { id: string } | null): string | null {
+  return typeof value === "string" ? value : (value?.id ?? null);
+}
+
+function planOf(subscription: Stripe.Subscription): Plan {
+  const fromMetadata = subscription.metadata.plan;
+  if (fromMetadata === "essential" || fromMetadata === "pro") return fromMetadata;
+  const priceId = subscription.items.data[0]?.price.id;
+  return priceId && [process.env.STRIPE_PRICE_PRO_MONTH, process.env.STRIPE_PRICE_PRO_YEAR].includes(priceId) ? "pro" : "essential";
+}
+
+async function upsertSubscription(tx: Tx, merchantId: string, subscription: Stripe.Subscription, deleted: boolean) {
+  const item = subscription.items.data[0];
+  const values = {
+    stripeSubId: subscription.id,
+    plan: planOf(subscription),
+    interval: item?.price.recurring?.interval === "year" ? "year" : "month",
+    status: deleted ? ("canceled" as const) : mapSubscriptionStatus(subscription.status),
+    // API Stripe récente : la fin de période est portée par la ligne d'abonnement.
+    currentPeriodEnd: item?.current_period_end ? new Date(item.current_period_end * 1000) : null,
+    trialEnd: subscription.trial_end ? new Date(subscription.trial_end * 1000) : null,
+    updatedAt: new Date(),
+  };
+  await tx
+    .insert(subscriptions)
+    .values({ merchantId, ...values })
+    .onConflictDoUpdate({ target: subscriptions.merchantId, set: values });
+}
+
+async function emailOwner(tx: Tx, template: "payment_failed" | "trial_will_end", vars: Record<string, string> = {}) {
+  const [merchant] = await tx.select({ name: merchants.name, email: merchants.ownerEmail }).from(merchants);
+  if (!merchant) return;
+  await enqueueOutbox(tx, "email.send", { to: merchant.email, template, vars: { merchant: merchant.name, ...vars } });
+}
+
+async function merchantForEvent(event: Stripe.Event): Promise<string | null> {
+  const object = event.data.object as { customer?: string | { id: string } | null; metadata?: Record<string, string> | null };
+  const customerId = customerIdOf(object.customer ?? null);
+  const byCustomer = customerId ? await findMerchantByStripeCustomerId(customerId) : null;
+  if (byCustomer) return byCustomer.merchantId;
+  const fromMetadata = object.metadata?.merchant_id;
+  return fromMetadata && /^[0-9a-f-]{36}$/.test(fromMetadata) ? fromMetadata : null;
+}
+
+const HANDLED = new Set([
+  "customer.subscription.created",
+  "customer.subscription.updated",
+  "customer.subscription.deleted",
+  "customer.subscription.trial_will_end",
+  "invoice.paid",
+  "invoice.payment_failed",
+]);
+
+export type WebhookOutcome = "processed" | "duplicate" | "ignored";
+
+// Corps BRUT obligatoire pour la signature. Le marquage processed_webhooks et le traitement sont
+// dans la même transaction : un échec n'enregistre rien, Stripe renverra l'événement.
+export async function handleStripeWebhook(rawBody: string, signature: string | null): Promise<WebhookOutcome> {
+  let event: Stripe.Event;
+  try {
+    if (!signature) throw new Error("signature absente");
+    event = stripeClient().webhooks.constructEvent(rawBody, signature, requireEnv("STRIPE_WEBHOOK_SECRET"));
+  } catch {
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "stripe-signature", message: "Signature Stripe invalide" }] });
+  }
+  if (!HANDLED.has(event.type)) return "ignored";
+
+  const merchantId = await merchantForEvent(event);
+  if (!merchantId) {
+    await appDb().insert(processedWebhooks).values({ eventId: event.id }).onConflictDoNothing();
+    return "ignored";
+  }
+  try {
+    return await withMerchant(merchantId, async (tx): Promise<WebhookOutcome> => {
+      const [fresh] = await tx
+        .insert(processedWebhooks)
+        .values({ eventId: event.id })
+        .onConflictDoNothing()
+        .returning({ eventId: processedWebhooks.eventId });
+      if (!fresh) return "duplicate";
+      switch (event.type) {
+        case "customer.subscription.created":
+        case "customer.subscription.updated":
+          await upsertSubscription(tx, merchantId, event.data.object, false);
+          break;
+        case "customer.subscription.deleted":
+          await upsertSubscription(tx, merchantId, event.data.object, true);
+          break;
+        case "customer.subscription.trial_will_end": {
+          const end = event.data.object.trial_end;
+          const trialEnd = end ? new Date(end * 1000).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" }) : "";
+          await emailOwner(tx, "trial_will_end", { trialEnd });
+          break;
+        }
+        case "invoice.payment_failed":
+          await emailOwner(tx, "payment_failed");
+          break;
+        default:
+          break; // invoice.paid : l'état arrive par customer.subscription.updated
+      }
+      return "processed";
+    });
+  } catch (error) {
+    // Commerce indiqué par le metadata mais inexistant : rien à faire, ne pas faire réessayer Stripe.
+    if (pgError(error)?.code === "23503") return "ignored";
+    throw error;
+  }
+}

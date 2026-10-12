@@ -1,0 +1,418 @@
+// Schéma Drizzle : traduction fidèle de db/schema.sql (sections 1 à 3), qui reste la source de vérité.
+// La RLS (section 4) est dans une migration écrite à la main (drizzle/0001_rls.sql).
+// Ne jamais utiliser `drizzle-kit push` : il ignore cette migration et pourrait désactiver la RLS.
+import { sql } from "drizzle-orm";
+import {
+  bigserial,
+  boolean,
+  char,
+  check,
+  date,
+  doublePrecision,
+  index,
+  integer,
+  jsonb,
+  numeric,
+  pgEnum,
+  pgTable,
+  primaryKey,
+  text,
+  timestamp,
+  unique,
+  uuid,
+} from "drizzle-orm/pg-core";
+
+// ---------------------------------------------------------------------
+// 1. Types
+// ---------------------------------------------------------------------
+export const programType = pgEnum("program_type", ["stamps", "points"]);
+export const staffRole = pgEnum("staff_role", ["owner", "manager", "staff"]);
+export const txType = pgEnum("tx_type", ["earn", "redeem", "adjust"]);
+export const txMethod = pgEnum("tx_method", [
+  "scan",
+  "phone",
+  "counter_qr",
+  "nfc",
+  "scanner_usb",
+  "dashboard",
+  "enroll",
+]);
+export const deviceKind = pgEnum("device_kind", ["counter", "nfc_stand"]);
+export const requestStatus = pgEnum("request_status", ["pending", "confirmed", "rejected", "expired"]);
+export const outboxStatus = pgEnum("outbox_status", ["pending", "done", "failed"]);
+export const subStatus = pgEnum("sub_status", ["trialing", "active", "past_due", "paused", "canceled"]);
+
+const createdAt = () => timestamp("created_at", { withTimezone: true }).notNull().defaultNow();
+
+// ---------------------------------------------------------------------
+// 2. Tables métier
+// ---------------------------------------------------------------------
+export const merchants = pgTable("merchants", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  name: text("name").notNull(),
+  slug: text("slug").notNull().unique(),
+  ownerUserId: uuid("owner_user_id").notNull(),
+  ownerEmail: text("owner_email").notNull(),
+  country: char("country", { length: 2 }).notNull().default("FR"),
+  locale: text("locale").notNull().default("fr"),
+  timezone: text("timezone").notNull().default("Europe/Paris"),
+  logoUrl: text("logo_url"),
+  stripeCustomerId: text("stripe_customer_id").unique(),
+  createdAt: createdAt(),
+});
+
+export const stores = pgTable("stores", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  merchantId: uuid("merchant_id")
+    .notNull()
+    .references(() => merchants.id, { onDelete: "cascade" }),
+  name: text("name").notNull(),
+  address: text("address"),
+  lat: doublePrecision("lat"),
+  lng: doublePrecision("lng"),
+  openingHours: jsonb("opening_hours"),
+  createdAt: createdAt(),
+});
+
+export const staff = pgTable("staff", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  merchantId: uuid("merchant_id")
+    .notNull()
+    .references(() => merchants.id, { onDelete: "cascade" }),
+  storeId: uuid("store_id").references(() => stores.id),
+  name: text("name").notNull(),
+  role: staffRole("role").notNull().default("staff"),
+  pinHash: text("pin_hash").notNull(),
+  active: boolean("active").notNull().default(true),
+  createdAt: createdAt(),
+});
+
+export const devices = pgTable("devices", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  merchantId: uuid("merchant_id")
+    .notNull()
+    .references(() => merchants.id, { onDelete: "cascade" }),
+  storeId: uuid("store_id")
+    .notNull()
+    .references(() => stores.id),
+  kind: deviceKind("kind").notNull(),
+  label: text("label"),
+  tokenHash: text("token_hash").unique(),
+  nfcUid: text("nfc_uid").unique(),
+  nfcKeyRef: text("nfc_key_ref"),
+  nfcLastCounter: integer("nfc_last_counter").notNull().default(0),
+  pinFailures: integer("pin_failures").notNull().default(0),
+  lockedUntil: timestamp("locked_until", { withTimezone: true }),
+  lastSeenAt: timestamp("last_seen_at", { withTimezone: true }),
+  revokedAt: timestamp("revoked_at", { withTimezone: true }),
+  createdAt: createdAt(),
+});
+
+export const staffSessions = pgTable("staff_sessions", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  merchantId: uuid("merchant_id")
+    .notNull()
+    .references(() => merchants.id, { onDelete: "cascade" }),
+  deviceId: uuid("device_id")
+    .notNull()
+    .references(() => devices.id, { onDelete: "cascade" }),
+  staffId: uuid("staff_id")
+    .notNull()
+    .references(() => staff.id, { onDelete: "cascade" }),
+  tokenHash: text("token_hash").notNull().unique(),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  createdAt: createdAt(),
+});
+
+export const programs = pgTable(
+  "programs",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    name: text("name").notNull(),
+    type: programType("type").notNull().default("stamps"),
+    goal: integer("goal").notNull(),
+    pointsPerUnit: numeric("points_per_unit", { precision: 8, scale: 2 }).notNull().default(sql`1`),
+    welcomeStamps: integer("welcome_stamps").notNull().default(0),
+    cooldownMinutes: integer("cooldown_minutes").notNull().default(120),
+    maxPerDay: integer("max_per_day").notNull().default(3),
+    rewardLabel: text("reward_label").notNull(),
+    design: jsonb("design").notNull().default({}),
+    googleClassId: text("google_class_id").unique(),
+    active: boolean("active").notNull().default(true),
+    createdAt: createdAt(),
+  },
+  (t) => [check("programs_goal_check", sql`${t.goal} > 0`)],
+);
+
+export const customers = pgTable(
+  "customers",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    firstName: text("first_name").notNull(),
+    phoneE164: text("phone_e164").notNull(),
+    birthday: date("birthday"),
+    consentMarketingAt: timestamp("consent_marketing_at", { withTimezone: true }),
+    lastVisitAt: timestamp("last_visit_at", { withTimezone: true }),
+    deletedAt: timestamp("deleted_at", { withTimezone: true }),
+    createdAt: createdAt(),
+  },
+  (t) => [unique("customers_merchant_id_phone_e164_key").on(t.merchantId, t.phoneE164)],
+);
+
+export const cards = pgTable(
+  "cards",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    programId: uuid("program_id")
+      .notNull()
+      .references(() => programs.id),
+    customerId: uuid("customer_id")
+      .notNull()
+      .references(() => customers.id, { onDelete: "cascade" }),
+    qrToken: text("qr_token").notNull().unique(),
+    goal: integer("goal").notNull(),
+    balance: integer("balance").notNull().default(0),
+    appleSerial: text("apple_serial").unique(),
+    appleAuthToken: text("apple_auth_token"),
+    googleObjectId: text("google_object_id").unique(),
+    lastMessage: text("last_message"),
+    status: text("status").notNull().default("active"),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAt: createdAt(),
+  },
+  (t) => [unique("cards_program_id_customer_id_key").on(t.programId, t.customerId)],
+);
+
+export const rewards = pgTable(
+  "rewards",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    programId: uuid("program_id")
+      .notNull()
+      .references(() => programs.id, { onDelete: "cascade" }),
+    label: text("label").notNull(),
+    cost: integer("cost").notNull(),
+  },
+  (t) => [check("rewards_cost_check", sql`${t.cost} > 0`)],
+);
+
+export const transactions = pgTable(
+  "transactions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id),
+    storeId: uuid("store_id").references(() => stores.id),
+    cardId: uuid("card_id")
+      .notNull()
+      .references(() => cards.id),
+    type: txType("type").notNull(),
+    delta: integer("delta").notNull(),
+    amount: numeric("amount", { precision: 10, scale: 2 }),
+    method: txMethod("method").notNull(),
+    staffId: uuid("staff_id").references(() => staff.id),
+    deviceId: uuid("device_id").references(() => devices.id),
+    idempotencyKey: text("idempotency_key").notNull(),
+    reason: text("reason"),
+    voidedAt: timestamp("voided_at", { withTimezone: true }),
+    voidedBy: uuid("voided_by").references(() => staff.id),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    unique("transactions_merchant_id_idempotency_key_key").on(t.merchantId, t.idempotencyKey),
+    index("transactions_card_time").on(t.cardId, t.createdAt.desc().nullsFirst()),
+    index("transactions_merchant_time").on(t.merchantId, t.createdAt.desc().nullsFirst()),
+    index("transactions_staff_time").on(t.staffId, t.createdAt.desc().nullsFirst()),
+  ],
+);
+
+export const checkinRequests = pgTable("checkin_requests", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  merchantId: uuid("merchant_id")
+    .notNull()
+    .references(() => merchants.id),
+  storeId: uuid("store_id")
+    .notNull()
+    .references(() => stores.id),
+  cardId: uuid("card_id")
+    .notNull()
+    .references(() => cards.id),
+  method: txMethod("method").notNull(),
+  status: requestStatus("status").notNull().default("pending"),
+  expiresAt: timestamp("expires_at", { withTimezone: true })
+    .notNull()
+    .default(sql`(now() + '00:05:00'::interval)`),
+  createdAt: createdAt(),
+});
+
+export const walletRegistrations = pgTable(
+  "wallet_registrations",
+  {
+    deviceLibraryId: text("device_library_id").notNull(),
+    cardId: uuid("card_id")
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    pushToken: text("push_token").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [primaryKey({ columns: [t.deviceLibraryId, t.cardId] })],
+);
+
+export const notificationQuota = pgTable(
+  "notification_quota",
+  {
+    cardId: uuid("card_id")
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    sentAt: timestamp("sent_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [index("notification_quota_card_time").on(t.cardId, t.sentAt.desc().nullsFirst())],
+);
+
+export const campaigns = pgTable("campaigns", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  merchantId: uuid("merchant_id")
+    .notNull()
+    .references(() => merchants.id, { onDelete: "cascade" }),
+  kind: text("kind").notNull(),
+  segment: text("segment").notNull().default("all"),
+  header: text("header").notNull(),
+  body: text("body").notNull(),
+  scheduledAt: timestamp("scheduled_at", { withTimezone: true }),
+  sentAt: timestamp("sent_at", { withTimezone: true }),
+  recipients: integer("recipients"),
+  returned: integer("returned"),
+  createdAt: createdAt(),
+});
+
+export const campaignDeliveries = pgTable(
+  "campaign_deliveries",
+  {
+    campaignId: uuid("campaign_id")
+      .notNull()
+      .references(() => campaigns.id, { onDelete: "cascade" }),
+    cardId: uuid("card_id")
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    sentAt: timestamp("sent_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [primaryKey({ columns: [t.campaignId, t.cardId] })],
+);
+
+export const subscriptions = pgTable("subscriptions", {
+  merchantId: uuid("merchant_id")
+    .primaryKey()
+    .references(() => merchants.id, { onDelete: "cascade" }),
+  stripeSubId: text("stripe_sub_id").unique(),
+  plan: text("plan").notNull(),
+  interval: text("interval").notNull().default("month"),
+  status: subStatus("status").notNull(),
+  storesCount: integer("stores_count").notNull().default(1),
+  currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }),
+  trialEnd: timestamp("trial_end", { withTimezone: true }),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+// ---------------------------------------------------------------------
+// 3. Tables techniques (fiabilité, sécurité)
+// ---------------------------------------------------------------------
+export const outboxEvents = pgTable(
+  "outbox_events",
+  {
+    id: bigserial("id", { mode: "number" }).primaryKey(),
+    merchantId: uuid("merchant_id").notNull(),
+    kind: text("kind").notNull(),
+    payload: jsonb("payload").notNull(),
+    status: outboxStatus("status").notNull().default("pending"),
+    attempts: integer("attempts").notNull().default(0),
+    nextRunAt: timestamp("next_run_at", { withTimezone: true }).notNull().defaultNow(),
+    lastError: text("last_error"),
+    createdAt: createdAt(),
+    doneAt: timestamp("done_at", { withTimezone: true }),
+  },
+  (t) => [index("outbox_due").on(t.nextRunAt).where(sql`${t.status} = 'pending'`)],
+);
+
+export const processedWebhooks = pgTable("processed_webhooks", {
+  eventId: text("event_id").primaryKey(),
+  processedAt: timestamp("processed_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const otpCodes = pgTable("otp_codes", {
+  id: uuid("id").primaryKey().defaultRandom(),
+  merchantId: uuid("merchant_id")
+    .notNull()
+    .references(() => merchants.id, { onDelete: "cascade" }),
+  phoneE164: text("phone_e164").notNull(),
+  codeHash: text("code_hash").notNull(),
+  attempts: integer("attempts").notNull().default(0),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  usedAt: timestamp("used_at", { withTimezone: true }),
+  createdAt: createdAt(),
+});
+
+export const pairingCodes = pgTable("pairing_codes", {
+  codeHash: text("code_hash").primaryKey(),
+  merchantId: uuid("merchant_id")
+    .notNull()
+    .references(() => merchants.id, { onDelete: "cascade" }),
+  storeId: uuid("store_id")
+    .notNull()
+    .references(() => stores.id, { onDelete: "cascade" }),
+  expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+  usedAt: timestamp("used_at", { withTimezone: true }),
+});
+
+export const rateLimits = pgTable(
+  "rate_limits",
+  {
+    key: text("key").notNull(),
+    windowStart: timestamp("window_start", { withTimezone: true }).notNull(),
+    count: integer("count").notNull().default(0),
+  },
+  (t) => [primaryKey({ columns: [t.key, t.windowStart] })],
+);
+
+export const auditLogs = pgTable("audit_logs", {
+  id: bigserial("id", { mode: "number" }).primaryKey(),
+  merchantId: uuid("merchant_id"),
+  actor: text("actor").notNull(),
+  action: text("action").notNull(),
+  target: text("target"),
+  metadata: jsonb("metadata"),
+  createdAt: createdAt(),
+});
+
+export const featureFlags = pgTable(
+  "feature_flags",
+  {
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    flag: text("flag").notNull(),
+    enabled: boolean("enabled").notNull().default(false),
+  },
+  (t) => [primaryKey({ columns: [t.merchantId, t.flag] })],
+);

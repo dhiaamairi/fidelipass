@@ -1,0 +1,24 @@
+-- Crée ou met à jour le rôle applicatif fidelipass_app (NOBYPASSRLS) et ses droits.
+-- À relancer après chaque migration : npm run db:app-role
+-- Le mot de passe n'est jamais écrit ici : il est lu dans le paramètre de session
+-- fidelipass.app_password, posé par lib/db/app-role.ts à partir de DATABASE_URL.
+DO $$
+DECLARE pwd text := current_setting('fidelipass.app_password', true);
+BEGIN
+  IF pwd IS NULL OR length(pwd) < 16 THEN
+    RAISE EXCEPTION 'fidelipass.app_password absent ou trop court (16 caractères minimum)';
+  END IF;
+  IF EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'fidelipass_app') THEN
+    EXECUTE format('ALTER ROLE fidelipass_app LOGIN NOBYPASSRLS PASSWORD %L', pwd);
+  ELSE
+    EXECUTE format('CREATE ROLE fidelipass_app LOGIN NOBYPASSRLS PASSWORD %L', pwd);
+  END IF;
+END $$;
+
+GRANT USAGE ON SCHEMA public TO fidelipass_app;
+GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO fidelipass_app;
+GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA public TO fidelipass_app;
+
+-- Journal immuable (CLAUDE.md règle 2) : ni DELETE, ni UPDATE hors annulation.
+REVOKE DELETE, UPDATE ON transactions FROM fidelipass_app;
+GRANT UPDATE (voided_at, voided_by) ON transactions TO fidelipass_app;

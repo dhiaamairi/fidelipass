@@ -1,0 +1,99 @@
+// Registre type d'événement → handler. Chaque handler est REJOUABLE sans risque : il peut être
+// exécuté plusieurs fois pour le même événement (nouvel essai, bail expiré) avec le même résultat.
+import type { z } from "zod";
+import { unseal } from "@/lib/crypto/seal";
+import { merchants } from "@/lib/db/schema";
+import { withMerchant } from "@/lib/db/tenant";
+import { renderEmail, sendEmail } from "@/lib/messaging/email";
+import { sendSms } from "@/lib/messaging/sms";
+import { renderSms } from "@/lib/messaging/templates";
+import { pushAppleUpdate, setWelcomeMessage } from "@/lib/wallet/apple-updates";
+import { deliverCampaignBatch } from "@/lib/wallet/campaigns";
+import { createGoogleCard, syncGoogleClass, updateGoogleCard, welcomeGoogleCard } from "@/lib/wallet/google-updates";
+import { PermanentOutboxError } from "./errors";
+import { outboxPayloadSchemas, type OutboxKind, type OutboxPayloads } from "./payloads";
+
+export { PermanentOutboxError } from "./errors";
+
+export type OutboxHandlerContext = { merchantId: string; eventId: number };
+
+export type OutboxHandler<K extends OutboxKind> = {
+  schema: z.ZodType<OutboxPayloads[K]>;
+  run: (payload: OutboxPayloads[K], ctx: OutboxHandlerContext) => Promise<void>;
+};
+export type OutboxHandlers = { [K in OutboxKind]: OutboxHandler<K> };
+
+const smsSend: OutboxHandler<"sms.send"> = {
+  schema: outboxPayloadSchemas["sms.send"],
+  run: async (payload, ctx) => {
+    let secretVars: Record<string, string> = {};
+    if (payload.sealed) {
+      try {
+        secretVars = JSON.parse(unseal(payload.sealed)) as Record<string, string>;
+      } catch {
+        throw new PermanentOutboxError("variables chiffrées illisibles (clé changée ?)");
+      }
+    }
+    const merchantName = await withMerchant(ctx.merchantId, async (tx) => {
+      const [merchant] = await tx.select({ name: merchants.name }).from(merchants);
+      return merchant?.name ?? "FidéliPass";
+    });
+    const text = renderSms(payload.template, { merchant: merchantName, ...payload.vars, ...secretVars });
+    await sendSms(payload.phone, text, payload.template);
+  },
+};
+
+// Apple : signal APNs à chaque iPhone abonné (carte expirée → abonnements supprimés après le signal).
+// Google : solde complet, et message (notifié selon le quota) si récompense débloquée ou utilisée.
+const walletUpdate: OutboxHandler<"wallet.update"> = {
+  schema: outboxPayloadSchemas["wallet.update"],
+  run: async (payload, ctx) => {
+    await pushAppleUpdate(ctx.merchantId, payload.cardId, { removeRegistrationsAfter: payload.reason === "expire" });
+    await updateGoogleCard(ctx.merchantId, payload.cardId, payload.reason, ctx.eventId);
+  },
+};
+
+// Message de bienvenue : au dos de la carte Apple (« Actualité ») et dans la carte Google.
+const messageWelcome: OutboxHandler<"message.welcome"> = {
+  schema: outboxPayloadSchemas["message.welcome"],
+  run: async (payload, ctx) => {
+    if ((await setWelcomeMessage(ctx.merchantId, payload.cardId)) === null) return;
+    await pushAppleUpdate(ctx.merchantId, payload.cardId);
+    await welcomeGoogleCard(ctx.merchantId, payload.cardId, ctx.eventId);
+  },
+};
+
+const googleCreate: OutboxHandler<"wallet.google.create"> = {
+  schema: outboxPayloadSchemas["wallet.google.create"],
+  run: (payload, ctx) => createGoogleCard(ctx.merchantId, payload.cardId),
+};
+
+const googleClass: OutboxHandler<"wallet.google.class"> = {
+  schema: outboxPayloadSchemas["wallet.google.class"],
+  run: (payload, ctx) => syncGoogleClass(ctx.merchantId, payload.programId),
+};
+
+const campaignBatch: OutboxHandler<"campaign.batch"> = {
+  schema: outboxPayloadSchemas["campaign.batch"],
+  run: async (payload, ctx) => {
+    await deliverCampaignBatch(ctx.merchantId, payload.campaignId, payload.cardIds);
+  },
+};
+
+const emailSend: OutboxHandler<"email.send"> = {
+  schema: outboxPayloadSchemas["email.send"],
+  run: async (payload) => {
+    const { subject, text } = renderEmail(payload.template, payload.vars);
+    await sendEmail(payload.to, subject, text);
+  },
+};
+
+export const outboxHandlers: OutboxHandlers = {
+  "wallet.update": walletUpdate,
+  "wallet.google.create": googleCreate,
+  "wallet.google.class": googleClass,
+  "message.welcome": messageWelcome,
+  "campaign.batch": campaignBatch,
+  "sms.send": smsSend,
+  "email.send": emailSend,
+};

@@ -132,6 +132,11 @@ Les PDF de `docs/reference/` sont **antérieurs** au kit : en cas de contradicti
 - Next.js installé : **16.4**, plus récent que les connaissances du modèle. Avant d'utiliser une
   API de Next (route handlers, `after()`, `cookies()`, cache, `cacheComponents` activé dans
   `next.config.ts`), lire le guide correspondant dans `node_modules/next/dist/docs/` (voir `AGENTS.md`).
+  Tout `catch` qui englobe du code Next.js commence par `unstable_rethrow(error)` (signaux internes
+  de pré-calcul, `redirect`, `notFound`) ; `after()` et `connection()` sont simulés dans les tests.
+- Journaux : `logError` / `logInfo` (`lib/log.ts`), Sentry : `reportError` / `reportMessage`
+  (`lib/monitoring.ts`) ; jamais de `console.log` d'objets métier ni d'erreur Drizzle brute (son
+  message contient les paramètres SQL). Procédures d'incident : `docs/RUNBOOK.md`.
 - Chaque fonctionnalité arrive avec ses tests. Ne jamais marquer une étape terminée si
   `npm run typecheck`, `npm run lint` ou `npx vitest run` échouent.
 
@@ -143,10 +148,12 @@ npm run dev                 # serveur local
 npm run typecheck           # tsc --noEmit
 npm run lint
 npx vitest run              # tests (base de test locale)
-npx drizzle-kit generate    # générer une migration depuis lib/db/schema.ts
-npx drizzle-kit migrate     # appliquer les migrations
-npx tsx scripts/seed.ts     # données de démonstration
-npx inngest-cli@latest dev  # serveur Inngest local
+npm run db:generate         # générer une migration depuis lib/db/schema.ts (jamais drizzle-kit push)
+npm run db:migrate          # appliquer les migrations (DATABASE_URL_DIRECT)
+npm run db:app-role         # créer/mettre à jour le rôle fidelipass_app, à relancer après chaque migration
+npm run db:seed             # données de démonstration (refusé si NODE_ENV=production)
+npm run db:reconcile        # contrôle des soldes (code de sortie 1 en cas d'écart)
+npx inngest-cli@latest dev  # serveur Inngest local (avec INNGEST_DEV=1 dans .env.local)
 stripe listen --forward-to localhost:3000/api/webhooks/stripe
 ```
 

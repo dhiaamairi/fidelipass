@@ -1,0 +1,60 @@
+// Relance à 30 jours (SPEC §11) : clients consentants absents depuis 30 jours, une seule fois par
+// période d'absence (une nouvelle visite les rend de nouveau éligibles plus tard).
+import { sql } from "drizzle-orm";
+import { campaignDeliveries, campaigns, merchants } from "@/lib/db/schema";
+import { withMerchant } from "@/lib/db/tenant";
+import { renderMessage } from "@/lib/messaging/templates";
+import { enqueueOutbox } from "@/lib/outbox/enqueue";
+
+const BATCH_SIZE = 100; // SPEC §7.3 : campaign.batch par lots de 100 cartes
+const MAX_PER_RUN = 2000;
+
+export async function runWinbackForMerchant(merchantId: string): Promise<{ campaignId: string | null; cards: number }> {
+  return withMerchant(merchantId, async (tx) => {
+    // Une livraison de relance postérieure à la dernière visite = déjà relancé pour cette absence.
+    const eligible = await tx.execute<{ card_id: string }>(sql`
+      SELECT c.id AS card_id
+      FROM cards c
+      JOIN customers cu ON cu.id = c.customer_id
+      WHERE c.status = 'active'
+        AND cu.deleted_at IS NULL
+        AND cu.consent_marketing_at IS NOT NULL
+        AND cu.last_visit_at < now() - interval '30 days'
+        AND NOT EXISTS (
+          SELECT 1 FROM campaign_deliveries d
+          JOIN campaigns ca ON ca.id = d.campaign_id AND ca.kind = 'winback'
+          WHERE d.card_id = c.id AND d.sent_at > cu.last_visit_at
+        )
+      ORDER BY cu.last_visit_at
+      LIMIT ${MAX_PER_RUN}`);
+    if (eligible.length === 0) return { campaignId: null, cards: 0 };
+
+    const [merchant] = await tx.select({ name: merchants.name }).from(merchants);
+    const [campaign] = await tx
+      .insert(campaigns)
+      .values({
+        merchantId,
+        kind: "winback",
+        segment: "absents_30j",
+        header: renderMessage("winbackHeader", {}),
+        // {balance} et {goal} sont remplis carte par carte au moment de l'envoi.
+        body: renderMessage("winbackBody", { merchant: merchant?.name ?? "" }),
+        scheduledAt: sql`now()`,
+        recipients: eligible.length,
+      })
+      .returning({ id: campaigns.id });
+    if (!campaign) throw new Error("campagne non créée");
+
+    // Livraison enregistrée dès maintenant : la tâche du lendemain ne relancera pas les mêmes cartes,
+    // même si l'outbox n'a pas encore envoyé (« jamais deux fois le même message »).
+    const cardIds = eligible.map((row) => row.card_id);
+    await tx
+      .insert(campaignDeliveries)
+      .values(cardIds.map((cardId) => ({ campaignId: campaign.id, cardId, merchantId })))
+      .onConflictDoNothing();
+    for (let i = 0; i < cardIds.length; i += BATCH_SIZE) {
+      await enqueueOutbox(tx, "campaign.batch", { campaignId: campaign.id, cardIds: cardIds.slice(i, i + BATCH_SIZE) });
+    }
+    return { campaignId: campaign.id, cards: cardIds.length };
+  });
+}

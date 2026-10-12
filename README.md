@@ -12,6 +12,7 @@ Claude Code peut lire et suivre pour construire le **backend** de la plateforme.
 | `db/schema.sql` | Le schéma PostgreSQL de référence, avec l'isolation entre commerçants (testé sur PostgreSQL 16) | Claude Code, pour écrire le schéma Drizzle |
 | `.env.example` | La liste des variables d'environnement (clés, certificats, secrets) | Vous, pour créer `.env.local` |
 | `PROMPTS.md` | 10 prompts à copier-coller dans Claude Code, de l'étape 0 à l'étape 9 | Vous |
+| `docs/RUNBOOK.md` | Procédures d'incident : base indisponible, certificat Apple, quota Google, webhook Stripe, sauvegarde, rotation des secrets | Vous |
 | `docs/reference/` | Le dossier initial et l'analyse WeLoyal (PDF), et le zip du kit d'origine. Antérieurs au kit : en cas de contradiction, les fichiers ci-dessus font foi | Vous |
 
 ## Comment démarrer (15 minutes)
@@ -25,6 +26,15 @@ Claude Code peut lire et suivre pour construire le **backend** de la plateforme.
 5. Ouvrez `PROMPTS.md`, copiez le **Prompt 0**, collez-le dans Claude Code, puis attendez la fin.
 6. Passez au prompt suivant **seulement** quand Claude Code annonce que typecheck, lint et tests
    passent.
+
+### Base locale (à partir de l'étape 1)
+
+```bash
+docker compose up -d        # PostgreSQL 16 de test (port 5433), utilisé par npx vitest run
+npm run db:migrate          # sur la base de DATABASE_URL_DIRECT (.env.local)
+npm run db:app-role         # rôle fidelipass_app, mot de passe repris de DATABASE_URL
+npm run db:seed             # Barbier Démo : PIN 1234 / 5678, code d'appairage DEMO2026 (10 min)
+```
 
 ## Ordre de travail
 
