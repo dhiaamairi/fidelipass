@@ -1,7 +1,7 @@
 // Journal structuré par requête : champs attendus, et rien de personnel ni de secret.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as getCard } from "@/app/api/v1/counter/cards/[cardToken]/route";
-import { GET as findCustomer } from "@/app/api/v1/counter/customers/route";
+import { POST as findCustomer } from "@/app/api/v1/counter/customers/search/route";
 import { POST as login } from "@/app/api/v1/counter/staff-session/route";
 import { routeTemplate } from "@/lib/api/request-log";
 import { setupTestDatabase } from "../helpers/db";
@@ -56,10 +56,12 @@ describe("journal par requête", () => {
       params: { cardToken: f.cardToken },
     });
     await call(findCustomer, {
-      path: `/api/v1/counter/customers?phone=${encodeURIComponent("06 12 34 56 78")}`,
+      method: "POST",
+      path: "/api/v1/counter/customers/search",
+      body: { phone: "06 12 34 56 78" },
       headers: counterHeaders(f.deviceToken, { session, idempotencyKey: false }),
     });
-    expect(lines.map((l) => l.route)).toEqual(["/api/v1/counter/cards/:id", "/api/v1/counter/customers"]);
+    expect(lines.map((l) => l.route)).toEqual(["/api/v1/counter/cards/:id", "/api/v1/counter/customers/search"]);
     expect(JSON.stringify(lines)).not.toMatch(new RegExp(`${f.cardToken}|612345678|Karim`));
   });
 

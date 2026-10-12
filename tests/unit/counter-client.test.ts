@@ -1,0 +1,100 @@
+// Comptoir côté navigateur : lecture du QR, bouton « Annuler », libellés, stockage des jetons.
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { canVoid, counterApi, deviceStore, operationLabel, parseCardCode, staffStore, timeLabel, VOID_WINDOW_MS } from "@/lib/client/counter";
+
+const TOKEN = "AbCdEfGhIjKlMnOpQrStUv";
+
+describe("parseCardCode", () => {
+  it("accepte le contenu du QR (« fp:… ») et le jeton seul (douchette)", () => {
+    expect(parseCardCode(`fp:${TOKEN}`)).toBe(TOKEN);
+    expect(parseCardCode(`  ${TOKEN}\n`)).toBe(TOKEN);
+  });
+
+  it("refuse un QR qui n'est pas une carte", () => {
+    expect(parseCardCode("https://exemple.fr/promo")).toBeNull();
+    expect(parseCardCode("fp:court")).toBeNull();
+    expect(parseCardCode("")).toBeNull();
+  });
+});
+
+describe("canVoid", () => {
+  const now = Date.parse("2026-10-12T10:00:00Z");
+  const at = (msAgo: number) => new Date(now - msAgo).toISOString();
+
+  it("employé : seulement dans les 5 minutes", () => {
+    expect(canVoid({ type: "earn", voided: false, createdAt: at(60_000) }, "employee", now)).toBe(true);
+    expect(canVoid({ type: "earn", voided: false, createdAt: at(VOID_WINDOW_MS + 1000) }, "employee", now)).toBe(false);
+  });
+
+  it("manager et patron : sans limite de temps", () => {
+    expect(canVoid({ type: "redeem", voided: false, createdAt: at(86_400_000) }, "manager", now)).toBe(true);
+    expect(canVoid({ type: "earn", voided: false, createdAt: at(86_400_000) }, "owner", now)).toBe(true);
+  });
+
+  it("jamais une opération déjà annulée ni une correction du patron", () => {
+    expect(canVoid({ type: "earn", voided: true, createdAt: at(0) }, "owner", now)).toBe(false);
+    expect(canVoid({ type: "adjust", voided: false, createdAt: at(0) }, "owner", now)).toBe(false);
+  });
+});
+
+describe("operationLabel", () => {
+  it("décrit tampons, points, récompense et correction", () => {
+    expect(operationLabel({ type: "earn", delta: 1 }, "stamps")).toBe("+1 tampon");
+    expect(operationLabel({ type: "earn", delta: 12 }, "points")).toBe("+12 points");
+    expect(operationLabel({ type: "redeem", delta: -10 }, "stamps")).toBe("Récompense utilisée");
+    expect(operationLabel({ type: "adjust", delta: -2 }, "stamps")).toBe("Correction −2 tampons");
+  });
+});
+
+describe("timeLabel", () => {
+  const now = Date.parse("2026-10-12T10:00:00Z");
+  it("relatif pendant une heure, puis date et heure de Paris", () => {
+    expect(timeLabel(new Date(now - 20_000).toISOString(), now)).toBe("à l'instant");
+    expect(timeLabel(new Date(now - 7 * 60_000).toISOString(), now)).toBe("il y a 7 min");
+    expect(timeLabel("2026-10-11T16:05:00Z", now)).toBe("11/10/2026 18:05");
+  });
+});
+
+describe("stockage et en-têtes du comptoir", () => {
+  const memory = new Map<string, string>();
+  beforeEach(() => {
+    vi.stubGlobal("localStorage", {
+      getItem: (key: string) => memory.get(key) ?? null,
+      setItem: (key: string, value: string) => void memory.set(key, value),
+      removeItem: (key: string) => void memory.delete(key),
+    });
+  });
+  afterEach(() => {
+    memory.clear();
+    vi.unstubAllGlobals();
+  });
+
+  const session = (expiresAt: string) => ({ sessionToken: "s3ss10n", expiresAt, staff: { id: "1", name: "Lina", role: "employee" as const } });
+
+  it("ignore une session employé expirée", () => {
+    staffStore.set(session("2026-10-12T09:00:00Z"));
+    expect(staffStore.get(Date.parse("2026-10-12T10:00:00Z"))).toBeNull();
+    staffStore.set(session("2026-10-12T18:00:00Z"));
+    expect(staffStore.get(Date.parse("2026-10-12T10:00:00Z"))?.staff.name).toBe("Lina");
+  });
+
+  it("oublier l'appareil efface aussi la session employé", () => {
+    deviceStore.set("d3v1c3");
+    staffStore.set(session("2999-01-01T00:00:00Z"));
+    deviceStore.clear();
+    expect(deviceStore.get()).toBeNull();
+    expect(staffStore.get()).toBeNull();
+  });
+
+  it("envoie jeton d'appareil, session employé et clé d'idempotence", async () => {
+    deviceStore.set("d3v1c3");
+    staffStore.set(session("2999-01-01T00:00:00Z"));
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true }), { status: 200 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    await counterApi("/api/v1/counter/transactions", { method: "POST", body: { cardToken: TOKEN }, idempotencyKey: "k-1" });
+
+    const [, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
+    expect(init.headers).toMatchObject({ authorization: "Bearer d3v1c3", "x-staff-session": "s3ss10n", "idempotency-key": "k-1" });
+  });
+});

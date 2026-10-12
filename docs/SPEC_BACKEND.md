@@ -223,8 +223,8 @@ Précisions d'implémentation (étape 5) :
 | POST | `/api/v1/devices/activate` | non (pas d'appareil encore) | `{ pairingCode }` → crée l'appareil, renvoie le jeton **une seule fois** (déroulé ci-dessous) |
 | POST | `/api/v1/counter/staff-session` | non | `{ pin }` (4 chiffres, comme le pavé numérique du dossier initial) → teste le PIN contre les employés actifs du commerce (boutique de l'appareil ou sans boutique) ; 5 échecs → `locked_until = now()+15 min` ; si plusieurs employés correspondent (ne doit pas arriver, voir §6.4) → refus `INVALID_PIN` + audit log |
 | DELETE | `/api/v1/counter/staff-session` | oui | déconnexion |
-| GET | `/api/v1/counter/cards/{cardToken}` | oui | fiche : prénom, solde, objectif, récompense disponible, 5 dernières opérations |
-| GET | `/api/v1/counter/customers?phone=` | oui | recherche exacte par téléphone (E.164) ; renvoie prénom + `cardToken` |
+| GET | `/api/v1/counter/cards/{cardToken}` | oui | fiche : prénom, solde, objectif, récompense disponible, type de programme (points → le comptoir demande le montant), 5 dernières opérations |
+| POST | `/api/v1/counter/customers/search` | oui | `{ phone }` : recherche exacte par téléphone (E.164) ; renvoie prénom + `cardToken`. En POST (sans clé d'idempotence) : un numéro dans l'URL finirait dans les journaux de requêtes |
 | POST | `/api/v1/counter/transactions` | oui | `earn` |
 | POST | `/api/v1/counter/transactions/{id}/void` | oui | annulation |
 | POST | `/api/v1/counter/redemptions` | oui | `redeem` |
