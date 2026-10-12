@@ -318,7 +318,14 @@ Règles complémentaires :
   du compteur, deux champs (dont un texte libre de 30 caractères), conditions. Bibliothèque :
   23 formes, 219 icônes Lucide en 14 thèmes, 50 tampons illustrés, 38 photos et textures,
   10 motifs, 54 modèles en 7 familles et 24 palettes (contraste du texte vérifié par les tests).
-  Une option ajoutée a toujours une valeur par défaut : un design enregistré avant elle reste valide. `PATCH /program` exige le design **complet**, validé par
+  Une option ajoutée a toujours une valeur par défaut : un design enregistré avant elle reste valide.
+  Icônes : 26 icônes au trait dessinées pour FidéliPass (`lib/card-design/icons-extra.ts`) pour les
+  métiers absents de Lucide, épaisseur du trait réglable (`stamp.iconWeight` : fin, normal, épais).
+  Assistant de l'éditeur : catalogue `lib/card-design/sectors.ts` (10 domaines, 55 spécialités avec
+  leurs icônes, illustrations, photo, modèles, couleur et forme conseillés) et thèmes pro calculés
+  depuis la couleur de la marque et son style (`lib/card-design/themes.ts`, contraste garanti par
+  `lib/card-design/color.ts`) ; 10 modèles « Pro et sobre ». Le choix du patron est gardé dans
+  `design.profile` (domaine, spécialité, couleur, style), sans effet sur le dessin. `PATCH /program` exige le design **complet**, validé par
   `cardDesignSchema` ; les images citées doivent appartenir au commerce et être du bon type (sinon
   400 `INVALID_INPUT` sur `design.logo.mediaId` ou `design.banner.mediaId`). Lecture tolérante :
   ancien format `{ bg, fg, label, rulesText }` repris, `{}` = design FidéliPass, valeur invalide

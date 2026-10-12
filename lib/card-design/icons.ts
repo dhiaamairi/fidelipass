@@ -1,5 +1,6 @@
 // Icônes des tampons : tracés au trait (grille 24 × 24) repris de Lucide, sans dépendance.
-// Généré une fois depuis lucide-static 0.460.0 ; ajouter une icône = ajouter ses tracés ici.
+// Généré une fois depuis lucide-static 0.460.0 ; les icônes dessinées pour FidéliPass (métiers que
+// Lucide ne couvre pas) sont dans icons-extra.ts.
 //
 // ISC License
 //
@@ -17,6 +18,8 @@
 // ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 // OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 
+
+import { FIDELIPASS_ICONS } from "./icons-extra";
 
 export type IconNode = readonly ["path" | "circle" | "line" | "rect" | "polyline" | "polygon" | "ellipse", Readonly<Record<string, string>>];
 
@@ -38,7 +41,8 @@ export const ICON_CATEGORIES = [
 ] as const;
 export type IconCategory = (typeof ICON_CATEGORIES)[number]["id"];
 
-export const STAMP_ICONS = {
+// Icônes Lucide (licence ISC ci-dessus).
+const LUCIDE_ICONS = {
   check: { label: "Coche", category: "general", keywords: "valide ok", nodes: [["path", { d: "M20 6 9 17l-5-5" }]] },
   star: { label: "Étoile", category: "general", keywords: "favori", nodes: [["path", { d: "M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z" }]] },
   heart: { label: "Cœur", category: "general", keywords: "amour", nodes: [["path", { d: "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" }]] },
@@ -259,6 +263,9 @@ export const STAMP_ICONS = {
   "key-round": { label: "Clé ronde", category: "services", keywords: "serrurier double", nodes: [["path", { d: "M2.586 17.414A2 2 0 0 0 2 18.828V21a1 1 0 0 0 1 1h3a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h1a1 1 0 0 0 1-1v-1a1 1 0 0 1 1-1h.172a2 2 0 0 0 1.414-.586l.814-.814a6.5 6.5 0 1 0-4-4z" }], ["circle", { cx: "16.5", cy: "7.5", r: ".5", fill: "currentColor" }]] },
   "hand-coins": { label: "Paiement", category: "services", keywords: "argent service", nodes: [["path", { d: "M11 15h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 17" }], ["path", { d: "m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9" }], ["path", { d: "m2 16 6 6" }], ["circle", { cx: "16", cy: "9", r: "2.9" }], ["circle", { cx: "6", cy: "5", r: "3" }]] },
 } as const satisfies Record<string, { label: string; category: IconCategory; keywords: string; nodes: readonly IconNode[] }>;
+
+// Bibliothèque complète : Lucide, puis les icônes dessinées pour FidéliPass (icons-extra.ts).
+export const STAMP_ICONS = { ...LUCIDE_ICONS, ...FIDELIPASS_ICONS };
 
 export type StampIconId = keyof typeof STAMP_ICONS;
 export const STAMP_ICON_IDS = Object.keys(STAMP_ICONS) as [StampIconId, ...StampIconId[]];

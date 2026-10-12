@@ -5,6 +5,7 @@ import { DEFAULT_DESIGN, type CardDesign } from "./schema";
 import type { ShapeId } from "./shapes";
 
 export const TEMPLATE_GROUPS = [
+  { id: "pro", label: "Pro et sobre" },
   { id: "food", label: "Restauration" },
   { id: "sweet", label: "Douceurs" },
   { id: "drinks", label: "Cafés et bars" },
@@ -50,8 +51,25 @@ function illustrated(icon: StampArtValue, iconColor: string, border: string, sha
 
 const photo = (id: Extract<CardDesign["banner"], { kind: "library" }>["id"], dim: number): Spec["banner"] => ({ kind: "library", id, dim });
 
+// Icône au trait fin, cases vides en contour : la base des modèles « Pro et sobre ».
+function pro(icon: Spec["stamp"]["icon"], fill: string, iconColor: string, emptyColor: string, shape: ShapeId = "circle", empty: Spec["stamp"]["empty"] = "outline"): Spec["stamp"] {
+  return { shape, icon, fill, iconColor, empty, emptyColor, iconWeight: "thin", rewardIcon: "gift" };
+}
+
 // Les photos et tampons illustrés viennent de la bibliothèque (public/card-library).
 export const CARD_TEMPLATES: CardTemplate[] = [
+  // --- Pro et sobre
+  template({ id: "corporate", name: "Corporate", sector: "Bleu institutionnel", group: "pro", colors: { background: "#0F2747", text: "#FFFFFF", label: "#9DB4D3" }, stamp: pro("check", "#FFFFFF", "#0F2747", "#FFFFFF"), banner: { kind: "gradient", from: "#0F2747", to: "#1D4370", angle: 120 } }),
+  template({ id: "graphite", name: "Graphite", sector: "Gris anthracite", group: "pro", colors: { background: "#2B2D31", text: "#F2F2F2", label: "#A1A1AA" }, stamp: pro("badge-check", "#F2F2F2", "#2B2D31", "#71717A", "squircle"), banner: { kind: "pattern", pattern: "grid", background: "#2B2D31", color: "#F2F2F2", strength: 0.1 } }),
+  template({ id: "ivoire", name: "Ivoire", sector: "Clair et raffiné", group: "pro", colors: { background: "#FAF7F2", text: "#1F1F1F", label: "#75664F" }, stamp: pro("star", "#1F1F1F", "#FAF7F2", "#75664F", "circle", "dashed"), banner: { kind: "color", color: "#F0EBE3" } }),
+  template({ id: "marine-or", name: "Marine et or", sector: "Élégant", group: "pro", colors: { background: "#0B1F3A", text: "#F4EBD0", label: "#C9A86A" }, stamp: pro("crown", "#C9A86A", "#0B1F3A", "#C9A86A", "rosette"), banner: { kind: "gradient", from: "#0B1F3A", to: "#163560", angle: 135 } }),
+  template({ id: "sauge", name: "Sauge", sector: "Doux et naturel", group: "pro", colors: { background: "#E8EFE6", text: "#22352B", label: "#4A6455" }, stamp: pro("leaf", "#4F6B5A", "#FFFFFF", "#22352B", "rounded", "faded"), banner: { kind: "color", color: "#D5E2D1" } }),
+  template({ id: "bordeaux-pro", name: "Bordeaux", sector: "Chic et chaleureux", group: "pro", colors: { background: "#5A1426", text: "#FFF3F3", label: "#E6AFBA" }, stamp: pro("gem", "#FFF3F3", "#5A1426", "#FFF3F3"), banner: { kind: "gradient", from: "#5A1426", to: "#7D2238", angle: 135 } }),
+  template({ id: "cabinet", name: "Cabinet", sector: "Santé, professions libérales", group: "pro", colors: { background: "#FFFFFF", text: "#0F3D57", label: "#4F7A94" }, stamp: pro("heart-pulse", "#0F3D57", "#FFFFFF", "#4F7A94", "circle", "dashed"), banner: { kind: "pattern", pattern: "crosses", background: "#EEF5F9", color: "#0F3D57", strength: 0.12 } }),
+  template({ id: "atelier", name: "Atelier", sector: "Artisans, réparation", group: "pro", colors: { background: "#2E2A26", text: "#EFE7DC", label: "#B8A48C" }, stamp: pro("wrench", "#EFE7DC", "#2E2A26", "#B8A48C", "circle", "dashed"), banner: { kind: "library", id: "bois", dim: 0.55 } }),
+  template({ id: "studio", name: "Studio", sector: "Beauté, mode", group: "pro", colors: { background: "#F6F0EE", text: "#2D2424", label: "#866860" }, stamp: pro("sparkle", "#2D2424", "#F6F0EE", "#866860"), banner: { kind: "library", id: "marbre", dim: 0.05 } }),
+  template({ id: "signature", name: "Signature", sector: "Noir intense", group: "pro", colors: { background: "#0E0E10", text: "#FFFFFF", label: "#B3B3B3" }, stamp: pro("crown", "#FFFFFF", "#0E0E10", "#4A4A4F", "squircle"), banner: { kind: "color", color: "#0E0E10" } }),
+
   // --- Restauration
   template({ id: "sushi", name: "Sushi", sector: "Restaurant japonais", group: "food", colors: { background: "#FFFFFF", text: "#1E63B6", label: "#1E63B6" }, stamp: illustrated("art:sushi", "#1E63B6", "#4A1F1F"), banner: photo("sushi", 0.2) }),
   template({ id: "ramen", name: "Ramen", sector: "Cuisine asiatique", group: "food", colors: { background: "#1A1A2E", text: "#F8F1E5", label: "#F07A8C" }, stamp: illustrated("art:ramen", "#1A1A2E", "#E94560", "circle", "#F8F1E5"), banner: { kind: "pattern", pattern: "waves", background: "#1A1A2E", color: "#E94560", strength: 0.35 } }),
@@ -131,5 +149,6 @@ export function applyTemplate(current: CardDesign, chosen: CardTemplate): CardDe
     balanceLabel: current.balanceLabel,
     fields: current.fields,
     rulesText: current.rulesText,
+    profile: current.profile,
   };
 }

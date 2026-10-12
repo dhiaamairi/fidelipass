@@ -56,6 +56,9 @@ export function stampGrid(count: number, width: number, height: number): { size:
   return { size: round(size), positions };
 }
 
+// Épaisseur du trait des icônes, dans la grille 24 × 24 de Lucide.
+export const ICON_STROKE: Record<CardDesign["stamp"]["iconWeight"], number> = { thin: 1.5, regular: 2, bold: 2.6 };
+
 function iconNode(
   icon: StampIconValue | RewardIconValue,
   box: { cx: number; cy: number; size: number },
@@ -63,6 +66,7 @@ function iconNode(
   opacity: number,
   empty: boolean,
   assets: RenderAssets,
+  weight = ICON_STROKE.regular,
 ): SvgNode | null {
   if (icon === "none") return null;
   if (icon === "logo" || isArt(icon)) {
@@ -81,7 +85,7 @@ function iconNode(
       transform: `translate(${round(box.cx - box.size / 2)} ${round(box.cy - box.size / 2)}) scale(${round(box.size / 24)})`,
       fill: "none",
       stroke: color,
-      "stroke-width": 2,
+      "stroke-width": weight,
       "stroke-linecap": "round",
       "stroke-linejoin": "round",
       opacity,
@@ -142,7 +146,7 @@ export function stampNode(
       tag: "path",
       attrs: stamp.border ? { d: shape.path, fill: stamp.fill, stroke: stamp.border, "stroke-width": 5 } : { d: shape.path, fill: stamp.fill },
     });
-    const node = iconNode(icon, shape.icon, stamp.iconColor, 1, false, assets);
+    const node = iconNode(icon, shape.icon, stamp.iconColor, 1, false, assets, ICON_STROKE[stamp.iconWeight]);
     if (node) children.push(node);
   } else {
     const contour: Record<string, string | number> =
@@ -161,7 +165,7 @@ export function stampNode(
     } else if (stamp.emptyIcon || rewardSlot) {
       // La case cadeau garde son icône, même vide : on sait ce qui attend au bout.
       const opacity = stamp.empty === "outline" || stamp.empty === "dashed" ? 0.45 : stamp.empty === "faded" ? 0.55 : 0.4;
-      const node = iconNode(icon, shape.icon, color, opacity, true, assets);
+      const node = iconNode(icon, shape.icon, color, opacity, true, assets, ICON_STROKE[stamp.iconWeight]);
       if (node) children.push(node);
     }
   }

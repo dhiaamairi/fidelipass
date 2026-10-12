@@ -4,32 +4,26 @@
 // tampons, cases vides et case cadeau, bannière (couleur, dégradé, motif, photo de la bibliothèque
 // ou du commerce), logo et textes. Il ne fait que modifier le brouillon : l'enregistrement est
 // commun à la page.
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState } from "react";
 import { CardStrip } from "@/components/loyalty-card";
 import { SegmentedControl } from "@/components/segmented-control";
 import { SvgTree } from "@/components/svg-tree";
 import { Button, Field, Input, Select, Slider, Switch, TextArea } from "@/components/ui";
 import { mediaPath } from "@/lib/card-design/banner";
-import { BANNER_LIBRARY, BANNER_LIBRARY_IDS, bannerLibraryPath, stampArtPath, type BannerLibraryId } from "@/lib/card-design/library";
+import { BANNER_LIBRARY, BANNER_LIBRARY_IDS, bannerLibraryPath, type BannerLibraryId } from "@/lib/card-design/library";
 import { applyPalette, PALETTES } from "@/lib/card-design/palettes";
 import { PATTERN_IDS, PATTERNS, type PatternId } from "@/lib/card-design/patterns";
-import { stripTree, type CardState, type RenderAssets } from "@/lib/card-design/render";
+import { stripTree, type CardState } from "@/lib/card-design/render";
 import { FIELD_KINDS, FIELD_LABELS, type BannerDesign, type CardDesign, type FieldKind } from "@/lib/card-design/schema";
 import { applyTemplate, CARD_TEMPLATES, TEMPLATE_GROUPS, type TemplateGroup } from "@/lib/card-design/templates";
+import { AssistantSection } from "./assistant";
+import { assetsOf, Chips, Group, logoUrlOf, TILE, tileState, type DesignEditorProps } from "./editor-parts";
 import { BannerUpload, LogoUpload } from "./image-tools";
 import { ColorField, IconPicker, ShapePicker, StampSwatch } from "./pickers";
 
-type Section = "templates" | "colors" | "stamps" | "banner" | "logo" | "texts";
+type Section = "assistant" | "templates" | "colors" | "stamps" | "banner" | "logo" | "texts";
 
-export type DesignEditorProps = {
-  design: CardDesign;
-  onChange: (design: CardDesign) => void;
-  type: "stamps" | "points";
-  goal: number;
-  slug: string;
-  readOnly: boolean;
-  previewState: CardState;
-};
+export type { DesignEditorProps } from "./editor-parts";
 
 const FIELD_CHOICES: Record<FieldKind, string> = {
   firstName: "Prénom du client",
@@ -41,9 +35,10 @@ const FIELD_CHOICES: Record<FieldKind, string> = {
 };
 
 export function DesignEditor(props: DesignEditorProps) {
-  const [section, setSection] = useState<Section>("templates");
+  const [section, setSection] = useState<Section>("assistant");
   const stamps = props.type === "stamps";
   const sections: { value: Section; label: string }[] = [
+    { value: "assistant", label: "Assistant" },
     { value: "templates", label: "Modèles" },
     { value: "colors", label: "Couleurs" },
     { value: "stamps", label: stamps ? "Tampons" : "Jauge" },
@@ -73,6 +68,7 @@ export function DesignEditor(props: DesignEditorProps) {
         ))}
       </div>
       <div role="tabpanel" id={`design-panel-${section}`} aria-labelledby={`design-tab-${section}`} key={section} className="animate-fade-up">
+        {section === "assistant" && <AssistantSection {...props} />}
         {section === "templates" && <TemplatesSection {...props} />}
         {section === "colors" && <ColorsSection {...props} />}
         {section === "stamps" && <StampsSection {...props} />}
@@ -82,51 +78,6 @@ export function DesignEditor(props: DesignEditorProps) {
       </div>
     </div>
   );
-}
-
-function Group({ title, hint, children }: { title: string; hint?: string; children: ReactNode }) {
-  return (
-    <section className="flex flex-col gap-3 border-t border-line pt-5 first:border-t-0 first:pt-0">
-      <div>
-        <h3 className="text-base font-semibold">{title}</h3>
-        {hint && <p className="text-sm text-muted">{hint}</p>}
-      </div>
-      {children}
-    </section>
-  );
-}
-
-// Rangée de filtres (pastilles) : un seul choix, défile horizontalement sur téléphone.
-function Chips<T extends string>({ label, options, value, onChange }: { label: string; options: readonly { id: T; label: string }[]; value: T; onChange: (value: T) => void }) {
-  return (
-    <div role="radiogroup" aria-label={label} className="scroller-x -mx-1 flex gap-1.5 px-1 py-0.5">
-      {options.map((option) => (
-        <button
-          key={option.id}
-          type="button"
-          role="radio"
-          aria-checked={value === option.id}
-          onClick={() => onChange(option.id)}
-          className={`h-8 shrink-0 rounded-full px-3 text-sm font-medium whitespace-nowrap transition-colors duration-150 ${
-            value === option.id ? "bg-brand text-on-brand" : "bg-fill text-ink hover:bg-fill-strong"
-          }`}
-        >
-          {option.label}
-        </button>
-      ))}
-    </div>
-  );
-}
-
-const TILE = "rounded-xl transition-[box-shadow,background-color] duration-150 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 motion-reduce:active:scale-100";
-const tileState = (selected: boolean) => (selected ? "bg-brand-soft ring-2 ring-brand" : "hover:bg-fill");
-
-function logoUrlOf(design: CardDesign, slug: string): string | null {
-  return design.logo.mediaId ? mediaPath(slug, design.logo.mediaId) : null;
-}
-
-function assetsOf(design: CardDesign, slug: string): RenderAssets {
-  return { art: stampArtPath, logo: logoUrlOf(design, slug) };
 }
 
 // ---------------------------------------------------------------------
@@ -215,6 +166,12 @@ function ColorsSection({ design, onChange, readOnly }: DesignEditorProps) {
 // ---------------------------------------------------------------------
 // Tampons (ou jauge d'un programme à points)
 // ---------------------------------------------------------------------
+const WEIGHT_OPTIONS = [
+  { value: "thin" as const, label: "Trait fin" },
+  { value: "regular" as const, label: "Normal" },
+  { value: "bold" as const, label: "Épais" },
+];
+
 const EMPTY_OPTIONS = [
   { value: "outline" as const, label: "Contour" },
   { value: "dashed" as const, label: "Pointillés" },
@@ -242,6 +199,14 @@ function StampsSection({ design, onChange, type, slug, readOnly }: DesignEditorP
           logo={{ url: assets.logo }}
           noneLabel="Sans icône (forme seule)"
           tint={{ background: stamp.fill, color: stamp.iconColor }}
+          weight={stamp.iconWeight}
+        />
+        <SegmentedControl
+          label="Épaisseur du trait des icônes"
+          options={WEIGHT_OPTIONS}
+          value={stamp.iconWeight}
+          onChange={(iconWeight) => setStamp({ iconWeight })}
+          className="w-full sm:w-72"
         />
       </Group>
 

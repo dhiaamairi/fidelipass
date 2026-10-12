@@ -9,7 +9,7 @@ import { SvgTree } from "@/components/svg-tree";
 import { Input } from "@/components/ui";
 import { ICON_CATEGORIES, STAMP_ICONS, type IconCategory, type StampIconId } from "@/lib/card-design/icons";
 import { isArt, STAMP_ART, stampArtPath, type StampArtId, type StampArtValue } from "@/lib/card-design/library";
-import { stampNode, type RenderAssets } from "@/lib/card-design/render";
+import { ICON_STROKE, stampNode, type RenderAssets } from "@/lib/card-design/render";
 import type { CardDesign } from "@/lib/card-design/schema";
 import { SHAPE_IDS, STAMP_SHAPES, type ShapeId } from "@/lib/card-design/shapes";
 import { contrastRatio, searchArt, searchIcons } from "@/lib/client/card-editor";
@@ -140,9 +140,9 @@ export function ShapePicker({
 // ---------------------------------------------------------------------
 // Icônes et illustrations
 // ---------------------------------------------------------------------
-function IconGlyph({ id, className = "size-6" }: { id: StampIconId; className?: string }) {
+export function IconGlyph({ id, className = "size-6", weight = "regular" }: { id: StampIconId; className?: string; weight?: CardDesign["stamp"]["iconWeight"] }) {
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={ICON_STROKE[weight]} strokeLinecap="round" strokeLinejoin="round" aria-hidden className={className}>
       {STAMP_ICONS[id].nodes.map(([tag, attrs], i) => {
         const Tag = tag;
         return <Tag key={i} {...attrs} />;
@@ -169,6 +169,7 @@ export function IconPicker({
   logo,
   noneLabel,
   tint,
+  weight = "regular",
 }: {
   label: string;
   value: IconValue;
@@ -177,6 +178,7 @@ export function IconPicker({
   logo?: { url: string | null }; // url null : logo pas encore envoyé
   noneLabel: string;
   tint: { background: string; color: string }; // couleurs du tampon, pour juger le rendu
+  weight?: CardDesign["stamp"]["iconWeight"];
 }) {
   const [mode, setMode] = useState<Mode>(() => modeOf(value));
   const [query, setQuery] = useState("");
@@ -239,7 +241,7 @@ export function IconPicker({
                   className={`flex aspect-square items-center justify-center ${TILE} ${value === id ? SELECTED : "hover:brightness-110"}`}
                   style={{ backgroundColor: tint.background, color: tint.color }}
                 >
-                  <IconGlyph id={id} />
+                  <IconGlyph id={id} weight={weight} />
                 </button>
               ))}
             </div>

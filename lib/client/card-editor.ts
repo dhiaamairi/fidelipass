@@ -2,7 +2,10 @@
 // images avant l'envoi, lisibilité des couleurs. Calculs purs (testés) ; le dessin sur canvas
 // reste dans les composants.
 import { STAMP_ICONS, STAMP_ICON_IDS, type IconCategory, type StampIconId } from "@/lib/card-design/icons";
+import { contrastRatio } from "@/lib/card-design/color";
 import { STAMP_ART, type StampArtId } from "@/lib/card-design/library";
+
+export { contrastRatio } from "@/lib/card-design/color";
 
 // Bannière envoyée : taille du bandeau Apple en @3x, la plus grande demandée par les Wallet.
 export const BANNER_SIZE = { width: 1125, height: 369 } as const;
@@ -90,22 +93,35 @@ export function base64Bytes(base64: string): number {
   return Math.floor((base64.length * 3) / 4) - padding;
 }
 
-// Contraste WCAG entre deux couleurs #RRGGBB (de 1 à 21).
-function luminance(hex: string): number {
-  const value = Number.parseInt(hex.slice(1), 16);
-  const channel = (shift: number) => {
-    const c = ((value >> shift) & 255) / 255;
-    return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
-  };
-  return 0.2126 * channel(16) + 0.7152 * channel(8) + 0.0722 * channel(0);
-}
-
-export function contrastRatio(a: string, b: string): number {
-  const [light, dark] = [luminance(a), luminance(b)].sort((x, y) => y - x) as [number, number];
-  return (light + 0.05) / (dark + 0.05);
-}
-
 // Google Wallet choisit seul la couleur du texte selon le fond de la carte : clair ou foncé.
 export function googleTextColor(background: string): string {
   return contrastRatio(background, "#FFFFFF") >= contrastRatio(background, "#1F1F1F") ? "#FFFFFF" : "#1F1F1F";
+}
+
+// Couleur dominante d'un logo (pixels RGBA d'une petite copie) : on ignore le transparent, le
+// blanc, le noir et les gris, puis on garde la teinte la plus présente. null : logo sans couleur.
+export function dominantColor(pixels: Uint8ClampedArray | number[]): string | null {
+  const buckets = new Map<number, { count: number; r: number; g: number; b: number }>();
+  for (let i = 0; i + 3 < pixels.length; i += 4) {
+    const r = pixels[i] ?? 0;
+    const g = pixels[i + 1] ?? 0;
+    const b = pixels[i + 2] ?? 0;
+    const a = pixels[i + 3] ?? 0;
+    if (a < 128) continue;
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    if (max < 40 || min > 225 || max - min < 40) continue; // noir, blanc ou gris
+    const key = ((r >> 5) << 6) | ((g >> 5) << 3) | (b >> 5);
+    const bucket = buckets.get(key) ?? { count: 0, r: 0, g: 0, b: 0 };
+    bucket.count += 1;
+    bucket.r += r;
+    bucket.g += g;
+    bucket.b += b;
+    buckets.set(key, bucket);
+  }
+  let best: { count: number; r: number; g: number; b: number } | null = null;
+  for (const bucket of buckets.values()) if (!best || bucket.count > best.count) best = bucket;
+  if (!best) return null;
+  const hex = (sum: number) => Math.round(sum / best.count).toString(16).padStart(2, "0");
+  return `#${hex(best.r)}${hex(best.g)}${hex(best.b)}`.toUpperCase();
 }

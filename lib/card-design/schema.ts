@@ -13,6 +13,9 @@ const HEX = /^#[0-9a-fA-F]{6}$/;
 const hex = z.string().regex(HEX, "Couleur #RRGGBB attendue");
 
 export const EMPTY_STYLES = ["outline", "dashed", "faded", "solid"] as const;
+export const ICON_WEIGHTS = ["thin", "regular", "bold"] as const;
+// Style de marque choisi dans l'assistant : oriente les thèmes proposés (lib/card-design/themes.ts).
+export const BRAND_STYLES = ["sober", "warm", "luxe", "fun", "nature", "modern"] as const;
 export const FIELD_KINDS = ["firstName", "reward", "remaining", "rewardsAvailable", "custom", "none"] as const;
 export type FieldKind = (typeof FIELD_KINDS)[number];
 
@@ -57,12 +60,24 @@ export const cardDesignSchema = z.object({
     rewardIcon, // dernière case : icône de la récompense (« none » : comme les autres)
     tilt: z.boolean().default(false), // tampons penchés, comme donnés à la main avec un tampon encreur
     numbers: z.boolean().default(false), // numéro de chaque case vide
+    iconWeight: z.enum(ICON_WEIGHTS).default("regular"), // épaisseur du trait des icônes (pas des illustrations)
   }),
   banner: bannerSchema,
   logo: z.object({ mediaId: z.uuid().nullable(), showName: z.boolean() }),
   balanceLabel: z.string().trim().max(16), // vide : « TAMPONS » ou « POINTS »
   fields: z.tuple([field, field]),
   rulesText: z.string().trim().max(500).nullable(),
+  // Profil choisi dans l'assistant (domaine, spécialité, couleur et style de la marque) : sert à
+  // proposer des thèmes, sans effet sur le dessin de la carte.
+  profile: z
+    .object({
+      sector: z.string().max(40).nullable(),
+      specialty: z.string().max(40).nullable(),
+      color: hex.nullable(),
+      style: z.enum(BRAND_STYLES).nullable(),
+    })
+    .nullable()
+    .default(null),
 });
 
 export type CardDesign = z.infer<typeof cardDesignSchema>;
@@ -86,6 +101,7 @@ export const DEFAULT_DESIGN: CardDesign = {
     rewardIcon: "gift",
     tilt: false,
     numbers: false,
+    iconWeight: "regular",
   },
   banner: { kind: "gradient", from: "#1F3A5F", to: "#2F5C93", angle: 135 },
   logo: { mediaId: null, showName: true },
@@ -95,6 +111,7 @@ export const DEFAULT_DESIGN: CardDesign = {
     { kind: "reward", label: "Récompense", value: "" },
   ],
   rulesText: null,
+  profile: null,
 };
 
 // Lecture tolérante : partie par partie, la valeur par défaut remplace ce qui est invalide.
@@ -120,6 +137,7 @@ const tolerant = z.object({
       rewardIcon: rewardIcon.catch(DEFAULT_DESIGN.stamp.rewardIcon),
       tilt: z.boolean().catch(false),
       numbers: z.boolean().catch(false),
+      iconWeight: z.enum(ICON_WEIGHTS).catch("regular"),
     })
     .catch(DEFAULT_DESIGN.stamp),
   banner: bannerSchema.catch(DEFAULT_DESIGN.banner),
@@ -129,6 +147,7 @@ const tolerant = z.object({
   balanceLabel: z.string().trim().max(16).catch(""),
   fields: z.tuple([field, field]).catch(DEFAULT_DESIGN.fields),
   rulesText: z.string().trim().max(500).nullable().catch(null),
+  profile: cardDesignSchema.shape.profile.catch(null),
 });
 
 const legacy = z.object({
