@@ -49,7 +49,8 @@ export function DesignEditor(props: DesignEditorProps) {
 
   return (
     <div className="flex flex-col gap-5">
-      <div role="tablist" aria-label="Réglages de la carte" className="scroller-x -mx-1 flex gap-1.5 px-1 py-0.5">
+      {/* Sur plusieurs lignes : les 7 onglets restent visibles, même dans la colonne étroite de l'éditeur. */}
+      <div role="tablist" aria-label="Réglages de la carte" className="flex flex-wrap gap-1.5">
         {sections.map((s) => (
           <button
             key={s.value}
@@ -92,7 +93,7 @@ function TemplatesSection({ design, onChange, type, slug, readOnly }: DesignEdit
       title={`Partir d'un modèle (${CARD_TEMPLATES.length})`}
       hint="Couleurs, tampons et bannière d'un coup ; votre logo, votre photo et vos textes sont gardés. Tout reste modifiable ensuite."
     >
-      <Chips label="Familles de modèles" options={[{ id: "all" as const, label: "Tous" }, ...TEMPLATE_GROUPS]} value={group} onChange={setGroup} />
+      <Chips label="Familles de modèles" options={[{ id: "all" as const, label: "Tous" }, ...TEMPLATE_GROUPS]} value={group} onChange={setGroup} wrap />
       <div role="radiogroup" aria-label="Modèles de carte" className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         {shown.map((t) => {
           const selected = design.template === t.id;
@@ -135,7 +136,7 @@ function ColorsSection({ design, onChange, readOnly }: DesignEditorProps) {
   return (
     <div className="flex flex-col gap-5">
       <Group title="Palettes" hint={`${PALETTES.length} harmonies prêtes et lisibles : carte, tampons et fond du bandeau (sauf photo).`}>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
           {PALETTES.map((palette) => (
             <button
               key={palette.id}
@@ -147,7 +148,7 @@ function ColorsSection({ design, onChange, readOnly }: DesignEditorProps) {
               <span aria-hidden className="flex size-8 shrink-0 items-center justify-center rounded-lg ring-1 ring-black/10" style={{ backgroundColor: palette.colors.background }}>
                 <span className="size-4 rounded-full" style={{ backgroundColor: palette.stamp.fill, boxShadow: `0 0 0 2px ${palette.colors.label}` }} />
               </span>
-              <span className="truncate">{palette.name}</span>
+              <span className="line-clamp-2 leading-tight">{palette.name}</span>
             </button>
           ))}
         </div>
