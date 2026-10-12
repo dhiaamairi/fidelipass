@@ -151,6 +151,12 @@ export function percent(rate: number | null): string {
   return rate === null ? "—" : `${Math.round(rate * 100)} %`;
 }
 
+// Numéro français lisible (« +33 6 12 34 56 78 ») ; les autres pays restent au format E.164.
+export function formatPhone(e164: string): string {
+  const fr = /^\+33(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(e164);
+  return fr ? `+33 ${fr.slice(1).join(" ")}` : e164;
+}
+
 // Différences seulement : le serveur refuse un PATCH vide et n'enregistre que ce qui change.
 export function changedFields<T extends Record<string, unknown>>(before: T, after: T): Partial<T> {
   const changes: Partial<T> = {};

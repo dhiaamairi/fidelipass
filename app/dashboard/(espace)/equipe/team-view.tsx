@@ -34,7 +34,7 @@ export function TeamView() {
           <Skeleton className="h-72 w-full rounded-2xl" />
         </div>
       ) : (
-        <div className="grid gap-6 lg:grid-cols-[1fr_20rem]">
+        <div className="grid items-start gap-6 lg:grid-cols-[1fr_20rem]">
           <Card className="min-w-0 p-0">
             {staff.data.length === 0 ? (
               <p className="p-5 text-muted">Aucun employé pour l&apos;instant.</p>

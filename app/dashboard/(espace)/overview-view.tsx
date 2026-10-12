@@ -53,7 +53,7 @@ export function OverviewView() {
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid items-start gap-6 lg:grid-cols-2">
         <Card className="flex flex-col gap-1">
           <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-xl font-semibold">Clients à relancer</h2>

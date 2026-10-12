@@ -6,7 +6,7 @@ import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { ChevronLeftIcon } from "@/components/icons";
 import { Alert, Badge, Button, Card, Field, Input, PRESSABLE, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { formatDate, formatDateTime, type CustomerDetail } from "@/lib/client/dashboard";
+import { formatDate, formatDateTime, formatPhone, type CustomerDetail } from "@/lib/client/dashboard";
 import { useApiData } from "@/lib/client/use-api-data";
 import { useDashboard } from "../../dashboard-context";
 
@@ -66,7 +66,7 @@ export function CustomerDetailView({ id }: { id: string }) {
         <div className="flex min-w-0 flex-col gap-6">
           <Card className="p-0">
             <dl className="divide-y divide-line">
-              <InfoRow label="Téléphone" value={<span className="font-mono">{c.phoneE164}</span>} />
+              <InfoRow label="Téléphone" value={<span className="tabular-nums">{formatPhone(c.phoneE164)}</span>} />
               <InfoRow label="Dernière visite" value={formatDate(c.lastVisitAt)} />
               <InfoRow label="Offres sur la carte" value={c.consentMarketingAt ? `Acceptées le ${formatDate(c.consentMarketingAt)}` : "Refusées"} />
               <InfoRow label="Anniversaire" value={c.birthday ? formatDate(c.birthday) : "—"} />

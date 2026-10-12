@@ -1,6 +1,6 @@
 // Tableau de bord côté navigateur : statut d'abonnement, dates, différences à enregistrer.
 import { describe, expect, it } from "vitest";
-import { changedFields, daysSince, formatDate, formatDateTime, isReadOnly, lastVisitLabel, percent, PLANS, subscriptionLabel } from "@/lib/client/dashboard";
+import { changedFields, daysSince, formatDate, formatDateTime, formatPhone, isReadOnly, lastVisitLabel, percent, PLANS, subscriptionLabel } from "@/lib/client/dashboard";
 
 const sub = (status: "trialing" | "active" | "past_due" | "paused" | "canceled") => ({
   plan: "essential" as const,
@@ -63,5 +63,15 @@ describe("changedFields", () => {
     expect(changedFields(before, { ...before, goal: 8 })).toEqual({ goal: 8 });
     // Le design part en entier : le serveur remplace l'objet au lieu de le fusionner.
     expect(changedFields(before, { ...before, design: { bg: "#111111", fg: "#FFFFFF" } })).toEqual({ design: { bg: "#111111", fg: "#FFFFFF" } });
+  });
+});
+
+describe("formatPhone", () => {
+  it("groupe un numéro français par deux chiffres", () => {
+    expect(formatPhone("+33612345678")).toBe("+33 6 12 34 56 78");
+  });
+  it("laisse les autres pays au format E.164", () => {
+    expect(formatPhone("+32470123456")).toBe("+32470123456");
+    expect(formatPhone("+41791234567")).toBe("+41791234567");
   });
 });
