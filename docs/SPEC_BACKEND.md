@@ -52,7 +52,8 @@ Session Supabase → `user.id` → `findMerchantByOwnerUserId` (`lib/db/admin.ts
 `merchants` empêche de chercher sans contexte) → `merchant_id`. Puis tout se fait dans
 `withMerchant`. Vérifie la permission (`lib/auth/permissions.ts`). Abonnement
 `paused`/`canceled` → écriture refusée 402 `SUBSCRIPTION_INACTIVE` (lecture autorisée).
-Pas de commerce pour cet utilisateur → 401 `UNAUTHENTICATED` (sauf la route de création de compte).
+Pas de session → 401 `UNAUTHENTICATED`. Session sans commerce → 401 `ACCOUNT_SETUP_REQUIRED` (le
+tableau de bord affiche alors la création du compte ; seule la route de création l'accepte).
 
 ### `publicHandler(schema, fn, { requireCustomer })`
 Lit le cookie `fp_customer` si présent. Limites de débit par IP. Les routes publiques qui
@@ -89,6 +90,7 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | IDEMPOTENCY_KEY_REQUIRED | 400 | Écriture comptoir sans clé |
 | AMOUNT_REQUIRED | 400 | Programme à points sans montant |
 | UNAUTHENTICATED | 401 | Pas de session |
+| ACCOUNT_SETUP_REQUIRED | 401 | Session patron valide mais commerce pas encore créé |
 | DEVICE_UNKNOWN / DEVICE_REVOKED | 401 | Appareil inconnu ou révoqué |
 | STAFF_SESSION_EXPIRED | 401 | Session employé absente ou expirée |
 | INVALID_PIN | 401 | PIN faux (renvoie `attemptsLeft`) |
@@ -277,7 +279,8 @@ Précisions d'implémentation (étape 6) :
 | --- | --- | --- |
 | GET | `/api/v1/dashboard/overview?from=&to=` | owner, manager |
 | GET/PATCH | `/api/v1/dashboard/program` | lecture owner/manager, écriture owner |
-| GET | `/api/v1/dashboard/customers?search=&cursor=&limit=` | owner, manager |
+| GET | `/api/v1/dashboard/customers?cursor=&limit=` | owner, manager |
+| POST | `/api/v1/dashboard/customers/search` | owner, manager — `{ search, cursor?, limit? }` (prénom ou téléphone) ; en POST pour que la recherche n'apparaisse jamais dans les journaux de requêtes ; lecture, donc permise abonnement inactif |
 | GET | `/api/v1/dashboard/customers/{id}` | owner, manager |
 | POST | `/api/v1/dashboard/customers/{id}/adjustments` | owner, manager |
 | DELETE | `/api/v1/dashboard/customers/{id}` | owner |

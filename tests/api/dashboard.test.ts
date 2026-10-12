@@ -11,6 +11,7 @@ import { GET as exportCsv } from "@/app/api/v1/dashboard/customers/export/route"
 import { POST as adjustRoute } from "@/app/api/v1/dashboard/customers/[id]/adjustments/route";
 import { DELETE as deleteCustomer, GET as customerDetail } from "@/app/api/v1/dashboard/customers/[id]/route";
 import { GET as listCustomers } from "@/app/api/v1/dashboard/customers/route";
+import { POST as searchCustomers } from "@/app/api/v1/dashboard/customers/search/route";
 import { POST as pairingCode } from "@/app/api/v1/dashboard/devices/pairing-codes/route";
 import { GET as listDevices, PATCH as patchDevice } from "@/app/api/v1/dashboard/devices/route";
 import { GET as overview } from "@/app/api/v1/dashboard/overview/route";
@@ -51,11 +52,13 @@ beforeEach(async () => {
 });
 
 describe("accès au tableau de bord", () => {
-  it("sans session ou sans commerce : 401", async () => {
+  it("sans session : 401 UNAUTHENTICATED ; connecté sans commerce : 401 ACCOUNT_SETUP_REQUIRED", async () => {
     owner.user = null;
     expect((await call(overview)).body).toMatchObject({ error: { code: "UNAUTHENTICATED" } });
     owner.user = { id: randomUUID(), email: "inconnu@exemple.fr" };
-    expect((await call(overview)).status).toBe(401);
+    const res = await call(overview);
+    expect(res.status).toBe(401);
+    expect(res.body).toMatchObject({ error: { code: "ACCOUNT_SETUP_REQUIRED" } });
   });
 
   it("les cookies rafraîchis par Supabase sont reposés sur la réponse", async () => {
@@ -165,11 +168,13 @@ describe("clients", () => {
     expect(new Set(seen).size).toBe(26);
   });
 
-  it("recherche par prénom ou par téléphone saisi au format français", async () => {
+  it("recherche (POST, jamais dans l'URL) par prénom ou par téléphone saisi au format français", async () => {
     await insertCustomers(3);
-    expect(((await call(listCustomers, { path: "/?search=kar" })).body.items as unknown[]).length).toBe(1);
-    const byPhone = await call(listCustomers, { path: `/?search=${encodeURIComponent("06 12 34 56 78")}` });
+    const search = (body: Record<string, unknown>) => call(searchCustomers, { method: "POST", body });
+    expect(((await search({ search: "kar" })).body.items as unknown[]).length).toBe(1);
+    const byPhone = await search({ search: "06 12 34 56 78" });
     expect(byPhone.body.items).toEqual([expect.objectContaining({ id: f.customerId, firstName: "Karim", balance: 0 })]);
+    expect((await search({ search: "" })).body).toMatchObject({ error: { code: "INVALID_INPUT" } });
     expect((await call(listCustomers, { path: "/?cursor=faux" })).body).toMatchObject({ error: { code: "INVALID_INPUT" } });
   });
 
@@ -312,6 +317,7 @@ describe("abonnement inactif (SPEC §10, CLAUDE.md règle 8)", () => {
     expect(write.status).toBe(402);
     expect(write.body).toMatchObject({ error: { code: "SUBSCRIPTION_INACTIVE" } });
     expect((await call(getProgram)).status).toBe(200);
+    expect((await call(searchCustomers, { method: "POST", body: { search: "kar" } })).status).toBe(200); // lecture
 
     const session = await call(login, { method: "POST", headers: counterHeaders(f.deviceToken, { idempotencyKey: false }), body: { pin: f.staff.employee.pin } });
     const earned = await call(counterEarn, {

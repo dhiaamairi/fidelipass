@@ -4,6 +4,7 @@
     "IDEMPOTENCY_KEY_REQUIRED": "En-tête Idempotency-Key (UUID) manquant ou invalide",
     "AMOUNT_REQUIRED": "Montant obligatoire pour ce programme",
     "UNAUTHENTICATED": "Connexion requise",
+    "ACCOUNT_SETUP_REQUIRED": "Créez votre commerce pour continuer",
     "DEVICE_UNKNOWN": "Appareil inconnu",
     "DEVICE_REVOKED": "Cet appareil a été désactivé par le patron",
     "STAFF_SESSION_EXPIRED": "Entrez votre code PIN",

@@ -82,9 +82,20 @@ export function LoyaltyCard(props: Props) {
   );
 }
 
-// QR code à présenter au comptoir. SVG généré localement à partir du jeton de la carte.
-export function QrCode({ value }: { value: string }) {
+// QR code généré localement (SVG). Par défaut celui de la carte, à présenter au comptoir ;
+// `label` le décrit autrement (affiche d'inscription), sans la mention « au comptoir ».
+export function QrCode({ value, label }: { value: string; label?: string }) {
   const svg = renderSVG(value, { ecc: "M", border: 2, pixelSize: 8, whiteColor: "#ffffff", blackColor: "#000000" });
+  if (label) {
+    return (
+      <div
+        role="img"
+        aria-label={label}
+        className="w-full rounded-2xl bg-white p-3 [&>svg]:h-auto [&>svg]:w-full"
+        dangerouslySetInnerHTML={{ __html: svg }}
+      />
+    );
+  }
   return (
     <div className="mt-5 flex flex-col items-center gap-2">
       <div

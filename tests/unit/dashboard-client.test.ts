@@ -1,0 +1,67 @@
+// Tableau de bord côté navigateur : statut d'abonnement, dates, différences à enregistrer.
+import { describe, expect, it } from "vitest";
+import { changedFields, daysSince, formatDate, formatDateTime, isReadOnly, lastVisitLabel, percent, PLANS, subscriptionLabel } from "@/lib/client/dashboard";
+
+const sub = (status: "trialing" | "active" | "past_due" | "paused" | "canceled") => ({
+  plan: "essential" as const,
+  interval: "month" as const,
+  status,
+  currentPeriodEnd: null,
+  trialEnd: null,
+});
+
+describe("abonnement", () => {
+  it("lecture seule seulement en pause ou résilié (SPEC §10)", () => {
+    expect(isReadOnly(null)).toBe(false); // pas encore d'abonnement : écritures permises
+    expect(isReadOnly(sub("trialing"))).toBe(false);
+    expect(isReadOnly(sub("past_due"))).toBe(false);
+    expect(isReadOnly(sub("paused"))).toBe(true);
+    expect(isReadOnly(sub("canceled"))).toBe(true);
+  });
+
+  it("libellé lisible", () => {
+    expect(subscriptionLabel(null)).toBe("Pas encore d'abonnement");
+    expect(subscriptionLabel(sub("trialing"))).toBe("Essentiel · essai gratuit");
+    expect(subscriptionLabel({ ...sub("past_due"), plan: "pro" })).toBe("Pro · paiement en échec");
+  });
+
+  it("tarifs de la spec (HT)", () => {
+    expect(PLANS).toEqual([
+      { id: "essential", name: "Essentiel", month: 29, year: 288 },
+      { id: "pro", name: "Pro", month: 49, year: 468 },
+    ]);
+  });
+});
+
+describe("dates en heure de Paris", () => {
+  const now = Date.parse("2026-10-12T10:00:00Z");
+
+  it("formate en français, fuseau Europe/Paris", () => {
+    expect(formatDate("2026-10-11T23:30:00Z")).toBe("12 oct. 2026"); // déjà le 12 à Paris
+    expect(formatDateTime("2026-10-11T16:05:00Z")).toBe("11/10/2026 18:05");
+    expect(formatDate(null)).toBe("—");
+  });
+
+  it("dernière visite relative", () => {
+    expect(daysSince(null, now)).toBeNull();
+    expect(lastVisitLabel(null, now)).toBe("Jamais venu");
+    expect(lastVisitLabel("2026-10-12T08:00:00Z", now)).toBe("Aujourd'hui");
+    expect(lastVisitLabel("2026-10-11T08:00:00Z", now)).toBe("Hier");
+    expect(lastVisitLabel("2026-09-01T10:00:00Z", now)).toBe("Il y a 41 jours");
+  });
+
+  it("pourcentage arrondi, ou tiret sans donnée", () => {
+    expect(percent(0.4567)).toBe("46 %");
+    expect(percent(null)).toBe("—");
+  });
+});
+
+describe("changedFields", () => {
+  it("ne garde que ce qui change, objets comparés en entier", () => {
+    const before = { name: "Carte", goal: 10, design: { bg: "#000000", fg: "#FFFFFF" } };
+    expect(changedFields(before, { ...before })).toEqual({});
+    expect(changedFields(before, { ...before, goal: 8 })).toEqual({ goal: 8 });
+    // Le design part en entier : le serveur remplace l'objet au lieu de le fusionner.
+    expect(changedFields(before, { ...before, design: { bg: "#111111", fg: "#FFFFFF" } })).toEqual({ design: { bg: "#111111", fg: "#FFFFFF" } });
+  });
+});
