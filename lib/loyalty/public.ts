@@ -5,6 +5,8 @@ import type { CustomerSession } from "@/lib/auth/customer";
 import { findMerchantBySlug } from "@/lib/db/admin";
 import { cards, customers, merchants, programs } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
+import { appleWalletConfigured } from "@/lib/wallet/apple";
+import { googleWalletConfigured } from "@/lib/wallet/google-http";
 import { progress, rewardAvailable } from "./engine";
 
 export async function getPublicMerchant(slug: string) {
@@ -68,6 +70,8 @@ export async function getCustomerCard(session: CustomerSession, cardId: string) 
       rewardAvailable: rewardAvailable(row),
       qrCode: `fp:${row.qrToken}`,
       lastMessage: row.lastMessage,
+      // Boutons d'ajout proposés seulement si le Wallet correspondant est configuré.
+      wallets: { apple: appleWalletConfigured(), google: googleWalletConfigured() },
     };
   });
 }

@@ -152,7 +152,7 @@ describe("GET /api/v1/counter/cards/{cardToken}", () => {
       remaining: 2,
       rewardAvailable: false,
       programType: "stamps",
-      recent: [{ type: "earn", delta: 1, voided: false, staffName: "Employé" }],
+      recent: [{ type: "earn", delta: 1, voided: false, staffId: f.staff.employee.id, staffName: "Employé" }],
     });
     expect(JSON.stringify(res.body)).not.toContain("612345678");
   });

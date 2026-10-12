@@ -13,12 +13,21 @@ const CORNERS = [
 // Caméra arrière plein écran + lecture du QR (qr-scanner : BarcodeDetector natif quand il existe,
 // sinon un décodeur dans un worker, nécessaire sur iPhone). Chargée à la demande, jamais côté
 // serveur. En pause quand une feuille couvre l'écran.
-export function CameraScanner({ onDecode, paused }: { onDecode: (data: string) => void; paused: boolean }) {
+export function CameraScanner({
+  onDecode,
+  onUnavailable,
+  paused,
+}: {
+  onDecode: (data: string) => void;
+  onUnavailable: () => void;
+  paused: boolean;
+}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const scannerRef = useRef<QrScanner | null>(null);
   const pausedRef = useRef(paused);
   const [error, setError] = useState<string | null>(null);
   const handleDecode = useEffectEvent((data: string) => onDecode(data));
+  const handleUnavailable = useEffectEvent(() => onUnavailable());
 
   useEffect(() => {
     const video = videoRef.current;
@@ -38,7 +47,9 @@ export function CameraScanner({ onDecode, paused }: { onDecode: (data: string) =
           if (pausedRef.current) void scanner.pause();
         })
         .catch(() => {
-          if (!cancelled) setError("Caméra indisponible : autorisez l'accès à la caméra, ou retrouvez le client par son téléphone.");
+          if (cancelled) return;
+          setError("Caméra indisponible : autorisez l'accès à la caméra, ou retrouvez le client par son téléphone.");
+          handleUnavailable();
         });
     });
     return () => {

@@ -27,6 +27,7 @@ export type CustomerCard = {
   rewardAvailable: boolean;
   qrCode: string;
   lastMessage: string | null;
+  wallets: { apple: boolean; google: boolean };
 };
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
@@ -65,4 +66,12 @@ export function detectPlatform(userAgent: string): Platform {
   if (/iPhone|iPad|iPod/i.test(userAgent) || (/Macintosh/i.test(userAgent) && /Mobile/i.test(userAgent))) return "ios";
   if (/Android/i.test(userAgent)) return "android";
   return "other";
+}
+
+export type WalletKind = "apple" | "google";
+
+// Wallets proposés, celui du téléphone en premier ; ceux qui ne sont pas configurés sont omis.
+export function walletOrder(platform: Platform, wallets: CustomerCard["wallets"]): WalletKind[] {
+  const order: WalletKind[] = platform === "android" ? ["google", "apple"] : ["apple", "google"];
+  return order.filter((kind) => wallets[kind]);
 }

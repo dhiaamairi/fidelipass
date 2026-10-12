@@ -318,8 +318,10 @@ function CodeForm({
         <div>
           <h2 className="text-xl font-semibold">Code reçu par SMS</h2>
           <p className="mt-1 text-sm text-muted">
-            {known ? "Ce numéro a déjà une carte chez ce commerce. " : ""}
-            Si ce numéro est enregistré, un code à 6 chiffres vient de lui être envoyé. Il est valable 10 minutes.
+            {known
+              ? "Ce numéro a déjà une carte chez ce commerce : un code à 6 chiffres vient de lui être envoyé."
+              : "Si ce numéro est enregistré, un code à 6 chiffres vient de lui être envoyé."}{" "}
+            Il est valable 10 minutes.
           </p>
         </div>
         <Field label="Code à 6 chiffres">

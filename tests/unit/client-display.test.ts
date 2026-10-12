@@ -1,7 +1,7 @@
 // Calculs d'affichage côté navigateur : carte, délais, messages d'erreur.
 import { describe, expect, it } from "vitest";
 import { ApiClientError, errorText, formatDelay } from "@/lib/client/api";
-import { cardColors, detectPlatform, progressPercent, remainingLabel, stampSlots } from "@/lib/client/card";
+import { cardColors, detectPlatform, progressPercent, remainingLabel, stampSlots, walletOrder } from "@/lib/client/card";
 
 describe("cardColors", () => {
   it("garde les couleurs valides du commerce", () => {
@@ -90,5 +90,19 @@ describe("errorText", () => {
     const error = new ApiClientError(400, "VALIDATION_ERROR", "Données invalides", { fields: [{ path: "phone", message: "Numéro invalide" }] });
     expect(error.fieldMessage("phone")).toBe("Numéro invalide");
     expect(error.fieldMessage("firstName")).toBeUndefined();
+  });
+});
+
+describe("walletOrder", () => {
+  const both = { apple: true, google: true };
+  it("propose d'abord le Wallet du téléphone", () => {
+    expect(walletOrder("ios", both)).toEqual(["apple", "google"]);
+    expect(walletOrder("android", both)).toEqual(["google", "apple"]);
+    expect(walletOrder("other", both)).toEqual(["apple", "google"]);
+  });
+
+  it("omet un Wallet non configuré", () => {
+    expect(walletOrder("android", { apple: true, google: false })).toEqual(["apple"]);
+    expect(walletOrder("ios", { apple: false, google: false })).toEqual([]);
   });
 });

@@ -35,6 +35,17 @@ export function hexToRgb(hex: string): string {
   return `rgb(${(value >> 16) & 255}, ${(value >> 8) & 255}, ${value & 255})`;
 }
 
+// Certificats et identifiants présents : sans eux, aucune carte Apple ne peut être signée.
+export function appleWalletConfigured(): boolean {
+  return Boolean(
+    process.env.APPLE_TEAM_ID &&
+      process.env.APPLE_PASS_TYPE_ID &&
+      process.env.APPLE_PASS_CERT &&
+      process.env.APPLE_PASS_KEY &&
+      process.env.APPLE_WWDR_CERT,
+  );
+}
+
 // Les PEM des variables d'environnement arrivent souvent sur une ligne, avec des « \n » littéraux.
 function pem(name: string): string {
   return requireEnv(name).replace(/\\n/g, "\n");

@@ -21,6 +21,7 @@ export type CounterCardSheet = {
     delta: number;
     createdAt: Date;
     voided: boolean;
+    staffId: string | null; // auteur : un employé n'annule que ses propres opérations
     staffName: string | null;
   }[];
 };
@@ -49,6 +50,7 @@ export async function getCounterCard(merchantId: string, cardToken: string): Pro
         delta: transactions.delta,
         createdAt: transactions.createdAt,
         voidedAt: transactions.voidedAt,
+        staffId: transactions.staffId,
         staffName: staff.name,
       })
       .from(transactions)

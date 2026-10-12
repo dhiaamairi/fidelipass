@@ -46,7 +46,7 @@ export function EnrollPanel({
         result.cardToken,
         result.status === "existing"
           ? `${result.card.firstName} avait déjà une carte : la voici.`
-          : `Carte créée pour ${result.card.firstName}. Pour l'avoir dans son téléphone, il scanne l'affiche du commerce puis « J'ai déjà une carte ».`,
+          : `Carte créée pour ${result.card.firstName}. Pour l'avoir dans son téléphone : scanner l'affiche du commerce, puis « J'ai déjà une carte ».`,
       );
     } catch (caught) {
       if (onAuthError(caught)) return;

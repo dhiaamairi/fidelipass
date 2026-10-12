@@ -204,6 +204,14 @@ describe("téléchargement par le client", () => {
     const other = await createLoyaltyFixture();
     expect((await call(other.cardId)).status).toBe(404);
   });
+
+  it("sans certificats : 503 WALLET_UNAVAILABLE plutôt qu'une erreur 500", async () => {
+    vi.stubEnv("APPLE_PASS_CERT", "");
+    const cookie = `fp_customer=${await signCustomerToken({ customerId: f.customerId, merchantId: f.merchantId })}`;
+    const res = await publicApplePass(new Request("http://localhost/", { headers: { cookie } }), { params: Promise.resolve({ id: f.cardId }) });
+    expect(res.status).toBe(503);
+    expect(await res.json()).toMatchObject({ error: { code: "WALLET_UNAVAILABLE" } });
+  });
 });
 
 describe("APNs", () => {

@@ -103,6 +103,7 @@ export async function customerGoogleSaveUrl(
   cardId: string,
   http: GoogleWalletHttp = createGoogleWalletHttp(),
 ): Promise<string> {
+  if (!googleWalletConfigured()) throw new ApiError(503, "WALLET_UNAVAILABLE");
   const card = await withMerchant(session.merchantId, async (tx) => {
     const [owned] = await tx
       .select({ id: cards.id })

@@ -110,6 +110,8 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | PAIRING_CODE_INVALID | 400 | Code d'appairage faux, expiré ou utilisé |
 | OTP_INVALID / OTP_EXPIRED | 400 | Code SMS faux ou expiré |
 | RATE_LIMITED | 429 | Trop d'appels (renvoie `retryAfter`) |
+| WALLET_UNAVAILABLE | 503 | Ajout Apple ou Google Wallet demandé alors que ce Wallet n'est pas configuré |
+| BILLING_UNAVAILABLE | 503 | Checkout ou portail Stripe demandé sans Stripe configuré (signalé à Sentry en production) |
 | INTERNAL_ERROR | 500 | Erreur inattendue |
 
 Note : le dossier initial prévoyait `CARD_OTHER_MERCHANT` ; on renvoie volontairement
@@ -251,7 +253,7 @@ commerce) :
 | POST | `/api/v1/public/enroll` | inscription (CAPTCHA Turnstile vérifié côté serveur) |
 | POST | `/api/v1/public/otp/send` | `{ slug, phone }` : 3/h et 10/j par numéro, code 6 chiffres haché, 10 min |
 | POST | `/api/v1/public/otp/verify` | `{ slug, phone, code }` : 5 essais, pose le cookie |
-| GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) |
+| GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) ; `wallets: { apple, google }` indique les Wallets configurés |
 | GET | `/api/v1/public/cards/{id}/apple` | `.pkpass` (cookie obligatoire) |
 | GET | `/api/v1/public/cards/{id}/google` | redirection vers `pay.google.com/gp/v/save/<jwt>` |
 | DELETE | `/api/v1/public/me` | anonymisation du client du cookie (voir §9) |

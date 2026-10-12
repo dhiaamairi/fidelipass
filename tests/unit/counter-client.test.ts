@@ -20,20 +20,33 @@ describe("parseCardCode", () => {
 describe("canVoid", () => {
   const now = Date.parse("2026-10-12T10:00:00Z");
   const at = (msAgo: number) => new Date(now - msAgo).toISOString();
-
-  it("employé : seulement dans les 5 minutes", () => {
-    expect(canVoid({ type: "earn", voided: false, createdAt: at(60_000) }, "staff", now)).toBe(true);
-    expect(canVoid({ type: "earn", voided: false, createdAt: at(VOID_WINDOW_MS + 1000) }, "staff", now)).toBe(false);
+  const lina = { id: "staff-lina", role: "staff" as const };
+  const mine = (msAgo: number, extra: { type?: string; voided?: boolean } = {}) => ({
+    type: "earn",
+    voided: false,
+    createdAt: at(msAgo),
+    staffId: lina.id,
+    ...extra,
   });
 
-  it("manager et patron : sans limite de temps", () => {
-    expect(canVoid({ type: "redeem", voided: false, createdAt: at(86_400_000) }, "manager", now)).toBe(true);
-    expect(canVoid({ type: "earn", voided: false, createdAt: at(86_400_000) }, "owner", now)).toBe(true);
+  it("employé : ses propres opérations, dans les 5 minutes", () => {
+    expect(canVoid(mine(60_000), lina, now)).toBe(true);
+    expect(canVoid(mine(VOID_WINDOW_MS + 1000), lina, now)).toBe(false);
+  });
+
+  it("employé : jamais l'opération d'un collègue ni le tampon de bienvenue (sans auteur)", () => {
+    expect(canVoid({ ...mine(0), staffId: "staff-sami" }, lina, now)).toBe(false);
+    expect(canVoid({ ...mine(0), staffId: null }, lina, now)).toBe(false);
+  });
+
+  it("manager et patron : toutes les opérations, sans limite de temps", () => {
+    expect(canVoid({ ...mine(86_400_000, { type: "redeem" }), staffId: "staff-sami" }, { id: "m", role: "manager" }, now)).toBe(true);
+    expect(canVoid({ ...mine(86_400_000), staffId: null }, { id: "o", role: "owner" }, now)).toBe(true);
   });
 
   it("jamais une opération déjà annulée ni une correction du patron", () => {
-    expect(canVoid({ type: "earn", voided: true, createdAt: at(0) }, "owner", now)).toBe(false);
-    expect(canVoid({ type: "adjust", voided: false, createdAt: at(0) }, "owner", now)).toBe(false);
+    expect(canVoid(mine(0, { voided: true }), { id: "o", role: "owner" }, now)).toBe(false);
+    expect(canVoid(mine(0, { type: "adjust" }), { id: "o", role: "owner" }, now)).toBe(false);
   });
 });
 

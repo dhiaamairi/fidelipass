@@ -15,7 +15,15 @@ export type CounterCardSheet = {
   rewardAvailable: boolean;
   rewardLabel: string;
   programType: "stamps" | "points";
-  recent: { transactionId: string; type: "earn" | "redeem" | "adjust"; delta: number; createdAt: string; voided: boolean; staffName: string | null }[];
+  recent: {
+    transactionId: string;
+    type: "earn" | "redeem" | "adjust";
+    delta: number;
+    createdAt: string;
+    voided: boolean;
+    staffId: string | null;
+    staffName: string | null;
+  }[];
 };
 
 export type CardView = { firstName: string; balance: number; goal: number; rewardAvailable: boolean; rewardLabel: string };
@@ -94,11 +102,16 @@ export function parseCardCode(raw: string): string | null {
   return /^[A-Za-z0-9_-]{16,64}$/.test(token) ? token : null;
 }
 
-// Bouton « Annuler » proposé dans les 5 minutes ; le serveur reste seul juge (rôle, auteur).
-export function canVoid(op: { type: string; voided: boolean; createdAt: string }, role: StaffRole, now = Date.now()): boolean {
+// Bouton « Annuler » proposé seulement quand le serveur l'acceptera : un employé annule ses propres
+// opérations dans les 5 minutes, un manager ou le patron toutes. Le serveur reste seul juge.
+export function canVoid(
+  op: { type: string; voided: boolean; createdAt: string; staffId: string | null },
+  staff: { id: string; role: StaffRole },
+  now = Date.now(),
+): boolean {
   if (op.voided || op.type === "adjust") return false;
-  if (role === "owner" || role === "manager") return true;
-  return now - new Date(op.createdAt).getTime() < VOID_WINDOW_MS;
+  if (staff.role === "owner" || staff.role === "manager") return true;
+  return op.staffId === staff.id && now - new Date(op.createdAt).getTime() < VOID_WINDOW_MS;
 }
 
 export function operationLabel(op: { type: "earn" | "redeem" | "adjust"; delta: number }, programType: "stamps" | "points"): string {

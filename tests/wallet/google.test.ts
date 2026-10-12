@@ -211,6 +211,15 @@ describe("lien d'ajout", () => {
     const other = await createLoyaltyFixture();
     expect((await call(other.cardId)).status).toBe(404);
   });
+
+  it("GET /public/cards/{id}/google sans compte émetteur : 503 WALLET_UNAVAILABLE, aucun appel à Google", async () => {
+    vi.stubEnv("GOOGLE_WALLET_ISSUER_ID", "");
+    const cookie = `fp_customer=${await signCustomerToken({ customerId: f.customerId, merchantId: f.merchantId })}`;
+    const res = await googleRoute(new Request("http://localhost/", { headers: { cookie } }), { params: Promise.resolve({ id: f.cardId }) });
+    expect(res.status).toBe(503);
+    expect(await res.json()).toMatchObject({ error: { code: "WALLET_UNAVAILABLE" } });
+    expect(google.requests).toEqual([]);
+  });
 });
 
 describe("parcours complet par l'outbox", () => {

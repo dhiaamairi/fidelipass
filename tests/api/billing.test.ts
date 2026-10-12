@@ -111,6 +111,24 @@ describe("Checkout et portail", () => {
   });
 });
 
+describe("Stripe non configuré", () => {
+  it("Checkout et portail → 503 BILLING_UNAVAILABLE, aucun appel à Stripe", async () => {
+    vi.stubEnv("STRIPE_SECRET_KEY", "");
+    const res = await call(checkout, { method: "POST", body: { plan: "pro", interval: "year" } });
+    expect(res.status).toBe(503);
+    expect(res.body).toMatchObject({ error: { code: "BILLING_UNAVAILABLE" } });
+    expect((await call(portal, { method: "POST" })).status).toBe(503);
+    expect(stripeApi.customersCreate).not.toHaveBeenCalled();
+    expect(stripeApi.checkoutCreate).not.toHaveBeenCalled();
+  });
+
+  it("prix de l'offre manquant → 503", async () => {
+    const res = await call(checkout, { method: "POST", body: { plan: "pro", interval: "month" } }); // STRIPE_PRICE_PRO_MONTH absent
+    expect(res.status).toBe(503);
+    expect(stripeApi.checkoutCreate).not.toHaveBeenCalled();
+  });
+});
+
 describe("webhook Stripe", () => {
   function subscriptionEvent(id: string, type: string, status: string, metadata: Record<string, string> = {}) {
     return {

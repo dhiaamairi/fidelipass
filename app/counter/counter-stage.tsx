@@ -29,6 +29,7 @@ export function CounterStage({
 }) {
   const [sheet, setSheet] = useState<SheetContent | null>(null);
   const [scanError, setScanError] = useState<string | null>(null);
+  const [cameraOff, setCameraOff] = useState(false);
   const lastClosed = useRef<{ token: string; at: number } | null>(null);
   const lastInvalid = useRef<{ data: string; at: number } | null>(null);
 
@@ -75,7 +76,7 @@ export function CounterStage({
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-black text-white">
-      <CameraScanner paused={sheet !== null} onDecode={(data) => sheet === null && openCard(data, "scan")} />
+      <CameraScanner paused={sheet !== null} onDecode={(data) => sheet === null && openCard(data, "scan")} onUnavailable={() => setCameraOff(true)} />
 
       <header className="material-dark absolute inset-x-0 top-0 flex items-center justify-between gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3">
         <div className="min-w-0">
@@ -90,7 +91,7 @@ export function CounterStage({
 
       <footer className="material-dark absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <p key={scanError ?? "hint"} aria-live="polite" className={`mb-3 animate-fade-in text-center text-sm ${scanError ? "font-semibold text-warning" : "text-white/75"}`}>
-          {scanError ?? "Présentez le QR code de la carte devant la caméra"}
+          {scanError ?? (cameraOff ? "Douchette, ou recherche par téléphone" : "Présentez le QR code de la carte devant la caméra")}
         </p>
         <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
           <button

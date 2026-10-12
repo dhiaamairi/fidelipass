@@ -8,6 +8,7 @@ import { appDb } from "@/lib/db/client";
 import { pgError } from "@/lib/db/errors";
 import { merchants, processedWebhooks, subscriptions } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
+import { reportMessage } from "@/lib/monitoring";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 import { stripeClient } from "./stripe-client";
 
@@ -42,10 +43,19 @@ async function ensureStripeCustomer(merchantId: string): Promise<{ customerId: s
   return { customerId: customer.id, hadSubscription: merchant.hadSubscription };
 }
 
+// Stripe non configuré (développement local, ou oubli en production) : refus clair plutôt
+// qu'une erreur 500 ; en production, l'oubli est signalé (Sentry).
+function requireBilling(priceEnv?: string): void {
+  if (process.env.STRIPE_SECRET_KEY && (priceEnv === undefined || process.env[priceEnv])) return;
+  if (process.env.NODE_ENV === "production") reportMessage("billing_not_configured", priceEnv ? { priceEnv } : {});
+  throw new ApiError(503, "BILLING_UNAVAILABLE");
+}
+
 export async function createCheckoutSession(
   merchantId: string,
   input: { plan: Plan; interval: BillingInterval },
 ): Promise<{ url: string }> {
+  requireBilling(PRICE_ENV[input.plan][input.interval]);
   const price = requireEnv(PRICE_ENV[input.plan][input.interval]);
   const { customerId, hadSubscription } = await ensureStripeCustomer(merchantId);
   const appUrl = requireEnv("APP_URL");
@@ -73,6 +83,7 @@ export async function createCheckoutSession(
 }
 
 export async function createPortalSession(merchantId: string): Promise<{ url: string }> {
+  requireBilling();
   const { customerId } = await ensureStripeCustomer(merchantId);
   const session = await stripeClient().billingPortal.sessions.create({
     customer: customerId,

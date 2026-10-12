@@ -1,6 +1,6 @@
 // Tableau de bord côté navigateur : statut d'abonnement, dates, différences à enregistrer.
 import { describe, expect, it } from "vitest";
-import { changedFields, daysSince, formatDate, formatDateTime, formatPhone, isReadOnly, lastVisitLabel, percent, PLANS, subscriptionLabel } from "@/lib/client/dashboard";
+import { changedFields, daysSince, formatDate, formatDateTime, formatPhone, isReadOnly, overviewPeriod, lastVisitLabel, percent, PLANS, subscriptionLabel } from "@/lib/client/dashboard";
 
 const sub = (status: "trialing" | "active" | "past_due" | "paused" | "canceled") => ({
   plan: "essential" as const,
@@ -73,5 +73,21 @@ describe("formatPhone", () => {
   it("laisse les autres pays au format E.164", () => {
     expect(formatPhone("+32470123456")).toBe("+32470123456");
     expect(formatPhone("+41791234567")).toBe("+41791234567");
+  });
+});
+
+describe("overviewPeriod", () => {
+  const now = Date.parse("2026-10-12T10:41:27.500Z");
+
+  it("compte ce qui vient d'arriver : la période va jusqu'à la fin de la minute en cours", () => {
+    const { from, to } = overviewPeriod(now, 7);
+    expect(to.toISOString()).toBe("2026-10-12T10:42:00.000Z");
+    expect(to.getTime()).toBeGreaterThan(now);
+    expect(from.toISOString()).toBe("2026-10-05T10:42:00.000Z");
+  });
+
+  it("même adresse tout au long d'une minute, y compris pile sur la minute", () => {
+    expect(overviewPeriod(Date.parse("2026-10-12T10:41:00.000Z"), 30).to.toISOString()).toBe("2026-10-12T10:42:00.000Z");
+    expect(overviewPeriod(Date.parse("2026-10-12T10:41:59.999Z"), 30).to.toISOString()).toBe("2026-10-12T10:42:00.000Z");
   });
 });

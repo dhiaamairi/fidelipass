@@ -143,6 +143,8 @@ export function CardPanel({
         counterApi<OperationResult>(`/api/v1/counter/transactions/${transactionId}/void`, { method: "POST", idempotencyKey }),
       );
       applyCard(result.card);
+      // Barrée tout de suite : pas de second « Annuler » proposé le temps que la fiche se recharge.
+      setCard((prev) => prev && { ...prev, recent: prev.recent.map((op) => (op.transactionId === transactionId ? { ...op, voided: true } : op)) });
       setFlash({ tone: "info", text: `Opération annulée · ${result.card.balance} / ${result.card.goal}` });
       void reload();
     } catch (error) {
@@ -272,7 +274,7 @@ export function CardPanel({
                               {op.voided ? " · annulée" : ""}
                             </p>
                           </div>
-                          {canVoid(op, session.staff.role, now) && !confirming && op.transactionId !== flash?.undoId && (
+                          {canVoid(op, session.staff, now) && !confirming && op.transactionId !== flash?.undoId && (
                             <Button variant="ghost" onClick={() => setConfirm({ kind: "void", transactionId: op.transactionId })} disabled={busy !== null}>
                               Annuler
                             </Button>

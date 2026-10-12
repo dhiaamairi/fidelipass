@@ -6,7 +6,7 @@ import { ChevronRightIcon } from "@/components/icons";
 import { SegmentedControl } from "@/components/segmented-control";
 import { Alert, Card, Skeleton } from "@/components/ui";
 import { errorText } from "@/lib/client/api";
-import { lastVisitLabel, percent, type AtRiskCustomer, type Overview, type StaffActivity } from "@/lib/client/dashboard";
+import { lastVisitLabel, overviewPeriod, percent, type AtRiskCustomer, type Overview, type StaffActivity } from "@/lib/client/dashboard";
 import { useApiData } from "@/lib/client/use-api-data";
 import { useDashboard } from "./dashboard-context";
 import { useNow } from "./use-now";
@@ -21,9 +21,7 @@ export function OverviewView() {
   const { account, onAuthError } = useDashboard();
   const now = useNow();
   const [days, setDays] = useState<(typeof PERIODS)[number]["value"]>(7);
-  // Période arrondie à la minute : l'adresse reste stable d'un rendu à l'autre.
-  const to = new Date(Math.floor(now / 60_000) * 60_000);
-  const from = new Date(to.getTime() - days * 86_400_000);
+  const { from, to } = overviewPeriod(now, days);
   const overview = useApiData<Overview>(
     `/api/v1/dashboard/overview?from=${encodeURIComponent(from.toISOString())}&to=${encodeURIComponent(to.toISOString())}`,
     onAuthError,

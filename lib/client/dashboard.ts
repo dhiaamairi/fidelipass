@@ -151,6 +151,13 @@ export function percent(rate: number | null): string {
   return rate === null ? "—" : `${Math.round(rate * 100)} %`;
 }
 
+// Période de l'accueil : jusqu'à la fin de la minute en cours (le tampon donné à l'instant est
+// compté), arrondie à la minute pour que l'adresse reste stable d'un rendu à l'autre.
+export function overviewPeriod(now: number, days: number): { from: Date; to: Date } {
+  const to = new Date(Math.ceil((now + 1) / 60_000) * 60_000);
+  return { from: new Date(to.getTime() - days * 86_400_000), to };
+}
+
 // Numéro français lisible (« +33 6 12 34 56 78 ») ; les autres pays restent au format E.164.
 export function formatPhone(e164: string): string {
   const fr = /^\+33(\d)(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(e164);

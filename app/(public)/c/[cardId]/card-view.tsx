@@ -6,7 +6,7 @@ import { CheckCircleIcon, ExclamationTriangleIcon, GiftIcon, PhoneIcon, TicketIc
 import { LoyaltyCard } from "@/components/loyalty-card";
 import { Alert, Button, buttonClass, Card, EmptyState, PRESSABLE, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { detectPlatform, remainingLabel, type CustomerCard, type Platform } from "@/lib/client/card";
+import { detectPlatform, remainingLabel, walletOrder, type CustomerCard, type Platform, type WalletKind } from "@/lib/client/card";
 
 type State =
   | { name: "loading" }
@@ -17,8 +17,11 @@ type State =
 export function CardView({ cardId }: { cardId: string }) {
   const [state, setState] = useState<State>({ name: "loading" });
   const platform = useSyncExternalStore(noSubscribe, () => detectPlatform(navigator.userAgent), () => "other" as Platform);
+  // Données supprimées depuis ce navigateur : le cookie n'existe plus, on le redit après un rechargement.
+  const erasedHere = useSyncExternalStore(noSubscribe, () => wasErased(cardId), () => false);
 
   useEffect(() => {
+    if (erasedHere) return;
     let active = true;
     const refresh = () => void fetchCard(cardId).then((next) => active && setState((prev) => (prev.name === "erased" ? prev : next)));
     refresh();
@@ -30,21 +33,21 @@ export function CardView({ cardId }: { cardId: string }) {
       active = false;
       document.removeEventListener("visibilitychange", onVisible);
     };
-  }, [cardId]);
+  }, [cardId, erasedHere]);
 
+  if (state.name === "erased" || erasedHere) {
+    return (
+      <EmptyState icon={<CheckCircleIcon />} tone="success" title="Données supprimées">
+        Votre carte n&apos;est plus active : vous pouvez la retirer de votre Wallet.
+      </EmptyState>
+    );
+  }
   if (state.name === "loading") {
     return (
       <div className="flex flex-col gap-5" role="status" aria-label="Chargement de la carte">
         <Skeleton className="h-[30rem] w-full rounded-[28px]" />
         <Skeleton className="h-14 w-full rounded-full" />
       </div>
-    );
-  }
-  if (state.name === "erased") {
-    return (
-      <EmptyState icon={<CheckCircleIcon />} tone="success" title="Données supprimées">
-        Votre carte n&apos;est plus active : vous pouvez la retirer de votre Wallet.
-      </EmptyState>
     );
   }
   if (state.name === "error") {
@@ -55,9 +58,9 @@ export function CardView({ cardId }: { cardId: string }) {
     );
     if (state.reason === "signed-out") {
       return (
-        <EmptyState icon={<PhoneIcon />} title="Carte sur un autre téléphone" action={home}>
-          Cette carte s&apos;ouvre sur le téléphone où vous vous êtes inscrit. Sur un autre téléphone, retrouvez-la depuis la page du commerce
-          avec « J&apos;ai déjà une carte ».
+        <EmptyState icon={<PhoneIcon />} title="Carte non disponible ici" action={home}>
+          Votre carte s&apos;ouvre dans le navigateur où vous l&apos;avez créée. Sur un autre téléphone, ou si l&apos;historique du navigateur a
+          été effacé, retrouvez-la sur la page du commerce avec « J&apos;ai déjà une carte ».
         </EmptyState>
       );
     }
@@ -113,7 +116,7 @@ export function CardView({ cardId }: { cardId: string }) {
         </p>
       )}
 
-      <WalletButtons cardId={card.cardId} platform={platform} />
+      <WalletButtons cardId={card.cardId} kinds={walletOrder(platform, card.wallets)} />
 
       {card.lastMessage && (
         <Card>
@@ -122,7 +125,12 @@ export function CardView({ cardId }: { cardId: string }) {
         </Card>
       )}
 
-      <EraseMyData onErased={() => setState({ name: "erased" })} />
+      <EraseMyData
+        onErased={() => {
+          rememberErased(card.cardId);
+          setState({ name: "erased" });
+        }}
+      />
     </div>
   );
 }
@@ -139,28 +147,48 @@ async function fetchCard(cardId: string): Promise<State> {
   }
 }
 
-// Le bouton du Wallet du téléphone passe en premier. (Avant la mise en ligne : remplacer par les
-// badges officiels « Ajouter à Apple Wallet » / « Ajouter à Google Wallet », obligatoires.)
-function WalletButtons({ cardId, platform }: { cardId: string; platform: Platform }) {
-  const apple = (
-    <a
-      key="apple"
-      href={`/api/v1/public/cards/${cardId}/apple`}
-      className={`flex h-14 items-center justify-center rounded-full bg-black text-base font-semibold text-white dark:ring-1 dark:ring-white/25 ${PRESSABLE}`}
-    >
-      Ajouter à Apple Wallet
-    </a>
+// Le bouton du Wallet du téléphone passe en premier ; un Wallet non configuré n'est pas proposé.
+// (Avant la mise en ligne : remplacer par les badges officiels « Ajouter à Apple Wallet » /
+// « Ajouter à Google Wallet », obligatoires.)
+function WalletButtons({ cardId, kinds }: { cardId: string; kinds: WalletKind[] }) {
+  if (kinds.length === 0) {
+    return <p className="text-center text-sm text-muted">L&apos;ajout au Wallet arrive bientôt. En attendant, gardez cette page : c&apos;est votre carte.</p>;
+  }
+  const styles: Record<WalletKind, string> = {
+    apple: "bg-black text-white dark:ring-1 dark:ring-white/25",
+    google: "bg-surface text-ink ring-1 ring-line",
+  };
+  return (
+    <div className="flex flex-col gap-3">
+      {kinds.map((kind) => (
+        <a
+          key={kind}
+          href={`/api/v1/public/cards/${cardId}/${kind}`}
+          className={`flex h-14 items-center justify-center rounded-full text-base font-semibold ${styles[kind]} ${PRESSABLE}`}
+        >
+          {kind === "apple" ? "Ajouter à Apple Wallet" : "Ajouter à Google Wallet"}
+        </a>
+      ))}
+    </div>
   );
-  const google = (
-    <a
-      key="google"
-      href={`/api/v1/public/cards/${cardId}/google`}
-      className={`flex h-14 items-center justify-center rounded-full bg-surface text-base font-semibold text-ink ring-1 ring-line ${PRESSABLE}`}
-    >
-      Ajouter à Google Wallet
-    </a>
-  );
-  return <div className="flex flex-col gap-3">{platform === "android" ? [google, apple] : [apple, google]}</div>;
+}
+
+const erasedKey = (cardId: string) => `fp-erased:${cardId}`;
+
+function wasErased(cardId: string): boolean {
+  try {
+    return localStorage.getItem(erasedKey(cardId)) === "1";
+  } catch {
+    return false; // stockage bloqué (navigation privée) : simple confort perdu
+  }
+}
+
+function rememberErased(cardId: string): void {
+  try {
+    localStorage.setItem(erasedKey(cardId), "1");
+  } catch {
+    // stockage bloqué : l'écran « Données supprimées » ne survivra pas au rechargement
+  }
 }
 
 function EraseMyData({ onErased }: { onErased: () => void }) {
