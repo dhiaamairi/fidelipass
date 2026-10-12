@@ -1,6 +1,6 @@
 // Types renvoyés par l'API publique, et calculs d'affichage de la carte (sans réseau, testables).
 
-export type ProgramDesign = { bg?: string; fg?: string; label?: string; rulesText?: string };
+import type { CardDesign } from "@/lib/card-design/schema";
 
 export type PublicMerchant = {
   name: string;
@@ -12,7 +12,8 @@ export type PublicMerchant = {
     goal: number;
     rewardLabel: string;
     welcomeStamps: number;
-    design: ProgramDesign | null;
+    design: CardDesign;
+    bannerUrl: string | null;
   };
 };
 
@@ -20,7 +21,7 @@ export type CustomerCard = {
   cardId: string;
   firstName: string;
   merchant: { name: string; logoUrl: string | null };
-  program: { name: string; type: "stamps" | "points"; rewardLabel: string; design: ProgramDesign | null };
+  program: { name: string; type: "stamps" | "points"; rewardLabel: string; design: CardDesign; bannerUrl: string | null };
   balance: number;
   goal: number;
   remaining: number;
@@ -29,17 +30,6 @@ export type CustomerCard = {
   lastMessage: string | null;
   wallets: { apple: boolean; google: boolean };
 };
-
-const HEX = /^#[0-9a-fA-F]{6}$/;
-
-// Couleurs du commerce, avec repli sur celles de FidéliPass si le design est absent ou invalide.
-export function cardColors(design: ProgramDesign | null | undefined): { bg: string; fg: string; label: string } {
-  return {
-    bg: design?.bg && HEX.test(design.bg) ? design.bg : "#1F3A5F",
-    fg: design?.fg && HEX.test(design.fg) ? design.fg : "#FFFFFF",
-    label: design?.label && HEX.test(design.label) ? design.label : "#C8D6E5",
-  };
-}
 
 // Cases de tampons à dessiner : au-delà de 20, une barre de progression est plus lisible.
 export function stampSlots(balance: number, goal: number): { filled: boolean }[] | null {

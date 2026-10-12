@@ -16,6 +16,7 @@
     "MERCHANT_NOT_FOUND": "Commerce introuvable",
     "CARD_NOT_FOUND": "Carte inconnue",
     "CUSTOMER_NOT_FOUND": "Aucun client avec ce numéro",
+    "MEDIA_NOT_FOUND": "Image introuvable",
     "COOLDOWN_ACTIVE": "Tampon déjà donné récemment",
     "DAILY_LIMIT_REACHED": "Limite quotidienne atteinte pour cette carte",
     "REWARD_NOT_AVAILABLE": "Solde insuffisant pour cette récompense",

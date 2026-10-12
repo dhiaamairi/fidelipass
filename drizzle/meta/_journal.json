@@ -15,6 +15,20 @@
       "when": 1791716567002,
       "tag": "0001_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1791804199163,
+      "tag": "0002_media",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1791804207387,
+      "tag": "0003_media_rls",
+      "breakpoints": true
     }
   ]
 }

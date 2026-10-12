@@ -2,12 +2,14 @@
 // Règle : un handler reçoit de quoi identifier l'état à envoyer, jamais un delta (« +1 »).
 import { z } from "zod";
 
-export const walletUpdateReasons = ["earn", "reward", "redeem", "void", "adjust", "expire"] as const;
+export const walletUpdateReasons = ["earn", "reward", "redeem", "void", "adjust", "expire", "design"] as const;
 
 export const outboxPayloadSchemas = {
   "wallet.update": z.object({ cardId: z.uuid(), reason: z.enum(walletUpdateReasons) }),
   "wallet.google.create": z.object({ cardId: z.uuid() }),
   "wallet.google.class": z.object({ programId: z.uuid() }),
+  // Design du programme changé : cartes déjà installées à redessiner, par lots de 100.
+  "wallet.refresh": z.object({ cardIds: z.array(z.uuid()).min(1).max(100) }),
   "message.welcome": z.object({ cardId: z.uuid() }),
   "campaign.batch": z.object({ campaignId: z.uuid(), cardIds: z.array(z.uuid()).max(100) }),
   // `sealed` : variables sensibles (code SMS) chiffrées, jamais en clair dans la base.

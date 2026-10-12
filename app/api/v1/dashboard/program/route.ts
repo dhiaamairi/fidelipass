@@ -1,10 +1,10 @@
 import { after } from "next/server";
 import { z } from "zod";
 import { dashboardHandler } from "@/lib/api/handlers";
+import { cardDesignSchema } from "@/lib/card-design/schema";
 import { getProgram, updateProgram } from "@/lib/dashboard/program";
 import { dispatchOutboxSoon } from "@/lib/outbox/dispatch";
 
-const color = z.string().regex(/^#[0-9a-fA-F]{6}$/, "Couleur #RRGGBB attendue");
 const changesSchema = z
   .object({
     name: z.string().trim().min(2).max(60),
@@ -14,7 +14,7 @@ const changesSchema = z
     cooldownMinutes: z.number().int().min(0).max(1440),
     maxPerDay: z.number().int().min(1).max(50),
     rewardLabel: z.string().trim().min(2).max(60),
-    design: z.object({ bg: color, fg: color, label: color, rulesText: z.string().max(500) }).partial(),
+    design: cardDesignSchema, // design complet (lib/card-design) : l'éditeur envoie toujours tout
   })
   .partial()
   .refine((changes) => Object.keys(changes).length > 0, "Aucune modification");

@@ -2,6 +2,8 @@
 // seules les nouvelles cartes prennent le nouvel objectif (CLAUDE.md règle 7).
 import { asc, eq } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
+import { parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
+import { assertDesignMedia } from "@/lib/dashboard/media";
 import { auditLogs, programs } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { notifyProgramChanged } from "@/lib/loyalty/programs";
@@ -30,10 +32,15 @@ async function activeProgramId(tx: Tx): Promise<string> {
   return program.id;
 }
 
+// Le design est toujours renvoyé complet et au format actuel (v2), même s'il a été stocké avant.
+function withParsedDesign<T extends { design: unknown }>(program: T | undefined) {
+  return program && { ...program, design: parseCardDesign(program.design) };
+}
+
 export async function getProgram(merchantId: string) {
   return withMerchant(merchantId, async (tx) => {
     const [program] = await tx.select(programColumns).from(programs).where(eq(programs.id, await activeProgramId(tx)));
-    return program;
+    return withParsedDesign(program);
   });
 }
 
@@ -45,15 +52,18 @@ export type ProgramChanges = Partial<{
   cooldownMinutes: number;
   maxPerDay: number;
   rewardLabel: string;
-  design: { bg?: string; fg?: string; label?: string; rulesText?: string };
+  design: CardDesign;
 }>;
 
 // Le type (tampons/points) ne change pas : les cartes en cours deviendraient incohérentes.
 export async function updateProgram(merchantId: string, changes: ProgramChanges, userId: string) {
   return withMerchant(merchantId, async (tx) => {
     const id = await activeProgramId(tx);
+    if (changes.design) await assertDesignMedia(tx, changes.design);
     const [program] = await tx.update(programs).set(changes).where(eq(programs.id, id)).returning(programColumns);
-    await notifyProgramChanged(tx, id); // nom, design, récompense : la classe Google suit
+    // Nom, design ou récompense : visibles sur les cartes déjà installées, qui sont donc toutes rafraîchies.
+    const visible = changes.design !== undefined || changes.name !== undefined || changes.rewardLabel !== undefined;
+    await notifyProgramChanged(tx, id, { refreshCards: visible });
     await tx.insert(auditLogs).values({
       merchantId,
       actor: `owner:${userId}`,
@@ -61,6 +71,6 @@ export async function updateProgram(merchantId: string, changes: ProgramChanges,
       target: `program:${id}`,
       metadata: { fields: Object.keys(changes) },
     });
-    return program;
+    return withParsedDesign(program);
   });
 }

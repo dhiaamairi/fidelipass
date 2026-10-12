@@ -1,18 +1,7 @@
 // Calculs d'affichage côté navigateur : carte, délais, messages d'erreur.
 import { describe, expect, it } from "vitest";
 import { ApiClientError, errorText, formatDelay } from "@/lib/client/api";
-import { cardColors, detectPlatform, progressPercent, remainingLabel, stampSlots, walletOrder } from "@/lib/client/card";
-
-describe("cardColors", () => {
-  it("garde les couleurs valides du commerce", () => {
-    expect(cardColors({ bg: "#112233", fg: "#ffffff", label: "#AABBCC" })).toEqual({ bg: "#112233", fg: "#ffffff", label: "#AABBCC" });
-  });
-
-  it("revient aux couleurs FidéliPass si le design est absent ou invalide", () => {
-    expect(cardColors(null)).toEqual({ bg: "#1F3A5F", fg: "#FFFFFF", label: "#C8D6E5" });
-    expect(cardColors({ bg: "red", fg: "#fff", label: "url(x)" })).toEqual({ bg: "#1F3A5F", fg: "#FFFFFF", label: "#C8D6E5" });
-  });
-});
+import { detectPlatform, progressPercent, remainingLabel, stampSlots, walletOrder } from "@/lib/client/card";
 
 describe("stampSlots", () => {
   it("remplit autant de cases que de tampons", () => {

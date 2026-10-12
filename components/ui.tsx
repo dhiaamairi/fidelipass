@@ -102,6 +102,55 @@ export function TextArea({ className = "", ...props }: TextareaHTMLAttributes<HT
   return <textarea {...props} className={`px-4 py-3 ${CONTROL} ${controlState(false)} ${className}`} />;
 }
 
+// Interrupteur oui/non à la manière d'iOS, libellé à gauche ; toute la ligne est cliquable.
+export function Switch({
+  label,
+  hint,
+  checked,
+  onChange,
+  disabled = false,
+}: {
+  label: string;
+  hint?: string;
+  checked: boolean;
+  onChange: (checked: boolean) => void;
+  disabled?: boolean;
+}) {
+  return (
+    <label className={`flex min-h-11 items-center justify-between gap-4 ${disabled ? "opacity-50" : "cursor-pointer"}`}>
+      <span className="min-w-0">
+        <span className="block text-sm font-medium text-ink">{label}</span>
+        {hint && <span className="block text-sm text-muted">{hint}</span>}
+      </span>
+      <span className="relative inline-flex shrink-0">
+        <input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} className="peer sr-only" />
+        <span aria-hidden className="h-[31px] w-[51px] rounded-full bg-fill-strong transition-colors duration-200 peer-checked:bg-success peer-focus-visible:ring-4 peer-focus-visible:ring-brand/30" />
+        <span
+          aria-hidden
+          className="absolute top-0.5 left-0.5 size-[27px] rounded-full bg-white shadow-[var(--elevation-thumb)] transition-transform duration-[420ms] ease-spring peer-checked:translate-x-5 motion-reduce:transition-none"
+        />
+      </span>
+    </label>
+  );
+}
+
+// Curseur de réglage (voile, zoom…) : valeur affichée à droite du libellé.
+export function Slider({
+  label,
+  valueLabel,
+  ...props
+}: Omit<InputHTMLAttributes<HTMLInputElement>, "type"> & { label: string; valueLabel: string }) {
+  return (
+    <label className="flex flex-col gap-1.5">
+      <span className="flex items-baseline justify-between gap-3 text-sm">
+        <span className="font-medium text-ink">{label}</span>
+        <span className="text-muted tabular-nums">{valueLabel}</span>
+      </span>
+      <input type="range" {...props} className={`h-11 w-full cursor-pointer accent-brand disabled:cursor-not-allowed disabled:opacity-50 ${props.className ?? ""}`} />
+    </label>
+  );
+}
+
 const TONES = {
   danger: { className: "bg-danger-soft text-danger", Icon: ExclamationCircleIcon },
   success: { className: "bg-success-soft text-success", Icon: CheckCircleIcon },

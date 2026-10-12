@@ -4,7 +4,12 @@ import { BellIcon, ChartIcon, IdBadgeIcon, PersonPlusIcon, QrCodeIcon, ShieldIco
 import { LoyaltyCard } from "@/components/loyalty-card";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
 import { buttonClass } from "@/components/ui";
+import { DEFAULT_DESIGN } from "@/lib/card-design/schema";
+import { CARD_TEMPLATES } from "@/lib/card-design/templates";
 import { PLANS } from "@/lib/client/dashboard";
+
+// Carte d'exemple : le modèle « Café » de la bibliothèque, tel qu'un commerçant l'obtient en un clic.
+const HOME_CARD = CARD_TEMPLATES.find((t) => t.id === "cafe")?.design ?? DEFAULT_DESIGN;
 
 // Accueil public de FidéliPass. Le site vitrine complet viendra plus tard.
 export default function Home() {
@@ -30,7 +35,15 @@ export default function Home() {
             </div>
           </div>
           <div className="mx-auto w-full max-w-sm md:-rotate-2" aria-hidden>
-            <LoyaltyCard merchantName="Barbier du Centre" logoUrl={null} type="stamps" rewardLabel="Une coupe offerte" balance={7} goal={10} design={null} firstName="Camille" />
+            <LoyaltyCard
+              merchantName="Café du Centre"
+              logoUrl={null}
+              bannerUrl={null}
+              design={HOME_CARD}
+              state={{ type: "stamps", balance: 7, goal: 10 }}
+              rewardLabel="Un café offert"
+              firstName="Camille"
+            />
           </div>
         </section>
 

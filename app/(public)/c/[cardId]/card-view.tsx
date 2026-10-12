@@ -93,11 +93,10 @@ export function CardView({ cardId }: { cardId: string }) {
       <LoyaltyCard
         merchantName={card.merchant.name}
         logoUrl={card.merchant.logoUrl}
-        type={card.program.type}
-        rewardLabel={card.program.rewardLabel}
-        balance={card.balance}
-        goal={card.goal}
+        bannerUrl={card.program.bannerUrl}
         design={card.program.design}
+        state={{ type: card.program.type, balance: card.balance, goal: card.goal }}
+        rewardLabel={card.program.rewardLabel}
         firstName={card.firstName}
         qrCode={card.qrCode}
       />

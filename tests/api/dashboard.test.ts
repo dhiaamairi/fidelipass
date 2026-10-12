@@ -20,6 +20,7 @@ import { GET as staffActivity } from "@/app/api/v1/dashboard/staff-activity/rout
 import { GET as listStaff, PATCH as patchStaff, POST as createStaff } from "@/app/api/v1/dashboard/staff/route";
 import { PATCH as patchStore, POST as createStore } from "@/app/api/v1/dashboard/stores/route";
 import { hashPin, verifyPin } from "@/lib/auth/hashing";
+import { DEFAULT_DESIGN } from "@/lib/card-design/schema";
 import { auditLogs, cards, customers, merchants, outboxEvents, programs, staff, subscriptions, transactions } from "@/lib/db/schema";
 import { earn, redeem } from "@/lib/loyalty/transactions";
 import { superDb, setupTestDatabase } from "../helpers/db";
@@ -121,9 +122,10 @@ describe("indicateurs", () => {
 describe("programme (objectif figé sur les cartes existantes)", () => {
   it("modifier l'objectif ne change pas cards.goal ; la classe Google est mise à jour", async () => {
     expect((await call(getProgram)).body).toMatchObject({ goal: 10, rewardLabel: "Coupe offerte" });
-    const res = await call(patchProgram, { method: "PATCH", body: { goal: 5, rewardLabel: "Barbe offerte", design: { bg: "#112233" } } });
+    const design = { ...DEFAULT_DESIGN, colors: { ...DEFAULT_DESIGN.colors, background: "#112233" } };
+    const res = await call(patchProgram, { method: "PATCH", body: { goal: 5, rewardLabel: "Barbe offerte", design } });
     expect(res.status).toBe(200);
-    expect(res.body).toMatchObject({ goal: 5, rewardLabel: "Barbe offerte" });
+    expect(res.body).toMatchObject({ goal: 5, rewardLabel: "Barbe offerte", design });
     const [card] = await superDb.select().from(cards).where(eq(cards.id, f.cardId));
     expect(card?.goal).toBe(10);
     const events = await superDb.select().from(outboxEvents).where(eq(outboxEvents.kind, "wallet.google.class"));

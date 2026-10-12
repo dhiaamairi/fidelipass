@@ -1,14 +1,16 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import { LoyaltyCard } from "@/components/loyalty-card";
-import { Alert, Button, Card, Field, Input, Skeleton, TextArea } from "@/components/ui";
+import { useEffect, useState, type FormEvent } from "react";
+import { Alert, Button, Card, Field, Input, Skeleton, Slider } from "@/components/ui";
+import { designAssetUrls } from "@/lib/card-design/banner";
+import type { CardDesign } from "@/lib/card-design/schema";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { cardColors } from "@/lib/client/card";
 import { changedFields, type Program } from "@/lib/client/dashboard";
 import { useApiData } from "@/lib/client/use-api-data";
 import { rangeError } from "@/lib/client/validation";
 import { useDashboard } from "../dashboard-context";
+import { CardPreviews } from "./card-previews";
+import { DesignEditor } from "./design-editor";
 
 export function ProgramView() {
   const { onAuthError } = useDashboard();
@@ -17,14 +19,14 @@ export function ProgramView() {
     <>
       <div>
         <h1 className="text-3xl font-bold">Programme de fidélité</h1>
-        <p className="mt-1 text-muted">Règles du programme et apparence de la carte dans le Wallet de vos clients.</p>
+        <p className="mt-1 text-muted">Créez votre carte : modèle, couleurs, forme des tampons, photo, logo et textes. Puis les règles du programme.</p>
       </div>
       {program.error ? (
         <Alert>{errorText(program.error)}</Alert>
       ) : !program.data ? (
-        <div className="grid gap-6 lg:grid-cols-[1fr_22rem]" aria-hidden>
-          <Skeleton className="h-96 w-full rounded-2xl" />
-          <Skeleton className="h-80 w-full rounded-[28px]" />
+        <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]" aria-hidden>
+          <Skeleton className="h-[36rem] w-full rounded-2xl" />
+          <Skeleton className="h-[30rem] w-full rounded-[22px]" />
         </div>
       ) : (
         <ProgramForm program={program.data} onSaved={program.setData} />
@@ -41,11 +43,11 @@ type Draft = {
   cooldownMinutes: number;
   maxPerDay: number;
   pointsPerUnit: string;
-  design: { bg: string; fg: string; label: string; rulesText: string };
+  // Le design est enregistré en entier : le serveur remplace l'objet, il ne le fusionne pas.
+  design: CardDesign;
 };
 
 function toDraft(program: Program): Draft {
-  const colors = cardColors(program.design);
   return {
     name: program.name,
     rewardLabel: program.rewardLabel,
@@ -54,8 +56,7 @@ function toDraft(program: Program): Draft {
     cooldownMinutes: program.cooldownMinutes,
     maxPerDay: program.maxPerDay,
     pointsPerUnit: program.pointsPerUnit,
-    // Le design est enregistré en entier : le serveur remplace l'objet, il ne le fusionne pas.
-    design: { ...colors, rulesText: program.design?.rulesText ?? "" },
+    design: program.design,
   };
 }
 
@@ -76,6 +77,9 @@ function draftIssues(draft: Draft): Partial<Record<keyof Draft, string>> {
   return issues;
 }
 
+// Solde montré dans l'aperçu au départ : une carte à moitié remplie.
+const initialPreviewBalance = (goal: number) => Math.max(1, Math.floor(goal / 2) - (goal > 3 ? 1 : 0));
+
 function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program: Program) => void }) {
   const { account, readOnly, onAuthError } = useDashboard();
   const [saved, setSaved] = useState(() => toDraft(program));
@@ -83,25 +87,32 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
   const [error, setError] = useState<ApiClientError | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const [previewBalance, setPreviewBalance] = useState(() => initialPreviewBalance(program.goal));
   const changes = changedFields(saved, draft);
   const dirty = Object.keys(changes).length > 0;
   const issues = draftIssues(draft);
   const valid = Object.keys(issues).length === 0;
   const stamps = program.type === "stamps";
+  const goal = Math.min(1000, Math.max(2, draft.goal));
+  const balance = Math.min(previewBalance, goal);
+
+  // Modifications non enregistrées : le navigateur demande confirmation avant de quitter la page.
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => event.preventDefault();
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
 
   function set<K extends keyof Draft>(key: K, value: Draft[K]) {
     setDraft((d) => ({ ...d, [key]: value }));
     setNotice(null);
     setError(null);
   }
-  function setDesign(key: keyof Draft["design"], value: string) {
-    setDraft((d) => ({ ...d, design: { ...d.design, [key]: value } }));
-    setNotice(null);
-  }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    if (!valid) return;
+    if (!valid || !dirty) return;
     setLoading(true);
     setError(null);
     try {
@@ -113,7 +124,7 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
       setNotice(
         changes.goal !== undefined
           ? "Enregistré. Le nouvel objectif s'applique aux nouvelles cartes ; les cartes en cours gardent le leur."
-          : "Enregistré. Les cartes de vos clients se mettent à jour dans quelques minutes.",
+          : "Enregistré. Les cartes déjà installées chez vos clients se mettent à jour dans quelques minutes.",
       );
     } catch (caught) {
       if (onAuthError(caught)) return;
@@ -126,15 +137,59 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
   const number = (value: string) => (value === "" ? 0 : Number(value.replace(/\D/g, "")));
   const issue = (key: keyof Draft) => error?.fieldMessage(key) ?? issues[key];
   const fieldErrors = error?.details.fields ?? [];
+  const urls = designAssetUrls(draft.design, account.merchant.slug);
+
   return (
-    <div className="grid gap-6 lg:grid-cols-[1fr_22rem]">
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem]">
+      <aside className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-6 lg:order-last lg:self-start">
+        <p className="px-1 text-sm font-semibold text-muted">Aperçu en direct</p>
+        <CardPreviews
+          design={draft.design}
+          merchantName={account.merchant.name}
+          programName={draft.name || "Carte de fidélité"}
+          rewardLabel={draft.rewardLabel || "Récompense"}
+          logoUrl={urls.logoUrl ?? account.merchant.logoUrl}
+          bannerUrl={urls.bannerUrl}
+          state={{ type: program.type, balance, goal }}
+          firstName="Camille"
+        />
+        <Slider
+          label={stamps ? "Tampons sur l'aperçu" : "Points sur l'aperçu"}
+          valueLabel={`${balance} / ${goal}`}
+          min={0}
+          max={goal}
+          step={1}
+          value={balance}
+          onChange={(e) => setPreviewBalance(Number(e.target.value))}
+        />
+      </aside>
+
       <form onSubmit={submit} className="flex min-w-0 flex-col gap-6" noValidate>
         <Card className="flex flex-col gap-5">
+          <div>
+            <h2 className="text-xl font-semibold">Apparence de la carte</h2>
+            <p className="text-sm text-muted">La même sur la carte web, dans Apple Wallet et dans Google Wallet.</p>
+          </div>
+          <DesignEditor
+            design={draft.design}
+            onChange={(design) => set("design", design)}
+            type={program.type}
+            goal={goal}
+            slug={account.merchant.slug}
+            readOnly={readOnly}
+            previewState={{ type: program.type, balance, goal }}
+          />
+        </Card>
+
+        <Card className="flex flex-col gap-5">
           <h2 className="text-xl font-semibold">Règles</h2>
-          <Field label="Récompense" error={issue("rewardLabel")}>
-            <Input value={draft.rewardLabel} onChange={(e) => set("rewardLabel", e.target.value)} invalid={Boolean(issue("rewardLabel"))} maxLength={60} disabled={readOnly} />
-          </Field>
           <div className="grid gap-5 sm:grid-cols-2">
+            <Field label="Nom du programme" hint="Affiché sur la carte Google." error={issue("name")}>
+              <Input value={draft.name} onChange={(e) => set("name", e.target.value)} invalid={Boolean(issue("name"))} maxLength={60} disabled={readOnly} />
+            </Field>
+            <Field label="Récompense" error={issue("rewardLabel")}>
+              <Input value={draft.rewardLabel} onChange={(e) => set("rewardLabel", e.target.value)} invalid={Boolean(issue("rewardLabel"))} maxLength={60} disabled={readOnly} />
+            </Field>
             <Field
               label={stamps ? "Tampons pour la récompense" : "Points pour la récompense"}
               hint="Nouvelles cartes seulement : les cartes en cours gardent leur objectif."
@@ -185,70 +240,27 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
               </Field>
             )}
           </div>
-        </Card>
-
-        <Card className="flex flex-col gap-5">
-          <h2 className="text-xl font-semibold">Apparence de la carte</h2>
-          <Field label="Nom du programme" error={issue("name")}>
-            <Input value={draft.name} onChange={(e) => set("name", e.target.value)} invalid={Boolean(issue("name"))} maxLength={60} disabled={readOnly} />
-          </Field>
-          <div className="grid gap-4 sm:grid-cols-3">
-            <ColorField label="Fond" value={draft.design.bg} onChange={(v) => setDesign("bg", v)} disabled={readOnly} />
-            <ColorField label="Texte" value={draft.design.fg} onChange={(v) => setDesign("fg", v)} disabled={readOnly} />
-            <ColorField label="Libellés" value={draft.design.label} onChange={(v) => setDesign("label", v)} disabled={readOnly} />
-          </div>
-          <Field label="Conditions (au dos de la carte)" hint="Facultatif, 500 caractères maximum.">
-            <TextArea value={draft.design.rulesText} onChange={(e) => setDesign("rulesText", e.target.value)} maxLength={500} rows={3} disabled={readOnly} />
-          </Field>
+          <p className="text-xs text-muted">Type de programme : {stamps ? "tampons" : "points"} (non modifiable, pour ne pas fausser les cartes en cours).</p>
         </Card>
 
         {error && fieldErrors.length === 0 && <Alert>{errorText(error)}</Alert>}
-        {fieldErrors.length > 0 && !fieldErrors.some((f) => f.path in draft) && <Alert>{fieldErrors.map((f) => f.message).join(" ")}</Alert>}
+        {fieldErrors.length > 0 && !fieldErrors.some((f) => f.path in draft && f.path !== "design") && <Alert>{fieldErrors.map((f) => f.message).join(" ")}</Alert>}
         {notice && <Alert tone="success">{notice}</Alert>}
-        <div className="flex gap-3">
-          <Button type="submit" size="lg" loading={loading} disabled={readOnly || !dirty || !valid}>
+
+        {/* Barre d'enregistrement : reste visible en bas de l'écran tant qu'il y a des modifications. */}
+        <div
+          className={`material-bar sticky bottom-3 z-20 flex flex-wrap items-center gap-3 rounded-2xl p-3 shadow-[var(--elevation-raised)] ${dirty || loading ? "animate-fade-up" : "hidden"}`}
+          aria-hidden={!dirty && !loading}
+        >
+          <p className="min-w-0 flex-1 px-1 text-sm font-medium">{valid ? "Modifications non enregistrées" : "Corrigez les champs en rouge pour enregistrer"}</p>
+          <Button variant="ghost" onClick={() => setDraft(saved)} disabled={loading}>
+            Annuler
+          </Button>
+          <Button type="submit" loading={loading} disabled={readOnly || !dirty || !valid}>
             Enregistrer
           </Button>
-          {dirty && (
-            <Button variant="ghost" size="lg" onClick={() => setDraft(saved)}>
-              Annuler les modifications
-            </Button>
-          )}
         </div>
       </form>
-
-      <div className="flex min-w-0 flex-col gap-3 lg:sticky lg:top-10 lg:self-start">
-        <p className="px-1 text-sm font-semibold text-muted">Aperçu en direct</p>
-        <LoyaltyCard
-          merchantName={account.merchant.name}
-          logoUrl={account.merchant.logoUrl}
-          type={program.type}
-          rewardLabel={draft.rewardLabel || "Récompense"}
-          balance={Math.min(3, Math.max(1, draft.goal))}
-          goal={Math.max(1, draft.goal)}
-          design={draft.design}
-          firstName="Camille"
-        />
-        <p className="px-1 text-xs text-muted">Type de programme : {stamps ? "tampons" : "points"} (non modifiable, pour ne pas fausser les cartes en cours).</p>
-      </div>
     </div>
-  );
-}
-
-function ColorField({ label, value, onChange, disabled }: { label: string; value: string; onChange: (value: string) => void; disabled: boolean }) {
-  return (
-    <label className="flex flex-col gap-1.5">
-      <span className="text-sm font-medium text-ink">{label}</span>
-      <span className="flex h-12 items-center gap-2.5 rounded-xl border border-line bg-surface px-2.5">
-        <input
-          type="color"
-          value={value}
-          onChange={(e) => onChange(e.target.value.toUpperCase())}
-          disabled={disabled}
-          className="size-8 cursor-pointer rounded-lg border-0 bg-transparent p-0"
-        />
-        <span className="font-mono text-sm text-muted">{value}</span>
-      </span>
-    </label>
   );
 }

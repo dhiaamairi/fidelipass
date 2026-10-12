@@ -18,6 +18,7 @@ CREATE TYPE device_kind     AS ENUM ('counter', 'nfc_stand');
 CREATE TYPE request_status  AS ENUM ('pending', 'confirmed', 'rejected', 'expired');
 CREATE TYPE outbox_status   AS ENUM ('pending', 'done', 'failed');
 CREATE TYPE sub_status      AS ENUM ('trialing', 'active', 'past_due', 'paused', 'canceled');
+CREATE TYPE media_kind      AS ENUM ('logo', 'banner');
 
 -- ---------------------------------------------------------------------
 -- 2. Tables métier
@@ -96,7 +97,7 @@ CREATE TABLE programs (
   cooldown_minutes  integer NOT NULL DEFAULT 120,
   max_per_day       integer NOT NULL DEFAULT 3,
   reward_label      text NOT NULL,                       -- « Coupe offerte »
-  design            jsonb NOT NULL DEFAULT '{}',         -- couleurs, textes
+  design            jsonb NOT NULL DEFAULT '{}',         -- design de la carte (lib/card-design/schema.ts)
   google_class_id   text UNIQUE,
   active            boolean NOT NULL DEFAULT true,
   created_at        timestamptz NOT NULL DEFAULT now()
@@ -224,6 +225,20 @@ CREATE TABLE subscriptions (
   updated_at          timestamptz NOT NULL DEFAULT now()
 );
 
+CREATE TABLE media (                                      -- logo et bannière envoyés par le commerçant
+  id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  merchant_id   uuid NOT NULL REFERENCES merchants(id) ON DELETE CASCADE,
+  kind          media_kind NOT NULL,
+  content_type  text NOT NULL CHECK (content_type IN ('image/png', 'image/jpeg')),
+  width         int NOT NULL,
+  height        int NOT NULL,
+  bytes         bytea NOT NULL CHECK (octet_length(bytes) <= 1048576),
+  sha256        char(64) NOT NULL,
+  created_at    timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT media_dimensions_check CHECK (width BETWEEN 1 AND 4096 AND height BETWEEN 1 AND 4096)
+);
+CREATE INDEX media_merchant ON media (merchant_id, created_at);
+
 -- ---------------------------------------------------------------------
 -- 3. Tables techniques (fiabilité, sécurité)
 -- ---------------------------------------------------------------------
@@ -308,7 +323,7 @@ BEGIN
     'stores','staff','devices','staff_sessions','programs','customers','cards','rewards',
     'transactions','checkin_requests','wallet_registrations','notification_quota',
     'campaigns','campaign_deliveries','otp_codes','pairing_codes','feature_flags',
-    'outbox_events','audit_logs','subscriptions'
+    'outbox_events','audit_logs','subscriptions','media'
   ] LOOP
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', t);

@@ -96,11 +96,10 @@ export function EnrollFlow({ slug }: { slug: string }) {
       <LoyaltyCard
         merchantName={merchant.name}
         logoUrl={merchant.logoUrl}
-        type={program.type}
-        rewardLabel={program.rewardLabel}
-        balance={Math.min(program.welcomeStamps, program.goal)}
-        goal={program.goal}
+        bannerUrl={program.bannerUrl}
         design={program.design}
+        state={{ type: program.type, balance: Math.min(program.welcomeStamps, program.goal), goal: program.goal }}
+        rewardLabel={program.rewardLabel}
       />
 
       {/* Chaque étape apparaît en douceur, au même endroit (pas de saut de page). */}

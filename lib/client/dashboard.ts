@@ -1,6 +1,6 @@
 // Tableau de bord côté navigateur : types renvoyés par /api/v1/dashboard/*, libellés et règles
 // d'affichage (sans réseau, testables).
-import type { ProgramDesign } from "./card";
+import type { CardDesign } from "@/lib/card-design/schema";
 
 export type SubscriptionStatus = "trialing" | "active" | "past_due" | "paused" | "canceled";
 export type Plan = "essential" | "pro";
@@ -70,7 +70,7 @@ export type Program = {
   cooldownMinutes: number;
   maxPerDay: number;
   rewardLabel: string;
-  design: ProgramDesign | null;
+  design: CardDesign;
 };
 
 export type StaffMember = { id: string; name: string; role: StaffRole; storeId: string | null; active: boolean; createdAt: string };
