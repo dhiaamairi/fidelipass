@@ -16,7 +16,7 @@ describe("cardColors", () => {
 
 describe("stampSlots", () => {
   it("remplit autant de cases que de tampons", () => {
-    expect(stampSlots(3, 5).map((s) => s.filled)).toEqual([true, true, true, false, false]);
+    expect(stampSlots(3, 5)?.map((s) => s.filled)).toEqual([true, true, true, false, false]);
   });
 
   it("borne un solde négatif (après annulation) ou supérieur à l'objectif", () => {
