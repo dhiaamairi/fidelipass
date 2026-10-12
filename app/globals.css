@@ -27,6 +27,11 @@
   --color-on-danger: #ffffff;
   --color-warning: #a35200;
   --color-warning-soft: #fff3e0;
+  /* Page d'accueil (vitrine) : fond chaud et accent jaune ; les grandes cartes noires restent noires. */
+  --color-paper: #f4f3f0;
+  --color-paper-deep: #ebe9e4;
+  --color-highlight: #ffd60a;
+  --color-on-highlight: #1d1d1f;
 
   /* Police du système : SF Pro sur les appareils Apple (tailles optiques incluses), Segoe UI
      sous Windows, Roboto sous Android. Rien à télécharger. */
@@ -158,6 +163,8 @@
     --color-on-danger: #1c1c1e;
     --color-warning: #ffb340;
     --color-warning-soft: rgb(255 179 64 / 0.16);
+    --color-paper: #0b0b0c;
+    --color-paper-deep: #141416;
     --elevation-card: 0 0 0 1px rgb(255 255 255 / 0.06);
     --elevation-raised: 0 0 0 1px rgb(255 255 255 / 0.08), 0 22px 44px -14px rgb(0 0 0 / 0.8);
     --elevation-sheet: 0 0 0 1px rgb(255 255 255 / 0.08), 0 -10px 50px rgb(0 0 0 / 0.6);
@@ -348,6 +355,105 @@ body:has(.scheme-dark) {
     animation: fade-in 200ms ease-out both;
   }
   .animate-shake {
+    animation: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Page d'accueil (vitrine) : fond chaud, grands titres serrés, cartes noires et blanches.
+   --------------------------------------------------------------------------------------------- */
+
+/* Pas de bande grise en tirant la page au-delà de ses bords. */
+body:has(.home) {
+  background-color: var(--color-paper);
+}
+
+/* Texte secondaire un peu plus foncé sur les fonds chauds : contraste ≥ 4,5:1 partout. */
+.home {
+  --color-muted: #5f5f64;
+}
+@media (prefers-color-scheme: dark) {
+  .home {
+    --color-muted: #98989d;
+  }
+}
+@media (prefers-contrast: more) {
+  .home {
+    --color-muted: #48484c;
+  }
+}
+@media (prefers-contrast: more) and (prefers-color-scheme: dark) {
+  .home {
+    --color-muted: #d1d1d6;
+  }
+}
+
+/* Quadrillage discret des blocs de chiffres, qui s'efface vers le bas. --grid-line : couleur. */
+@utility grid-lines {
+  background-image:
+    linear-gradient(to right, var(--grid-line, rgb(0 0 0 / 0.05)) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line, rgb(0 0 0 / 0.05)) 1px, transparent 1px);
+  background-size: 72px 72px;
+  mask-image: linear-gradient(to bottom, #000, transparent 85%);
+}
+
+/* Fond pastel (lilas, pêche, crème) des encadrés mis en avant ; plus discret en mode sombre. */
+@utility bg-pastel {
+  background-image: linear-gradient(160deg, #f8e1ff 0%, #fff1ec 48%, #fffbe3 100%);
+  @media (prefers-color-scheme: dark) {
+    background-image: linear-gradient(160deg, rgb(168 85 247 / 0.2) 0%, rgb(255 150 110 / 0.08) 48%, rgb(255 214 10 / 0.07) 100%);
+  }
+}
+
+/* Ciel étoilé de la grande carte noire : deux semis de points décalés. */
+@utility starfield {
+  background-image:
+    radial-gradient(circle at center, rgb(255 255 255 / 0.55) 0 1px, transparent 1.5px),
+    radial-gradient(circle at center, rgb(255 255 255 / 0.3) 0 1px, transparent 1.5px);
+  background-size: 140px 140px, 90px 90px;
+  background-position: 0 0, 45px 60px;
+}
+
+/* Les blocs apparaissent en glissant légèrement quand on les fait défiler à l'écran.
+   Sans prise en charge des animations liées au défilement, ils sont simplement affichés. */
+@keyframes reveal-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: reveal-up linear both;
+    animation-timeline: view();
+    animation-range: entry 0px entry 180px; /* visible dès 180 px d'apparition, même pour un grand bloc */
+  }
+}
+
+/* Mot qui change dans le grand titre (barbiers, cafés…) : il monte en fondu. */
+@keyframes word-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.35em);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+.word-in {
+  animation: word-in 520ms var(--ease-spring) both;
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .reveal,
+  .word-in {
     animation: none;
   }
 }

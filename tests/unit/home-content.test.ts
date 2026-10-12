@@ -1,0 +1,45 @@
+// Page d'accueil : les cartes montrées existent dans la bibliothèque, les messages affichés sont
+// bien remplis, et les textes tiennent dans la mise en page prévue.
+import { describe, expect, it } from "vitest";
+import { FAQ, HERO_CARDS, NOTICES, SHOWCASE, STATS, templateDesign, TRADES, WEEKLY_REPORT } from "@/components/home/content";
+import { cardDesignSchema } from "@/lib/card-design/schema";
+import { CARD_TEMPLATES } from "@/lib/card-design/templates";
+
+describe("contenu de la page d'accueil", () => {
+  it("chaque carte montrée est un vrai modèle de la bibliothèque, dans un état possible", () => {
+    const ids = new Set(CARD_TEMPLATES.map((t) => t.id));
+    for (const card of SHOWCASE) {
+      expect(ids.has(card.template), card.template).toBe(true);
+      expect(cardDesignSchema.safeParse(templateDesign(card.template)).success, card.template).toBe(true);
+      expect(card.state.balance, card.template).toBeGreaterThanOrEqual(0);
+      expect(card.state.balance, card.template).toBeLessThan(card.state.goal);
+    }
+    expect(new Set(SHOWCASE.map((c) => c.template)).size).toBe(SHOWCASE.length);
+    expect(SHOWCASE).toContain(HERO_CARDS.front);
+    expect(SHOWCASE).toContain(HERO_CARDS.back);
+  });
+
+  it("les messages repris de messages/fr.json sont entièrement remplis", () => {
+    const texts = [...NOTICES.flatMap((n) => [n.header, n.body]), WEEKLY_REPORT.subject];
+    for (const text of texts) {
+      expect(text, text).not.toMatch(/\{\w+\}/);
+      expect(text.trim().length, text).toBeGreaterThan(0);
+    }
+    expect(WEEKLY_REPORT.subject).toContain("Café du Centre");
+  });
+
+  it("les métiers du grand titre tiennent sur une ligne, les blocs de chiffres remplissent la grille", () => {
+    expect(TRADES.length).toBeGreaterThan(1);
+    for (const trade of TRADES) expect(trade, trade).toMatch(/^[a-zà-ÿ]{1,12}$/);
+    expect(STATS).toHaveLength(6); // 3 × 2 sur ordinateur
+    expect(STATS.filter((s) => s.tone === "warm")).toHaveLength(1);
+  });
+
+  it("questions fréquentes : questions uniques, chacune avec sa réponse", () => {
+    expect(new Set(FAQ.map((f) => f.q)).size).toBe(FAQ.length);
+    for (const item of FAQ) {
+      expect(item.q.endsWith("?"), item.q).toBe(true);
+      expect(item.a.length, item.q).toBeGreaterThan(40);
+    }
+  });
+});
