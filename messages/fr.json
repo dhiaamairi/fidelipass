@@ -26,6 +26,8 @@
     "PAIRING_CODE_INVALID": "Code d'appairage invalide, expiré ou déjà utilisé",
     "CAMPAIGN_QUOTA_REACHED": "Deux campagnes déjà envoyées cette semaine : vos clients ne reçoivent pas plus de deux messages par semaine",
     "CAMPAIGN_NO_RECIPIENTS": "Aucun client de ce groupe n'a accepté de recevoir vos offres",
+    "PLAN_UPGRADE_REQUIRED": "Disponible avec l'offre Pro",
+    "PLAN_LIMIT_REACHED": "Limite de votre offre atteinte : passez à l'offre Pro pour aller plus loin",
     "OTP_INVALID": "Code incorrect",
     "OTP_EXPIRED": "Code expiré, demandez-en un nouveau",
     "RATE_LIMITED": "Trop de tentatives, patientez",
@@ -37,16 +39,8 @@
     "otp": "{merchant} : votre code est {code}. Valable 10 minutes. Ne le communiquez à personne."
   },
   "wallet": {
-    "welcomeHeader": "Bienvenue chez {merchant}",
-    "welcomeBody": "Votre carte de fidélité est prête : {reward} au bout de {goal} {unit}.",
-    "rewardHeader": "Récompense disponible",
-    "rewardBody": "{reward} : montrez votre carte au comptoir.",
     "redeemHeader": "Récompense utilisée",
-    "redeemBody": "Merci ! Votre carte repart pour un tour.",
-    "winbackHeader": "Vous nous manquez !",
-    "winbackBody": "Revenez chez {merchant} : votre carte vous attend ({balance} / {goal}).",
-    "birthdayHeader": "Joyeux anniversaire !",
-    "birthdayBody": "Toute l'équipe de {merchant} vous souhaite une très belle journée. Passez nous voir !"
+    "redeemBody": "Merci ! Votre carte repart pour un tour."
   },
   "email": {
     "payment_failed": {
@@ -61,5 +55,17 @@
       "subject": "{merchant} : votre semaine FidéliPass ({visits} visites)",
       "text": "Bonjour,\n\nVoici votre semaine du {weekStart} au {weekEnd} :\n\n- Visites : {visits} ({trend} par rapport à la semaine précédente, {visitsPrevious} visites)\n- Nouveaux clients : {newCustomers}\n- Récompenses offertes : {rewards}\n- Clients relancés revenus : {winbackReturned}\n- Clients à relancer (absents depuis 30 jours) : {atRisk}\n\nRetrouvez le détail dans votre tableau de bord.\n\nL'équipe FidéliPass"
     }
+  },
+  "automations": {
+    "welcomeHeader": "Bienvenue chez {commerce}",
+    "welcomeBody": "Votre carte de fidélité est prête : {recompense} au bout de {objectif}.",
+    "nearRewardHeader": "Presque là !",
+    "nearRewardBody": "Plus que {reste} avant : {recompense}.",
+    "rewardHeader": "Récompense disponible",
+    "rewardBody": "{recompense} : montrez votre carte au comptoir.",
+    "birthdayHeader": "Joyeux anniversaire !",
+    "birthdayBody": "Toute l'équipe de {commerce} vous souhaite une très belle journée. Passez nous voir !",
+    "winbackHeader": "Vous nous manquez !",
+    "winbackBody": "Revenez chez {commerce} : votre carte vous attend ({solde})."
   }
 }

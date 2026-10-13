@@ -4,6 +4,7 @@ import { ApiError } from "@/lib/api/errors";
 import { cards, customers, merchants, programs, staff, transactions } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { normalizePhone } from "@/lib/phone";
+import { activeBonus, bonusName, hourLabel, parseBonusRules, type BonusRule } from "./bonus";
 import { progress, rewardAvailable } from "./engine";
 
 export type CounterCardSheet = {
@@ -15,6 +16,7 @@ export type CounterCardSheet = {
   rewardAvailable: boolean;
   rewardLabel: string;
   programType: "stamps" | "points"; // points : le comptoir demande le montant
+  bonus: { multiplier: number; until: string | null; label: string } | null; // règle bonus en cours
   recent: {
     transactionId: string;
     type: "earn" | "redeem" | "adjust";
@@ -26,6 +28,14 @@ export type CounterCardSheet = {
   }[];
 };
 
+// Règle bonus en cours au comptoir : « Double tampon jusqu'à 17 h ». Même calcul que l'ajout.
+function counterBonus(rules: BonusRule[], type: "stamps" | "points", timezone: string): CounterCardSheet["bonus"] {
+  const active = activeBonus(rules, new Date(), timezone);
+  if (!active) return null;
+  const until = active.until ? ` jusqu'à ${hourLabel(active.until)}` : " aujourd'hui";
+  return { multiplier: active.multiplier, until: active.until, label: `${bonusName(active.multiplier, type)}${until}` };
+}
+
 export async function getCounterCard(merchantId: string, cardToken: string): Promise<CounterCardSheet> {
   return withMerchant(merchantId, async (tx) => {
     const [card] = await tx
@@ -36,10 +46,13 @@ export async function getCounterCard(merchantId: string, cardToken: string): Pro
         goal: cards.goal,
         rewardLabel: programs.rewardLabel,
         programType: programs.type,
+        bonusRules: programs.bonusRules,
+        timezone: merchants.timezone,
       })
       .from(cards)
       .innerJoin(customers, eq(customers.id, cards.customerId))
       .innerJoin(programs, eq(programs.id, cards.programId))
+      .innerJoin(merchants, eq(merchants.id, cards.merchantId))
       .where(and(eq(cards.qrToken, cardToken), eq(cards.status, "active")));
     if (!card) throw new ApiError(404, "CARD_NOT_FOUND");
 
@@ -68,6 +81,7 @@ export async function getCounterCard(merchantId: string, cardToken: string): Pro
       rewardAvailable: rewardAvailable(card),
       rewardLabel: card.rewardLabel,
       programType: card.programType,
+      bonus: counterBonus(parseBonusRules(card.bonusRules), card.programType, card.timezone),
       recent: recent.map(({ voidedAt, ...op }) => ({ ...op, voided: voidedAt !== null })),
     };
   });

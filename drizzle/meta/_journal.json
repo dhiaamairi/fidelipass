@@ -36,6 +36,13 @@
       "when": 1791901716674,
       "tag": "0004_media_backdrop",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1791906100625,
+      "tag": "0005_bonus_automations",
+      "breakpoints": true
     }
   ]
 }

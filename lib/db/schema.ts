@@ -63,6 +63,8 @@ export const merchants = pgTable("merchants", {
   timezone: text("timezone").notNull().default("Europe/Paris"),
   logoUrl: text("logo_url"),
   stripeCustomerId: text("stripe_customer_id").unique(),
+  // Messages automatiques réglés par le patron (lib/dashboard/automations.ts) ; {} = textes par défaut.
+  automations: jsonb("automations").notNull().default({}),
   createdAt: createdAt(),
 });
 
@@ -145,6 +147,8 @@ export const programs = pgTable(
     maxPerDay: integer("max_per_day").notNull().default(3),
     rewardLabel: text("reward_label").notNull(),
     design: jsonb("design").notNull().default({}),
+    // Règles bonus (lib/loyalty/bonus.ts) : multiplicateur selon le jour et l'heure du commerce.
+    bonusRules: jsonb("bonus_rules").notNull().default([]),
     googleClassId: text("google_class_id").unique(),
     active: boolean("active").notNull().default(true),
     createdAt: createdAt(),

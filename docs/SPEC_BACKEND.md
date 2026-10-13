@@ -96,6 +96,8 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | INVALID_PIN | 401 | PIN faux (renvoie `attemptsLeft`) |
 | DEVICE_LOCKED | 423 | 5 PIN faux, bloqué 15 min (renvoie `retryAfter`) |
 | SUBSCRIPTION_INACTIVE | 402 | Écriture dashboard avec abonnement inactif |
+| PLAN_UPGRADE_REQUIRED | 403 | Fonction réservée à l'offre Pro (campagnes, groupes, automatisations marketing, alertes) |
+| PLAN_LIMIT_REACHED | 403 | Limite de l'offre atteinte (Essentiel : 3 employés actifs) |
 | FORBIDDEN | 403 | Rôle insuffisant, ou employé qui annule l'opération d'un autre employé |
 | PIN_ALREADY_USED | 409 | PIN déjà attribué à un autre employé actif du commerce |
 | MERCHANT_NOT_FOUND | 404 | Slug inconnu, ou commerce sans programme actif |
@@ -123,15 +125,28 @@ Note : le dossier initial prévoyait `CARD_OTHER_MERCHANT` ; on renvoie volontai
 ## 4. Moteur de règles (`lib/loyalty/engine.ts`) — fonctions pures
 
 ```ts
-computeDelta(program, { amount?, at }): number
+computeDelta(program, { amount?, at, timezone? }): number
 // stamps : 1 ; points : floor(amount * pointsPerUnit), amount > 0 obligatoire (AMOUNT_REQUIRED)
-// bonus (V2) : multiplicateur max parmi les règles applicables au jour de la semaine
+// bonus : base × multiplicateur max parmi program.bonusRules applicables à `at` (jour et heure
+// dans le fuseau du commerce), jamais de cumul ; aucune règle → × 1
+nearRewardJustReached(type, before, after, goal): boolean
+// « presque là » : tampons → seuil goal − 1 ; points → goal − max(1, ceil(10 % goal)) ;
+// vrai seulement au franchissement du seuil, objectif non atteint
 
 rewardAvailable(card): boolean          // card.balance >= card.goal  (goal FIGÉ sur la carte)
 progress(card): { current, goal, remaining }
 ```
 
 Aucun accès base dans ce fichier : il se teste en unitaire.
+
+Règles bonus (`lib/loyalty/bonus.ts`, colonne `programs.bonus_rules jsonb`, liste de 10 au plus) :
+`{ weekdays: (0 = dimanche … 6)[] non vide, multiplier: 2 | 3, from: "HH:MM" | null, to: "HH:MM" | null }`,
+début compris, fin exclue, `from < to` (pas de plage à cheval sur minuit). Lecture tolérante : une
+règle illisible est ignorée. Le tampon de bienvenue n'est jamais multiplié ; délai et plafond par
+jour comptent les **opérations**, pas les tampons. La fiche du comptoir renvoie le bonus en cours
+(`bonus: { multiplier, until, label } | null`) ; la page d'inscription, la carte web et le dos de
+la carte Apple affichent les règles en clair (« Double tampon le mardi de 14 h à 17 h »). Modifier
+les règles redessine les cartes installées (`wallet.refresh`). Toutes offres.
 
 ---
 
@@ -145,7 +160,7 @@ Toutes les fonctions s'exécutent dans `withMerchant(ctx.merchantId, tx => …)`
    réponse calculée à partir de cette ligne et de la carte (`replay: true`), sans rien écrire.
 2. `SELECT * FROM cards WHERE qr_token = $1 FOR UPDATE` (la RLS garantit le bon commerçant).
    Absente → `CARD_NOT_FOUND`. Statut `expired` → `CARD_NOT_FOUND`.
-3. Charger le programme ; `delta = computeDelta(...)`.
+3. Charger le programme et le fuseau du commerce ; `delta = computeDelta(...)` (règles bonus comprises).
 4. Anti-fraude :
    - délai : existe-t-il une transaction `earn` non annulée sur cette carte depuis
      `cooldown_minutes` ? → `COOLDOWN_ACTIVE` avec `retryAfter` en secondes ;
@@ -158,7 +173,8 @@ Toutes les fonctions s'exécutent dans `withMerchant(ctx.merchantId, tx => …)`
 5. INSERT `transactions` (type `earn`, staff, device, store, method, idempotency_key).
 6. `UPDATE cards SET balance = balance + delta, updated_at = now()`.
 7. `UPDATE customers SET last_visit_at = now()`.
-8. `enqueueOutbox(tx, 'wallet.update', { cardId, reason: rewardJustUnlocked ? 'reward' : 'earn' })`.
+8. `enqueueOutbox(tx, 'wallet.update', { cardId, reason })` : `reward` si la récompense vient
+   d'être débloquée, sinon `near_reward` si le seuil « presque là » vient d'être franchi, sinon `earn`.
 9. COMMIT. Puis `after(() => dispatchOutboxSoon())`.
 
 Réponse :
@@ -288,7 +304,7 @@ Précisions d'implémentation (étape 6) :
 | GET | `/api/v1/dashboard/overview?from=&to=` | owner, manager |
 | GET/PATCH | `/api/v1/dashboard/program` | lecture owner/manager, écriture owner |
 | POST | `/api/v1/dashboard/media` | owner — `{ kind: logo \| banner, data: base64 }` (image déjà cadrée et réduite par le navigateur) |
-| GET | `/api/v1/dashboard/customers?cursor=&limit=` | owner, manager |
+| GET | `/api/v1/dashboard/customers?segment=&cursor=&limit=` | owner, manager — `segment` (offre Pro) : groupe de clients ; en première page, `counts` = taille de chaque groupe (null en Essentiel) |
 | POST | `/api/v1/dashboard/customers/search` | owner, manager — `{ search, cursor?, limit? }` (prénom ou téléphone) ; en POST pour que la recherche n'apparaisse jamais dans les journaux de requêtes ; lecture, donc permise abonnement inactif |
 | GET | `/api/v1/dashboard/customers/{id}` | owner, manager |
 | POST | `/api/v1/dashboard/customers/{id}/adjustments` | owner, manager |
@@ -302,10 +318,12 @@ Précisions d'implémentation (étape 6) :
 | GET | `/api/v1/dashboard/staff-activity?days=7` | owner, manager (alerte : plus de 3 × la moyenne des **autres** employés actifs) |
 | GET/POST | `/api/v1/dashboard/campaigns` | owner, manager — GET : quota, taille des groupes, 30 dernières campagnes (clients revenus) ; POST `{ segment, header ≤ 40, body ≤ 160 }` (2/semaine max) |
 | GET | `/api/v1/dashboard/transactions?store=&staff=&type=&cursor=&limit=` | owner, manager — historique de toutes les opérations |
+| GET/PATCH | `/api/v1/dashboard/automations` | lecture owner/manager, écriture owner — messages automatiques (voir ci-dessous) |
+| GET | `/api/v1/dashboard/alerts` | owner, manager — alertes de sécurité des 7 derniers jours (offre Pro) |
 | PATCH | `/api/v1/dashboard/account` | owner — `{ name?, ownerEmail? }` (infos du commerce) |
 | POST | `/api/v1/dashboard/billing/checkout` | owner |
 | POST | `/api/v1/dashboard/billing/portal` | owner |
-| GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent) ; GET : commerce + abonnement |
+| GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent) ; GET : commerce, abonnement, offre en vigueur (`plan`, `features`, `staffLimit`) |
 | GET | `/auth/callback?code=` | retour du lien magique : session Supabase posée, redirection fixe vers `/dashboard` |
 
 Règles complémentaires :
@@ -324,6 +342,36 @@ Règles complémentaires :
   nombre, rien de personnel). « Revenus » : cartes livrées avec un `earn` non annulé dans les 7 jours
   suivant la livraison (calculé à la lecture). Abonnement suspendu ou résilié : 402 (écriture
   bloquée), et les relances automatiques ne partent pas non plus (règle 8).
+- **Offres (`lib/billing/plans.ts`).** Essentiel : carte, comptoir, affiche, éditeur, règles bonus,
+  messages de bienvenue et de récompense, statistiques et historique, **3 employés actifs**
+  (création ou réactivation au-delà → 403 `PLAN_LIMIT_REACHED`, vérifié sous le verrou des
+  employés). Pro : en plus `campaigns`, `segments`, `automations` (« presque là », anniversaire,
+  relance), `alerts`, employés illimités ; refus → 403 `PLAN_UPGRADE_REQUIRED`. L'offre choisie
+  s'applique aussi pendant l'essai ; **sans abonnement** (Checkout pas encore fait) : offre Pro.
+  Le comptoir et les cartes ne dépendent jamais de l'offre (règle 8).
+- **Groupes de clients.** Mêmes définitions que les campagnes, plus `lapsed` (absent depuis 60 j).
+  Dans la liste des clients, le groupe ne demande pas l'accord marketing (c'est une liste, pas un
+  envoi) ; la recherche porte toujours sur tous les clients.
+- **Automatisations (`merchants.automations jsonb`, `lib/automations/`).** Cinq messages, chacun
+  `{ enabled, header ≤ 40, body ≤ 160 }` : `welcome` (inscription), `reward` (récompense
+  débloquée) — toutes offres, sans accord marketing (état de la carte) ; `near_reward` (« presque
+  là », état de la carte, sans accord marketing), `birthday` et `winback` (`days` ∈ 30, 45, 60, 90 ;
+  accord marketing obligatoire) — offre Pro. Variables remplies carte par carte
+  (`lib/messaging/tokens.ts`) : `{prenom}`, `{commerce}`, `{recompense}`, `{solde}` (« 4 / 10 »),
+  `{reste}` (« 1 tampon »), `{objectif}` ; `{balance}` et `{goal}` restent compris. Lecture
+  tolérante (réglage illisible → valeur par défaut, textes de `messages/fr.json` §automations).
+  PATCH partiel (un ou plusieurs messages) ; message Pro modifié sans l'offre → 403. Audit
+  `automations.update` (`{ kinds }`, aucun texte). Message coupé ou hors offre : rien n'est envoyé.
+  Au moment de l'envoi, un état dépassé n'envoie rien (récompense déjà utilisée, « presque là »
+  franchi).
+- **Alertes (`lib/dashboard/alerts.ts`).** Calculées à la lecture (rien n'est bloqué) sur 7 jours :
+  `card_volume` (plus de 5 opérations du comptoir sur une carte en 24 h glissantes, corrections du
+  patron exclues), `staff_volume` (plus de 3 × la moyenne des autres employés), `voids` (3
+  annulations ou plus par employé), `pin_locks` (audit `device.locked`, haute à partir de 2),
+  `revoked_device` (audit `device.revoked_attempt`, écrit au plus une fois par heure quand une
+  tablette révoquée se présente), `high_amount` (audit `fraud.high_amount`), `otp_spike` (au moins
+  10 codes SMS en 24 h et plus de 3 × la moyenne des 30 jours précédents). Prénom seulement,
+  jamais de téléphone.
 - **Infos du commerce.** Le nom change sur toutes les cartes installées (`wallet.refresh` +
   classe Google) ; le slug ne change jamais (imprimé sur les affiches). Audit `merchant.update`.
 - **Design de la carte (éditeur du patron).** `programs.design` suit `lib/card-design/schema.ts`
@@ -410,11 +458,11 @@ commercial). En local, `after()` suffit ; on peut aussi appeler la route à la m
 ### 7.3 Types d'événements (MVP)
 | kind | Payload | Handler |
 | --- | --- | --- |
-| `wallet.update` | `{ cardId, reason }` | Apple : signal APNs à chaque `wallet_registrations` de la carte ; Google : PATCH du solde ; si `reason in (reward, redeem)` et quota OK → `addMessage TEXT_AND_NOTIFY` |
+| `wallet.update` | `{ cardId, reason }` | `reason in (near_reward, reward)` : message automatique (si activé) écrit dans `cards.last_message` (« Actualité » Apple) ; Apple : signal APNs à chaque `wallet_registrations` de la carte ; Google : PATCH du solde ; si `reason in (near_reward, reward, redeem)` → `addMessage`, `TEXT_AND_NOTIFY` si quota OK |
 | `wallet.google.create` | `{ cardId }` | création de l'objet Google (idempotent : 409 = déjà créé) |
 | `wallet.google.class` | `{ programId }` | création/mise à jour de la classe Google |
 | `wallet.refresh` | `{ cardIds[] }` (1 à 100) | design, nom ou récompense changés : signal APNs à chaque iPhone abonné (il recharge la carte, avec le nouveau bandeau) et PATCH de chaque objet Google (raison `design`, sans message) |
-| `message.welcome` | `{ cardId }` | message de bienvenue sur la carte |
+| `message.welcome` | `{ cardId }` | message de bienvenue sur la carte (texte du patron ; coupé → rien) |
 | `campaign.batch` | `{ campaignId, cardIds[] }` | lot de 100 cartes ; `campaign_deliveries` ON CONFLICT DO NOTHING |
 | `sms.send` | `{ phone, template, vars }` | fournisseur SMS |
 | `email.send` | `{ to, template, vars }` | fournisseur email |
@@ -535,8 +583,8 @@ Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.
 
 | Fonction | Planning | Rôle |
 | --- | --- | --- |
-| `winback-30d` | tous les jours 10:00 | clients consentants absents depuis 30 j, une fois par période → outbox |
-| `birthday` | tous les jours 09:00 | clients consentants dont c'est l'anniversaire (29 février fêté le 28 les années non bissextiles), une fois par an → outbox |
+| `winback-30d` | tous les jours 10:00 | clients consentants absents depuis 30 j (ou 45, 60, 90 : réglage du patron), une fois par période → outbox ; offre Pro, coupée par le patron → rien |
+| `birthday` | tous les jours 09:00 | clients consentants dont c'est l'anniversaire (29 février fêté le 28 les années non bissextiles), une fois par an → outbox ; offre Pro, coupée par le patron → rien |
 | `weekly-report` | lundi 08:00 | email au patron : visites semaine (vs semaine -1), nouveaux inscrits, clients relancés revenus, clients à relancer |
 | `balance-reconcile` | tous les jours 03:00 | requête de contrôle (db/schema.sql §5) ; écart → Sentry, jamais de correction auto |
 | `purge-technical` | tous les jours 04:00 | outbox `done` > 30 j, otp/pairing expirés, rate_limits > 1 j |
@@ -611,7 +659,7 @@ RETURNING count`). Le téléphone et l'IP n'apparaissent jamais en clair dans le
 
 ## 14. Hors périmètre du MVP (ne pas coder maintenant)
 
-Programme à points avancé et règles bonus, QR dynamique comptoir, présentoir NFC (simple puis
-NTAG 424 DNA), mode hors ligne, segments RFM, multi-boutiques avancé et rôle manager complet,
+Programme à points avancé, QR dynamique comptoir, présentoir NFC (simple puis
+NTAG 424 DNA), mode hors ligne, segments RFM (les groupes simples et les règles bonus par jour et heure sont faits), multi-boutiques avancé et rôle manager complet,
 intégrations caisse, WhatsApp, assistant de suggestions, langues autres que le français.
 Le schéma les prévoit déjà (tables `checkin_requests`, colonnes `nfc_*`, `feature_flags`).

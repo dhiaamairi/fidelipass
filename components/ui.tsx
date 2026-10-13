@@ -1,6 +1,6 @@
 // Composants d'interface communs, dans l'esprit des contrôles d'Apple (skill apple-design) :
 // retour visuel dès l'appui, cibles d'au moins 44 px, états lisibles, mouvements doux.
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, Ref, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { CheckCircleIcon, ExclamationCircleIcon, ExclamationTriangleIcon, InfoCircleIcon } from "./icons";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
@@ -98,7 +98,7 @@ export function Select({ className = "", children, ...props }: SelectHTMLAttribu
   );
 }
 
-export function TextArea({ className = "", ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function TextArea({ className = "", ...props }: TextareaHTMLAttributes<HTMLTextAreaElement> & { ref?: Ref<HTMLTextAreaElement> }) {
   return <textarea {...props} className={`px-4 py-3 ${CONTROL} ${controlState(false)} ${className}`} />;
 }
 

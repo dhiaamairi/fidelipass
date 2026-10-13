@@ -7,6 +7,7 @@ import { ROLE_LABELS, type StaffMember, type StaffRole, type Store } from "@/lib
 import { useApiData } from "@/lib/client/use-api-data";
 import { pinError } from "@/lib/client/validation";
 import { useDashboard } from "../dashboard-context";
+import { ProNotice } from "../pro-notice";
 
 const ROLES: StaffRole[] = ["staff", "manager", "owner"];
 const ROLE_HINTS: Record<StaffRole, string> = {
@@ -16,7 +17,7 @@ const ROLE_HINTS: Record<StaffRole, string> = {
 };
 
 export function TeamView() {
-  const { onAuthError } = useDashboard();
+  const { account, onAuthError } = useDashboard();
   const staff = useApiData<StaffMember[]>("/api/v1/dashboard/staff", onAuthError);
   const stores = useApiData<Store[]>("/api/v1/dashboard/stores", onAuthError);
 
@@ -46,7 +47,20 @@ export function TeamView() {
               </ul>
             )}
           </Card>
-          <AddStaff stores={stores.data} onAdded={staff.reload} />
+          <div className="flex flex-col gap-4">
+            {account.staffLimit !== null && staff.data.filter((m) => m.active).length >= account.staffLimit ? (
+              <ProNotice title={`${account.staffLimit} employés actifs : la limite de l'offre Essentiel`}>
+                Désactivez un employé pour en ajouter un autre, ou passez à l&apos;offre Pro : employés illimités.
+              </ProNotice>
+            ) : (
+              <AddStaff stores={stores.data} onAdded={staff.reload} />
+            )}
+            {account.staffLimit !== null && (
+              <p className="px-1 text-xs text-muted">
+                Offre Essentiel : {account.staffLimit} employés actifs au plus ({staff.data.filter((m) => m.active).length} aujourd&apos;hui).
+              </p>
+            )}
+          </div>
         </div>
       )}
     </>

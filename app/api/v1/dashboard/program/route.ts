@@ -3,6 +3,7 @@ import { z } from "zod";
 import { dashboardHandler } from "@/lib/api/handlers";
 import { cardDesignSchema } from "@/lib/card-design/schema";
 import { getProgram, updateProgram } from "@/lib/dashboard/program";
+import { bonusRulesSchema } from "@/lib/loyalty/bonus";
 import { dispatchOutboxSoon } from "@/lib/outbox/dispatch";
 
 const changesSchema = z
@@ -15,6 +16,7 @@ const changesSchema = z
     maxPerDay: z.number().int().min(1).max(50),
     rewardLabel: z.string().trim().min(2).max(60),
     design: cardDesignSchema, // design complet (lib/card-design) : l'éditeur envoie toujours tout
+    bonusRules: bonusRulesSchema, // liste complète, 10 règles au plus
   })
   .partial()
   .refine((changes) => Object.keys(changes).length > 0, "Aucune modification");

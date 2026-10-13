@@ -7,8 +7,9 @@ import { withMerchant } from "@/lib/db/tenant";
 import { renderEmail, sendEmail } from "@/lib/messaging/email";
 import { sendSms } from "@/lib/messaging/sms";
 import { renderSms } from "@/lib/messaging/templates";
-import { pushAppleUpdate, setWelcomeMessage } from "@/lib/wallet/apple-updates";
+import { pushAppleUpdate } from "@/lib/wallet/apple-updates";
 import { deliverCampaignBatch } from "@/lib/wallet/campaigns";
+import { storeCardMessage } from "@/lib/wallet/card-messages";
 import { createGoogleCard, syncGoogleClass, updateGoogleCard, welcomeGoogleCard } from "@/lib/wallet/google-updates";
 import { PermanentOutboxError } from "./errors";
 import { outboxPayloadSchemas, type OutboxKind, type OutboxPayloads } from "./payloads";
@@ -43,11 +44,13 @@ const smsSend: OutboxHandler<"sms.send"> = {
   },
 };
 
-// Apple : signal APNs à chaque iPhone abonné (carte expirée → abonnements supprimés après le signal).
-// Google : solde complet, et message (notifié selon le quota) si récompense débloquée ou utilisée.
+// Apple : signal APNs à chaque iPhone abonné (carte expirée → abonnements supprimés après le signal),
+// après avoir écrit le message automatique (« presque là », récompense) au dos de la carte.
+// Google : solde complet, et message (notifié selon le quota) : presque là, récompense débloquée ou utilisée.
 const walletUpdate: OutboxHandler<"wallet.update"> = {
   schema: outboxPayloadSchemas["wallet.update"],
   run: async (payload, ctx) => {
+    if (payload.reason === "reward" || payload.reason === "near_reward") await storeCardMessage(ctx.merchantId, payload.cardId, payload.reason);
     await pushAppleUpdate(ctx.merchantId, payload.cardId, { removeRegistrationsAfter: payload.reason === "expire" });
     await updateGoogleCard(ctx.merchantId, payload.cardId, payload.reason, ctx.eventId);
   },
@@ -66,10 +69,11 @@ const walletRefresh: OutboxHandler<"wallet.refresh"> = {
 };
 
 // Message de bienvenue : au dos de la carte Apple (« Actualité ») et dans la carte Google.
+// Coupé par le patron (automatisations) : rien n'est envoyé.
 const messageWelcome: OutboxHandler<"message.welcome"> = {
   schema: outboxPayloadSchemas["message.welcome"],
   run: async (payload, ctx) => {
-    if ((await setWelcomeMessage(ctx.merchantId, payload.cardId)) === null) return;
+    if ((await storeCardMessage(ctx.merchantId, payload.cardId, "welcome")) === null) return;
     await pushAppleUpdate(ctx.merchantId, payload.cardId);
     await welcomeGoogleCard(ctx.merchantId, payload.cardId, ctx.eventId);
   },

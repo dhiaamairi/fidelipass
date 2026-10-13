@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as googleRoute } from "@/app/api/v1/public/cards/[id]/google/route";
 import { signCustomerToken } from "@/lib/auth/customer";
 import { DEFAULT_DESIGN, designHash } from "@/lib/card-design/schema";
-import { cards, media, notificationQuota, outboxEvents, programs } from "@/lib/db/schema";
+import { cards, media, merchants, notificationQuota, outboxEvents, programs } from "@/lib/db/schema";
 import { enrollFromPublicPage } from "@/lib/loyalty/enroll";
 import { earn, redeem } from "@/lib/loyalty/transactions";
 import { dispatchOutbox } from "@/lib/outbox/dispatch";
@@ -178,8 +178,12 @@ describe("mise à jour et messages (quota 3 / carte / 24 h)", () => {
     expect(google.requests).toEqual([]);
   });
 
-  it("tampon : PATCH du solde complet, sans message", async () => {
+  it("tampon : PATCH du solde complet, sans message (« presque là » coupé par le patron)", async () => {
     await markCreated();
+    await superDb
+      .update(merchants)
+      .set({ automations: { near_reward: { enabled: false, header: "Presque là !", body: "Plus que {reste}." } } })
+      .where(eq(merchants.id, f.merchantId));
     await dispatchAfter(() => earn(f.actor(), { cardToken: f.cardToken, method: "scan" }));
     expect(paths()).toEqual([`PATCH /loyaltyObject/${googleObjectId(f.cardId)}`]);
     expect(google.requests[0]?.body).toMatchObject({
@@ -188,6 +192,27 @@ describe("mise à jour et messages (quota 3 / carte / 24 h)", () => {
       heroImage: { sourceUri: { uri: expect.stringContaining("/wallet/strip?b=2&g=3&") } },
       textModulesData: expect.arrayContaining([expect.objectContaining({ id: "field1", body: "Karim" })]),
     });
+  });
+
+  it("plus qu'un tampon : message « Presque là » notifié, aussi au dos de la carte Apple", async () => {
+    await markCreated();
+    await dispatchAfter(() => earn(f.actor(), { cardToken: f.cardToken, method: "scan" })); // 2 / 3
+    expect(messages()).toEqual([expect.objectContaining({ messageType: "TEXT_AND_NOTIFY", header: "Presque là !", body: "Plus que 1 tampon avant : Coupe offerte." })]);
+    const [card] = await superDb.select({ lastMessage: cards.lastMessage }).from(cards).where(eq(cards.id, f.cardId));
+    expect(card?.lastMessage).toBe("Plus que 1 tampon avant : Coupe offerte.");
+  });
+
+  it("récompense : texte écrit par le patron, rempli avec le prénom", async () => {
+    await markCreated();
+    await superDb
+      .update(merchants)
+      .set({ automations: { reward: { enabled: true, header: "Bravo {prenom} !", body: "{recompense} vous attend ({solde})." } } })
+      .where(eq(merchants.id, f.merchantId));
+    await dispatchAfter(async () => {
+      await earn(f.actor(), { cardToken: f.cardToken, method: "scan" });
+      await earn(f.actor(), { cardToken: f.cardToken, method: "scan" });
+    });
+    expect(messages()).toEqual([expect.objectContaining({ header: "Bravo Karim !", body: "Coupe offerte vous attend (3 / 3)." })]);
   });
 
   it("design changé (wallet.refresh) : la carte Google reçoit la nouvelle bannière, sans message", async () => {

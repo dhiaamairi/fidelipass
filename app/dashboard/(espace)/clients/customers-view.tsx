@@ -7,9 +7,19 @@ import { ChevronRightIcon, SearchIcon, XMarkIcon } from "@/components/icons";
 import { SegmentedControl } from "@/components/segmented-control";
 import { Alert, Badge, Button, Card, PRESSABLE, Skeleton } from "@/components/ui";
 import { api, errorText } from "@/lib/client/api";
-import { lastVisitLabel, type AtRiskCustomer, type CustomerListItem, type CustomerPage } from "@/lib/client/dashboard";
+import {
+  hasFeature,
+  lastVisitLabel,
+  SEGMENT_OPTIONS,
+  type AtRiskCustomer,
+  type CustomerListItem,
+  type CustomerPage,
+  type Segment,
+} from "@/lib/client/dashboard";
 import { useApiData } from "@/lib/client/use-api-data";
 import { useDashboard } from "../dashboard-context";
+import { Chips } from "../programme/editor-parts";
+import { ProBadge } from "../pro-notice";
 import { useNow } from "../use-now";
 
 const PAGE_SIZE = 25;
@@ -40,10 +50,13 @@ export function CustomersView({ initialTab }: { initialTab: "all" | "at-risk" })
 }
 
 function AllCustomers() {
-  const { onAuthError } = useDashboard();
+  const { account, onAuthError } = useDashboard();
   const now = useNow();
+  const segmentsAllowed = hasFeature(account, "segments");
   const [query, setQuery] = useState("");
   const [search, setSearch] = useState<string | null>(null);
+  const [segment, setSegment] = useState<Segment>("all");
+  const [counts, setCounts] = useState<Record<Segment, number> | null>(null);
   const [items, setItems] = useState<CustomerListItem[] | null>(null);
   const [cursor, setCursor] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -57,22 +70,26 @@ function AllCustomers() {
     return () => clearTimeout(timer);
   }, [query]);
 
-  // Recherche en POST : ni prénom ni numéro dans l'URL (journaux de requêtes).
-  function fetchPage(term: string | null, after: string | null): Promise<CustomerPage> {
+  // Recherche en POST : ni prénom ni numéro dans l'URL (journaux de requêtes). La recherche porte
+  // sur tous les clients ; le groupe ne filtre que la liste.
+  function fetchPage(term: string | null, group: Segment, after: string | null): Promise<CustomerPage> {
     if (term) return api<CustomerPage>("/api/v1/dashboard/customers/search", { method: "POST", body: { search: term, cursor: after ?? undefined, limit: PAGE_SIZE } });
-    return api<CustomerPage>(`/api/v1/dashboard/customers?limit=${PAGE_SIZE}${after ? `&cursor=${encodeURIComponent(after)}` : ""}`);
+    const params = new URLSearchParams({ limit: String(PAGE_SIZE), segment: group });
+    if (after) params.set("cursor", after);
+    return api<CustomerPage>(`/api/v1/dashboard/customers?${params}`);
   }
 
   function handleError(caught: unknown) {
     if (!onAuthError(caught)) setError(errorText(caught));
   }
   const onError = useEffectEvent((caught: unknown) => handleError(caught));
-  const load = useEffectEvent((term: string | null, isActive: () => boolean) => {
-    fetchPage(term, null).then(
+  const load = useEffectEvent((term: string | null, group: Segment, isActive: () => boolean) => {
+    fetchPage(term, group, null).then(
       (page) => {
         if (!isActive()) return;
         setItems(page.items);
         setCursor(page.nextCursor);
+        if (page.counts) setCounts(page.counts);
         setError(null);
       },
       (caught: unknown) => isActive() && onError(caught),
@@ -80,17 +97,17 @@ function AllCustomers() {
   });
   useEffect(() => {
     let active = true;
-    load(search, () => active);
+    load(search, segment, () => active);
     return () => {
       active = false;
     };
-  }, [search]);
+  }, [search, segment]);
 
   async function loadMore() {
     if (!cursor) return;
     setLoadingMore(true);
     try {
-      const page = await fetchPage(search, cursor);
+      const page = await fetchPage(search, segment, cursor);
       setItems((prev) => [...(prev ?? []), ...page.items]);
       setCursor(page.nextCursor);
     } catch (caught) {
@@ -129,13 +146,42 @@ function AllCustomers() {
         )}
       </form>
 
+      {!search &&
+        (segmentsAllowed ? (
+          <div className="flex flex-col gap-2">
+            <Chips
+              label="Groupe de clients"
+              options={SEGMENT_OPTIONS.map((option) => ({ id: option.id, label: counts ? `${option.label} · ${counts[option.id]}` : option.label }))}
+              value={segment}
+              onChange={(next) => {
+                setSegment(next);
+                setItems(null);
+              }}
+              wrap
+            />
+            <p className="text-sm text-muted">{SEGMENT_OPTIONS.find((option) => option.id === segment)?.hint}</p>
+          </div>
+        ) : (
+          <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
+            <ProBadge />
+            Groupes de clients (fidèles, à risque, proches d&apos;une récompense…) avec l&apos;
+            <Link href="/dashboard/abonnement" className="font-semibold text-brand hover:underline">
+              offre Pro
+            </Link>
+          </p>
+        ))}
+
       {error && <Alert>{error}</Alert>}
       {!items ? (
         !error && <TableSkeleton />
       ) : items.length === 0 ? (
         <Card>
           <p className="text-muted">
-            {search ? "Aucun client ne correspond à cette recherche." : "Pas encore de client. Affichez votre QR code au comptoir pour les premières inscriptions."}
+            {search
+              ? "Aucun client ne correspond à cette recherche."
+              : segment !== "all"
+                ? "Aucun client dans ce groupe pour l'instant."
+                : "Pas encore de client. Affichez votre QR code au comptoir pour les premières inscriptions."}
           </p>
         </Card>
       ) : (
@@ -200,8 +246,12 @@ function AtRiskCustomers() {
         />
       )}
       <p className="text-xs text-muted">
-        Relance automatique : chaque jour à 10 h, un message arrive sur la carte des clients absents depuis 30 jours qui ont accepté les offres (une fois par
-        absence).
+        Relance automatique : chaque jour à 10 h, un message arrive sur la carte des clients absents qui ont accepté les offres (une fois par absence). Délai
+        et texte dans{" "}
+        <Link href="/dashboard/automatisations" className="font-semibold text-brand hover:underline">
+          Automatisations
+        </Link>
+        .
       </p>
     </>
   );

@@ -34,6 +34,7 @@ CREATE TABLE merchants (
   timezone            text NOT NULL DEFAULT 'Europe/Paris',
   logo_url            text,                              -- URL HTTPS publique (exigée par Google)
   stripe_customer_id  text UNIQUE,
+  automations         jsonb NOT NULL DEFAULT '{}',       -- messages automatiques (lib/dashboard/automations.ts)
   created_at          timestamptz NOT NULL DEFAULT now()
 );
 
@@ -98,6 +99,7 @@ CREATE TABLE programs (
   max_per_day       integer NOT NULL DEFAULT 3,
   reward_label      text NOT NULL,                       -- « Coupe offerte »
   design            jsonb NOT NULL DEFAULT '{}',         -- design de la carte (lib/card-design/schema.ts)
+  bonus_rules       jsonb NOT NULL DEFAULT '[]',         -- double tampon le mardi, etc. (lib/loyalty/bonus.ts)
   google_class_id   text UNIQUE,
   active            boolean NOT NULL DEFAULT true,
   created_at        timestamptz NOT NULL DEFAULT now()

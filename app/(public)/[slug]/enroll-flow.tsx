@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ExclamationTriangleIcon, GiftIcon, SignpostIcon } from "@/components/icons";
+import { ExclamationTriangleIcon, GiftIcon, SignpostIcon, SparklesIcon } from "@/components/icons";
 import { LoyaltyCard } from "@/components/loyalty-card";
 import { Turnstile } from "@/components/turnstile";
 import { Alert, Button, buttonClass, Card, EmptyState, Field, Input, Select, Skeleton } from "@/components/ui";
@@ -91,6 +91,12 @@ export function EnrollFlow({ slug }: { slug: string }) {
             {program.welcomeStamps > 1 ? "s offerts" : " offert"} à l&apos;inscription
           </span>
         )}
+        {program.bonuses.map((bonus) => (
+          <span key={bonus} className="inline-flex items-center gap-1.5 rounded-full bg-fill px-3 py-1 text-sm font-medium">
+            <SparklesIcon className="size-4 text-brand" />
+            {bonus}
+          </span>
+        ))}
       </header>
 
       <LoyaltyCard

@@ -15,6 +15,7 @@ export type PublicMerchant = {
     design: CardDesign;
     bannerUrl: string | null;
     backdropUrl: string | null;
+    bonuses: string[]; // « Double tampon le mardi »
   };
 };
 
@@ -22,7 +23,15 @@ export type CustomerCard = {
   cardId: string;
   firstName: string;
   merchant: { name: string; logoUrl: string | null };
-  program: { name: string; type: "stamps" | "points"; rewardLabel: string; design: CardDesign; bannerUrl: string | null; backdropUrl: string | null };
+  program: {
+    name: string;
+    type: "stamps" | "points";
+    rewardLabel: string;
+    design: CardDesign;
+    bannerUrl: string | null;
+    backdropUrl: string | null;
+    bonuses: string[];
+  };
   balance: number;
   goal: number;
   remaining: number;

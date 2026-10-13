@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { CheckCircleIcon, ExclamationTriangleIcon, GiftIcon, PhoneIcon, TicketIcon } from "@/components/icons";
+import { CheckCircleIcon, ExclamationTriangleIcon, GiftIcon, PhoneIcon, SparklesIcon, TicketIcon } from "@/components/icons";
 import { LoyaltyCard } from "@/components/loyalty-card";
 import { Alert, Button, buttonClass, Card, EmptyState, PRESSABLE, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
@@ -114,6 +114,17 @@ export function CardView({ cardId }: { cardId: string }) {
         <p className="text-center text-lg font-medium">
           {remainingLabel({ balance: card.balance, goal: card.goal, type: card.program.type, rewardLabel: card.program.rewardLabel })}
         </p>
+      )}
+
+      {card.program.bonuses.length > 0 && (
+        <ul className="flex flex-wrap justify-center gap-1.5" aria-label="Bonus">
+          {card.program.bonuses.map((bonus) => (
+            <li key={bonus} className="inline-flex items-center gap-1.5 rounded-full bg-fill px-3 py-1 text-sm font-medium">
+              <SparklesIcon className="size-4 text-brand" />
+              {bonus}
+            </li>
+          ))}
+        </ul>
       )}
 
       <WalletButtons cardId={card.cardId} kinds={walletOrder(platform, card.wallets)} />

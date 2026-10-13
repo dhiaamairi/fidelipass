@@ -1,11 +1,13 @@
 // Message d'anniversaire (dossier initial §17) : le jour J, 9 h à Paris, aux clients consentants
 // qui ont donné leur anniversaire. Une fois par an au plus ; le 29 février est fêté le 28 les
-// années non bissextiles. Bloqué si l'abonnement est suspendu (CLAUDE.md règle 8 : campagnes).
+// années non bissextiles. Bloqué si l'abonnement est suspendu (CLAUDE.md règle 8 : campagnes),
+// si le patron l'a coupé ou si son offre ne comprend pas les automatisations (offre Pro).
 import { sql } from "drizzle-orm";
+import { activeAutomationWithinTx } from "@/lib/automations/store";
 import { campaignsAllowed } from "@/lib/billing/subscription";
 import { campaignDeliveries, campaigns, merchants } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
-import { renderMessage } from "@/lib/messaging/templates";
+import { fillMessage } from "@/lib/messaging/tokens";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 
 const BATCH_SIZE = 100;
@@ -23,6 +25,8 @@ export async function runBirthdayForMerchant(merchantId: string, today = parisTo
   // 28 février d'une année non bissextile : on fête aussi les clients nés un 29 février.
   const days = today.month === 2 && today.day === 28 && !today.leapYear ? [28, 29] : [today.day];
   return withMerchant(merchantId, async (tx) => {
+    const settings = await activeAutomationWithinTx(tx, "birthday");
+    if (!settings) return { campaignId: null, cards: 0 };
     const eligible = await tx.execute<{ card_id: string }>(sql`
       SELECT c.id AS card_id
       FROM cards c
@@ -47,8 +51,9 @@ export async function runBirthdayForMerchant(merchantId: string, today = parisTo
         merchantId,
         kind: "birthday",
         segment: "birthday",
-        header: renderMessage("birthdayHeader", {}),
-        body: renderMessage("birthdayBody", { merchant: merchant?.name ?? "" }),
+        // Le commerce est rempli tout de suite ; prénom, solde… carte par carte à l'envoi.
+        header: fillMessage(settings.header, { merchant: merchant?.name ?? "" }),
+        body: fillMessage(settings.body, { merchant: merchant?.name ?? "" }),
         scheduledAt: sql`now()`,
         recipients: eligible.length,
       })

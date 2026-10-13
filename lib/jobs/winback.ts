@@ -1,10 +1,12 @@
-// Relance à 30 jours (SPEC §11) : clients consentants absents depuis 30 jours, une seule fois par
-// période d'absence (une nouvelle visite les rend de nouveau éligibles plus tard).
+// Relance des absents (SPEC §11) : clients consentants absents depuis 30 jours (ou le délai choisi
+// par le patron : 45, 60, 90), une seule fois par période d'absence (une nouvelle visite les rend de
+// nouveau éligibles plus tard). Coupée par le patron ou hors offre Pro : rien n'est envoyé.
 import { sql } from "drizzle-orm";
+import { activeAutomationWithinTx } from "@/lib/automations/store";
 import { campaignsAllowed } from "@/lib/billing/subscription";
 import { campaignDeliveries, campaigns, merchants } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
-import { renderMessage } from "@/lib/messaging/templates";
+import { fillMessage } from "@/lib/messaging/tokens";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 
 const BATCH_SIZE = 100; // SPEC §7.3 : campaign.batch par lots de 100 cartes
@@ -14,6 +16,8 @@ export async function runWinbackForMerchant(merchantId: string): Promise<{ campa
   // Abonnement suspendu ou résilié : pas de campagne, même automatique (CLAUDE.md règle 8).
   if (!(await campaignsAllowed(merchantId))) return { campaignId: null, cards: 0 };
   return withMerchant(merchantId, async (tx) => {
+    const settings = await activeAutomationWithinTx(tx, "winback");
+    if (!settings) return { campaignId: null, cards: 0 };
     // Une livraison de relance postérieure à la dernière visite = déjà relancé pour cette absence.
     const eligible = await tx.execute<{ card_id: string }>(sql`
       SELECT c.id AS card_id
@@ -22,7 +26,7 @@ export async function runWinbackForMerchant(merchantId: string): Promise<{ campa
       WHERE c.status = 'active'
         AND cu.deleted_at IS NULL
         AND cu.consent_marketing_at IS NOT NULL
-        AND cu.last_visit_at < now() - interval '30 days'
+        AND cu.last_visit_at < now() - make_interval(days => ${settings.days})
         AND NOT EXISTS (
           SELECT 1 FROM campaign_deliveries d
           JOIN campaigns ca ON ca.id = d.campaign_id AND ca.kind = 'winback'
@@ -38,10 +42,10 @@ export async function runWinbackForMerchant(merchantId: string): Promise<{ campa
       .values({
         merchantId,
         kind: "winback",
-        segment: "absents_30j",
-        header: renderMessage("winbackHeader", {}),
-        // {balance} et {goal} sont remplis carte par carte au moment de l'envoi.
-        body: renderMessage("winbackBody", { merchant: merchant?.name ?? "" }),
+        segment: `absents_${settings.days}j`,
+        header: fillMessage(settings.header, { merchant: merchant?.name ?? "" }),
+        // {solde}, {prenom}… sont remplis carte par carte au moment de l'envoi.
+        body: fillMessage(settings.body, { merchant: merchant?.name ?? "" }),
         scheduledAt: sql`now()`,
         recipients: eligible.length,
       })

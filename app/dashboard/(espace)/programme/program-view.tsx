@@ -5,10 +5,11 @@ import { Alert, Button, Card, Field, Input, Skeleton, Slider } from "@/component
 import { designAssetUrls } from "@/lib/card-design/banner";
 import type { CardDesign } from "@/lib/card-design/schema";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { changedFields, type Program } from "@/lib/client/dashboard";
+import { changedFields, type BonusRule, type Program } from "@/lib/client/dashboard";
 import { useApiData } from "@/lib/client/use-api-data";
 import { rangeError } from "@/lib/client/validation";
 import { useDashboard } from "../dashboard-context";
+import { BonusRulesEditor, bonusRulesIssue } from "./bonus-rules";
 import { CardPreviews } from "./card-previews";
 import { DesignEditor } from "./design-editor";
 
@@ -43,8 +44,9 @@ type Draft = {
   cooldownMinutes: number;
   maxPerDay: number;
   pointsPerUnit: string;
-  // Le design est enregistré en entier : le serveur remplace l'objet, il ne le fusionne pas.
+  // Le design et les règles bonus sont enregistrés en entier : le serveur remplace l'objet.
   design: CardDesign;
+  bonusRules: BonusRule[];
 };
 
 function toDraft(program: Program): Draft {
@@ -57,6 +59,7 @@ function toDraft(program: Program): Draft {
     maxPerDay: program.maxPerDay,
     pointsPerUnit: program.pointsPerUnit,
     design: program.design,
+    bonusRules: program.bonusRules,
   };
 }
 
@@ -74,6 +77,7 @@ function draftIssues(draft: Draft): Partial<Record<keyof Draft, string>> {
   set("cooldownMinutes", rangeError(draft.cooldownMinutes, 0, 1440));
   set("maxPerDay", rangeError(draft.maxPerDay, 1, 50));
   set("pointsPerUnit", /^\d{1,4}(\.\d{1,2})?$/.test(draft.pointsPerUnit) ? null : "Nombre, deux décimales maximum");
+  set("bonusRules", bonusRulesIssue(draft.bonusRules));
   return issues;
 }
 
@@ -242,6 +246,18 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
             )}
           </div>
           <p className="text-xs text-muted">Type de programme : {stamps ? "tampons" : "points"} (non modifiable, pour ne pas fausser les cartes en cours).</p>
+        </Card>
+
+        <Card className="flex flex-col gap-4">
+          <div>
+            <h2 className="text-xl font-semibold">Règles bonus</h2>
+            <p className="text-sm text-muted">
+              {stamps ? "Double ou triple tampon" : "Points multipliés"} certains jours, à certaines heures. Le comptoir l&apos;annonce et l&apos;applique tout seul ;
+              vos clients le voient sur leur carte. Le délai et le maximum par jour ne changent pas.
+            </p>
+          </div>
+          <BonusRulesEditor rules={draft.bonusRules} onChange={(rules) => set("bonusRules", rules)} type={program.type} disabled={readOnly} />
+          {issue("bonusRules") && <p className="text-sm text-danger">{issue("bonusRules")}</p>}
         </Card>
 
         {error && fieldErrors.length === 0 && <Alert>{errorText(error)}</Alert>}
