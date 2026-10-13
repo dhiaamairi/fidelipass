@@ -8,12 +8,9 @@ import { merchants, pairingCodes, programs, staff, stores } from "@/lib/db/schem
 import { withMerchant } from "@/lib/db/tenant";
 import { notifyProgramChanged } from "@/lib/loyalty/programs";
 
-export const DEMO = {
-  slug: "barbier-demo",
-  ownerEmail: "demo@fidelipass.test",
-  pairingCode: "DEMO2026",
-  pins: { owner: "1234", staff: "5678" },
-} as const;
+import { DEMO } from "./demo-account";
+
+export { DEMO };
 
 export type SeedResult = { merchantId: string; created: boolean; pairingCodeExpiresAt: Date };
 
@@ -27,7 +24,7 @@ export async function seedDemo(): Promise<SeedResult> {
         id: merchantId,
         name: "Barbier Démo",
         slug: DEMO.slug,
-        ownerUserId: randomUUID(), // pas de compte Supabase en local
+        ownerUserId: DEMO.ownerUserId, // compte du serveur de connexion local (npm run dev:auth)
         ownerEmail: DEMO.ownerEmail,
       });
       const [store] = await tx

@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:auth": "tsx --env-file-if-exists=.env.local scripts/dev-auth.ts",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
