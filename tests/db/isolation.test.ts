@@ -2,10 +2,11 @@
 import { randomUUID } from "node:crypto";
 import { eq, sql } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
-import { appDb } from "@/lib/db/client";
+import { applyAppRole } from "@/lib/db/app-role";
+import { appDb, requireEnv } from "@/lib/db/client";
 import { cards, customers, outboxEvents, transactions } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
-import { createMerchantFixture, superDb, setupTestDatabase, type MerchantFixture } from "../helpers/db";
+import { createMerchantFixture, superDb, superSql, setupTestDatabase, type MerchantFixture } from "../helpers/db";
 import { catchPgError, PG } from "../helpers/pg-error";
 
 setupTestDatabase();
@@ -59,6 +60,30 @@ describe("rôle applicatif", () => {
       sql`SELECT current_user AS usr, rolsuper, rolbypassrls FROM pg_roles WHERE rolname = current_user`,
     );
     expect(rows[0]).toEqual({ usr: "fidelipass_app", rolsuper: false, rolbypassrls: false });
+  });
+
+  it("Supabase : db:app-role retire tous les droits de la clé publique (anon, authenticated)", async () => {
+    const granted = async () => {
+      const [row] = await superSql<{ n: number }[]>`
+        SELECT count(*)::int AS n FROM pg_tables t CROSS JOIN unnest(ARRAY['anon', 'authenticated']) AS r(name)
+        WHERE t.schemaname = 'public'
+          AND has_table_privilege(r.name, format('public.%I', t.tablename), 'SELECT, INSERT, UPDATE, DELETE')`;
+      return row?.n;
+    };
+    for (const role of ["anon", "authenticated"]) {
+      await superSql.unsafe(`DO $$ BEGIN IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = '${role}') THEN CREATE ROLE ${role} NOLOGIN; END IF; END $$`);
+      await superSql.unsafe(`GRANT ALL ON ALL TABLES IN SCHEMA public TO ${role}`); // droits par défaut chez Supabase
+    }
+    try {
+      expect(await granted()).toBeGreaterThan(0);
+      await applyAppRole(requireEnv("DATABASE_URL_ADMIN"), decodeURIComponent(new URL(requireEnv("DATABASE_URL")).password));
+      expect(await granted()).toBe(0);
+    } finally {
+      for (const role of ["anon", "authenticated"]) {
+        await superSql.unsafe(`DROP OWNED BY ${role}`);
+        await superSql.unsafe(`DROP ROLE ${role}`);
+      }
+    }
   });
 });
 
