@@ -6,10 +6,13 @@ import { useEffect, type ReactNode } from "react";
 import {
   ArrowUpRightIcon,
   ChartIcon,
+  ClockIcon,
   CreditCardIcon,
   ExclamationTriangleIcon,
   ExitIcon,
+  GearIcon,
   IdBadgeIcon,
+  MegaphoneIcon,
   PeopleIcon,
   QrCodeIcon,
   TabletIcon,
@@ -27,10 +30,13 @@ import { DashboardContext } from "./dashboard-context";
 const NAV = [
   { href: "/dashboard", label: "Activité", Icon: ChartIcon },
   { href: "/dashboard/clients", label: "Clients", Icon: PeopleIcon },
+  { href: "/dashboard/campagnes", label: "Campagnes", Icon: MegaphoneIcon },
+  { href: "/dashboard/historique", label: "Historique", Icon: ClockIcon },
   { href: "/dashboard/programme", label: "Programme", Icon: TicketIcon },
   { href: "/dashboard/equipe", label: "Équipe", Icon: IdBadgeIcon },
   { href: "/dashboard/appareils", label: "Appareils", Icon: TabletIcon },
   { href: "/dashboard/abonnement", label: "Abonnement", Icon: CreditCardIcon },
+  { href: "/dashboard/reglages", label: "Réglages", Icon: GearIcon },
 ] as const;
 
 export function DashboardShell({ children }: { children: ReactNode }) {

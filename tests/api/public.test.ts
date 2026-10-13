@@ -111,6 +111,14 @@ describe("POST /api/v1/public/enroll", () => {
     expect(sheet.body).toMatchObject({ firstName: "Inès", balance: 1, goal: 10, qrCode: `fp:${card?.qrToken}` });
   });
 
+  it("anniversaire facultatif : jour et mois rangés sans l'année ; date impossible refusée", async () => {
+    expect((await enrollWith({ birthday: { day: 31, month: 4 } })).status).toBe(400); // 31 avril
+    expect((await enrollWith({ birthday: { day: 14 } })).status).toBe(400); // mois manquant
+    expect((await enrollWith({ birthday: { day: 29, month: 2 } })).status).toBe(201);
+    const [customer] = await superDb.select().from(customers).where(eq(customers.phoneE164, NEW_PHONE_E164));
+    expect(customer?.birthday).toBe("2000-02-29");
+  });
+
   it("consentement marketing coché : horodaté", async () => {
     await enrollWith({ consentMarketing: true });
     const [customer] = await superDb.select().from(customers).where(eq(customers.phoneE164, NEW_PHONE_E164));

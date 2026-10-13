@@ -27,9 +27,16 @@ export const firstNameSchema = z
   .max(50)
   .regex(/^[\p{L}\p{M}][\p{L}\p{M}' -]*$/u, "Prénom invalide");
 
+// Anniversaire facultatif : jour et mois seulement (minimisation, CLAUDE.md règle 9) ; le 29 février
+// est accepté (fêté le 28 les années non bissextiles).
+export const birthdaySchema = z
+  .object({ month: z.number().int().min(1).max(12), day: z.number().int().min(1).max(31) })
+  .refine(({ month, day }) => day <= [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]!, { message: "Date invalide", path: ["day"] });
+
 // Ce que le client saisit pour s'inscrire (prénom + téléphone, consentement jamais coché par défaut).
 export const enrollmentSchema = z.object({
   firstName: firstNameSchema,
   phone: phoneInputSchema,
   consentMarketing: z.boolean().default(false),
+  birthday: birthdaySchema.optional(),
 });

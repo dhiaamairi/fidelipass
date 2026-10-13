@@ -24,6 +24,8 @@
     "ALREADY_VOIDED": "Opération déjà annulée",
     "VOID_WINDOW_EXPIRED": "Annulation impossible, demandez au manager",
     "PAIRING_CODE_INVALID": "Code d'appairage invalide, expiré ou déjà utilisé",
+    "CAMPAIGN_QUOTA_REACHED": "Deux campagnes déjà envoyées cette semaine : vos clients ne reçoivent pas plus de deux messages par semaine",
+    "CAMPAIGN_NO_RECIPIENTS": "Aucun client de ce groupe n'a accepté de recevoir vos offres",
     "OTP_INVALID": "Code incorrect",
     "OTP_EXPIRED": "Code expiré, demandez-en un nouveau",
     "RATE_LIMITED": "Trop de tentatives, patientez",
@@ -42,7 +44,9 @@
     "redeemHeader": "Récompense utilisée",
     "redeemBody": "Merci ! Votre carte repart pour un tour.",
     "winbackHeader": "Vous nous manquez !",
-    "winbackBody": "Revenez chez {merchant} : votre carte vous attend ({balance} / {goal})."
+    "winbackBody": "Revenez chez {merchant} : votre carte vous attend ({balance} / {goal}).",
+    "birthdayHeader": "Joyeux anniversaire !",
+    "birthdayBody": "Toute l'équipe de {merchant} vous souhaite une très belle journée. Passez nous voir !"
   },
   "email": {
     "payment_failed": {

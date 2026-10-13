@@ -1,6 +1,7 @@
 // Relance à 30 jours (SPEC §11) : clients consentants absents depuis 30 jours, une seule fois par
 // période d'absence (une nouvelle visite les rend de nouveau éligibles plus tard).
 import { sql } from "drizzle-orm";
+import { campaignsAllowed } from "@/lib/billing/subscription";
 import { campaignDeliveries, campaigns, merchants } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { renderMessage } from "@/lib/messaging/templates";
@@ -10,6 +11,8 @@ const BATCH_SIZE = 100; // SPEC §7.3 : campaign.batch par lots de 100 cartes
 const MAX_PER_RUN = 2000;
 
 export async function runWinbackForMerchant(merchantId: string): Promise<{ campaignId: string | null; cards: number }> {
+  // Abonnement suspendu ou résilié : pas de campagne, même automatique (CLAUDE.md règle 8).
+  if (!(await campaignsAllowed(merchantId))) return { campaignId: null, cards: 0 };
   return withMerchant(merchantId, async (tx) => {
     // Une livraison de relance postérieure à la dernière visite = déjà relancé pour cette absence.
     const eligible = await tx.execute<{ card_id: string }>(sql`
