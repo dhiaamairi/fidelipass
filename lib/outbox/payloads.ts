@@ -2,7 +2,7 @@
 // Règle : un handler reçoit de quoi identifier l'état à envoyer, jamais un delta (« +1 »).
 import { z } from "zod";
 
-export const walletUpdateReasons = ["earn", "reward", "redeem", "void", "adjust", "expire", "design"] as const;
+export const walletUpdateReasons = ["earn", "near_reward", "reward", "redeem", "void", "adjust", "expire", "design"] as const;
 
 export const outboxPayloadSchemas = {
   "wallet.update": z.object({ cardId: z.uuid(), reason: z.enum(walletUpdateReasons) }),

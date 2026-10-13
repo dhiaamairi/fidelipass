@@ -5,7 +5,9 @@ import type { CardState } from "@/lib/card-design/render";
 import { BALANCE_CHANGE_MESSAGE } from "@/lib/card-design/texts";
 import { DEFAULT_DESIGN, type CardDesign } from "@/lib/card-design/schema";
 import { CARD_TEMPLATES } from "@/lib/card-design/templates";
+import { DEFAULT_AUTOMATIONS } from "@/lib/automations/settings";
 import { renderMessage } from "@/lib/messaging/templates";
+import { fillMessage, type MessageContext } from "@/lib/messaging/tokens";
 import messages from "@/messages/fr.json";
 import type { JourneyStage } from "./journey";
 
@@ -131,17 +133,18 @@ export const STATS: Stat[] = [
 
 export type WalletNotice = { header: string; body: string; title: string; text: string };
 
-// Messages Wallet réels, remplis pour un commerce d'exemple.
-const EXAMPLE = { merchant: "Café du Centre", reward: "Un café offert", goal: "8", unit: "tampons" };
+// Messages Wallet réels (textes par défaut des automatisations), remplis pour un commerce d'exemple.
+const EXAMPLE: MessageContext = { firstName: "Léa", merchant: "Café du Centre", reward: "Un café offert", type: "stamps", balance: 1, goal: 8 };
+const auto = DEFAULT_AUTOMATIONS;
 const WELCOME: WalletNotice = {
-  header: renderMessage("welcomeHeader", EXAMPLE),
-  body: renderMessage("welcomeBody", EXAMPLE),
+  header: fillMessage(auto.welcome.header, EXAMPLE),
+  body: fillMessage(auto.welcome.body, EXAMPLE),
   title: "Bienvenue",
   text: "Dès l'inscription, un message de bienvenue rappelle la récompense et le nombre de tampons.",
 };
 const REWARD: WalletNotice = {
-  header: renderMessage("rewardHeader", EXAMPLE),
-  body: renderMessage("rewardBody", EXAMPLE),
+  header: fillMessage(auto.reward.header, EXAMPLE),
+  body: fillMessage(auto.reward.body, EXAMPLE),
   title: "Récompense",
   text: "Au dernier tampon, un message l'annonce sur la carte du client.",
 };
@@ -149,14 +152,14 @@ export const NOTICES: WalletNotice[] = [
   WELCOME,
   REWARD,
   {
-    header: renderMessage("winbackHeader", EXAMPLE),
-    body: renderMessage("winbackBody", { ...EXAMPLE, balance: "5", goal: "8" }),
+    header: fillMessage(auto.winback.header, EXAMPLE),
+    body: fillMessage(auto.winback.body, { ...EXAMPLE, balance: 5 }),
     title: "Relance à 30 jours",
     text: "Une fois par absence, seulement aux clients qui ont accepté vos offres.",
   },
   {
-    header: renderMessage("redeemHeader", EXAMPLE),
-    body: renderMessage("redeemBody", EXAMPLE),
+    header: renderMessage("redeemHeader", {}),
+    body: renderMessage("redeemBody", {}),
     title: "Merci",
     text: "La récompense utilisée, la carte repart pour un tour.",
   },

@@ -19,6 +19,7 @@ import {
   upsertLoyaltyClass,
 } from "./google";
 import { createGoogleWalletHttp, googleWalletConfigured, type GoogleWalletHttp } from "./google-http";
+import { renderCardMessage } from "./card-messages";
 import { tryConsumeNotificationQuota } from "./quota";
 
 // Sans compte Google en local : on saute ; en production, c'est une configuration manquante.
@@ -51,8 +52,8 @@ export async function createGoogleCard(
   await withMerchant(merchantId, (tx) => saveGoogleObjectId(tx, cardId));
 }
 
-// Solde complet ; récompense débloquée ou utilisée → message, avec notification si le quota
-// (3 / carte / 24 h) le permet, sinon sans notification (SPEC §7.4).
+// Solde complet ; « presque là », récompense débloquée ou utilisée → message, avec notification si
+// le quota (3 / carte / 24 h) le permet, sinon sans notification (SPEC §7.4).
 export async function updateGoogleCard(
   merchantId: string,
   cardId: string,
@@ -65,15 +66,15 @@ export async function updateGoogleCard(
   // Objet pas encore créé : sa création (wallet.google.create) enverra l'état complet.
   if (!card?.googleObjectId) return;
   await updateLoyaltyObject(http, card);
-  if (reason !== "reward" && reason !== "redeem") return;
-  const notify = await withMerchant(merchantId, (tx) => tryConsumeNotificationQuota(tx, cardId));
-  const vars = { reward: card.program.rewardLabel };
-  await addMessage(http, cardId, {
-    id: `evt-${eventId}`, // même identifiant si l'événement est rejoué
-    header: renderMessage(reason === "reward" ? "rewardHeader" : "redeemHeader", vars),
-    body: renderMessage(reason === "reward" ? "rewardBody" : "redeemBody", vars),
-    notify,
+  const message = await withMerchant(merchantId, async (tx) => {
+    if (reason === "reward" || reason === "near_reward") return renderCardMessage(tx, cardId, reason);
+    if (reason !== "redeem") return null;
+    const vars = { reward: card.program.rewardLabel };
+    return { header: renderMessage("redeemHeader", vars), body: renderMessage("redeemBody", vars) };
   });
+  if (!message) return;
+  const notify = await withMerchant(merchantId, (tx) => tryConsumeNotificationQuota(tx, cardId));
+  await addMessage(http, cardId, { id: `evt-${eventId}`, ...message, notify }); // même identifiant si l'événement est rejoué
 }
 
 // Le message de bienvenue a besoin de l'objet : s'il n'est pas encore créé, l'outbox réessaiera.
@@ -87,13 +88,9 @@ export async function welcomeGoogleCard(
   const card = await withMerchant(merchantId, (tx) => loadGoogleCardData(tx, cardId));
   if (!card || card.expired) return;
   if (!card.googleObjectId) throw new Error("carte Google pas encore créée");
-  const unit = card.program.type === "stamps" ? "tampons" : "points";
-  await addMessage(http, cardId, {
-    id: `evt-${eventId}`,
-    header: renderMessage("welcomeHeader", { merchant: card.program.merchant.name }),
-    body: renderMessage("welcomeBody", { reward: card.program.rewardLabel, goal: String(card.goal), unit }),
-    notify: false,
-  });
+  const message = await withMerchant(merchantId, (tx) => renderCardMessage(tx, cardId, "welcome"));
+  if (!message) return;
+  await addMessage(http, cardId, { id: `evt-${eventId}`, ...message, notify: false });
 }
 
 // GET /public/cards/{id}/google : si l'objet n'existe pas encore (outbox en retard), il est créé

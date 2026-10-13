@@ -25,8 +25,25 @@ export async function authenticateDevice(authorization: string | null): Promise<
   if (!token || !DEVICE_TOKEN_FORMAT.test(token)) throw new ApiError(401, "DEVICE_UNKNOWN");
   const device = await findDeviceByTokenHash(hashDeviceToken(token));
   if (!device) throw new ApiError(401, "DEVICE_UNKNOWN");
-  if (device.revokedAt) throw new ApiError(401, "DEVICE_REVOKED");
+  if (device.revokedAt) {
+    await recordRevokedAttempt(device.merchantId, device.deviceId);
+    throw new ApiError(401, "DEVICE_REVOKED");
+  }
   return { id: device.deviceId, merchantId: device.merchantId, storeId: device.storeId };
+}
+
+// Tablette révoquée (perdue, volée) qui se connecte encore : alerte du patron (dossier initial §16),
+// une trace par heure au plus pour ne pas remplir l'audit.
+async function recordRevokedAttempt(merchantId: string, deviceId: string): Promise<void> {
+  await withMerchant(merchantId, async (tx) => {
+    await tx.execute(sql`
+      INSERT INTO audit_logs (merchant_id, actor, action, target)
+      SELECT ${merchantId}::uuid, 'system', 'device.revoked_attempt', ${`device:${deviceId}`}
+      WHERE NOT EXISTS (
+        SELECT 1 FROM audit_logs
+        WHERE action = 'device.revoked_attempt' AND target = ${`device:${deviceId}`} AND created_at > now() - interval '1 hour'
+      )`);
+  });
 }
 
 // Tolère la saisie au clavier : espaces et tirets ignorés, majuscules.

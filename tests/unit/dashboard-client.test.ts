@@ -26,7 +26,7 @@ describe("abonnement", () => {
   });
 
   it("tarifs de la spec (HT)", () => {
-    expect(PLANS).toEqual([
+    expect(PLANS).toMatchObject([
       { id: "essential", name: "Essentiel", month: 29, year: 288 },
       { id: "pro", name: "Pro", month: 49, year: 468 },
     ]);

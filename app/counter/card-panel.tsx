@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useEffectEvent, useState } from "react";
-import { CheckIcon, GiftIcon, UndoIcon } from "@/components/icons";
+import { CheckIcon, GiftIcon, SparklesIcon, UndoIcon } from "@/components/icons";
 import { SheetHeader, useSheet } from "@/components/sheet";
 import { Alert, Button, Field, Input, PRESSABLE, Skeleton } from "@/components/ui";
 import { ApiClientError, errorText } from "@/lib/client/api";
@@ -100,7 +100,8 @@ export function CardPanel({
       const body = { cardToken, method, ...(card.programType === "points" ? { amount: value } : {}) };
       const result = await earnKey.run((idempotencyKey) => counterApi<OperationResult>("/api/v1/counter/transactions", { method: "POST", body, idempotencyKey }));
       const delta = result.card.balance - card.balance;
-      const added = card.programType === "stamps" ? "Tampon ajouté" : `+${delta} point${delta > 1 ? "s" : ""}`;
+      const added =
+        card.programType === "stamps" ? (delta > 1 ? `${delta} tampons ajoutés` : "Tampon ajouté") : `+${delta} point${delta > 1 ? "s" : ""}`;
       const unlocked = result.card.rewardAvailable && !card.rewardAvailable ? " · Récompense débloquée !" : "";
       // Vibration et tampon qui s'imprime au même instant (même cause, même moment).
       haptic("success");
@@ -233,6 +234,13 @@ export function CardPanel({
               </Alert>
             )}
 
+            {card.bonus && (
+              <p className="flex items-center justify-center gap-2 rounded-2xl bg-brand-soft px-4 py-2.5 text-center font-semibold text-brand">
+                <SparklesIcon className="size-5 shrink-0" />
+                {card.bonus.label}
+              </p>
+            )}
+
             {card.programType === "points" ? (
               <div className="flex flex-col gap-3">
                 <Field label="Montant du passage (€)">
@@ -253,7 +261,7 @@ export function CardPanel({
               </div>
             ) : (
               <Button size="lg" className="h-20 text-2xl" onClick={earn} loading={busy === "earn"} disabled={busy !== null}>
-                + 1 tampon
+                + {card.bonus?.multiplier ?? 1} tampon{(card.bonus?.multiplier ?? 1) > 1 ? "s" : ""}
               </Button>
             )}
 

@@ -1,8 +1,9 @@
 // Campagnes du patron (SPEC §6.4) : un message envoyé sur les cartes des clients d'un groupe, deux
 // fois par semaine au plus. L'envoi passe par l'outbox (campaign.batch, lots de 100), inscrite dans
-// la même transaction que la campagne ; rien de lent ici.
+// la même transaction que la campagne ; rien de lent ici. Offre Pro.
 import { sql } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
+import { merchantPlanWithinTx, planHas } from "@/lib/billing/plans";
 import { auditLogs, campaignDeliveries, campaigns } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
@@ -89,6 +90,7 @@ export async function sendCampaign(merchantId: string, userId: string, input: Ca
   return withMerchant(merchantId, async (tx) => {
     // Deux envois simultanés ne doivent pas dépasser le quota : un verrou par commerce le temps
     // de la transaction.
+    if (!planHas(await merchantPlanWithinTx(tx), "campaigns")) throw new ApiError(403, "PLAN_UPGRADE_REQUIRED");
     await tx.execute(sql`SELECT pg_advisory_xact_lock(hashtextextended(${`campaigns:${merchantId}`}, 0))`);
     const usage = await weeklyUsage(tx);
     if (usage.used >= WEEKLY_CAMPAIGNS) {

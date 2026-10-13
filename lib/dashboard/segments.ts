@@ -2,7 +2,7 @@
 // partagée par les campagnes et la liste des clients. Toujours dans withMerchant (RLS).
 import { sql, type SQL } from "drizzle-orm";
 
-export const SEGMENTS = ["all", "new", "loyal", "near_reward", "reward_ready", "at_risk"] as const;
+export const SEGMENTS = ["all", "new", "loyal", "near_reward", "reward_ready", "at_risk", "lapsed"] as const;
 export type Segment = (typeof SEGMENTS)[number];
 
 export const SEGMENT_LABELS: Record<Segment, string> = {
@@ -12,6 +12,7 @@ export const SEGMENT_LABELS: Record<Segment, string> = {
   near_reward: "Proches d'une récompense",
   reward_ready: "Récompense disponible",
   at_risk: "À risque (absents depuis 30 jours)",
+  lapsed: "Perdus de vue (absents depuis 60 jours)",
 };
 
 // « Proche » : il manque au plus 20 % de l'objectif de la carte (au moins un tampon).
@@ -30,6 +31,8 @@ export function segmentCondition(segment: Segment): SQL {
       return sql`c.balance >= c.goal`;
     case "at_risk":
       return sql`cu.last_visit_at < now() - interval '30 days'`;
+    case "lapsed":
+      return sql`cu.last_visit_at < now() - interval '60 days'`;
   }
 }
 

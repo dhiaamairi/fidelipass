@@ -324,3 +324,20 @@ export function GearIcon(props: IconProps) {
     </Icon>
   );
 }
+
+export function BoltIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M13 2.5L4.5 13.5H11L10 21.5l8.5-11H12l1-8z" />
+    </Icon>
+  );
+}
+
+export function LockIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="5" y="10.5" width="14" height="10" rx="2.5" />
+      <path d="M8 10.5V7.5a4 4 0 018 0v3" />
+    </Icon>
+  );
+}

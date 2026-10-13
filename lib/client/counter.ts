@@ -15,6 +15,7 @@ export type CounterCardSheet = {
   rewardAvailable: boolean;
   rewardLabel: string;
   programType: "stamps" | "points";
+  bonus: { multiplier: number; until: string | null; label: string } | null; // règle bonus en cours
   recent: {
     transactionId: string;
     type: "earn" | "redeem" | "adjust";
