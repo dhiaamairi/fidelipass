@@ -1,10 +1,25 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CardCarousel } from "@/components/home/card-carousel";
+import { CardMarquee } from "@/components/home/card-marquee";
 import { CtaLink, HomeFooter, HomeHeader } from "@/components/home/chrome";
-import { FAQ, HERO_CARDS, NOTICES, SHOWCASE, STATS, templateDesign, TRADES, WEEKLY_REPORT, type ShowcaseCard, type Stat } from "@/components/home/content";
+import {
+  FAQ,
+  HERO_CARDS,
+  JOURNEY,
+  MORE_CARDS,
+  NOTICES,
+  SHOWCASE,
+  STATS,
+  templateDesign,
+  TRADES,
+  WEEKLY_REPORT,
+  type MiniCardData,
+  type Stat,
+} from "@/components/home/content";
 import { CounterPhone, WalletPhone } from "@/components/home/phone";
 import { RotatingWord } from "@/components/home/rotating-word";
+import { StampJourney } from "@/components/home/stamp-journey";
 import {
   ChartIcon,
   CheckIcon,
@@ -31,8 +46,15 @@ export default function Home() {
       <HomeHeader />
       <main className="flex flex-1 flex-col">
         <Hero />
+        <Marquee />
         <Problem />
         <HowItWorks />
+        <StampJourney
+          {...JOURNEY}
+          design={templateDesign(JOURNEY.card.template)}
+          eyebrow="En direct"
+          title="faites défiler : la carte se remplit"
+        />
         <Templates />
         <Messages />
         <Counter />
@@ -132,14 +154,34 @@ function Hero() {
           <div className="relative h-[330px] sm:h-[430px] lg:h-auto">
             <WalletPhone
               card={HERO_CARDS.back}
-              className="absolute top-14 left-1/2 z-0 translate-x-[2%] [--phone-zoom:0.53] sm:[--phone-zoom:0.62] lg:top-32 lg:right-2 lg:left-auto lg:translate-x-0"
+              design={templateDesign(HERO_CARDS.back.template)}
+              className="parallax-back absolute top-14 left-1/2 z-0 translate-x-[2%] [--phone-zoom:0.53] sm:[--phone-zoom:0.62] lg:top-32 lg:right-2 lg:left-auto lg:translate-x-0"
             />
             <WalletPhone
               card={HERO_CARDS.front}
-              className="absolute top-0 left-1/2 z-10 -translate-x-[82%] [--phone-zoom:0.58] sm:[--phone-zoom:0.69] lg:top-16 lg:left-2 lg:translate-x-0"
+              design={templateDesign(HERO_CARDS.front.template)}
+              className="parallax-front absolute top-0 left-1/2 z-10 -translate-x-[82%] [--phone-zoom:0.58] sm:[--phone-zoom:0.69] lg:top-16 lg:left-2 lg:translate-x-0"
             />
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Bandeau de cartes qui défile
+// ---------------------------------------------------------------------------------------------
+
+function Marquee() {
+  const withDesign = (cards: MiniCardData[]) => cards.map((card) => ({ ...card, design: templateDesign(card.template) }));
+  return (
+    <section className="pt-14 sm:pt-20">
+      <p className="reveal px-4 text-center text-sm font-medium text-muted">
+        Barbiers, cafés, boulangeries, ongleries, garages… {CARD_TEMPLATES.length} modèles de carte, à vos couleurs.
+      </p>
+      <div className="mt-6">
+        <CardMarquee rows={[withDesign(SHOWCASE), withDesign(MORE_CARDS)]} />
       </div>
     </section>
   );
@@ -302,7 +344,7 @@ function Templates() {
         <CardCarousel label="Exemples de cartes de fidélité">
           {SHOWCASE.map((card) => (
             <figure key={card.template}>
-              <WalletPhone card={card} cut className="[--phone-zoom:0.636] sm:[--phone-zoom:0.697]" />
+              <WalletPhone card={card} design={templateDesign(card.template)} cut className="[--phone-zoom:0.636] sm:[--phone-zoom:0.697]" />
               <figcaption className="mt-5 px-1">
                 <h3 className="text-xl font-semibold tracking-[-0.01em]">{card.title}</h3>
                 <p className="mt-1.5 text-muted">{card.text}</p>
@@ -649,7 +691,7 @@ function FinalCall() {
   );
 }
 
-function MiniCard({ card }: { card: ShowcaseCard }) {
+function MiniCard({ card }: { card: MiniCardData }) {
   return (
     <LoyaltyCard
       merchantName={card.merchant}

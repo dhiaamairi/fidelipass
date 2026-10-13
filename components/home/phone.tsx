@@ -5,7 +5,8 @@
 // tronqué. Purement décoratifs : masqués aux lecteurs d'écran, le texte voisin dit la même chose.
 import type { ReactNode } from "react";
 import { LoyaltyCard } from "@/components/loyalty-card";
-import { templateDesign, type ShowcaseCard } from "./content";
+import type { CardDesign } from "@/lib/card-design/schema";
+import type { MiniCardData } from "./content";
 
 // `cut` : seul le haut du téléphone est montré (la carte), coupé net comme une capture recadrée.
 export function Phone({ children, className = "", tone = "light", cut = false }: { children: ReactNode; className?: string; tone?: "light" | "dark"; cut?: boolean }) {
@@ -44,13 +45,30 @@ function StatusIcons() {
 }
 
 // La carte de fidélité d'un commerce d'exemple, telle qu'elle s'affiche dans le téléphone du client.
-export function WalletPhone({ card, className = "", qr = true, cut = false }: { card: ShowcaseCard; className?: string; qr?: boolean; cut?: boolean }) {
+// Le design est résolu par l'appelant (templateDesign) : ce fichier n'embarque pas le catalogue des
+// modèles, il peut donc servir dans un composant client.
+export function WalletPhone({
+  card,
+  design,
+  className = "",
+  qr = true,
+  cut = false,
+  notice,
+}: {
+  card: MiniCardData;
+  design: CardDesign;
+  className?: string;
+  qr?: boolean;
+  cut?: boolean;
+  notice?: ReactNode; // notification affichée au-dessus de la carte, dans une place de hauteur fixe
+}) {
   return (
     <Phone className={className} cut={cut}>
       <div className="flex flex-1 flex-col px-4 pt-2">
+        {notice !== undefined && <div className="relative mb-3 h-[132px] shrink-0">{notice}</div>}
         <LoyaltyCard
           merchantName={card.merchant}
-          design={templateDesign(card.template)}
+          design={design}
           logoUrl={null}
           bannerUrl={null}
           state={card.state}
@@ -64,6 +82,22 @@ export function WalletPhone({ card, className = "", qr = true, cut = false }: { 
         </div>
       </div>
     </Phone>
+  );
+}
+
+// Notification de l'écran de verrouillage (place `notice` de WalletPhone). Elle descend en
+// apparaissant (simple fondu avec « Réduire les animations ») ; changer sa `key` la rejoue.
+export function PhoneNotice({ app, header, body }: { app: string; header: string; body?: string }) {
+  return (
+    <div className="animate-notice-in rounded-[1.6rem] bg-white/85 p-4 text-zinc-900 shadow-[0_12px_32px_-10px_rgb(0_0_0/0.45)] ring-1 ring-black/5 backdrop-blur-xl">
+      <div className="flex items-center gap-2 text-[13px] text-zinc-500">
+        <span className="flex size-6 items-center justify-center rounded-md bg-[#3E2723] text-[12px] font-bold text-white">{app.slice(0, 1)}</span>
+        <span className="font-medium tracking-wide uppercase">{app}</span>
+        <span className="ml-auto">maintenant</span>
+      </div>
+      <p className="mt-2 text-[17px] font-semibold">{header}</p>
+      {body && <p className="text-[16px] leading-snug">{body}</p>}
+    </div>
   );
 }
 

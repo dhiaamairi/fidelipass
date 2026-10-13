@@ -14,6 +14,10 @@ export type CardTextContext = {
 // patron peut choisir deux fois le même contenu).
 export type CardField = { key: string; kind: FieldKind; label: string; value: string };
 
+// Notification d'Apple Wallet quand le compteur change (%@ : nouvelle valeur, « 4 / 8 »). La page
+// d'accueil montre ce même message.
+export const BALANCE_CHANGE_MESSAGE = "Votre carte : %@";
+
 // Récompenses en attente : chaque objectif atteint en vaut une (le solde peut le dépasser).
 export function rewardsAvailable(balance: number, goal: number): number {
   return goal > 0 ? Math.floor(Math.max(0, balance) / goal) : 0;

@@ -36,6 +36,62 @@ npm run db:app-role         # rôle fidelipass_app, mot de passe repris de DATAB
 npm run db:seed             # Barbier Démo : PIN 1234 / 5678, code d'appairage DEMO2026 (10 min)
 ```
 
+## Lancer l'application sur votre ordinateur (sans aucun compte)
+
+Il faut **Git**, **Node.js** (version LTS) et **Docker Desktop** ouvert. Les commandes se tapent
+dans un terminal, dans le dossier du projet.
+
+1. Récupérer le projet :
+   ```bash
+   git clone https://github.com/dhiaamairi/fidelipass.git   # une seule fois
+   cd fidelipass
+   git pull                                                 # les fois suivantes
+   npm ci
+   ```
+2. Créer la base de données (PostgreSQL dans Docker) :
+   ```bash
+   docker compose up -d --wait
+   docker compose exec postgres-test createdb -U postgres fidelipass_dev
+   ```
+3. Créer le fichier `.env.local` à la racine du projet, avec ce contenu :
+   ```
+   APP_URL=http://localhost:3000
+   CRON_SECRET=remplacer-par-un-texte-aleatoire
+   CUSTOMER_COOKIE_SECRET=remplacer-par-un-autre-texte-aleatoire
+   DATABASE_URL=postgres://fidelipass_app:fidelipass_app_test_only@localhost:5433/fidelipass_dev
+   DATABASE_URL_DIRECT=postgres://postgres:postgres@localhost:5433/fidelipass_dev
+   DATABASE_URL_ADMIN=postgres://postgres:postgres@localhost:5433/fidelipass_dev
+   NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=cle-locale
+   ```
+   Pour les deux textes aléatoires : `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`
+   (une fois pour chacun). Le mot de passe `fidelipass_app_test_only` est celui de la base de test :
+   les tests le remettent à chaque lancement, gardez-le en local (jamais en production).
+4. Préparer la base et les données de démonstration :
+   ```bash
+   npm run db:migrate
+   npm run db:app-role
+   npm run db:seed
+   ```
+5. Lancer l'application, et dans un **second terminal** la connexion locale du patron :
+   ```bash
+   npm run dev          # premier terminal
+   npm run dev:auth     # second terminal
+   ```
+6. Ouvrir **http://localhost:3000** dans le navigateur :
+
+   | Page | Adresse | À savoir |
+   | --- | --- | --- |
+   | Accueil | http://localhost:3000 | |
+   | Inscription d'un client | http://localhost:3000/barbier-demo | sur téléphone, ou en réduisant la fenêtre |
+   | Comptoir | http://localhost:3000/counter | code d'appairage `DEMO2026`, PIN employé `5678` (patron `1234`) |
+   | Tableau de bord | http://localhost:3000/dashboard | email `demo@fidelipass.test` ; le lien de connexion s'affiche dans le second terminal : ouvrez-le dans le même navigateur |
+
+- Les **codes SMS** (« J'ai déjà une carte ») s'affichent dans le premier terminal (ligne `sms_dev`).
+- Le **code d'appairage** n'est valable que 10 minutes et une seule fois : relancez `npm run db:seed`.
+- La base Docker est **effacée quand Docker s'arrête** : refaites alors l'étape 2 puis l'étape 4.
+- Apple Wallet, Google Wallet et Stripe ne sont pas branchés en local : la carte web fonctionne.
+
 ## Ordre de travail
 
 | Étape | Contenu | Pourquoi dans cet ordre |

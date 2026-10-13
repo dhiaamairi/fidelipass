@@ -2,14 +2,19 @@
 // les messages sont ceux que FidéliPass envoie réellement (messages/fr.json) : la vitrine ne
 // promet que ce que le produit fait.
 import type { CardState } from "@/lib/card-design/render";
+import { BALANCE_CHANGE_MESSAGE } from "@/lib/card-design/texts";
 import { DEFAULT_DESIGN, type CardDesign } from "@/lib/card-design/schema";
 import { CARD_TEMPLATES } from "@/lib/card-design/templates";
 import { renderMessage } from "@/lib/messaging/templates";
 import messages from "@/messages/fr.json";
+import type { JourneyStage } from "./journey";
 
 // Métiers qui défilent dans le grand titre (« … pour les barbiers »). Le premier est celui
 // affiché sans JavaScript et avec « Réduire les animations ».
 export const TRADES = ["barbiers", "cafés", "boulangeries", "snacks", "ongleries", "fleuristes", "pizzerias", "primeurs"];
+
+// Carte d'exemple réduite à ce qu'affiche une carte (bandeau défilant, mosaïque).
+export type MiniCardData = { template: string; merchant: string; firstName: string; reward: string; state: CardState };
 
 export type ShowcaseCard = {
   template: string; // identifiant d'un modèle de CARD_TEMPLATES
@@ -128,19 +133,21 @@ export type WalletNotice = { header: string; body: string; title: string; text: 
 
 // Messages Wallet réels, remplis pour un commerce d'exemple.
 const EXAMPLE = { merchant: "Café du Centre", reward: "Un café offert", goal: "8", unit: "tampons" };
+const WELCOME: WalletNotice = {
+  header: renderMessage("welcomeHeader", EXAMPLE),
+  body: renderMessage("welcomeBody", EXAMPLE),
+  title: "Bienvenue",
+  text: "Dès l'inscription, un message de bienvenue rappelle la récompense et le nombre de tampons.",
+};
+const REWARD: WalletNotice = {
+  header: renderMessage("rewardHeader", EXAMPLE),
+  body: renderMessage("rewardBody", EXAMPLE),
+  title: "Récompense",
+  text: "Au dernier tampon, un message l'annonce sur la carte du client.",
+};
 export const NOTICES: WalletNotice[] = [
-  {
-    header: renderMessage("welcomeHeader", EXAMPLE),
-    body: renderMessage("welcomeBody", EXAMPLE),
-    title: "Bienvenue",
-    text: "Dès l'inscription, un message de bienvenue rappelle la récompense et le nombre de tampons.",
-  },
-  {
-    header: renderMessage("rewardHeader", EXAMPLE),
-    body: renderMessage("rewardBody", EXAMPLE),
-    title: "Récompense",
-    text: "Au dernier tampon, un message l'annonce sur la carte du client.",
-  },
+  WELCOME,
+  REWARD,
   {
     header: renderMessage("winbackHeader", EXAMPLE),
     body: renderMessage("winbackBody", { ...EXAMPLE, balance: "5", goal: "8" }),
@@ -195,3 +202,41 @@ export const FAQ: Question[] = [
     a: "Elles sont hébergées en Europe et jamais partagées avec un autre commerce. Chaque client peut effacer ses données depuis sa carte ; sans visite pendant 3 ans, elles sont effacées automatiquement.",
   },
 ];
+
+// Seconde rangée du bandeau qui défile : d'autres métiers, d'autres modèles de la bibliothèque.
+export const MORE_CARDS: MiniCardData[] = [
+  { template: "glacier", merchant: "Glacier Gelato", firstName: "Emma", reward: "Une glace offerte", state: { type: "stamps", balance: 5, goal: 8 } },
+  { template: "spa", merchant: "Spa Sérénité", firstName: "Julie", reward: "Un massage offert", state: { type: "stamps", balance: 3, goal: 6 } },
+  { template: "bubble-tea", merchant: "Bubble Time", firstName: "Lina", reward: "Un bubble tea offert", state: { type: "stamps", balance: 6, goal: 9 } },
+  { template: "librairie", merchant: "Librairie des Arts", firstName: "Paul", reward: "10 € offerts", state: { type: "points", balance: 70, goal: 100 } },
+  { template: "garage", merchant: "Garage du Rond-Point", firstName: "Marc", reward: "Une vidange offerte", state: { type: "stamps", balance: 2, goal: 5 } },
+  { template: "cupcakes", merchant: "Sweet Cupcakes", firstName: "Chloé", reward: "Un cupcake offert", state: { type: "stamps", balance: 7, goal: 10 } },
+  { template: "coiffure", merchant: "Salon Élégance", firstName: "Sophie", reward: "Un brushing offert", state: { type: "stamps", balance: 3, goal: 8 } },
+  { template: "pressing", merchant: "Pressing du Centre", firstName: "Thomas", reward: "Une chemise offerte", state: { type: "stamps", balance: 6, goal: 10 } },
+];
+
+// Parcours d'une carte au défilement : les étapes (texte de gauche) et les vrais messages que la
+// carte reçoit (bienvenue et récompense de Google Wallet, compteur d'Apple Wallet).
+export const JOURNEY = {
+  card: CAFE,
+  steps: [
+    {
+      stage: "welcome",
+      title: "Le client s'inscrit en 30 secondes",
+      text: "Il scanne le QR code du comptoir : sa carte arrive dans son téléphone, avec un message de bienvenue.",
+    },
+    {
+      stage: "stamps",
+      title: "À chaque visite, un tampon",
+      text: "L'employé scanne la carte et tape son code PIN : le tampon s'imprime aussitôt chez le client.",
+    },
+    {
+      stage: "reward",
+      title: "Le dernier tampon offre la récompense",
+      text: "Le client est prévenu sur sa carte. Il n'a plus qu'à revenir la chercher.",
+    },
+  ] satisfies { stage: JourneyStage; title: string; text: string }[],
+  welcome: { header: WELCOME.header, body: WELCOME.body },
+  reward: { header: REWARD.header, body: REWARD.body },
+  stampMessage: BALANCE_CHANGE_MESSAGE,
+};

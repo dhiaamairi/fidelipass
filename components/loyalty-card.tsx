@@ -118,7 +118,7 @@ export function CardStrip({
         node={tree}
         fresh={fresh}
         className="absolute inset-0 size-full"
-        label={state.type === "stamps" ? `${state.balance} tampons sur ${state.goal}` : `${state.balance} points sur ${state.goal}`}
+        label={`${state.balance} ${state.type === "stamps" ? "tampon" : "point"}${state.balance > 1 ? "s" : ""} sur ${state.goal}`}
       />
     </div>
   );

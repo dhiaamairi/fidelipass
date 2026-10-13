@@ -77,6 +77,19 @@
   --animate-fade-up: fade-up 420ms var(--ease-spring) both;
   --animate-fade-in: fade-in 200ms ease-out both;
   --animate-shake: shake 460ms linear both;
+  --animate-notice-in: notice-in 480ms var(--ease-spring) both;
+
+  /* Notification qui descend du haut de l'écran, comme sur l'écran de verrouillage. */
+  @keyframes notice-in {
+    from {
+      transform: translateY(-18px) scale(0.97);
+      opacity: 0;
+    }
+    to {
+      transform: none;
+      opacity: 1;
+    }
+  }
 
   @keyframes stamp-in {
     from {
@@ -351,7 +364,8 @@ body:has(.scheme-dark) {
    La secousse du code PIN est remplacée par la couleur (voir le pavé numérique). */
 @media (prefers-reduced-motion: reduce) {
   .animate-stamp-in,
-  .animate-fade-up {
+  .animate-fade-up,
+  .animate-notice-in {
     animation: fade-in 200ms ease-out both;
   }
   .animate-shake {
@@ -451,9 +465,72 @@ body:has(.home) {
   animation: word-in 520ms var(--ease-spring) both;
 }
 
+/* Barre de lecture sous l'en-tête : elle se remplit à mesure qu'on descend dans la page. */
+.scroll-progress {
+  transform: scaleX(0);
+}
+@keyframes grow-x {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Téléphones de la grande carte noire : au premier écran de défilement, celui de devant remonte
+   plus vite que celui de derrière, en s'inclinant un peu (impression de profondeur). La propriété
+   transform s'ajoute à translate (Tailwind), qui place les téléphones. */
+@keyframes drift-front {
+  to {
+    transform: translateY(-72px) rotate(-3deg);
+  }
+}
+@keyframes drift-back {
+  to {
+    transform: translateY(-26px) rotate(4deg);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-progress {
+    animation: grow-x linear both;
+    animation-timeline: scroll(root);
+  }
+  .parallax-front,
+  .parallax-back {
+    animation: drift-front linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 100vh;
+  }
+  .parallax-back {
+    animation-name: drift-back;
+  }
+}
+
+/* Bandeau de cartes qui défile tout seul : chaque rangée contient deux fois ses cartes, et glisse
+   de la moitié de sa largeur avant de repartir. */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 70s linear infinite;
+}
+.marquee-reverse {
+  animation-direction: reverse;
+  animation-duration: 84s;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
 @media (prefers-reduced-motion: reduce), print {
   .reveal,
-  .word-in {
+  .word-in,
+  .parallax-front,
+  .parallax-back,
+  .marquee-track {
     animation: none;
   }
 }
