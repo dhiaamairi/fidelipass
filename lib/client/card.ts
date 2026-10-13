@@ -14,6 +14,7 @@ export type PublicMerchant = {
     welcomeStamps: number;
     design: CardDesign;
     bannerUrl: string | null;
+    backdropUrl: string | null;
   };
 };
 
@@ -21,7 +22,7 @@ export type CustomerCard = {
   cardId: string;
   firstName: string;
   merchant: { name: string; logoUrl: string | null };
-  program: { name: string; type: "stamps" | "points"; rewardLabel: string; design: CardDesign; bannerUrl: string | null };
+  program: { name: string; type: "stamps" | "points"; rewardLabel: string; design: CardDesign; bannerUrl: string | null; backdropUrl: string | null };
   balance: number;
   goal: number;
   remaining: number;

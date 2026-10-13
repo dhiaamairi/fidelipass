@@ -142,8 +142,11 @@ export async function buildApplePass(data: ApplePassData): Promise<Buffer> {
   pass.type = "storeCard";
   // Compteur en haut à droite ; le bandeau (strip) montre les tampons, sans texte par-dessus.
   pass.headerFields.push({ key: "balance", label: texts.header.label, value: texts.header.value, changeMessage: BALANCE_CHANGE_MESSAGE });
+  // Jusqu'à quatre champs : les deux premiers en champs secondaires, les suivants en champs
+  // auxiliaires (une carte magasin en affiche quatre au plus, sous le bandeau).
   texts.fields.forEach((field, i) => {
-    pass.secondaryFields.push({ key: field.key, label: field.label, value: field.value, ...(i === 1 ? { textAlignment: "PKTextAlignmentRight" as const } : {}) });
+    const entry = { key: field.key, label: field.label, value: field.value, ...(i % 2 === 1 ? { textAlignment: "PKTextAlignmentRight" as const } : {}) };
+    (i < 2 ? pass.secondaryFields : pass.auxiliaryFields).push(entry);
   });
   pass.backFields.push(
     {

@@ -18,7 +18,7 @@ CREATE TYPE device_kind     AS ENUM ('counter', 'nfc_stand');
 CREATE TYPE request_status  AS ENUM ('pending', 'confirmed', 'rejected', 'expired');
 CREATE TYPE outbox_status   AS ENUM ('pending', 'done', 'failed');
 CREATE TYPE sub_status      AS ENUM ('trialing', 'active', 'past_due', 'paused', 'canceled');
-CREATE TYPE media_kind      AS ENUM ('logo', 'banner');
+CREATE TYPE media_kind      AS ENUM ('logo', 'banner', 'backdrop');
 
 -- ---------------------------------------------------------------------
 -- 2. Tables métier
@@ -225,7 +225,7 @@ CREATE TABLE subscriptions (
   updated_at          timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE TABLE media (                                      -- logo et bannière envoyés par le commerçant
+CREATE TABLE media (                                      -- logo, bannière et photo de fond envoyés par le commerçant
   id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   merchant_id   uuid NOT NULL REFERENCES merchants(id) ON DELETE CASCADE,
   kind          media_kind NOT NULL,

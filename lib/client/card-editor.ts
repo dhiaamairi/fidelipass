@@ -9,8 +9,11 @@ export { contrastRatio } from "@/lib/card-design/color";
 
 // Bannière envoyée : taille du bandeau Apple en @3x, la plus grande demandée par les Wallet.
 export const BANNER_SIZE = { width: 1125, height: 369 } as const;
+// Photo de fond de toute la carte, en portrait 2:3 (la carte web la recadre à sa hauteur).
+export const BACKDROP_SIZE = { width: 1080, height: 1620 } as const;
 // Mêmes limites que le serveur (lib/dashboard/media.ts), avec une marge.
 export const BANNER_MAX_BYTES = 1000 * 1024;
+export const BACKDROP_MAX_BYTES = 1000 * 1024;
 export const LOGO_MAX_BYTES = 500 * 1024;
 export const LOGO_MIN_SIDE = 64;
 export const LOGO_SIDES = [800, 640, 512, 400, 320, 256] as const; // essais successifs si trop lourd

@@ -17,7 +17,7 @@ import { applyTemplate, CARD_TEMPLATES } from "@/lib/card-design/templates";
 import { applyTheme, BRAND_STYLE_LABELS, proThemes, type BrandStyle } from "@/lib/card-design/themes";
 import { STAMP_ICONS } from "@/lib/card-design/icons";
 import { dominantColor } from "@/lib/client/card-editor";
-import { Chips, Group, logoUrlOf, TILE, tileState, type DesignEditorProps } from "./editor-parts";
+import { backdropUrlOf, Chips, Group, logoUrlOf, TILE, tileState, type DesignEditorProps } from "./editor-parts";
 import { ColorField, IconGlyph } from "./pickers";
 
 const WEIGHT_OPTIONS = [
@@ -152,6 +152,7 @@ export function AssistantSection({ design, onChange, type, slug, readOnly }: Des
                     state={sample}
                     logoUrl={logoUrlOf(preview, slug)}
                     bannerUrl={preview.banner.kind === "image" ? mediaPath(slug, preview.banner.mediaId) : null}
+                    backdropUrl={backdropUrlOf(preview, slug)}
                   />
                 </span>
                 <span className="px-1 pb-1 text-sm font-semibold text-ink">{theme.name}</span>
@@ -230,6 +231,7 @@ export function AssistantSection({ design, onChange, type, slug, readOnly }: Des
                       state={sample}
                       logoUrl={logoUrlOf(preview, slug)}
                       bannerUrl={preview.banner.kind === "image" ? mediaPath(slug, preview.banner.mediaId) : null}
+                    backdropUrl={backdropUrlOf(preview, slug)}
                     />
                   </span>
                   <span className="px-1 pb-1">

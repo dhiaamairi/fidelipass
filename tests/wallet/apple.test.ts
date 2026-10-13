@@ -149,6 +149,8 @@ describe("carte .pkpass", () => {
       fields: [
         { kind: "remaining", label: "", value: "" },
         { kind: "remaining", label: "Encore", value: "" }, // deux fois le même contenu : identifiants distincts
+        { kind: "custom", label: "Instagram", value: "@barbier" },
+        { kind: "firstName", label: "", value: "" },
       ],
       rulesText: "Une coupe offerte toutes les 10 coupes.",
     };
@@ -157,11 +159,16 @@ describe("carte .pkpass", () => {
     const pass = JSON.parse(String(files.get("pass.json"))) as Record<string, unknown>;
     expect(pass).toMatchObject({ backgroundColor: "rgb(122, 31, 31)", foregroundColor: "rgb(255, 248, 231)", labelColor: "rgb(242, 193, 78)" });
     expect(pass).not.toHaveProperty("logoText"); // le logo contient déjà le nom
-    const storeCard = pass.storeCard as { headerFields: unknown[]; secondaryFields: unknown[]; backFields: { key: string; value: string }[] };
+    const storeCard = pass.storeCard as { headerFields: unknown[]; secondaryFields: unknown[]; auxiliaryFields: unknown[]; backFields: { key: string; value: string }[] };
     expect(storeCard.headerFields).toEqual([expect.objectContaining({ label: "COUPES", value: "1 / 10" })]);
     expect(storeCard.secondaryFields).toEqual([
       { key: "field1", label: "AVANT LA RÉCOMPENSE", value: "9 tampons" },
       { key: "field2", label: "ENCORE", value: "9 tampons", textAlignment: "PKTextAlignmentRight" },
+    ]);
+    // Champs 3 et 4 : auxiliaires (une carte magasin en montre quatre au plus).
+    expect(storeCard.auxiliaryFields).toEqual([
+      { key: "field3", label: "INSTAGRAM", value: "@barbier" },
+      { key: "field4", label: "PRÉNOM", value: expect.any(String), textAlignment: "PKTextAlignmentRight" },
     ]);
     expect(storeCard.backFields.find((b) => b.key === "rules")?.value).toBe("Une coupe offerte toutes les 10 coupes.");
     expect(imageInfo(files.get("logo@2x.png") ?? Buffer.alloc(0))).toMatchObject({ width: 320, height: 100 });

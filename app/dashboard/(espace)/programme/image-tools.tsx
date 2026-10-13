@@ -1,13 +1,16 @@
 "use client";
 
-// Images du commerce dans l'éditeur : la photo de bannière est cadrée par le patron (glisser,
-// zoomer) puis redessinée au format du bandeau Apple @3x ; le logo est réduit. Tout se fait dans
-// le navigateur avant l'envoi : le serveur ne reçoit que des images au bon format.
+// Images du commerce dans l'éditeur : la photo de bannière (ou de fond de carte) est cadrée par le
+// patron (glisser, zoomer) puis redessinée à son format (bandeau Apple @3x, ou portrait 2:3) ; le
+// logo est réduit. Tout se fait dans le navigateur avant l'envoi : le serveur ne reçoit que des
+// images au bon format.
 import { useEffect, useRef, useState, type PointerEvent, type ReactNode } from "react";
 import { Sheet, SheetHeader, useSheet } from "@/components/sheet";
 import { Alert, Button, Slider } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import {
+  BACKDROP_MAX_BYTES,
+  BACKDROP_SIZE,
   BANNER_MAX_BYTES,
   BANNER_SIZE,
   base64Bytes,
@@ -20,9 +23,29 @@ import {
   logoSize,
   logoTooSmall,
   type Focus,
+  type Size,
 } from "@/lib/client/card-editor";
 
-type Uploaded = { id: string; kind: "logo" | "banner"; width: number; height: number };
+type PhotoKind = "banner" | "backdrop";
+type Uploaded = { id: string; kind: "logo" | PhotoKind; width: number; height: number };
+
+// Format de chaque photo cadrée : taille envoyée, poids maximal, cadre affiché pendant le cadrage.
+const PHOTO: Record<PhotoKind, { size: Size; maxBytes: number; frame: string; title: string; subtitle: string }> = {
+  banner: {
+    size: BANNER_SIZE,
+    maxBytes: BANNER_MAX_BYTES,
+    frame: "aspect-[1125/369] w-full",
+    title: "Cadrer la photo",
+    subtitle: "Glissez la photo pour choisir la partie visible ; les tampons se posent par-dessus.",
+  },
+  backdrop: {
+    size: BACKDROP_SIZE,
+    maxBytes: BACKDROP_MAX_BYTES,
+    frame: "mx-auto aspect-[2/3] w-full max-w-[16rem]",
+    title: "Cadrer la photo de fond",
+    subtitle: "Glissez la photo pour choisir la partie visible derrière la carte.",
+  },
+};
 
 async function readImage(file: File): Promise<ImageBitmap> {
   try {
@@ -42,18 +65,19 @@ function canvasOf(width: number, height: number): CanvasRenderingContext2D {
   return context;
 }
 
-function drawBanner(context: CanvasRenderingContext2D, image: ImageBitmap, focus: Focus) {
-  const { sx, sy, sw, sh } = coverSource(image, BANNER_SIZE, focus);
-  context.drawImage(image, sx, sy, sw, sh, 0, 0, BANNER_SIZE.width, BANNER_SIZE.height);
+function drawPhoto(context: CanvasRenderingContext2D, image: ImageBitmap, focus: Focus, size: Size) {
+  const { sx, sy, sw, sh } = coverSource(image, size, focus);
+  context.drawImage(image, sx, sy, sw, sh, 0, 0, size.width, size.height);
 }
 
-// Bannière en JPEG : qualité réduite par paliers jusqu'à passer sous la limite du serveur.
-function bannerData(image: ImageBitmap, focus: Focus): string {
-  const context = canvasOf(BANNER_SIZE.width, BANNER_SIZE.height);
-  drawBanner(context, image, focus);
+// Photo en JPEG : qualité réduite par paliers jusqu'à passer sous la limite du serveur.
+function photoData(image: ImageBitmap, focus: Focus, kind: PhotoKind): string {
+  const { size, maxBytes } = PHOTO[kind];
+  const context = canvasOf(size.width, size.height);
+  drawPhoto(context, image, focus, size);
   for (const quality of [0.86, 0.78, 0.7, 0.6, 0.5]) {
     const data = dataUrlBase64(context.canvas.toDataURL("image/jpeg", quality));
-    if (base64Bytes(data) <= BANNER_MAX_BYTES) return data;
+    if (base64Bytes(data) <= maxBytes) return data;
   }
   throw new Error("Photo trop détaillée : essayez une autre image.");
 }
@@ -77,7 +101,7 @@ function messageOf(error: unknown): string {
   return error instanceof Error ? error.message : errorText(error);
 }
 
-function upload(kind: "logo" | "banner", data: string) {
+function upload(kind: "logo" | PhotoKind, data: string) {
   return api<Uploaded>("/api/v1/dashboard/media", { method: "POST", body: { kind, data } });
 }
 
@@ -105,15 +129,25 @@ function FilePicker({ label, disabled, loading, onFile, variant = "secondary" }:
 }
 
 // ---------------------------------------------------------------------
-// Bannière
+// Photo de la bannière ou du fond de la carte
 // ---------------------------------------------------------------------
-export function BannerUpload({
+export function BannerUpload(props: { label: string; disabled: boolean; onUploaded: (mediaId: string) => void; overlay: ReactNode; dim: number }) {
+  return <PhotoUpload kind="banner" {...props} />;
+}
+
+export function BackdropUpload(props: { label: string; disabled: boolean; onUploaded: (mediaId: string) => void; dim: number }) {
+  return <PhotoUpload kind="backdrop" overlay={null} {...props} />;
+}
+
+function PhotoUpload({
+  kind,
   label,
   disabled,
   onUploaded,
   overlay,
   dim,
 }: {
+  kind: PhotoKind;
   label: string;
   disabled: boolean;
   onUploaded: (mediaId: string) => void;
@@ -139,8 +173,9 @@ export function BannerUpload({
       </div>
       {error && <Alert>{error}</Alert>}
       {image && (
-        <Sheet label="Cadrer la photo" onClosed={() => setImage(null)}>
-          <BannerCropper
+        <Sheet label={PHOTO[kind].title} onClosed={() => setImage(null)}>
+          <PhotoCropper
+            kind={kind}
             image={image}
             overlay={overlay}
             dim={dim}
@@ -154,7 +189,8 @@ export function BannerUpload({
   );
 }
 
-function BannerCropper({ image, overlay, dim, onUploaded }: { image: ImageBitmap; overlay: ReactNode; dim: number; onUploaded: (mediaId: string) => void }) {
+function PhotoCropper({ kind, image, overlay, dim, onUploaded }: { kind: PhotoKind; image: ImageBitmap; overlay: ReactNode; dim: number; onUploaded: (mediaId: string) => void }) {
+  const photo = PHOTO[kind];
   const { close } = useSheet();
   const canvas = useRef<HTMLCanvasElement>(null);
   const drag = useRef<{ pointerId: number; x: number; y: number } | null>(null);
@@ -166,8 +202,8 @@ function BannerCropper({ image, overlay, dim, onUploaded }: { image: ImageBitmap
     const context = canvas.current?.getContext("2d");
     if (!context) return;
     context.imageSmoothingQuality = "high";
-    drawBanner(context, image, focus);
-  }, [image, focus]);
+    drawPhoto(context, image, focus, photo.size);
+  }, [image, focus, photo.size]);
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
     drag.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
@@ -177,7 +213,7 @@ function BannerCropper({ image, overlay, dim, onUploaded }: { image: ImageBitmap
     const current = drag.current;
     if (!current || current.pointerId !== event.pointerId) return;
     const shown = event.currentTarget.getBoundingClientRect().width;
-    setFocus((f) => dragFocus(f, image, BANNER_SIZE, shown, event.clientX - current.x, event.clientY - current.y));
+    setFocus((f) => dragFocus(f, image, photo.size, shown, event.clientX - current.x, event.clientY - current.y));
     drag.current = { ...current, x: event.clientX, y: event.clientY };
   }
   const release = () => {
@@ -188,7 +224,7 @@ function BannerCropper({ image, overlay, dim, onUploaded }: { image: ImageBitmap
     setSaving(true);
     setError(null);
     try {
-      const uploaded = await upload("banner", bannerData(image, focus));
+      const uploaded = await upload(kind, photoData(image, focus, kind));
       onUploaded(uploaded.id);
       close();
     } catch (caught) {
@@ -199,20 +235,22 @@ function BannerCropper({ image, overlay, dim, onUploaded }: { image: ImageBitmap
 
   return (
     <>
-      <SheetHeader title="Cadrer la photo" subtitle="Glissez la photo pour choisir la partie visible ; les tampons se posent par-dessus." />
+      <SheetHeader title={photo.title} subtitle={photo.subtitle} />
       <div className="flex flex-col gap-5 overflow-y-auto px-5 pb-5">
         <div
-          className="relative aspect-[1125/369] w-full cursor-grab touch-none overflow-hidden rounded-xl bg-fill select-none active:cursor-grabbing"
+          className={`relative ${photo.frame} cursor-grab touch-none overflow-hidden rounded-xl bg-fill select-none active:cursor-grabbing`}
           onPointerDown={onPointerDown}
           onPointerMove={onPointerMove}
           onPointerUp={release}
           onPointerCancel={release}
         >
-          <canvas ref={canvas} width={BANNER_SIZE.width} height={BANNER_SIZE.height} className="absolute inset-0 size-full" aria-label="Photo de la bannière" role="img" />
+          <canvas ref={canvas} width={photo.size.width} height={photo.size.height} className="absolute inset-0 size-full" aria-label={kind === "banner" ? "Photo de la bannière" : "Photo de fond de la carte"} role="img" />
           {dim > 0 && <div aria-hidden className="pointer-events-none absolute inset-0" style={{ backgroundColor: `rgb(0 0 0 / ${dim})` }} />}
-          <div aria-hidden className="pointer-events-none absolute inset-0 opacity-90">
-            {overlay}
-          </div>
+          {overlay && (
+            <div aria-hidden className="pointer-events-none absolute inset-0 opacity-90">
+              {overlay}
+            </div>
+          )}
         </div>
         <Slider
           label="Zoom"

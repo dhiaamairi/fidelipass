@@ -1,16 +1,19 @@
 "use client";
 
 // Carte de fidélité au format d'une carte Wallet, aux couleurs du commerce : logo et compteur en
-// haut, bandeau (photo ou dégradé) avec les tampons, deux champs, puis le QR code. Même dessin que
-// les cartes Apple et Google (lib/card-design), pour l'inscription, la carte web et l'aperçu.
+// haut, bandeau (photo ou dégradé) avec les tampons, jusqu'à quatre champs, puis le QR code. Même
+// dessin des tampons que les cartes Apple et Google (lib/card-design), pour l'inscription, la carte
+// web et l'aperçu. La police, la photo de fond et la disposition (`design.layout`) ne valent que
+// pour la carte web : Apple et Google imposent leur mise en page.
 import { useState } from "react";
 import { renderSVG } from "uqr";
-import { bannerBackground, gradientCss } from "@/lib/card-design/banner";
+import { backdropPhoto, gradientCss, walletStripBackground } from "@/lib/card-design/banner";
 import { stampArtPath } from "@/lib/card-design/library";
 import { patternTree } from "@/lib/card-design/patterns";
 import { stripTree, usesStampGrid, type CardState } from "@/lib/card-design/render";
-import type { CardDesign } from "@/lib/card-design/schema";
+import type { CardDesign, CardLayout } from "@/lib/card-design/schema";
 import { cardTexts } from "@/lib/card-design/texts";
+import { CARD_FONT_CLASS } from "./card-fonts";
 import { SvgTree } from "./svg-tree";
 
 type Props = {
@@ -18,59 +21,101 @@ type Props = {
   design: CardDesign;
   logoUrl: string | null;
   bannerUrl: string | null; // photo de la bannière (bibliothèque ou commerce), déjà résolue
+  backdropUrl?: string | null; // photo de fond envoyée par le commerce, déjà résolue
   state: CardState;
   rewardLabel: string;
   firstName?: string | null;
   qrCode?: string; // « fp:<jeton> » : seulement sur la carte du client
 };
 
+const CORNERS: Record<CardLayout["corners"], string> = { square: "rounded-[8px]", rounded: "rounded-[22px]", round: "rounded-[34px]" };
+const LOGO: Record<CardLayout["logoSize"], { img: string; letter: string }> = {
+  small: { img: "h-7 max-w-28", letter: "size-7 text-sm" },
+  medium: { img: "h-9 max-w-36", letter: "size-9 text-base" },
+  large: { img: "h-14 max-w-52", letter: "size-12 text-xl" },
+};
+const QR_WIDTH: Record<CardLayout["qrSize"], string> = { small: "w-36", medium: "w-48", large: "w-60" };
+
 export function LoyaltyCard(props: Props) {
   const { design, state } = props;
-  const { colors } = design;
+  const { colors, layout } = design;
   const texts = cardTexts(design, { ...state, rewardLabel: props.rewardLabel, firstName: props.firstName ?? null });
   const showName = design.logo.showName || !props.logoUrl;
+  const font = CARD_FONT_CLASS[design.font];
+  const backdrop = backdropPhoto(design, () => props.backdropUrl ?? "");
+  const centered = layout.header === "center";
+  const logo = LOGO[layout.logoSize];
 
-  return (
-    <div className="relative overflow-hidden rounded-[22px] shadow-[var(--elevation-raised)]" style={{ backgroundColor: colors.background, color: colors.text }}>
-      <div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] ring-1 ring-black/5 ring-inset" />
-
-      <div className="flex items-center justify-between gap-3 px-4 pt-4 pb-3">
-        <div className="flex min-w-0 items-center gap-2.5">
-          {props.logoUrl ? (
-            // Logo du commerce servi par FidéliPass : pas d'optimisation Next nécessaire.
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={props.logoUrl} alt={showName ? "" : props.merchantName} className="h-9 max-w-36 object-contain" />
-          ) : (
-            <div aria-hidden className="flex size-9 shrink-0 items-center justify-center rounded-lg text-base font-bold" style={{ backgroundColor: `${colors.text}26` }}>
-              {props.merchantName.slice(0, 1).toUpperCase()}
-            </div>
-          )}
-          {showName && <p className="truncate text-base font-semibold">{props.merchantName}</p>}
-        </div>
-        <div className="shrink-0 text-right">
-          <p className="text-[10px] font-semibold tracking-wide" style={{ color: colors.label }}>
-            {texts.header.label}
-          </p>
-          <p className="text-xl leading-tight font-semibold tabular-nums">{texts.header.value}</p>
-        </div>
-      </div>
-
-      <CardStrip design={design} state={state} logoUrl={props.logoUrl} bannerUrl={props.bannerUrl} />
-
-      {texts.fields.length > 0 && (
-        <div className="grid grid-cols-2 gap-3 px-4 pt-3 pb-4">
-          {texts.fields.map((field, i) => (
-            <div key={field.key} className={`min-w-0 ${i === 1 ? "text-right" : ""}`}>
-              <p className="truncate text-[10px] font-semibold tracking-wide" style={{ color: colors.label }}>
-                {field.label}
-              </p>
-              <p className="truncate text-base font-medium">{field.value}</p>
-            </div>
-          ))}
+  const brand = (
+    <div className={`flex min-w-0 items-center gap-2.5 ${centered ? "flex-col gap-1.5" : ""}`}>
+      {props.logoUrl ? (
+        // Logo du commerce servi par FidéliPass : pas d'optimisation Next nécessaire.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={props.logoUrl} alt={showName ? "" : props.merchantName} className={`${logo.img} object-contain`} />
+      ) : (
+        <div aria-hidden className={`flex shrink-0 items-center justify-center rounded-lg font-bold ${logo.letter}`} style={{ backgroundColor: `${colors.text}26` }}>
+          {props.merchantName.slice(0, 1).toUpperCase()}
         </div>
       )}
+      {showName && <p className={`max-w-full truncate text-base font-semibold ${font}`}>{props.merchantName}</p>}
+    </div>
+  );
+  const counter = (
+    <div className={centered ? "flex items-baseline justify-center gap-2" : "shrink-0 text-right"}>
+      <p className="text-[10px] font-semibold tracking-wide" style={{ color: colors.label }}>
+        {texts.header.label}
+      </p>
+      <p className={`text-xl leading-tight font-semibold tabular-nums ${font}`}>{texts.header.value}</p>
+    </div>
+  );
+  const strip = <CardStrip design={design} state={state} logoUrl={props.logoUrl} bannerUrl={props.bannerUrl} transparent={backdrop !== null} />;
+  const fields = texts.fields.length > 0 && (
+    <div className="grid grid-cols-2 gap-x-3 gap-y-2.5 px-4 pt-3 pb-4">
+      {texts.fields.map((field, i) => (
+        <div key={field.key} className={`min-w-0 ${i % 2 === 1 ? "text-right" : ""}`}>
+          <p className="truncate text-[10px] font-semibold tracking-wide" style={{ color: colors.label }}>
+            {field.label}
+          </p>
+          <p className={`truncate text-base font-medium ${font}`}>{field.value}</p>
+        </div>
+      ))}
+    </div>
+  );
 
-      {props.qrCode && <QrCode value={props.qrCode} />}
+  return (
+    <div
+      className={`relative isolate overflow-hidden shadow-[var(--elevation-raised)] ${CORNERS[layout.corners]}`}
+      style={{ backgroundColor: colors.background, color: colors.text }}
+    >
+      {backdrop && (
+        <>
+          {/* Photo de fond servie par FidéliPass (bibliothèque ou commerce) : pas d'optimisation Next. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={backdrop.image} alt="" className={`absolute inset-0 -z-10 size-full object-cover ${backdrop.blur ? "scale-110 blur-md" : ""}`} />
+          {backdrop.dim > 0 && <div aria-hidden className="absolute inset-0 -z-10" style={{ backgroundColor: `rgb(0 0 0 / ${backdrop.dim})` }} />}
+        </>
+      )}
+      <div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] ring-1 ring-black/5 ring-inset" />
+
+      <div className={`flex gap-3 px-4 pt-4 pb-3 ${centered ? "flex-col items-center text-center" : "items-center justify-between"}`}>
+        {brand}
+        {counter}
+      </div>
+
+      {layout.order === "fields-first" ? (
+        <>
+          {fields}
+          {strip}
+          <div className="h-3" />
+        </>
+      ) : (
+        <>
+          {strip}
+          {fields}
+        </>
+      )}
+
+      {props.qrCode && <QrCode value={props.qrCode} width={QR_WIDTH[layout.qrSize]} />}
     </div>
   );
 }
@@ -83,16 +128,23 @@ export function CardStrip({
   state,
   logoUrl,
   bannerUrl,
+  backdropUrl = null,
+  transparent = false,
   className = "aspect-[375/123]",
 }: {
   design: CardDesign;
   state: CardState;
   logoUrl: string | null;
   bannerUrl: string | null; // photo envoyée par le commerce, déjà résolue (bibliothèque : chemin public)
+  backdropUrl?: string | null; // photo de fond envoyée par le commerce, déjà résolue
+  // Sans fond : la carte web dessine sa photo de fond derrière les tampons. Sinon, le bandeau des
+  // cartes Apple et Google (la photo de fond y devient le bandeau).
+  transparent?: boolean;
   className?: string;
 }) {
-  const background = bannerBackground(design, () => bannerUrl ?? "");
-  const image = background.image || null;
+  const photoUrl = (id: string) => (design.backdrop.kind === "image" && id === design.backdrop.mediaId ? backdropUrl : bannerUrl) ?? "";
+  const background = transparent ? null : walletStripBackground(design, photoUrl);
+  const image = background?.image || null;
   const tree = stripTree(design, state, { art: stampArtPath, logo: logoUrl });
   const [shown, setShown] = useState({ balance: state.balance, from: state.balance });
   if (shown.balance !== state.balance) setShown({ balance: state.balance, from: shown.balance });
@@ -100,12 +152,13 @@ export function CardStrip({
   return (
     <div
       className={`relative w-full overflow-hidden ${className}`}
-      style={{
-        backgroundColor: background.color,
-        backgroundImage: background.gradient ? gradientCss(background.gradient) : undefined,
-      }}
+      style={
+        background
+          ? { backgroundColor: background.color, backgroundImage: background.gradient ? gradientCss(background.gradient) : undefined }
+          : undefined
+      }
     >
-      {background.pattern && (
+      {background?.pattern && (
         <SvgTree node={patternTree(background.pattern.id, background.pattern.color, background.pattern.strength)} className="absolute inset-0 size-full" />
       )}
       {image && (
@@ -113,7 +166,7 @@ export function CardStrip({
         // eslint-disable-next-line @next/next/no-img-element
         <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
       )}
-      {background.dim > 0 && image && <div aria-hidden className="absolute inset-0" style={{ backgroundColor: `rgb(0 0 0 / ${background.dim})` }} />}
+      {background && background.dim > 0 && image && <div aria-hidden className="absolute inset-0" style={{ backgroundColor: `rgb(0 0 0 / ${background.dim})` }} />}
       <SvgTree
         node={tree}
         fresh={fresh}
@@ -126,7 +179,7 @@ export function CardStrip({
 
 // QR code généré localement (SVG). Par défaut celui de la carte, à présenter au comptoir ;
 // `label` le décrit autrement (affiche d'inscription), sans la mention « au comptoir ».
-export function QrCode({ value, label }: { value: string; label?: string }) {
+export function QrCode({ value, label, width = "w-48" }: { value: string; label?: string; width?: string }) {
   const svg = renderSVG(value, { ecc: "M", border: 2, pixelSize: 8, whiteColor: "#ffffff", blackColor: "#000000" });
   if (label) {
     return (
@@ -143,7 +196,7 @@ export function QrCode({ value, label }: { value: string; label?: string }) {
       <div
         role="img"
         aria-label="QR code de votre carte, à présenter au comptoir"
-        className="w-48 max-w-full rounded-2xl bg-white p-3 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.35)] [&>svg]:h-auto [&>svg]:w-full"
+        className={`${width} max-w-full rounded-2xl bg-white p-3 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.35)] [&>svg]:h-auto [&>svg]:w-full`}
         dangerouslySetInnerHTML={{ __html: svg }}
       />
       <p className="text-xs font-medium opacity-80">À présenter au comptoir</p>

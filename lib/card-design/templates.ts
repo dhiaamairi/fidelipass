@@ -139,16 +139,27 @@ export const CARD_TEMPLATES: CardTemplate[] = [
   template({ id: "aquarelle", name: "Aquarelle", sector: "Doux, artistique", group: "styles", colors: { background: "#FFF5F7", text: "#5B3758", label: "#8E5B6E" }, stamp: { shape: "scallop", icon: "flower", fill: "#FFFFFF", iconColor: "#B5838D", border: "#E5989B", empty: "faded", emptyColor: "#5B3758", rewardIcon: "gift" }, banner: photo("aquarelle", 0) }),
 ];
 
-// Appliquer un modèle garde ce qui appartient au commerce : photos, logo, textes.
+// Appliquer un modèle garde ce qui appartient au commerce : photos, logo, textes, police, disposition.
 export function applyTemplate(current: CardDesign, chosen: CardTemplate): CardDesign {
   const keepImage = current.banner.kind === "image" ? current.banner : null;
   return {
     ...chosen.design,
     banner: keepImage ?? chosen.design.banner,
+    ...keptByTemplates(current),
+    profile: current.profile,
+  };
+}
+
+// Ce qu'un modèle ou un thème ne touche pas : la photo de fond envoyée, le logo, les textes, la
+// police et la disposition choisis par le commerce.
+export function keptByTemplates(current: CardDesign): Pick<CardDesign, "backdrop" | "logo" | "balanceLabel" | "fields" | "rulesText" | "font" | "layout"> {
+  return {
+    backdrop: current.backdrop.kind === "image" ? current.backdrop : { kind: "color" },
     logo: current.logo,
     balanceLabel: current.balanceLabel,
     fields: current.fields,
     rulesText: current.rulesText,
-    profile: current.profile,
+    font: current.font,
+    layout: current.layout,
   };
 }

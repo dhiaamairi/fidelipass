@@ -39,7 +39,7 @@ export async function getPublicMerchant(slug: string) {
       name: merchant.name,
       slug: merchant.slug,
       logoUrl: urls.logoUrl ?? merchant.logoUrl,
-      program: { name: programName, type, goal, rewardLabel, welcomeStamps, design, bannerUrl: urls.bannerUrl },
+      program: { name: programName, type, goal, rewardLabel, welcomeStamps, design, bannerUrl: urls.bannerUrl, backdropUrl: urls.backdropUrl },
     };
   });
 }
@@ -75,7 +75,7 @@ export async function getCustomerCard(session: CustomerSession, cardId: string) 
       cardId: row.cardId,
       firstName: row.firstName,
       merchant: { name: row.merchantName, logoUrl: urls.logoUrl ?? row.logoUrl },
-      program: { name: row.programName, type: row.type, rewardLabel: row.rewardLabel, design, bannerUrl: urls.bannerUrl },
+      program: { name: row.programName, type: row.type, rewardLabel: row.rewardLabel, design, bannerUrl: urls.bannerUrl, backdropUrl: urls.backdropUrl },
       balance: row.balance,
       goal: row.goal,
       remaining: progress(row).remaining,

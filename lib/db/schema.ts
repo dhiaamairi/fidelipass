@@ -42,7 +42,7 @@ export const deviceKind = pgEnum("device_kind", ["counter", "nfc_stand"]);
 export const requestStatus = pgEnum("request_status", ["pending", "confirmed", "rejected", "expired"]);
 export const outboxStatus = pgEnum("outbox_status", ["pending", "done", "failed"]);
 export const subStatus = pgEnum("sub_status", ["trialing", "active", "past_due", "paused", "canceled"]);
-export const mediaKind = pgEnum("media_kind", ["logo", "banner"]);
+export const mediaKind = pgEnum("media_kind", ["logo", "banner", "backdrop"]);
 
 // Octets bruts d'une image (bytea) : Buffer côté Node, sans conversion.
 const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });

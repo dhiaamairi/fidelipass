@@ -71,6 +71,10 @@ export function logoUrlOf(design: CardDesign, slug: string): string | null {
   return design.logo.mediaId ? mediaPath(slug, design.logo.mediaId) : null;
 }
 
+export function backdropUrlOf(design: CardDesign, slug: string): string | null {
+  return design.backdrop.kind === "image" ? mediaPath(slug, design.backdrop.mediaId) : null;
+}
+
 export function assetsOf(design: CardDesign, slug: string): RenderAssets {
   return { art: stampArtPath, logo: logoUrlOf(design, slug) };
 }

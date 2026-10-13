@@ -1,9 +1,11 @@
-// Design d'une carte (programs.design) : couleurs, tampons, bannière, logo, textes. Même modèle
-// pour la carte web, l'aperçu du tableau de bord, Apple Wallet et Google Wallet.
+// Design d'une carte (programs.design) : couleurs, fond, tampons, bannière, logo, textes, police et
+// disposition. Même modèle pour la carte web, l'aperçu du tableau de bord, Apple Wallet et Google
+// Wallet (qui imposent leur police et leur mise en page : voir `font` et `layout`).
 // - `cardDesignSchema` : validation stricte d'un design envoyé par le patron (API) ;
 // - `parseCardDesign` : lecture tolérante d'un design stocké (ancien format v1 compris), qui ne
 //   casse jamais l'affichage d'une carte : chaque valeur invalide reprend sa valeur par défaut.
 import { z } from "zod";
+import { FONT_IDS } from "./fonts";
 import { STAMP_ICON_IDS } from "./icons";
 import { BANNER_LIBRARY_IDS, STAMP_ART_VALUES } from "./library";
 import { PATTERN_IDS } from "./patterns";
@@ -17,6 +19,12 @@ export const ICON_WEIGHTS = ["thin", "regular", "bold"] as const;
 // Style de marque choisi dans l'assistant : oriente les thèmes proposés (lib/card-design/themes.ts).
 export const BRAND_STYLES = ["sober", "warm", "luxe", "fun", "nature", "modern"] as const;
 export const FIELD_KINDS = ["firstName", "reward", "remaining", "rewardsAvailable", "custom", "none"] as const;
+// Disposition : rangées de tampons (toutes les cartes), puis réglages de la carte web seulement.
+export const STAMP_ROWS = ["auto", "1", "2", "3"] as const;
+export const HEADER_ALIGNS = ["left", "center"] as const;
+export const SIZES = ["small", "medium", "large"] as const;
+export const CORNERS = ["square", "rounded", "round"] as const;
+export const CARD_ORDERS = ["stamps-first", "fields-first"] as const;
 export type FieldKind = (typeof FIELD_KINDS)[number];
 
 export const FIELD_LABELS: Record<FieldKind, string> = {
@@ -33,6 +41,11 @@ const stampIcon = z.union([z.enum(STAMP_ICON_IDS), z.enum(STAMP_ART_VALUES), z.l
 const rewardIcon = z.union([z.enum(STAMP_ICON_IDS), z.enum(STAMP_ART_VALUES), z.literal("none")]);
 // `value` : texte libre du patron (champ « custom » : offre du moment, Instagram, horaires…).
 const field = z.object({ kind: z.enum(FIELD_KINDS), label: z.string().trim().max(24), value: z.string().trim().max(30).default("") });
+// Quatre champs, sur deux lignes ; un design plus ancien n'en a que deux : les suivants sont vides.
+export const NO_FIELD = { kind: "none", label: "", value: "" } as const;
+const padFields = (value: unknown) => (Array.isArray(value) && value.length < 4 ? [...value, ...Array.from({ length: 4 - value.length }, () => NO_FIELD)] : value);
+const fields = z.preprocess(padFields, z.tuple([field, field, field, field]));
+const dim = z.number().min(0).max(0.8);
 
 const bannerSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("color"), color: hex }),
@@ -40,14 +53,35 @@ const bannerSchema = z.discriminatedUnion("kind", [
   // Motif SVG (pois, rayures…) d'une couleur sur un fond ; `strength` : son opacité.
   z.object({ kind: z.literal("pattern"), pattern: z.enum(PATTERN_IDS), background: hex, color: hex, strength: z.number().min(0.1).max(1).default(0.35) }),
   // `dim` : voile sombre posé sur la photo pour que les tampons restent lisibles.
-  z.object({ kind: z.literal("library"), id: z.enum(BANNER_LIBRARY_IDS), dim: z.number().min(0).max(0.8) }),
-  z.object({ kind: z.literal("image"), mediaId: z.uuid(), dim: z.number().min(0).max(0.8) }),
+  z.object({ kind: z.literal("library"), id: z.enum(BANNER_LIBRARY_IDS), dim }),
+  z.object({ kind: z.literal("image"), mediaId: z.uuid(), dim }),
 ]);
+
+// Fond de toute la carte : couleur unie (colors.background) ou photo. Sur la carte web, la photo
+// couvre toute la carte et les tampons se posent dessus ; Apple et Google n'affichent pas de
+// photo de fond : elle devient leur bandeau. `blur` : photo floutée (carte web seulement).
+const backdropSchema = z.discriminatedUnion("kind", [
+  z.object({ kind: z.literal("color") }),
+  z.object({ kind: z.literal("library"), id: z.enum(BANNER_LIBRARY_IDS), dim, blur: z.boolean() }),
+  z.object({ kind: z.literal("image"), mediaId: z.uuid(), dim, blur: z.boolean() }),
+]);
+
+const layoutSchema = z.object({
+  rows: z.enum(STAMP_ROWS), // rangées de tampons (aussi dans Apple et Google), « auto » : les plus grandes cases
+  header: z.enum(HEADER_ALIGNS), // logo et nom à gauche, ou centrés au-dessus du compteur
+  // Le reste ne change que la carte web : Apple et Google ont leur mise en page.
+  logoSize: z.enum(SIZES),
+  qrSize: z.enum(SIZES),
+  corners: z.enum(CORNERS),
+  order: z.enum(CARD_ORDERS), // tampons puis champs, ou champs puis tampons
+});
+const DEFAULT_LAYOUT = { rows: "auto", header: "left", logoSize: "medium", qrSize: "medium", corners: "rounded", order: "stamps-first" } as const;
 
 export const cardDesignSchema = z.object({
   version: z.literal(2),
   template: z.string().max(40).nullable(), // modèle de départ, pour information
   colors: z.object({ background: hex, text: hex, label: hex }),
+  backdrop: backdropSchema.default({ kind: "color" }),
   stamp: z.object({
     shape: z.enum(SHAPE_IDS),
     icon: stampIcon, // « logo » : le logo du commerce dans chaque tampon
@@ -65,8 +99,10 @@ export const cardDesignSchema = z.object({
   banner: bannerSchema,
   logo: z.object({ mediaId: z.uuid().nullable(), showName: z.boolean() }),
   balanceLabel: z.string().trim().max(16), // vide : « TAMPONS » ou « POINTS »
-  fields: z.tuple([field, field]),
+  fields,
   rulesText: z.string().trim().max(500).nullable(),
+  font: z.enum(FONT_IDS).default("system"), // carte web seulement
+  layout: layoutSchema.default(() => ({ ...DEFAULT_LAYOUT })),
   // Profil choisi dans l'assistant (domaine, spécialité, couleur et style de la marque) : sert à
   // proposer des thèmes, sans effet sur le dessin de la carte.
   profile: z
@@ -82,6 +118,8 @@ export const cardDesignSchema = z.object({
 
 export type CardDesign = z.infer<typeof cardDesignSchema>;
 export type BannerDesign = CardDesign["banner"];
+export type BackdropDesign = CardDesign["backdrop"];
+export type CardLayout = CardDesign["layout"];
 export type StampIconValue = CardDesign["stamp"]["icon"];
 export type RewardIconValue = CardDesign["stamp"]["rewardIcon"];
 
@@ -89,6 +127,7 @@ export const DEFAULT_DESIGN: CardDesign = {
   version: 2,
   template: "classique",
   colors: { background: "#1F3A5F", text: "#FFFFFF", label: "#C8D6E5" },
+  backdrop: { kind: "color" },
   stamp: {
     shape: "circle",
     icon: "check",
@@ -109,8 +148,12 @@ export const DEFAULT_DESIGN: CardDesign = {
   fields: [
     { kind: "firstName", label: "Prénom", value: "" },
     { kind: "reward", label: "Récompense", value: "" },
+    { ...NO_FIELD },
+    { ...NO_FIELD },
   ],
   rulesText: null,
+  font: "system",
+  layout: { ...DEFAULT_LAYOUT },
   profile: null,
 };
 
@@ -124,6 +167,7 @@ const tolerant = z.object({
       label: hex.catch(DEFAULT_DESIGN.colors.label),
     })
     .catch(DEFAULT_DESIGN.colors),
+  backdrop: backdropSchema.catch(DEFAULT_DESIGN.backdrop),
   stamp: z
     .object({
       shape: z.enum(SHAPE_IDS).catch(DEFAULT_DESIGN.stamp.shape),
@@ -145,8 +189,19 @@ const tolerant = z.object({
     .object({ mediaId: z.uuid().nullable().catch(null), showName: z.boolean().catch(true) })
     .catch(DEFAULT_DESIGN.logo),
   balanceLabel: z.string().trim().max(16).catch(""),
-  fields: z.tuple([field, field]).catch(DEFAULT_DESIGN.fields),
+  fields: fields.catch(DEFAULT_DESIGN.fields),
   rulesText: z.string().trim().max(500).nullable().catch(null),
+  font: z.enum(FONT_IDS).catch("system"),
+  layout: z
+    .object({
+      rows: z.enum(STAMP_ROWS).catch(DEFAULT_DESIGN.layout.rows),
+      header: z.enum(HEADER_ALIGNS).catch(DEFAULT_DESIGN.layout.header),
+      logoSize: z.enum(SIZES).catch(DEFAULT_DESIGN.layout.logoSize),
+      qrSize: z.enum(SIZES).catch(DEFAULT_DESIGN.layout.qrSize),
+      corners: z.enum(CORNERS).catch(DEFAULT_DESIGN.layout.corners),
+      order: z.enum(CARD_ORDERS).catch(DEFAULT_DESIGN.layout.order),
+    })
+    .catch(DEFAULT_DESIGN.layout),
   profile: cardDesignSchema.shape.profile.catch(null),
 });
 
@@ -180,8 +235,12 @@ export function parseCardDesign(raw: unknown): CardDesign {
 }
 
 // Images utilisées par un design (à vérifier : elles doivent appartenir au commerce).
-export function designMediaIds(design: CardDesign): { banner: string | null; logo: string | null } {
-  return { banner: design.banner.kind === "image" ? design.banner.mediaId : null, logo: design.logo.mediaId };
+export function designMediaIds(design: CardDesign): { banner: string | null; logo: string | null; backdrop: string | null } {
+  return {
+    banner: design.banner.kind === "image" ? design.banner.mediaId : null,
+    logo: design.logo.mediaId,
+    backdrop: design.backdrop.kind === "image" ? design.backdrop.mediaId : null,
+  };
 }
 
 // Empreinte courte et stable d'un design : version des images publiées (Google les met en cache).
