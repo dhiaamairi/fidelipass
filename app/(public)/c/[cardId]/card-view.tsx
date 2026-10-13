@@ -94,6 +94,7 @@ export function CardView({ cardId }: { cardId: string }) {
         merchantName={card.merchant.name}
         logoUrl={card.merchant.logoUrl}
         bannerUrl={card.program.bannerUrl}
+        backdropUrl={card.program.backdropUrl}
         design={card.program.design}
         state={{ type: card.program.type, balance: card.balance, goal: card.goal }}
         rewardLabel={card.program.rewardLabel}

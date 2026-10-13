@@ -4,6 +4,7 @@
 import { contrastRatio, deepen, ensureContrast, mix, readableOn, tint } from "./color";
 import { BRAND_STYLES, DEFAULT_DESIGN, type CardDesign } from "./schema";
 import type { Specialty } from "./sectors";
+import { keptByTemplates } from "./templates";
 
 export type BrandStyle = (typeof BRAND_STYLES)[number];
 
@@ -172,15 +173,13 @@ export function proThemes(input: Input): ProTheme[] {
   return [...all.filter((t) => t.styles.includes(style)), ...all.filter((t) => !t.styles.includes(style))];
 }
 
-// Comme un modèle : la photo envoyée, le logo et les textes du commerce sont gardés.
+// Comme un modèle : les photos envoyées, le logo, les textes, la police et la disposition du
+// commerce sont gardés.
 export function applyTheme(current: CardDesign, theme: ProTheme, profile: CardDesign["profile"]): CardDesign {
   return {
     ...theme.design,
     banner: current.banner.kind === "image" ? current.banner : theme.design.banner,
-    logo: current.logo,
-    balanceLabel: current.balanceLabel,
-    fields: current.fields,
-    rulesText: current.rulesText,
+    ...keptByTemplates(current),
     profile,
   };
 }

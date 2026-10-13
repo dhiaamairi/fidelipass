@@ -97,6 +97,7 @@ export function EnrollFlow({ slug }: { slug: string }) {
         merchantName={merchant.name}
         logoUrl={merchant.logoUrl}
         bannerUrl={program.bannerUrl}
+        backdropUrl={program.backdropUrl}
         design={program.design}
         state={{ type: program.type, balance: Math.min(program.welcomeStamps, program.goal), goal: program.goal }}
         rewardLabel={program.rewardLabel}

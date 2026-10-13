@@ -150,6 +150,7 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
           rewardLabel={draft.rewardLabel || "Récompense"}
           logoUrl={urls.logoUrl ?? account.merchant.logoUrl}
           bannerUrl={urls.bannerUrl}
+          backdropUrl={urls.backdropUrl}
           state={{ type: program.type, balance, goal }}
           firstName="Camille"
         />

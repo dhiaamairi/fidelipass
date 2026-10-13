@@ -1,13 +1,14 @@
 // Images PNG des cartes Wallet, dessinées côté serveur avec next/og (inclus dans Next.js) :
 // bandeau Apple (375 × 123 pt, en @1x/@2x/@3x), bannière Google (heroImage) et logos. Même dessin
-// que la carte web : fond (couleur, dégradé, photo recadrée + voile) et tampons de render.ts.
+// que la carte web : fond (couleur, dégradé, photo recadrée + voile) et tampons de render.ts. La
+// police et la disposition de la carte web n'y entrent pas : Apple et Google ont les leurs.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { createElement as h } from "react";
 import type { StoredImage } from "@/lib/dashboard/media";
 import { imageInfo } from "@/lib/media/image-info";
-import { bannerBackground, gradientCss } from "./banner";
+import { gradientCss, walletStripBackground } from "./banner";
 import { stampArtPath, type StampArtId } from "./library";
 import { patternTree } from "./patterns";
 import { stripTree, svgToString, type CardState } from "./render";
@@ -55,11 +56,19 @@ async function toPng(element: ReturnType<typeof h>, size: Size): Promise<Buffer>
   return Buffer.from(await response.arrayBuffer());
 }
 
-export type DesignImages = { banner: StoredImage | null; logo: StoredImage | null };
+export type DesignImages = { banner: StoredImage | null; logo: StoredImage | null; backdrop: StoredImage | null };
 
+// Bandeau Wallet : la photo de fond de la carte web y devient le bandeau (lib/card-design/banner).
 export async function renderStripPng(design: CardDesign, state: CardState, images: DesignImages, size: Size): Promise<Buffer> {
-  const background = bannerBackground(design, () => "media");
-  const photo = design.banner.kind === "image" ? storedPicture(images.banner) : background.image ? publicPicture(background.image) : null;
+  const background = walletStripBackground(design, () => "media");
+  const photo =
+    background.photo === "banner"
+      ? storedPicture(images.banner)
+      : background.photo === "backdrop"
+        ? storedPicture(images.backdrop)
+        : background.image
+          ? publicPicture(background.image)
+          : null;
   const logo = storedPicture(images.logo);
   const stamps = svgToString(
     stripTree(design, state, { art: (id: StampArtId, variant) => publicPicture(stampArtPath(id, variant))?.dataUri ?? "", logo: logo?.dataUri ?? null }, size),
