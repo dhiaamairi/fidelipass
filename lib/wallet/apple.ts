@@ -5,7 +5,7 @@ import { asc, eq } from "drizzle-orm";
 import { PKPass } from "passkit-generator";
 import type { DesignImages } from "@/lib/card-design/png";
 import { parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
-import { cardTexts } from "@/lib/card-design/texts";
+import { BALANCE_CHANGE_MESSAGE, cardTexts } from "@/lib/card-design/texts";
 import { loadDesignMedia } from "@/lib/dashboard/media";
 import { requireEnv } from "@/lib/db/client";
 import { cards, customers, merchants, programs, stores } from "@/lib/db/schema";
@@ -141,7 +141,7 @@ export async function buildApplePass(data: ApplePassData): Promise<Buffer> {
   );
   pass.type = "storeCard";
   // Compteur en haut à droite ; le bandeau (strip) montre les tampons, sans texte par-dessus.
-  pass.headerFields.push({ key: "balance", label: texts.header.label, value: texts.header.value, changeMessage: "Votre carte : %@" });
+  pass.headerFields.push({ key: "balance", label: texts.header.label, value: texts.header.value, changeMessage: BALANCE_CHANGE_MESSAGE });
   texts.fields.forEach((field, i) => {
     pass.secondaryFields.push({ key: field.key, label: field.label, value: field.value, ...(i === 1 ? { textAlignment: "PKTextAlignmentRight" as const } : {}) });
   });
