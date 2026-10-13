@@ -93,6 +93,52 @@ export type StaffActivity = {
 // ---------------------------------------------------------------------
 // Libellés
 // ---------------------------------------------------------------------
+export type Segment = "all" | "new" | "loyal" | "near_reward" | "reward_ready" | "at_risk";
+
+export type CampaignSummary = {
+  id: string;
+  kind: string; // broadcast | winback | birthday
+  segment: string;
+  header: string;
+  body: string;
+  createdAt: string;
+  sentAt: string | null;
+  recipients: number;
+  returned: number;
+};
+
+export type CampaignOverview = {
+  quota: { limit: number; used: number; nextSlotAt: string | null };
+  audience: Partial<Record<Segment, number>>;
+  returnDays: number;
+  campaigns: CampaignSummary[];
+};
+
+export type HistoryItem = {
+  id: string;
+  createdAt: string;
+  type: "earn" | "redeem" | "adjust";
+  delta: number;
+  amount: number | null;
+  method: string;
+  reason: string | null;
+  voided: boolean;
+  customer: { id: string; firstName: string; deleted: boolean };
+  staffName: string | null;
+  storeName: string | null;
+  deviceLabel: string | null;
+};
+
+export type HistoryPage = { items: HistoryItem[]; nextCursor: string | null };
+
+// Anniversaire rangé sans l'année (en 2000) : on n'affiche que le jour et le mois.
+export function formatBirthday(date: string | null): string {
+  if (!date) return "—";
+  const [, month, day] = date.split("-").map(Number);
+  if (!month || !day) return "—";
+  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2000, month - 1, day)));
+}
+
 export const ROLE_LABELS: Record<StaffRole, string> = { owner: "Patron", manager: "Manager", staff: "Employé" };
 
 // Tarifs de SPEC §10 (HT). Le contenu de chaque offre reste à définir par FidéliPass.

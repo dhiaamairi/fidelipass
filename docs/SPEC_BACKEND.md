@@ -194,7 +194,7 @@ visites. Idempotence : la clé de l'annulation est enregistrée dans l'audit log
 ### 5.4 `adjust(ctx, { cardId, delta, reason })` (dashboard, owner/manager)
 `reason` obligatoire (min 5 caractères). Transaction `adjust`, audit log, outbox.
 
-### 5.5 `enroll(publicCtx, { slug, firstName, phone, consentMarketing })`
+### 5.5 `enroll(publicCtx, { slug, firstName, phone, consentMarketing, birthday? })`
 1. Résoudre le commerce par slug (admin), puis `withMerchant`.
 2. Normaliser le téléphone (`libphonenumber-js`, pays par défaut du commerce) → E.164.
 3. Client existant (même téléphone) : **ne pas révéler** ; répondre comme une inscription mais
@@ -215,6 +215,8 @@ Précisions d'implémentation (étape 5) :
   l'outbox. Envoi : Brevo `POST /v3/transactionalSMS/send` (l'ancien `/transactionalSMS/sms` est
   déprécié) ; sans clé en développement, le SMS s'affiche dans le terminal (numéro masqué).
 - `otp/send` ne crée un code que pour un client existant, mais répond toujours `{ status: 'sent' }`.
+- Anniversaire facultatif `{ day, month }` (sans l'année : minimisation) ; rangé en `2000-MM-DD`
+  (année bissextile, le 29 février est accepté) ; jour inexistant dans le mois → 400.
 - Limite connue : un navigateur ne garde qu'**un** cookie `fp_customer`, donc un seul commerce à
   la fois ; le code SMS permet de récupérer une carte d'un autre commerce.
 
@@ -298,7 +300,9 @@ Précisions d'implémentation (étape 6) :
 | GET/PATCH | `/api/v1/dashboard/devices` (révocation) | owner |
 | POST | `/api/v1/dashboard/devices/pairing-codes` | owner |
 | GET | `/api/v1/dashboard/staff-activity?days=7` | owner, manager (alerte : plus de 3 × la moyenne des **autres** employés actifs) |
-| POST | `/api/v1/dashboard/campaigns` | owner, manager (2/semaine max) |
+| GET/POST | `/api/v1/dashboard/campaigns` | owner, manager — GET : quota, taille des groupes, 30 dernières campagnes (clients revenus) ; POST `{ segment, header ≤ 40, body ≤ 160 }` (2/semaine max) |
+| GET | `/api/v1/dashboard/transactions?store=&staff=&type=&cursor=&limit=` | owner, manager — historique de toutes les opérations |
+| PATCH | `/api/v1/dashboard/account` | owner — `{ name?, ownerEmail? }` (infos du commerce) |
 | POST | `/api/v1/dashboard/billing/checkout` | owner |
 | POST | `/api/v1/dashboard/billing/portal` | owner |
 | GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent) ; GET : commerce + abonnement |
@@ -309,7 +313,19 @@ Règles complémentaires :
   l'en-tête est fourni (UUID), il sert de clé aux ajustements. Les cookies rafraîchis par Supabase
   sont reposés sur chaque réponse. Liste des clients : curseur à la milliseconde, numéros masqués
   (complets dans la fiche et l'export). Export CSV : BOM UTF-8, séparateur `;`, cellules commençant
-  par `= + - @` neutralisées sauf un numéro E.164. Campagnes (`POST /campaigns`) : pas encore codées.
+  par `= + - @` neutralisées sauf un numéro E.164.
+- **Campagnes.** Groupes (`lib/dashboard/segments.ts`) : `all`, `new` (carte de moins de 30 j),
+  `loyal` (3 jours de visite ou plus en 90 j), `near_reward` (il manque au plus 20 % de
+  `cards.goal`, au moins 1), `reward_ready` (solde ≥ objectif), `at_risk` (absent depuis 30 j) ;
+  toujours cartes actives, clients non anonymisés **et consentants**. Quota : 2 campagnes `broadcast`
+  sur 7 jours glissants (verrou consultatif par commerce) → 409 `CAMPAIGN_QUOTA_REACHED` avec
+  `retryAfter` ; groupe vide → 409 `CAMPAIGN_NO_RECIPIENTS`. Livraisons enregistrées tout de
+  suite, lots `campaign.batch` de 100 dans la même transaction, audit `campaign.send` (groupe et
+  nombre, rien de personnel). « Revenus » : cartes livrées avec un `earn` non annulé dans les 7 jours
+  suivant la livraison (calculé à la lecture). Abonnement suspendu ou résilié : 402 (écriture
+  bloquée), et les relances automatiques ne partent pas non plus (règle 8).
+- **Infos du commerce.** Le nom change sur toutes les cartes installées (`wallet.refresh` +
+  classe Google) ; le slug ne change jamais (imprimé sur les affiches). Audit `merchant.update`.
 - **Design de la carte (éditeur du patron).** `programs.design` suit `lib/card-design/schema.ts`
   (version 2) : modèle de départ, couleurs, tampons (forme, icône au trait, tampon illustré ou logo,
   couleurs, bordure, tampons penchés, style des cases vides — contour, pointillés, transparent,
@@ -520,12 +536,13 @@ Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.
 | Fonction | Planning | Rôle |
 | --- | --- | --- |
 | `winback-30d` | tous les jours 10:00 | clients consentants absents depuis 30 j, une fois par période → outbox |
+| `birthday` | tous les jours 09:00 | clients consentants dont c'est l'anniversaire (29 février fêté le 28 les années non bissextiles), une fois par an → outbox |
 | `weekly-report` | lundi 08:00 | email au patron : visites semaine (vs semaine -1), nouveaux inscrits, clients relancés revenus, clients à relancer |
 | `balance-reconcile` | tous les jours 03:00 | requête de contrôle (db/schema.sql §5) ; écart → Sentry, jamais de correction auto |
 | `purge-technical` | tous les jours 04:00 | outbox `done` > 30 j, otp/pairing expirés, rate_limits > 1 j |
 | `anonymize-inactive` | le 1er du mois | clients sans visite depuis 3 ans |
 
-Les tâches par commerce (`winback-30d`, `weekly-report`, `balance-reconcile`,
+Les tâches par commerce (`winback-30d`, `birthday`, `weekly-report`, `balance-reconcile`,
 `anonymize-inactive`) récupèrent la liste avec `listMerchantIds()` puis traitent chaque commerce
 dans son propre `step.run` + `withMerchant`. Seule `purge-technical` passe par la connexion
 admin (`purgeTechnical()`). Le rapport du lundi part à `merchants.owner_email`.

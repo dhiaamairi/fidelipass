@@ -1,7 +1,7 @@
 import { after } from "next/server";
 import { z } from "zod";
 import { accountHandler, dashboardHandler, json } from "@/lib/api/handlers";
-import { createMerchantAccount, getAccount } from "@/lib/dashboard/account";
+import { createMerchantAccount, getAccount, updateMerchant } from "@/lib/dashboard/account";
 import { dispatchOutboxSoon } from "@/lib/outbox/dispatch";
 
 const createSchema = z.object({
@@ -22,3 +22,18 @@ export const POST = accountHandler(createSchema, async (user, input) => {
 
 // Commerce et abonnement du patron connecté.
 export const GET = dashboardHandler(z.object({}), async (ctx) => getAccount(ctx.merchantId), { permission: "stats:read" });
+
+// Infos du commerce : nom (redessine les cartes installées) et email du rapport du lundi.
+const updateSchema = z
+  .object({ name: z.string().trim().min(2).max(80).optional(), ownerEmail: z.string().trim().toLowerCase().email().max(254).optional() })
+  .refine((v) => v.name !== undefined || v.ownerEmail !== undefined, { message: "Rien à modifier" });
+
+export const PATCH = dashboardHandler(
+  updateSchema,
+  async (ctx, input) => {
+    const result = await updateMerchant(ctx.merchantId, ctx.userId, input);
+    after(dispatchOutboxSoon);
+    return result;
+  },
+  { permission: "merchant:update" },
+);
