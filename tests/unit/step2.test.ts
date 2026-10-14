@@ -167,3 +167,13 @@ describe("textes des alertes", () => {
     for (const a of alerts) expect(alertText(a).advice.length).toBeGreaterThan(10);
   });
 });
+
+describe("contenu des offres affiché", () => {
+  it("même découpage que le serveur : Pro ajoute exactement les fonctions Pro ; économies de l'annuel", async () => {
+    const { PLAN_HIGHLIGHTS, PLANS, yearlySaving } = await import("@/lib/client/dashboard");
+    expect(PLAN_HIGHLIGHTS.essential.items).toContain(`Jusqu'à ${STAFF_LIMIT.essential} employés`);
+    const pro = PLAN_HIGHLIGHTS.pro.items.join(" ");
+    for (const word of ["Campagnes", "Automatisations", "Groupes de clients", "Alertes", "Employés illimités"]) expect(pro).toContain(word);
+    expect(PLANS.map(yearlySaving)).toEqual([60, 120]);
+  });
+});
