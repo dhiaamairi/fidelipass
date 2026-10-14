@@ -133,7 +133,7 @@ describe("offres", () => {
   });
 
   it("Essentiel : ni campagnes, ni groupes, ni automatisations marketing, ni alertes ; 3 employés", () => {
-    for (const feature of ["campaigns", "automations", "segments", "alerts"] as const) {
+    for (const feature of ["campaigns", "automations", "segments", "alerts", "counter_qr"] as const) {
       expect(planHas("essential", feature)).toBe(false);
       expect(planHas("pro", feature)).toBe(true);
     }

@@ -3,6 +3,7 @@
 // Ne jamais utiliser `drizzle-kit push` : il ignore cette migration et pourrait désactiver la RLS.
 import { sql } from "drizzle-orm";
 import {
+  bigint,
   bigserial,
   boolean,
   char,
@@ -11,6 +12,7 @@ import {
   date,
   doublePrecision,
   index,
+  uniqueIndex,
   integer,
   jsonb,
   numeric,
@@ -248,24 +250,37 @@ export const transactions = pgTable(
   ],
 );
 
-export const checkinRequests = pgTable("checkin_requests", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  merchantId: uuid("merchant_id")
-    .notNull()
-    .references(() => merchants.id),
-  storeId: uuid("store_id")
-    .notNull()
-    .references(() => stores.id),
-  cardId: uuid("card_id")
-    .notNull()
-    .references(() => cards.id),
-  method: txMethod("method").notNull(),
-  status: requestStatus("status").notNull().default("pending"),
-  expiresAt: timestamp("expires_at", { withTimezone: true })
-    .notNull()
-    .default(sql`(now() + '00:05:00'::interval)`),
-  createdAt: createdAt(),
-});
+export const checkinRequests = pgTable(
+  "checkin_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id),
+    storeId: uuid("store_id")
+      .notNull()
+      .references(() => stores.id),
+    cardId: uuid("card_id")
+      .notNull()
+      .references(() => cards.id),
+    method: txMethod("method").notNull(),
+    status: requestStatus("status").notNull().default("pending"),
+    expiresAt: timestamp("expires_at", { withTimezone: true })
+      .notNull()
+      .default(sql`(now() + '00:05:00'::interval)`),
+    // QR du comptoir : créneau de 30 s scanné (un client n'utilise qu'une fois chaque QR).
+    qrSlot: bigint("qr_slot", { mode: "number" }),
+    // Traitement par l'employé : qui, quand, et le tampon créé.
+    resolvedBy: uuid("resolved_by").references(() => staff.id),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+    transactionId: uuid("transaction_id").references(() => transactions.id),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("checkin_requests_card_slot_key").on(t.cardId, t.qrSlot),
+    index("checkin_requests_store_status_idx").on(t.storeId, t.status, t.expiresAt),
+  ],
+);
 
 export const walletRegistrations = pgTable(
   "wallet_registrations",
