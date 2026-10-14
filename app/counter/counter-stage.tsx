@@ -1,19 +1,33 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { PersonPlusIcon, PhoneIcon } from "@/components/icons";
+import { PersonPlusIcon, PhoneIcon, QrCodeIcon } from "@/components/icons";
 import { Sheet } from "@/components/sheet";
 import { PRESSABLE } from "@/components/ui";
 import { parseCardCode, type CounterMethod, type StaffSession } from "@/lib/client/counter";
 import { haptic } from "@/lib/client/haptics";
 import { CameraScanner } from "./camera-scanner";
 import { CardPanel } from "./card-panel";
+import { CounterQrPanel } from "./counter-qr-panel";
 import { EnrollPanel } from "./enroll-panel";
 import { PhoneSearchPanel } from "./phone-search-panel";
+import { RequestsTray } from "./requests-tray";
+import { useCheckinRequests } from "./use-checkin-requests";
+import { useOfflineSync } from "./use-offline-sync";
 
-type SheetContent = { kind: "phone" } | { kind: "enroll" } | { kind: "card"; cardToken: string; method: CounterMethod; notice?: string };
+type SheetContent =
+  | { kind: "phone" }
+  | { kind: "enroll" }
+  | { kind: "qr" }
+  | { kind: "card"; cardToken: string; method: CounterMethod; notice?: string };
 
-const SHEET_LABELS: Record<SheetContent["kind"], string> = { phone: "Retrouver un client", enroll: "Nouveau client", card: "Carte du client" };
+const SHEET_LABELS: Record<SheetContent["kind"], string> = {
+  phone: "Retrouver un client",
+  enroll: "Nouveau client",
+  qr: "QR code client",
+  card: "Carte du client",
+};
+const TOAST_MS = 4000;
 
 // Écran du comptoir : la caméra occupe tout l'écran, prête à lire une carte. Chaque tâche (carte
 // du client, recherche, inscription) monte dans une feuille au-dessus ; on la referme d'un geste
@@ -30,6 +44,27 @@ export function CounterStage({
   const [sheet, setSheet] = useState<SheetContent | null>(null);
   const [scanError, setScanError] = useState<string | null>(null);
   const [cameraOff, setCameraOff] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const offline = useOfflineSync(onAuthError);
+  const checkins = useCheckinRequests(offline, onAuthError);
+
+  // Message bref après une demande traitée ou un envoi hors ligne, puis il s'efface.
+  const shownToast = toast ?? offline.notice;
+  const clearToast = useEffectEvent(() => {
+    setToast(null);
+    offline.dismissNotice();
+  });
+  useEffect(() => {
+    if (!shownToast) return;
+    const timer = setTimeout(() => clearToast(), TOAST_MS);
+    return () => clearTimeout(timer);
+  }, [shownToast]);
+
+  function requestDone(id: string, message: string | null) {
+    checkins.remove(id);
+    if (message) setToast(message);
+  }
+  const tray = <RequestsTray requests={checkins.requests} onDone={requestDone} onAuthError={onAuthError} />;
   const lastClosed = useRef<{ token: string; at: number } | null>(null);
   const lastInvalid = useRef<{ data: string; at: number } | null>(null);
 
@@ -89,15 +124,45 @@ export function CounterStage({
         </button>
       </header>
 
+      <div className="absolute inset-x-0 top-[calc(max(0.75rem,env(safe-area-inset-top))+3.75rem)] z-10 mx-auto flex max-h-[50dvh] max-w-md flex-col gap-2 overflow-y-auto px-4">
+        {(!offline.online || offline.pending > 0) && (
+          <p role="status" className="rounded-2xl bg-warning px-4 py-2.5 text-center text-sm font-semibold text-black">
+            {offline.online ? "Envoi en cours" : "Hors ligne"}
+            {offline.pending > 0 ? ` — ${offline.pending} opération${offline.pending > 1 ? "s" : ""} en attente` : " — scan de la carte seulement"}
+          </p>
+        )}
+        {shownToast && (
+          <p key={shownToast} role="status" className="animate-fade-up rounded-2xl bg-white px-4 py-2.5 text-center text-sm font-semibold text-black">
+            {shownToast}
+          </p>
+        )}
+        {sheet === null && tray}
+      </div>
+
       <footer className="material-dark absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
         <p key={scanError ?? "hint"} aria-live="polite" className={`mb-3 animate-fade-in text-center text-sm ${scanError ? "font-semibold text-warning" : "text-white/75"}`}>
-          {scanError ?? (cameraOff ? "Douchette, ou recherche par téléphone" : "Présentez le QR code de la carte devant la caméra")}
+          {scanError ??
+            (!offline.online
+              ? `Hors ligne : scannez la carte (${cameraOff ? "douchette" : "caméra ou douchette"}), le tampon partira au retour du réseau`
+              : cameraOff
+                ? "Douchette, ou recherche par téléphone"
+                : "Présentez le QR code de la carte devant la caméra")}
         </p>
-        <div className="mx-auto grid max-w-md grid-cols-2 gap-3">
+        <div className="mx-auto grid max-w-md grid-cols-3 gap-3">
+          <button
+            type="button"
+            onClick={() => setSheet({ kind: "qr" })}
+            disabled={!offline.online}
+            className={`flex h-16 flex-col items-center justify-center gap-1 rounded-2xl bg-white/15 text-sm font-semibold hover:bg-white/25 disabled:opacity-40 ${PRESSABLE}`}
+          >
+            <QrCodeIcon className="size-6" />
+            QR client
+          </button>
           <button
             type="button"
             onClick={() => setSheet({ kind: "phone" })}
-            className={`flex h-16 flex-col items-center justify-center gap-1 rounded-2xl bg-white/15 text-sm font-semibold hover:bg-white/25 ${PRESSABLE}`}
+            disabled={!offline.online}
+            className={`flex h-16 flex-col items-center justify-center gap-1 rounded-2xl bg-white/15 text-sm font-semibold hover:bg-white/25 disabled:opacity-40 ${PRESSABLE}`}
           >
             <PhoneIcon className="size-6" />
             Par téléphone
@@ -105,7 +170,8 @@ export function CounterStage({
           <button
             type="button"
             onClick={() => setSheet({ kind: "enroll" })}
-            className={`flex h-16 flex-col items-center justify-center gap-1 rounded-2xl bg-white/15 text-sm font-semibold hover:bg-white/25 ${PRESSABLE}`}
+            disabled={!offline.online}
+            className={`flex h-16 flex-col items-center justify-center gap-1 rounded-2xl bg-white/15 text-sm font-semibold hover:bg-white/25 disabled:opacity-40 ${PRESSABLE}`}
           >
             <PersonPlusIcon className="size-6" />
             Nouveau client
@@ -131,8 +197,17 @@ export function CounterStage({
           {sheet.kind === "enroll" && (
             <EnrollPanel onCreated={(cardToken, notice) => setSheet({ kind: "card", cardToken, method: "phone", notice })} onAuthError={onAuthError} />
           )}
+          {sheet.kind === "qr" && <CounterQrPanel onAuthError={onAuthError}>{tray}</CounterQrPanel>}
           {sheet.kind === "card" && (
-            <CardPanel key={sheet.cardToken} session={session} cardToken={sheet.cardToken} method={sheet.method} notice={sheet.notice} onAuthError={onAuthError} />
+            <CardPanel
+              key={sheet.cardToken}
+              session={session}
+              cardToken={sheet.cardToken}
+              method={sheet.method}
+              notice={sheet.notice}
+              offline={offline}
+              onAuthError={onAuthError}
+            />
           )}
         </Sheet>
       )}

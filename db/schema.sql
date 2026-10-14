@@ -174,8 +174,15 @@ CREATE TABLE checkin_requests (                          -- V2 (NFC, QR comptoir
   method       tx_method NOT NULL,
   status       request_status NOT NULL DEFAULT 'pending',
   expires_at   timestamptz NOT NULL DEFAULT now() + interval '5 minutes',
+  qr_slot      bigint,                                   -- QR du comptoir : créneau de 30 s scanné
+  resolved_by  uuid REFERENCES staff(id),                -- employé qui a validé ou refusé
+  resolved_at  timestamptz,
+  transaction_id uuid REFERENCES transactions(id),       -- tampon créé à la validation
   created_at   timestamptz NOT NULL DEFAULT now()
 );
+-- Un client n'utilise qu'une fois chaque QR du comptoir ; la tablette lit les demandes de sa boutique.
+CREATE UNIQUE INDEX checkin_requests_card_slot_key ON checkin_requests (card_id, qr_slot);
+CREATE INDEX checkin_requests_store_status_idx ON checkin_requests (store_id, status, expires_at);
 
 CREATE TABLE wallet_registrations (                      -- iPhone à prévenir (web service Apple)
   device_library_id  text NOT NULL,

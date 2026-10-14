@@ -1,13 +1,13 @@
 // Contenu des offres (dossier initial §4 et §18, « Contrôle d'accès selon l'offre »).
 // Essentiel : la carte, le comptoir, les statistiques de base, 3 employés. Pro : en plus les
-// campagnes, les automatisations marketing, les groupes de clients, les alertes, sans limite
-// d'employés. Le comptoir et les cartes des clients ne dépendent JAMAIS de l'offre (règle 8).
+// campagnes, les automatisations marketing, les groupes de clients, les alertes, le QR du comptoir
+// que le client scanne (counter_qr), sans limite d'employés. Le comptoir et les cartes des clients ne dépendent JAMAIS de l'offre (règle 8).
 import { ApiError } from "@/lib/api/errors";
 import { subscriptions } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import type { Plan } from "./stripe";
 
-export const FEATURES = ["campaigns", "automations", "segments", "alerts"] as const;
+export const FEATURES = ["campaigns", "automations", "segments", "alerts", "counter_qr"] as const;
 export type Feature = (typeof FEATURES)[number];
 
 const PLAN_FEATURES: Record<Plan, readonly Feature[]> = {

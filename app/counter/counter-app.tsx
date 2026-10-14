@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { PageSpinner } from "@/components/ui";
 import { ApiClientError } from "@/lib/client/api";
 import { counterApi, deviceStore, staffStore, type StaffSession } from "@/lib/client/counter";
@@ -14,6 +14,13 @@ const noSubscribe = () => () => {};
 // Les jetons sont dans le stockage du navigateur : rien à afficher avant d'être côté client.
 export function CounterApp() {
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
+  // Hors ligne, une tablette rechargée rouvre quand même le comptoir (public/counter-sw.js).
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/counter-sw.js", { scope: "/counter" }).catch(() => {
+      // navigateur sans service worker : le comptoir fonctionne, sans rechargement hors ligne
+    });
+  }, []);
   return mounted ? <CounterRoot /> : <PageSpinner />;
 }
 

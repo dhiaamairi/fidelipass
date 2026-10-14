@@ -98,6 +98,11 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | SUBSCRIPTION_INACTIVE | 402 | Écriture dashboard avec abonnement inactif |
 | PLAN_UPGRADE_REQUIRED | 403 | Fonction réservée à l'offre Pro (campagnes, groupes, automatisations marketing, alertes) |
 | PLAN_LIMIT_REACHED | 403 | Limite de l'offre atteinte (Essentiel : 3 employés actifs) |
+| QR_INVALID | 400 | QR du comptoir faux ou trop ancien (créneau de 30 s, le précédent toléré) |
+| QR_ALREADY_USED | 409 | Ce QR (ce créneau) a déjà servi à cette carte |
+| REQUEST_NOT_FOUND | 404 | Demande de tampon inconnue, d'un autre client ou d'une autre boutique |
+| REQUEST_NOT_PENDING | 409 | Demande déjà validée ou refusée (autre clé d'idempotence) |
+| REQUEST_EXPIRED | 409 | Demande non traitée dans les 5 minutes |
 | FORBIDDEN | 403 | Rôle insuffisant, ou employé qui annule l'opération d'un autre employé |
 | PIN_ALREADY_USED | 409 | PIN déjà attribué à un autre employé actif du commerce |
 | MERCHANT_NOT_FOUND | 404 | Slug inconnu, ou commerce sans programme actif |
@@ -252,6 +257,44 @@ Précisions d'implémentation (étape 5) :
 | POST | `/api/v1/counter/transactions/{id}/void` | oui | annulation |
 | POST | `/api/v1/counter/redemptions` | oui | `redeem` |
 | POST | `/api/v1/counter/enrollments` | oui | inscription par l'employé (prénom + téléphone, consentement demandé oralement → false par défaut) |
+| GET | `/api/v1/counter/checkin-qr` | oui | QR à afficher pour les clients (offre Pro) : `{ path: "/q/{slug}?t=…", merchantName, expiresAt }` |
+| GET | `/api/v1/counter/requests` | oui | demandes de tampon en attente de la boutique de l'appareil (20 au plus, non expirées) |
+| POST | `/api/v1/counter/requests/{id}/confirm` | oui | `{ amount? }` : validation = `earn` méthode `counter_qr`, dans la même transaction que la demande |
+| POST | `/api/v1/counter/requests/{id}/reject` | oui | refus (rejouable) |
+| POST | `/api/v1/counter/sync` | oui | `{ operations: [{ idempotencyKey, cardToken, amount?, method }] }` (1 à 50) : opérations faites hors ligne ; pas d'`Idempotency-Key` d'en-tête, chaque opération porte la sienne |
+
+QR du comptoir et demandes de tampon (`lib/counter/qr.ts`, `lib/counter/checkin.ts`) :
+- Jeton `<storeId>.<créneau>.<signature>` : créneau = `floor(epoch / 30 s)`, signature HMAC-SHA256
+  (22 caractères base64url) avec une clé dérivée de `CUSTOMER_COOKIE_SECRET` (usage `counter-qr`) ;
+  accepté pour le créneau en cours et le précédent seulement (une photo partagée ne sert plus).
+- Le client scanne avec l'appareil photo → page `/q/{slug}?t=…` → `POST /public/checkin`. Le
+  commerce vient du **cookie** du client ; une boutique invisible sous sa RLS (QR d'un autre
+  commerce) → 404 `CARD_NOT_FOUND`, et la page propose l'inscription. Une demande en attente par
+  carte et par boutique (rescanner la renvoie) ; un créneau ne sert qu'une fois par carte (index
+  unique `(card_id, qr_slot)`, deux envois simultanés renvoient la même demande) ; expiration
+  5 minutes (statut `expired` calculé à la lecture).
+- Validation : verrou de la demande (`FOR UPDATE`), puis `earnWithinTx` (délai, plafond, règles
+  bonus comme un scan), puis `status = confirmed`, `resolved_by`, `resolved_at`, `transaction_id`.
+  Une erreur de règle (délai…) annule tout : la demande reste en attente. Une tablette ne voit et
+  ne traite que les demandes de **sa** boutique.
+- Temps réel : la tablette relit `GET /counter/requests` toutes les 3 s tant que l'écran est
+  visible (son + vibration à chaque nouvelle demande). Pas de Supabase Realtime : la tablette
+  n'accède jamais directement à la base (CLAUDE.md règle 1) et le rôle `anon` n'a aucun droit.
+- Alerte du patron `checkin_rejects` : au moins 5 demandes refusées en 24 h.
+
+Mode hors ligne (dossier initial §20, `lib/client/offline.ts`, `app/counter/use-offline-sync.ts`) :
+- Autorisé hors ligne : ajouter des tampons ou des points (50 opérations au plus en attente,
+  stockage local de la tablette). Interdit : récompense, recherche par téléphone, inscription, QR
+  client (il faut la base). Une opération n'est mise en file que si **aucune réponse** n'est
+  arrivée (erreur réseau), avec la même clé d'idempotence que la tentative : si celle-ci avait
+  atteint le serveur, la synchronisation répond `duplicate`, rien n'est compté deux fois.
+- La fiche s'affiche avec le dernier solde connu (50 dernières cartes gardées), marquée « non à
+  jour » ; bandeau « Hors ligne — N opérations en attente ».
+- Envoi au retour du réseau puis toutes les 30 s, un lot par session d'employé (chaque opération
+  part sous le nom de son auteur) ; session expirée entre-temps → les opérations sont abandonnées
+  et signalées (jamais attribuées à un autre employé). Le serveur revérifie tout : `accepted`,
+  `duplicate` ou `rejected` avec le code (délai, plafond, carte inconnue). La date de l'opération
+  est celle de l'envoi.
 
 Activation d'un appareil (la RLS de `pairing_codes` empêche de lire le code sans connaître le
 commerce) :
@@ -279,6 +322,8 @@ commerce) :
 | GET | `/api/v1/public/cards/{id}/apple` | `.pkpass` (cookie obligatoire) |
 | GET | `/api/v1/public/cards/{id}/google` | redirection vers `pay.google.com/gp/v/save/<jwt>` |
 | DELETE | `/api/v1/public/me` | anonymisation du client du cookie (voir §9) |
+| POST | `/api/v1/public/checkin` | `{ token }` (cookie obligatoire, 20/min par IP) : QR du comptoir scanné → demande de tampon en attente |
+| GET | `/api/v1/public/checkin/{id}` | suivi par le client : `pending`, `confirmed` (nouveau solde, tampons ajoutés), `rejected`, `expired` |
 
 ### 6.3 Web service Apple (imposé, chemins exacts)
 Base déclarée dans la carte : `webServiceURL = ${APP_URL}/api/wallet/apple`.
@@ -659,7 +704,7 @@ RETURNING count`). Le téléphone et l'IP n'apparaissent jamais en clair dans le
 
 ## 14. Hors périmètre du MVP (ne pas coder maintenant)
 
-Programme à points avancé, QR dynamique comptoir, présentoir NFC (simple puis
-NTAG 424 DNA), mode hors ligne, segments RFM (les groupes simples et les règles bonus par jour et heure sont faits), multi-boutiques avancé et rôle manager complet,
+Programme à points avancé, présentoir NFC (simple puis NTAG 424 DNA), segments RFM (les groupes
+simples, les règles bonus par jour et heure, le QR du comptoir et le mode hors ligne sont faits), multi-boutiques avancé et rôle manager complet,
 intégrations caisse, WhatsApp, assistant de suggestions, langues autres que le français.
 Le schéma les prévoit déjà (tables `checkin_requests`, colonnes `nfc_*`, `feature_flags`).

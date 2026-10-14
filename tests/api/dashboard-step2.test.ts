@@ -60,7 +60,7 @@ async function counterSession(): Promise<string> {
 
 describe("offre en vigueur", () => {
   it("sans abonnement : Pro ; Essentiel : sans les fonctions Pro et 3 employés", async () => {
-    expect((await call(getAccount)).body).toMatchObject({ plan: "pro", features: ["campaigns", "automations", "segments", "alerts"], staffLimit: null });
+    expect((await call(getAccount)).body).toMatchObject({ plan: "pro", features: ["campaigns", "automations", "segments", "alerts", "counter_qr"], staffLimit: null });
     await essential();
     expect((await call(getAccount)).body).toMatchObject({ plan: "essential", features: [], staffLimit: 3 });
   });

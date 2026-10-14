@@ -122,7 +122,7 @@ export type AutomationsResponse = { settings: Automations; plan: Plan; locked: A
 export type { AutomationKind, Automations };
 
 export type DashboardAlert = {
-  kind: "card_volume" | "staff_volume" | "pin_locks" | "voids" | "high_amount" | "otp_spike" | "revoked_device";
+  kind: "card_volume" | "staff_volume" | "pin_locks" | "voids" | "high_amount" | "otp_spike" | "revoked_device" | "checkin_rejects";
   severity: "high" | "medium";
   at: string;
   count: number;
@@ -161,6 +161,11 @@ export function alertText(alert: DashboardAlert): { title: string; advice: strin
       return {
         title: `Passage de ${(alert.amount ?? 0).toLocaleString("fr-FR")} € sur la carte de ${alert.customer?.firstName ?? "un client"}`,
         advice: "Montant inhabituel : vérifiez qu'il ne s'agit pas d'une faute de frappe.",
+      };
+    case "checkin_rejects":
+      return {
+        title: `${alert.count} demandes par QR du comptoir refusées en 24 h`,
+        advice: "Un QR photographié et partagé ? Il change toutes les 30 secondes : refusez les demandes de clients absents.",
       };
     case "otp_spike":
       return {
@@ -235,6 +240,7 @@ export const PLAN_FEATURES: { label: string; essential: boolean | string; pro: b
   { label: "Campagnes (2 par semaine)", essential: false, pro: true },
   { label: "Automatisations : presque là, anniversaire, relance", essential: false, pro: true },
   { label: "Alertes de sécurité", essential: false, pro: true },
+  { label: "QR code du comptoir : le client scanne, l'employé valide", essential: false, pro: true },
 ];
 
 // Ce que chaque offre apporte, en phrases courtes (page d'accueil et page Abonnement). Même
@@ -245,7 +251,7 @@ export const PLAN_HIGHLIGHTS: Record<Plan, { intro: string; items: string[] }> =
     items: [
       "Clients et cartes illimités",
       "Carte Apple Wallet, Google Wallet ou web, sans application",
-      "Comptoir sur tablette ou téléphone, un PIN par employé",
+      "Comptoir sur tablette ou téléphone, un PIN par employé, même sans internet",
       "Éditeur de carte et affiche QR à imprimer",
       "Double tampon certains jours ou à certaines heures",
       "Messages de bienvenue et de récompense",
@@ -256,10 +262,11 @@ export const PLAN_HIGHLIGHTS: Record<Plan, { intro: string; items: string[] }> =
   pro: {
     intro: "Tout Essentiel, plus :",
     items: [
-      "Campagnes : 2 messages par semaine sur l'écran de vos clients",
+      "Campagnes : 2 messages par semaine sur la carte de vos clients",
       "Automatisations : « presque là », anniversaire, relance des absents",
       "Groupes de clients : fidèles, à risque, proches d'une récompense…",
       "Alertes de sécurité : tampons en boucle, employé atypique, tablette bloquée",
+      "QR code du comptoir qui change toutes les 30 s : le client scanne, l'employé valide",
       "Employés illimités",
     ],
   },

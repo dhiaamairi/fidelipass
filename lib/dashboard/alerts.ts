@@ -9,8 +9,9 @@ export const ALERT_DAYS = 7;
 export const CARD_OPS_LIMIT = 5; // « carte au-delà de 5 opérations en 24 h »
 export const VOIDS_ALERT = 3; // annulations par employé sur 7 jours
 export const OTP_SPIKE_MIN = 10; // codes SMS en 24 h, et plus de 3 × la moyenne des 30 jours avant
+export const CHECKIN_REJECTS_ALERT = 5; // demandes par QR du comptoir refusées en 24 h
 
-export type AlertKind = "card_volume" | "staff_volume" | "pin_locks" | "voids" | "high_amount" | "otp_spike" | "revoked_device";
+export type AlertKind = "card_volume" | "staff_volume" | "pin_locks" | "voids" | "high_amount" | "otp_spike" | "revoked_device" | "checkin_rejects";
 
 export type DashboardAlert = {
   kind: AlertKind;
@@ -120,9 +121,25 @@ async function otpSpike(tx: Tx): Promise<DashboardAlert[]> {
   return [{ kind: "otp_spike", severity: "medium", at: iso(row.last_at), count: row.last_day, average: Math.round(average * 10) / 10 }];
 }
 
+// Demandes par QR du comptoir refusées en série : QR photographié et partagé, ou abus.
+async function checkinRejects(tx: Tx): Promise<DashboardAlert[]> {
+  const [row] = await tx.execute<{ n: number; last_at: Date | null }>(sql`
+    SELECT count(*)::int AS n, max(resolved_at) AS last_at FROM checkin_requests
+    WHERE status = 'rejected' AND resolved_at > now() - interval '24 hours'`);
+  if (!row?.last_at || row.n < CHECKIN_REJECTS_ALERT) return [];
+  return [{ kind: "checkin_rejects", severity: "medium", at: iso(row.last_at), count: row.n }];
+}
+
 export async function listAlerts(merchantId: string): Promise<{ days: number; alerts: DashboardAlert[] }> {
   return withMerchant(merchantId, async (tx) => {
-    const alerts = [...(await cardVolume(tx)), ...(await staffAlerts(tx)), ...(await deviceAlerts(tx)), ...(await highAmounts(tx)), ...(await otpSpike(tx))];
+    const alerts = [
+      ...(await cardVolume(tx)),
+      ...(await staffAlerts(tx)),
+      ...(await deviceAlerts(tx)),
+      ...(await highAmounts(tx)),
+      ...(await otpSpike(tx)),
+      ...(await checkinRejects(tx)),
+    ];
     // Priorité haute d'abord, puis les plus récentes.
     alerts.sort((a, b) => (a.severity === b.severity ? b.at.localeCompare(a.at) : a.severity === "high" ? -1 : 1));
     return { days: ALERT_DAYS, alerts };
