@@ -5,7 +5,17 @@ import { CheckIcon, XMarkIcon } from "@/components/icons";
 import { SegmentedControl } from "@/components/segmented-control";
 import { Alert, Button, Card } from "@/components/ui";
 import { api, errorText } from "@/lib/client/api";
-import { formatDate, PLAN_FEATURES, planName, PLANS, subscriptionLabel, type BillingInterval, type Plan } from "@/lib/client/dashboard";
+import {
+  formatDate,
+  PLAN_FEATURES,
+  PLAN_HIGHLIGHTS,
+  planName,
+  PLANS,
+  subscriptionLabel,
+  yearlySaving,
+  type BillingInterval,
+  type Plan,
+} from "@/lib/client/dashboard";
 import { useDashboard } from "../dashboard-context";
 
 const INTERVALS = [
@@ -81,7 +91,10 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
             {PLANS.map((plan) => (
               <Card key={plan.id} className="flex flex-col gap-4">
                 <div>
-                  <p className="text-lg font-semibold">{plan.name}</p>
+                  <p className="flex items-center gap-2 text-lg font-semibold">
+                    {plan.name}
+                    {plan.id === "pro" && <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand">Recommandé</span>}
+                  </p>
                   <p className="text-sm text-muted">{plan.pitch}</p>
                 </div>
                 <div>
@@ -90,7 +103,10 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
                     <span className="text-muted">HT / {interval === "month" ? "mois" : "an"}</span>
                   </p>
                   {interval === "year" && (
-                    <p className="mt-1 text-sm text-success tabular-nums">Soit {(Math.round((plan.year / 12) * 100) / 100).toLocaleString("fr-FR")} € HT par mois</p>
+                    <p className="mt-1 text-sm text-success tabular-nums">
+                      Soit {(Math.round((plan.year / 12) * 100) / 100).toLocaleString("fr-FR")} € HT par mois,{" "}
+                      <span className="font-semibold">{yearlySaving(plan)} € économisés par an</span>
+                    </p>
                   )}
                 </div>
                 {!subscription && (
@@ -99,6 +115,17 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
                     30 jours d&apos;essai, sans carte bancaire
                   </p>
                 )}
+                <div className="flex flex-col gap-2 border-t border-line pt-4">
+                  <p className="text-sm font-semibold">{PLAN_HIGHLIGHTS[plan.id].intro}</p>
+                  <ul className="flex flex-col gap-1.5 text-sm">
+                    {PLAN_HIGHLIGHTS[plan.id].items.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <CheckIcon className="mt-0.5 size-4 shrink-0 text-success" strokeWidth={2.5} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <Button size="lg" onClick={() => go(plan.id)} loading={pending === plan.id} disabled={pending !== null} className="mt-auto">
                   {subscription ? "Choisir" : "Essayer gratuitement"}
                 </Button>

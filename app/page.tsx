@@ -36,7 +36,7 @@ import {
 } from "@/components/icons";
 import { LoyaltyCard, QrCode } from "@/components/loyalty-card";
 import { CARD_TEMPLATES } from "@/lib/card-design/templates";
-import { PLANS } from "@/lib/client/dashboard";
+import { PLAN_HIGHLIGHTS, PLANS, yearlySaving } from "@/lib/client/dashboard";
 
 // Accueil public de FidéliPass (vitrine) : fond chaud, grande carte noire, titres serrés en
 // minuscules, blocs de chiffres, téléphones qui montrent les vraies cartes et le vrai comptoir.
@@ -558,13 +558,19 @@ function Dashboard() {
 // ---------------------------------------------------------------------------------------------
 
 function Pricing() {
-  const included = ["30 jours d'essai, sans carte bancaire", "Paiement mensuel ou annuel", "Par carte ou prélèvement SEPA"];
+  const terms = ["30 jours d'essai, sans carte bancaire", "Mensuel sans engagement", "Carte ou prélèvement SEPA"];
   return (
     <section id="tarifs" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 pt-24 sm:px-6 sm:pt-32">
-      <SectionTitle eyebrow="Tarifs" title="des tarifs simples" text="Un abonnement par commerce, aucun matériel spécial à acheter." />
-      <div className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
-        {PLANS.map((plan, i) => {
-          const dark = i === PLANS.length - 1;
+      <SectionTitle
+        eyebrow="Tarifs"
+        title="des tarifs simples"
+        text="Un abonnement par commerce, sans matériel à acheter. Clients illimités dans les deux offres."
+      />
+      <div className="mx-auto mt-12 grid max-w-4xl items-stretch gap-4 md:grid-cols-2">
+        {PLANS.map((plan) => {
+          const dark = plan.id === "pro";
+          const highlights = PLAN_HIGHLIGHTS[plan.id];
+          const muted = dark ? "text-zinc-400" : "text-muted";
           return (
             <div
               key={plan.id}
@@ -576,40 +582,64 @@ function Pricing() {
                 <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_100%_0%,rgb(255_196_70/0.28),transparent_70%)]" />
               )}
               <div className="relative flex flex-col gap-2">
-                <h3 className="text-xl font-semibold">{plan.name}</h3>
-                <p className="flex items-baseline gap-2">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-xl font-semibold">{plan.name}</h3>
+                  {dark && <span className="rounded-full bg-highlight px-3 py-1 text-xs font-bold text-zinc-900">Recommandé</span>}
+                </div>
+                <p className={muted}>{plan.pitch}</p>
+                <p className="mt-2 flex items-baseline gap-2">
                   <span className="text-6xl font-bold tracking-[-0.05em] tabular-nums">{plan.month} €</span>
-                  <span className={dark ? "text-zinc-400" : "text-muted"}>HT / mois</span>
+                  <span className={muted}>HT / mois</span>
                 </p>
-                <p className={`text-sm ${dark ? "text-zinc-400" : "text-muted"}`}>
+                <p className={`text-sm ${muted}`}>
                   ou {plan.year} € HT par an, soit {Math.round(plan.year / 12)} € par mois
                 </p>
+                <p>
+                  <span
+                    className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${
+                      dark ? "bg-highlight/15 text-highlight" : "bg-success-soft text-success"
+                    }`}
+                  >
+                    {`En annuel : ${yearlySaving(plan)}\u00a0€ économisés`}
+                  </span>
+                </p>
               </div>
-              <ul className="relative flex flex-col gap-2.5">
-                {included.map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-[15px]">
-                    <CheckIcon className={`size-5 ${dark ? "text-highlight" : "text-success"}`} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="relative mt-auto">
+              <div className="relative">
                 {dark ? (
                   <Link
                     href="/dashboard"
                     className="inline-flex h-11 items-center rounded-[10px] bg-white px-5 text-[15px] font-semibold text-zinc-900 transition-colors hover:bg-zinc-200 active:scale-[0.97]"
                   >
-                    Essayer 30 jours
+                    Essayer Pro 30 jours
                   </Link>
                 ) : (
                   <CtaLink href="/dashboard">Essayer 30 jours</CtaLink>
                 )}
               </div>
+              <div className={`relative flex flex-col gap-3 border-t pt-6 ${dark ? "border-white/10" : "border-line"}`}>
+                <p className="text-sm font-semibold">{highlights.intro}</p>
+                <ul className="flex flex-col gap-2.5">
+                  {highlights.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-[15px]">
+                      <CheckIcon className={`mt-0.5 size-5 shrink-0 ${dark ? "text-highlight" : "text-success"}`} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           );
         })}
       </div>
-      <p className="reveal mt-6 flex items-center justify-center gap-2 text-center text-sm text-muted">
+      <ul className="reveal mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
+        {terms.map((term) => (
+          <li key={term} className="flex items-center gap-2">
+            <CheckIcon className="size-4 text-success" />
+            {term}
+          </li>
+        ))}
+      </ul>
+      <p className="reveal mt-3 flex items-center justify-center gap-2 text-center text-sm text-muted">
         <ShieldIcon className="size-4 shrink-0" />
         Un impayé ne coupe jamais le comptoir ni les cartes de vos clients.
       </p>

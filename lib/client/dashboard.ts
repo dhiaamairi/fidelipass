@@ -237,6 +237,39 @@ export const PLAN_FEATURES: { label: string; essential: boolean | string; pro: b
   { label: "Alertes de sécurité", essential: false, pro: true },
 ];
 
+// Ce que chaque offre apporte, en phrases courtes (page d'accueil et page Abonnement). Même
+// découpage que lib/billing/plans.ts ; le tableau PLAN_FEATURES détaille la comparaison.
+export const PLAN_HIGHLIGHTS: Record<Plan, { intro: string; items: string[] }> = {
+  essential: {
+    intro: "Compris :",
+    items: [
+      "Clients et cartes illimités",
+      "Carte Apple Wallet, Google Wallet ou web, sans application",
+      "Comptoir sur tablette ou téléphone, un PIN par employé",
+      "Éditeur de carte et affiche QR à imprimer",
+      "Double tampon certains jours ou à certaines heures",
+      "Messages de bienvenue et de récompense",
+      "Statistiques, historique et rapport chaque lundi",
+      "Jusqu'à 3 employés",
+    ],
+  },
+  pro: {
+    intro: "Tout Essentiel, plus :",
+    items: [
+      "Campagnes : 2 messages par semaine sur l'écran de vos clients",
+      "Automatisations : « presque là », anniversaire, relance des absents",
+      "Groupes de clients : fidèles, à risque, proches d'une récompense…",
+      "Alertes de sécurité : tampons en boucle, employé atypique, tablette bloquée",
+      "Employés illimités",
+    ],
+  },
+};
+
+// Économie de l'abonnement annuel par rapport à 12 mois au tarif mensuel (en euros HT).
+export function yearlySaving(plan: { month: number; year: number }): number {
+  return plan.month * 12 - plan.year;
+}
+
 export function planName(plan: Plan): string {
   return PLANS.find((p) => p.id === plan)?.name ?? plan;
 }
