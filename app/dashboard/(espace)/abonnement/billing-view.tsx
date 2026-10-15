@@ -61,6 +61,9 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
         <h1 className="text-3xl font-bold">Abonnement</h1>
         <p className="mt-1 text-muted">Le comptoir et les cartes de vos clients fonctionnent toujours, même en cas d&apos;impayé.</p>
       </div>
+      {!account.integrations.payments && (
+        <Alert tone="warning">Le paiement en ligne (Stripe) n&apos;est pas encore branché sur ce serveur : le choix d&apos;une offre ne peut pas aboutir pour l&apos;instant.</Alert>
+      )}
       {checkoutDone && <Alert tone="success">Merci ! Votre abonnement est enregistré ; son statut s&apos;actualise dans quelques secondes.</Alert>}
       {error && <Alert>{error}</Alert>}
 

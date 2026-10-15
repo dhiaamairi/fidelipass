@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { Alert, Badge, Button, Card, Field, Input, Select, Skeleton, Switch, TextArea } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { hasFeature, type AutomationKind, type Automations, type AutomationsResponse, type Program } from "@/lib/client/dashboard";
+import { hasFeature, walletConfigured, type AutomationKind, type Automations, type AutomationsResponse, type Program } from "@/lib/client/dashboard";
 import { useApiData } from "@/lib/client/use-api-data";
 import { AUTOMATION_KINDS, BODY_MAX, DEFAULT_AUTOMATIONS, HEADER_MAX, MARKETING_AUTOMATIONS, WINBACK_DAYS } from "@/lib/automations/settings";
 import { fillMessage, type MessageContext } from "@/lib/messaging/tokens";
@@ -137,6 +137,7 @@ function AutomationCard({
               {MARKETING_AUTOMATIONS.includes(kind) && <Badge>Clients qui acceptent vos offres</Badge>}
             </div>
             <p className="text-sm text-muted">{INFO[kind].when}</p>
+            <ServiceNotice kind={kind} />
           </div>
           <Switch
             label={enabled ? "Activé" : "Coupé"}
@@ -194,4 +195,24 @@ function AutomationCard({
       </form>
     </Card>
   );
+}
+
+// Ce qui manque sur ce serveur pour que le message parte vraiment (voir Réglages, Services).
+function ServiceNotice({ kind }: { kind: AutomationKind }) {
+  const { account } = useDashboard();
+  if ((kind === "birthday" || kind === "winback") && !account.integrations.scheduler) {
+    return (
+      <p className="mt-2 rounded-xl bg-warning-soft px-3 py-2 text-sm text-warning">
+        Ne part pas encore : les tâches planifiées ne sont pas branchées sur ce serveur (Réglages, Services de la plateforme).
+      </p>
+    );
+  }
+  if (!walletConfigured(account)) {
+    return (
+      <p className="mt-2 rounded-xl bg-fill px-3 py-2 text-sm text-muted">
+        Apple et Google Wallet ne sont pas encore branchés : le message s&apos;affiche sur la carte web du client, sans notification.
+      </p>
+    );
+  }
+  return null;
 }

@@ -5,8 +5,7 @@ import type { CardState } from "@/lib/card-design/render";
 import { BALANCE_CHANGE_MESSAGE } from "@/lib/card-design/texts";
 import { DEFAULT_DESIGN, type CardDesign } from "@/lib/card-design/schema";
 import { CARD_TEMPLATES } from "@/lib/card-design/templates";
-import { DEFAULT_AUTOMATIONS } from "@/lib/automations/settings";
-import { renderMessage } from "@/lib/messaging/templates";
+import { DEFAULT_AUTOMATIONS, type AutomationKind } from "@/lib/automations/settings";
 import { fillMessage, type MessageContext } from "@/lib/messaging/tokens";
 import messages from "@/messages/fr.json";
 import type { JourneyStage } from "./journey";
@@ -131,37 +130,29 @@ export const STATS: Stat[] = [
   { value: "100 %", title: "hébergé en Europe", text: "Vos clients ne sont jamais partagés avec un autre commerce. Chacun peut effacer ses données.", tone: "warm" },
 ];
 
-export type WalletNotice = { header: string; body: string; title: string; text: string };
+// kind : l'automatisation (ou la campagne) qui envoie ce message ; pro : réservé à l'offre Pro,
+// comme le veut le code (PRO_AUTOMATIONS, fonction « campaigns »), vérifié par les tests.
+export type WalletNotice = { kind: AutomationKind | "campaign"; header: string; body: string; title: string; text: string; pro?: boolean };
 
 // Messages Wallet réels (textes par défaut des automatisations), remplis pour un commerce d'exemple.
 const EXAMPLE: MessageContext = { firstName: "Léa", merchant: "Café du Centre", reward: "Un café offert", type: "stamps", balance: 1, goal: 8 };
 const auto = DEFAULT_AUTOMATIONS;
-const WELCOME: WalletNotice = {
-  header: fillMessage(auto.welcome.header, EXAMPLE),
-  body: fillMessage(auto.welcome.body, EXAMPLE),
-  title: "Bienvenue",
-  text: "Dès l'inscription, un message de bienvenue rappelle la récompense et le nombre de tampons.",
-};
-const REWARD: WalletNotice = {
-  header: fillMessage(auto.reward.header, EXAMPLE),
-  body: fillMessage(auto.reward.body, EXAMPLE),
-  title: "Récompense",
-  text: "Au dernier tampon, un message l'annonce sur la carte du client.",
-};
+const notice = (message: { header: string; body: string }, balance: number) => ({
+  header: fillMessage(message.header, { ...EXAMPLE, balance }),
+  body: fillMessage(message.body, { ...EXAMPLE, balance }),
+});
 export const NOTICES: WalletNotice[] = [
-  WELCOME,
-  REWARD,
+  { kind: "welcome", ...notice(auto.welcome, 1), title: "Bienvenue", text: "Dès l'inscription, un message rappelle la récompense et le nombre de tampons." },
+  { kind: "near_reward", ...notice(auto.near_reward, 7), title: "Presque là", text: "Quand il ne reste qu'un tampon : de quoi donner envie de revenir vite.", pro: true },
+  { kind: "reward", ...notice(auto.reward, 8), title: "Récompense", text: "Au dernier tampon, la récompense s'annonce sur la carte du client." },
+  { kind: "birthday", ...notice(auto.birthday, 3), title: "Anniversaire", text: "Le jour J à 9 h, une fois par an, aux clients qui ont accepté vos offres.", pro: true },
+  { kind: "winback", ...notice(auto.winback, 5), title: "Relance des absents", text: "Après 30, 45, 60 ou 90 jours sans visite : une fois par absence, sans y penser.", pro: true },
   {
-    header: fillMessage(auto.winback.header, EXAMPLE),
-    body: fillMessage(auto.winback.body, { ...EXAMPLE, balance: 5 }),
-    title: "Relance à 30 jours",
-    text: "Une fois par absence, seulement aux clients qui ont accepté vos offres.",
-  },
-  {
-    header: renderMessage("redeemHeader", {}),
-    body: renderMessage("redeemBody", {}),
-    title: "Merci",
-    text: "La récompense utilisée, la carte repart pour un tour.",
+    kind: "campaign",
+    ...notice({ header: "Double tampon ce week-end", body: "{prenom}, samedi et dimanche, chaque passage compte double ({solde})." }, 4),
+    title: "Vos campagnes",
+    text: "Un message à vos fidèles, à vos absents ou à tous, deux fois par semaine au plus.",
+    pro: true,
   },
 ];
 
@@ -187,6 +178,14 @@ export const FAQ: Question[] = [
   {
     q: "De quel matériel ai-je besoin au comptoir ?",
     a: "D'une tablette ou d'un téléphone avec un navigateur. La caméra lit le QR code de la carte ; une douchette USB fonctionne aussi. Chaque employé a son code PIN.",
+  },
+  {
+    q: "Et si internet coupe au comptoir ?",
+    a: "La tablette continue de tamponner : les tampons sont gardés dessus (50 au plus) et partent tout seuls au retour du réseau, sans jamais compter deux fois. Les récompenses, elles, attendent le retour d'internet.",
+  },
+  {
+    q: "Quelle différence entre Essentiel et Pro ?",
+    a: "Essentiel couvre la carte, le comptoir, le double tampon, les messages de bienvenue et de récompense, les statistiques et le rapport du lundi, jusqu'à 3 employés. Pro ajoute les campagnes, les messages automatiques (presque là, anniversaire, relance des absents), les groupes de clients, les alertes de sécurité, le QR code du comptoir et les employés illimités.",
   },
   {
     q: "Et si un client change de téléphone ?",
@@ -239,7 +238,7 @@ export const JOURNEY = {
       text: "Le client est prévenu sur sa carte. Il n'a plus qu'à revenir la chercher.",
     },
   ] satisfies { stage: JourneyStage; title: string; text: string }[],
-  welcome: { header: WELCOME.header, body: WELCOME.body },
-  reward: { header: REWARD.header, body: REWARD.body },
+  welcome: notice(auto.welcome, 1),
+  reward: notice(auto.reward, 8),
   stampMessage: BALANCE_CHANGE_MESSAGE,
 };

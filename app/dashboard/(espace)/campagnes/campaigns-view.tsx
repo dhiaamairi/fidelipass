@@ -4,7 +4,16 @@ import { useState, type FormEvent } from "react";
 import { CheckCircleIcon, MegaphoneIcon } from "@/components/icons";
 import { Alert, Badge, Button, Card, Field, Input, Skeleton, TextArea } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { formatDate, formatDateTime, hasFeature, SEGMENT_OPTIONS, type CampaignOverview, type CampaignSummary, type Segment } from "@/lib/client/dashboard";
+import {
+  formatDate,
+  formatDateTime,
+  hasFeature,
+  SEGMENT_OPTIONS,
+  walletConfigured,
+  type CampaignOverview,
+  type CampaignSummary,
+  type Segment,
+} from "@/lib/client/dashboard";
 import { useApiData } from "@/lib/client/use-api-data";
 import { fillMessage } from "@/lib/messaging/tokens";
 import { Chips } from "../programme/editor-parts";
@@ -212,6 +221,11 @@ function Composer({ overview, onSent, locked }: { overview: CampaignOverview; on
       <aside className="flex flex-col gap-3 lg:sticky lg:top-6" aria-label="Aperçu">
         <p className="px-1 text-sm font-semibold text-muted">Aperçu sur l&apos;écran verrouillé</p>
         <LockScreenPreview merchant={account.merchant.name} header={fillMessage(header, ctx)} body={fillMessage(body, ctx)} />
+        {!walletConfigured(account) && (
+          <p className="rounded-xl bg-warning-soft px-3 py-2 text-xs text-warning">
+            Apple et Google Wallet ne sont pas encore branchés sur ce serveur : le message s&apos;affiche sur la carte web de vos clients, sans notification.
+          </p>
+        )}
         <p className="px-1 text-xs text-muted">
           Sur iPhone, le message reste aussi au dos de la carte (« Actualité »). Sur Android, Google limite le nombre de notifications par carte et par
           jour : les envois en trop partent le lendemain.

@@ -368,7 +368,7 @@ Précisions d'implémentation (étape 6) :
 | PATCH | `/api/v1/dashboard/account` | owner — `{ name?, ownerEmail? }` (infos du commerce) |
 | POST | `/api/v1/dashboard/billing/checkout` | owner |
 | POST | `/api/v1/dashboard/billing/portal` | owner |
-| GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent) ; GET : commerce, abonnement, offre en vigueur (`plan`, `features`, `staffLimit`) |
+| GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent) ; GET : commerce, abonnement, offre en vigueur (`plan`, `features`, `staffLimit`), services de la plateforme branchés sur ce serveur (`integrations` : `apple_wallet`, `google_wallet`, `scheduler`, `email`, `sms`, `payments`, booléens tirés de la seule présence des variables d'environnement, jamais leur valeur) |
 | GET | `/auth/callback?code=` | retour du lien magique : session Supabase posée, redirection fixe vers `/dashboard` |
 
 Règles complémentaires :

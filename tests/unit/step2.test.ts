@@ -177,3 +177,22 @@ describe("contenu des offres affiché", () => {
     expect(PLANS.map(yearlySaving)).toEqual([60, 120]);
   });
 });
+
+describe("services de la plateforme", () => {
+  it("même liste côté serveur et tableau de bord ; seule la présence des variables compte", async () => {
+    const { vi } = await import("vitest");
+    const server = await import("@/lib/system/integrations");
+    const client = await import("@/lib/client/dashboard");
+    expect(client.INTEGRATIONS).toEqual([...server.INTEGRATIONS]);
+    vi.stubEnv("INNGEST_EVENT_KEY", "");
+    vi.stubEnv("INNGEST_SIGNING_KEY", "");
+    vi.stubEnv("INNGEST_DEV", "");
+    vi.stubEnv("EMAIL_PROVIDER_API_KEY", "");
+    expect(server.integrationStatus()).toMatchObject({ scheduler: false, email: false });
+    vi.stubEnv("INNGEST_EVENT_KEY", "x");
+    vi.stubEnv("INNGEST_SIGNING_KEY", "y");
+    vi.stubEnv("EMAIL_PROVIDER_API_KEY", "z");
+    expect(server.integrationStatus()).toMatchObject({ scheduler: true, email: true });
+    vi.unstubAllEnvs();
+  });
+});

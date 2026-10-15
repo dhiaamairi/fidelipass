@@ -33,6 +33,9 @@ import {
   TicketIcon,
   UndoIcon,
   BellIcon,
+  BoltIcon,
+  ClockIcon,
+  SignpostIcon,
 } from "@/components/icons";
 import { LoyaltyCard, QrCode } from "@/components/loyalty-card";
 import { CARD_TEMPLATES } from "@/lib/card-design/templates";
@@ -86,6 +89,10 @@ function SectionTitle({ eyebrow, title, text, center = true }: { eyebrow?: strin
 
 function Pill({ children }: { children: ReactNode }) {
   return <span className="rounded-full bg-violet-500/12 px-3 py-1 text-sm font-medium text-violet-700 dark:text-violet-300">{children}</span>;
+}
+
+function ProBadge() {
+  return <span className="rounded-full bg-violet-500/12 px-2 py-0.5 text-xs font-semibold text-violet-700 dark:text-violet-300">Offre Pro</span>;
 }
 
 // Pastille d'icône façon icône d'application, en dégradé.
@@ -378,24 +385,49 @@ function Messages() {
             vos clients
           </h2>
           <p className="max-w-2xl text-lg text-muted sm:text-xl">
-            Ils arrivent sur la carte du client, au bon moment, sans que vous ayez rien à faire : bienvenue, récompense, relance des absents.
+            Ils arrivent sur la carte du client, au bon moment, sans que vous ayez rien à faire : bienvenue, « presque là », récompense, anniversaire,
+            relance des absents, et vos campagnes.
           </p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             <Pill>automatiques</Pill>
             <Pill>sur la carte</Pill>
+            <Pill>vos propres textes</Pill>
           </div>
         </header>
 
-        <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2">
+        <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {NOTICES.map((notice) => (
             <div key={notice.title} className="reveal flex flex-col gap-4">
               <Notification header={notice.header} body={notice.body} />
               <div className="px-1">
-                <h3 className="text-xl font-semibold tracking-[-0.01em]">{notice.title}</h3>
+                <h3 className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.01em]">
+                  {notice.title}
+                  {notice.pro && <ProBadge />}
+                </h3>
                 <p className="mt-1 text-muted">{notice.text}</p>
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="reveal mt-12 grid items-center gap-6 rounded-[1.75rem] bg-paper p-6 ring-1 ring-line/60 sm:p-8 lg:grid-cols-[1fr_1.1fr]">
+          <div className="flex flex-col items-start gap-3">
+            <h3 className="text-2xl font-bold tracking-[-0.03em]">Chaque message se règle</h3>
+            <p className="text-muted">
+              Marche ou arrêt, titre, texte : vous écrivez comme vous parlez à vos clients. Le prénom, le solde et la récompense se remplissent tout seuls,
+              pour chaque client.
+            </p>
+          </div>
+          <div aria-hidden className="flex flex-col gap-3 rounded-2xl bg-surface p-4 shadow-[var(--elevation-card)]">
+            <p className="rounded-xl bg-fill px-3 py-2 font-mono text-sm">
+              {"{prenom}"}, plus que {"{reste}"} avant : {"{recompense}"} !
+            </p>
+            <p className="flex items-center gap-2 text-sm text-muted">
+              <ChevronDownIcon className="size-4" />
+              devient, sur la carte de Léa
+            </p>
+            <p className="rounded-xl bg-violet-500/10 px-3 py-2 text-sm font-semibold">Léa, plus que 1 tampon avant : Un café offert !</p>
+          </div>
         </div>
 
         <div className="reveal mt-12 grid items-center gap-8 rounded-[1.75rem] bg-pastel p-6 sm:p-10 lg:grid-cols-2">
@@ -454,6 +486,7 @@ function Counter() {
     { icon: <IdBadgeIcon />, label: "Un code PIN par employé" },
     { icon: <UndoIcon />, label: "Annulation en un geste" },
     { icon: <ShieldIcon />, label: "Pas de tampon en double" },
+    { icon: <ClockIcon />, label: "Marche même sans internet" },
   ];
   return (
     <section id="comptoir" className="mt-24 scroll-mt-20 bg-paper-deep py-20 sm:mt-32 sm:py-28">
@@ -476,6 +509,24 @@ function Counter() {
               </li>
             ))}
           </ul>
+          <div className="reveal flex w-full items-start gap-4 rounded-[1.5rem] bg-surface p-5 ring-1 ring-line">
+            <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-ink text-surface [&>svg]:size-6">
+              <QrCodeIcon />
+            </span>
+            <div className="flex flex-col gap-1">
+              <p className="flex flex-wrap items-center gap-2 font-semibold">
+                Ou bien c&apos;est le client qui scanne
+                <ProBadge />
+              </p>
+              <p className="text-[15px] text-muted">
+                La tablette affiche un QR code qui change toutes les 30 secondes. Le client le scanne avec sa carte, la demande apparaît au comptoir et
+                l&apos;employé la valide d&apos;un geste.
+              </p>
+            </div>
+          </div>
+          <p className="reveal text-[15px] text-muted">
+            Coupure de réseau ? Les tampons sont gardés sur la tablette et partent tout seuls au retour d&apos;internet, sans jamais compter deux fois.
+          </p>
           <CtaLink href="/counter" className="reveal">
             Ouvrir le comptoir
           </CtaLink>
@@ -496,21 +547,46 @@ function Dashboard() {
     { label: "Récompenses", value: "11", hint: "remises" },
     { label: "Taux de retour", value: "64 %", hint: "clients revenus" },
   ];
-  const features = [
+  const features: { icon: ReactNode; title: string; text: string; pro?: boolean }[] = [
     {
       icon: <TicketIcon />,
       title: "Votre programme, vos règles",
-      text: "Récompense, nombre de tampons, carte et tampon de bienvenue : modifiables à tout moment, sans casser les cartes en cours.",
+      text: "Tampons ou points, récompense, tampon de bienvenue : modifiables à tout moment, sans casser les cartes en cours.",
     },
-    { icon: <IdBadgeIcon />, title: "Une équipe, des codes PIN", text: "Chaque tampon est signé par l'employé qui l'a donné, et une activité inhabituelle vous est signalée." },
-    { icon: <PeopleIcon />, title: "Vos clients, à vous", text: "Recherche par prénom ou téléphone, clients à relancer sur 30, 60 ou 90 jours, et export en CSV." },
+    {
+      icon: <BoltIcon />,
+      title: "Double tampon aux heures creuses",
+      text: "Le mardi, ou de 14 h à 17 h : chaque passage compte double ou triple, à l'heure de votre commerce.",
+    },
+    {
+      icon: <PeopleIcon />,
+      title: "Vos clients, à vous",
+      text: "Recherche par prénom ou téléphone, historique de chaque carte, clients absents depuis 30, 60 ou 90 jours, export en CSV.",
+    },
+    {
+      icon: <SignpostIcon />,
+      title: "Des groupes prêts à l'emploi",
+      text: "Nouveaux, fidèles, proches d'une récompense, à risque, perdus : vous voyez qui ils sont et vous leur écrivez en une campagne.",
+      pro: true,
+    },
+    {
+      icon: <ShieldIcon />,
+      title: "Alertes de sécurité",
+      text: "Tampons en boucle sur une carte, employé atypique, PIN faux à répétition, annulations répétées, tablette retirée : tout est signalé.",
+      pro: true,
+    },
+    {
+      icon: <IdBadgeIcon />,
+      title: "Une équipe, des codes PIN",
+      text: "Chaque tampon est signé par l'employé qui l'a donné. Jusqu'à 3 employés en Essentiel, illimités en Pro.",
+    },
   ];
   return (
     <section id="patron" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 pt-24 sm:px-6 sm:pt-32">
       <SectionTitle
         eyebrow="Pour le patron"
         title="tout se pilote depuis votre tableau de bord"
-        text="Sur ordinateur ou sur téléphone : qui revient, qui ne revient plus, et votre programme à vos règles."
+        text="Sur ordinateur ou sur téléphone : qui revient, qui ne revient plus, votre programme à vos règles, et ce qui se passe au comptoir."
       />
       <div className="reveal mt-12 rounded-[2rem] bg-pastel p-4 sm:p-8">
         <div aria-hidden className="rounded-[1.5rem] bg-surface p-5 shadow-[var(--elevation-raised)] sm:p-7">
@@ -544,7 +620,10 @@ function Dashboard() {
             <span aria-hidden className="flex size-11 items-center justify-center rounded-xl bg-ink text-surface [&>svg]:size-6">
               {feature.icon}
             </span>
-            <h3 className="text-xl font-semibold tracking-[-0.01em]">{feature.title}</h3>
+            <h3 className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.01em]">
+              {feature.title}
+              {feature.pro && <ProBadge />}
+            </h3>
             <p className="text-muted">{feature.text}</p>
           </div>
         ))}

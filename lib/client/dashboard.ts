@@ -4,6 +4,7 @@ import type { Automations, AutomationKind } from "@/lib/automations/settings";
 import type { Feature } from "@/lib/billing/plans";
 import type { CardDesign } from "@/lib/card-design/schema";
 import type { BonusRule } from "@/lib/loyalty/bonus";
+import type { Integration } from "@/lib/system/integrations";
 
 export type SubscriptionStatus = "trialing" | "active" | "past_due" | "paused" | "canceled";
 export type Plan = "essential" | "pro";
@@ -23,7 +24,25 @@ export type Account = {
   plan: Plan;
   features: Feature[];
   staffLimit: number | null;
+  integrations: Record<Integration, boolean>;
 };
+
+// Services extérieurs : ce que chacun rend possible, et qui le fournit (compte à créer).
+export const INTEGRATION_INFO: Record<Integration, { name: string; enables: string; provider: string }> = {
+  apple_wallet: { name: "Apple Wallet", enables: "Carte dans l'iPhone, notifications sur l'écran verrouillé", provider: "Compte Apple Developer (certificat de carte)" },
+  google_wallet: { name: "Google Wallet", enables: "Carte dans Android, notifications", provider: "Compte Google Wallet (émetteur) et compte de service Google Cloud" },
+  scheduler: { name: "Tâches planifiées", enables: "Anniversaire, relance des absents, rapport du lundi, contrôle des soldes", provider: "Inngest (offre gratuite), relié au site" },
+  email: { name: "E-mails", enables: "Rapport du lundi, messages sur l'abonnement", provider: "Brevo (clé d'API)" },
+  sms: { name: "SMS", enables: "Code pour retrouver sa carte (« J'ai déjà une carte »)", provider: "Brevo (clé d'API SMS et crédits)" },
+  payments: { name: "Paiement en ligne", enables: "Essai de 30 jours, abonnement mensuel ou annuel, factures", provider: "Stripe (clés, prix des deux offres, webhook)" },
+};
+
+// Ordre d'affichage (sans importer lib/system/integrations, réservé au serveur).
+export const INTEGRATIONS = Object.keys(INTEGRATION_INFO) as Integration[];
+
+export function walletConfigured(account: Pick<Account, "integrations">): boolean {
+  return account.integrations.apple_wallet || account.integrations.google_wallet;
+}
 
 export type { Feature };
 
