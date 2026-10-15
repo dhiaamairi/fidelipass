@@ -1,9 +1,11 @@
 // Handler outbox campaign.batch (SPEC §7.3) : un lot de 100 cartes au plus.
+// Variables du message ({prenom}, {solde}, {reste}…) remplies avec l'état de chaque carte.
 // Apple : message au dos de la carte (« Actualité ») + signal APNs. Google : message notifié si le
 // quota de la carte le permet ; sinon la carte attend le lendemain (SPEC §7.4 : récompenses d'abord).
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
-import { campaignDeliveries, campaigns, cards } from "@/lib/db/schema";
+import { campaignDeliveries, campaigns, cards, customers, merchants, programs } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
+import { fillMessage } from "@/lib/messaging/tokens";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 import { pushAppleUpdate } from "./apple-updates";
 import { addMessage } from "./google";
@@ -11,10 +13,6 @@ import { createGoogleWalletHttp, googleWalletConfigured, type GoogleWalletHttp }
 import { tryConsumeNotificationQuota } from "./quota";
 
 const DAY_MS = 86_400_000;
-
-function personalize(body: string, card: { balance: number; goal: number }): string {
-  return body.replace("{balance}", String(card.balance)).replace("{goal}", String(card.goal));
-}
 
 export async function deliverCampaignBatch(
   merchantId: string,
@@ -26,13 +24,25 @@ export async function deliverCampaignBatch(
     const [campaign] = await tx.select({ header: campaigns.header, body: campaigns.body }).from(campaigns).where(eq(campaigns.id, campaignId));
     if (!campaign) return null;
     const targets = await tx
-      .select({ id: cards.id, balance: cards.balance, goal: cards.goal, googleObjectId: cards.googleObjectId })
+      .select({
+        id: cards.id,
+        balance: cards.balance,
+        goal: cards.goal,
+        googleObjectId: cards.googleObjectId,
+        firstName: customers.firstName,
+        merchant: merchants.name,
+        reward: programs.rewardLabel,
+        type: programs.type,
+      })
       .from(cards)
+      .innerJoin(customers, eq(customers.id, cards.customerId))
+      .innerJoin(programs, eq(programs.id, cards.programId))
+      .innerJoin(merchants, eq(merchants.id, cards.merchantId))
       .where(and(inArray(cards.id, cardIds), eq(cards.status, "active")));
     for (const card of targets) {
       await tx
         .update(cards)
-        .set({ lastMessage: personalize(campaign.body, card), updatedAt: sql`now()` })
+        .set({ lastMessage: fillMessage(campaign.body, card), updatedAt: sql`now()` })
         .where(eq(cards.id, card.id));
     }
     await tx
@@ -55,8 +65,8 @@ export async function deliverCampaignBatch(
     }
     await addMessage(http, card.id, {
       id: `campaign-${campaignId}`, // rejouable : même identifiant pour la même campagne
-      header: prepared.campaign.header,
-      body: personalize(prepared.campaign.body, card),
+      header: fillMessage(prepared.campaign.header, card),
+      body: fillMessage(prepared.campaign.body, card),
       notify: true,
     });
   }

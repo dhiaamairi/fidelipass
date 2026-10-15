@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useEffectEvent, useState } from "react";
-import { CheckIcon, GiftIcon, UndoIcon } from "@/components/icons";
+import { CheckIcon, GiftIcon, SparklesIcon, UndoIcon } from "@/components/icons";
 import { SheetHeader, useSheet } from "@/components/sheet";
 import { Alert, Button, Field, Input, PRESSABLE, Skeleton } from "@/components/ui";
 import { ApiClientError, errorText } from "@/lib/client/api";
@@ -18,9 +18,18 @@ import {
   type StaffSession,
 } from "@/lib/client/counter";
 import { haptic } from "@/lib/client/haptics";
+import { isNetworkError } from "@/lib/client/offline";
 import { useIdempotencyKey } from "./use-idempotency-key";
+import { cardCache, type OfflineSync } from "./use-offline-sync";
 
-type Flash = { tone: "success" | "danger" | "warning" | "info"; text: string; undoId?: string };
+type Flash = { tone: "success" | "danger" | "warning" | "info"; text: string; undoId?: string; undoQueued?: string };
+
+// Hors ligne : la dernière fiche connue de cette carte (sans le bonus du moment, inconnu sans le
+// serveur, ni les dernières opérations), ou rien si elle n'a jamais été ouverte sur la tablette.
+function offlineSheet(cardToken: string): CounterCardSheet | null {
+  const known = cardCache.get(cardToken);
+  return known && { ...known, recent: [], bonus: null };
+}
 
 // Contenu de la feuille « carte du client » : ajouter un tampon, remettre la récompense, annuler
 // une erreur. L'annulation immédiate se fait d'un geste (annuler un faux pas, pas de confirmation) ;
@@ -30,16 +39,21 @@ export function CardPanel({
   cardToken,
   method,
   notice,
+  offline,
   onAuthError,
 }: {
   session: StaffSession;
   cardToken: string;
   method: CounterMethod;
   notice?: string;
+  offline: OfflineSync;
   onAuthError: (error: unknown) => boolean;
 }) {
   const { close } = useSheet();
   const [card, setCard] = useState<CounterCardSheet | null>(null);
+  // Fiche affichée sans le serveur (hors ligne) : dernier solde connu, « non à jour ».
+  const [stale, setStale] = useState(false);
+  const [queued, setQueued] = useState(() => offline.pendingFor(cardToken).length);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [flash, setFlash] = useState<Flash | null>(null);
   const [busy, setBusy] = useState<"earn" | "redeem" | "void" | null>(null);
@@ -51,7 +65,24 @@ export function CardPanel({
   const voidKey = useIdempotencyKey();
 
   const fetchCard = useCallback(() => counterApi<CounterCardSheet>(`/api/v1/counter/cards/${encodeURIComponent(cardToken)}`), [cardToken]);
+  const onLoaded = useEffectEvent((next: CounterCardSheet) => {
+    cardCache.set(next);
+    offline.markOnline();
+    setStale(false);
+    setCard(next);
+  });
   const onLoadError = useEffectEvent((error: unknown) => {
+    if (isNetworkError(error)) {
+      offline.markOffline();
+      const cached = offlineSheet(cardToken);
+      if (cached) {
+        setStale(true);
+        setCard(cached);
+        return;
+      }
+      setLoadError("Hors ligne, et cette carte n'a jamais été ouverte sur cette tablette : réessayez au retour du réseau.");
+      return;
+    }
     if (onAuthError(error)) return;
     haptic("error");
     setLoadError(error instanceof ApiClientError && error.code === "CARD_NOT_FOUND" ? "Carte inconnue ou désactivée." : errorText(error));
@@ -60,7 +91,7 @@ export function CardPanel({
   useEffect(() => {
     let active = true;
     fetchCard()
-      .then((next) => active && setCard(next))
+      .then((next) => active && onLoaded(next))
       .catch((error: unknown) => active && onLoadError(error));
     // Les boutons « Annuler » disparaissent d'eux-mêmes après 5 minutes.
     const timer = setInterval(() => setNow(Date.now()), 15_000);
@@ -72,11 +103,51 @@ export function CardPanel({
 
   async function reload() {
     try {
-      setCard(await fetchCard());
+      const next = await fetchCard();
+      cardCache.set(next);
+      setStale(false);
+      setCard(next);
       setNow(Date.now());
     } catch {
       // la fiche affichée reste valable ; elle sera rafraîchie à la prochaine opération
     }
+  }
+
+  // Coupure réseau pendant l'ajout : l'opération est gardée avec la même clé d'idempotence et
+  // partira au retour du réseau (le serveur dira si elle respecte les règles).
+  function queueOffline(idempotencyKey: string, value: number | undefined) {
+    if (!card) return;
+    try {
+      offline.enqueue({
+        idempotencyKey,
+        cardToken,
+        amount: value,
+        method,
+        queuedAt: new Date().toISOString(),
+        sessionToken: session.sessionToken,
+        firstName: card.firstName,
+      });
+    } catch (error) {
+      setFlash({ tone: "danger", text: error instanceof Error ? error.message : "Opération non gardée." });
+      return;
+    }
+    haptic("success");
+    setStale(true);
+    setQueued(offline.pendingFor(cardToken).length);
+    if (card.programType === "stamps") setCard((prev) => prev && { ...prev, balance: prev.balance + 1, rewardAvailable: prev.balance + 1 >= prev.goal });
+    setAmount("");
+    setFlash({
+      tone: "warning",
+      text: card.programType === "stamps" ? "Hors ligne : tampon gardé sur la tablette, envoyé dès le retour du réseau." : "Hors ligne : points gardés sur la tablette, envoyés dès le retour du réseau.",
+      undoQueued: idempotencyKey,
+    });
+  }
+
+  function cancelQueued(idempotencyKey: string) {
+    offline.cancel(idempotencyKey);
+    setQueued(offline.pendingFor(cardToken).length);
+    if (card?.programType === "stamps") setCard((prev) => prev && { ...prev, balance: prev.balance - 1, rewardAvailable: prev.balance - 1 >= prev.goal });
+    setFlash({ tone: "info", text: "Opération en attente retirée." });
   }
 
   function applyCard(next: CardView) {
@@ -95,12 +166,18 @@ export function CardPanel({
     setBusy("earn");
     setFlash(null);
     setConfirm(null);
+    let usedKey: string | null = null;
+    const value = Number(amount.replace(",", "."));
     try {
-      const value = Number(amount.replace(",", "."));
       const body = { cardToken, method, ...(card.programType === "points" ? { amount: value } : {}) };
-      const result = await earnKey.run((idempotencyKey) => counterApi<OperationResult>("/api/v1/counter/transactions", { method: "POST", body, idempotencyKey }));
+      const result = await earnKey.run((idempotencyKey) => {
+        usedKey = idempotencyKey;
+        return counterApi<OperationResult>("/api/v1/counter/transactions", { method: "POST", body, idempotencyKey });
+      });
+      offline.markOnline();
       const delta = result.card.balance - card.balance;
-      const added = card.programType === "stamps" ? "Tampon ajouté" : `+${delta} point${delta > 1 ? "s" : ""}`;
+      const added =
+        card.programType === "stamps" ? (delta > 1 ? `${delta} tampons ajoutés` : "Tampon ajouté") : `+${delta} point${delta > 1 ? "s" : ""}`;
       const unlocked = result.card.rewardAvailable && !card.rewardAvailable ? " · Récompense débloquée !" : "";
       // Vibration et tampon qui s'imprime au même instant (même cause, même moment).
       haptic("success");
@@ -109,7 +186,12 @@ export function CardPanel({
       setAmount("");
       void reload();
     } catch (error) {
-      fail(error);
+      if (isNetworkError(error) && usedKey) {
+        earnKey.reset();
+        queueOffline(usedKey, card.programType === "points" ? value : undefined);
+      } else {
+        fail(error);
+      }
     } finally {
       setBusy(null);
     }
@@ -165,6 +247,7 @@ export function CardPanel({
           card && (
             <span className="tabular-nums">
               {card.balance} / {card.goal} {unit}
+              {stale && <span className="font-semibold text-warning"> · non à jour (hors ligne)</span>}
             </span>
           )
         }
@@ -188,7 +271,14 @@ export function CardPanel({
 
             <StampProgress balance={card.balance} goal={card.goal} programType={card.programType} />
 
-            {card.rewardAvailable && (
+            {stale && (
+              <Alert tone="warning">
+                Hors ligne : solde de la dernière visite{queued > 0 ? `, plus ${queued} opération${queued > 1 ? "s" : ""} en attente d'envoi` : ""}. La
+                récompense ne peut pas être remise sans réseau.
+              </Alert>
+            )}
+
+            {card.rewardAvailable && !stale && (
               <div className="flex animate-fade-up flex-col gap-3 rounded-2xl bg-success-soft p-4">
                 <p className="flex items-center gap-2 font-semibold text-success">
                   <GiftIcon className="size-5 shrink-0" />
@@ -213,13 +303,13 @@ export function CardPanel({
 
             {flash && (
               <Alert
-                key={`${flash.text}-${flash.undoId ?? ""}`}
+                key={`${flash.text}-${flash.undoId ?? flash.undoQueued ?? ""}`}
                 tone={flash.tone}
                 action={
-                  flash.undoId && (
+                  (flash.undoId || flash.undoQueued) && (
                     <button
                       type="button"
-                      onClick={() => flash.undoId && voidOperation(flash.undoId)}
+                      onClick={() => (flash.undoQueued ? cancelQueued(flash.undoQueued) : flash.undoId && voidOperation(flash.undoId))}
                       disabled={busy !== null}
                       className={`-my-1.5 inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-surface px-3 text-sm font-semibold text-ink disabled:opacity-40 ${PRESSABLE}`}
                     >
@@ -231,6 +321,13 @@ export function CardPanel({
               >
                 {flash.text}
               </Alert>
+            )}
+
+            {card.bonus && (
+              <p className="flex items-center justify-center gap-2 rounded-2xl bg-brand-soft px-4 py-2.5 text-center font-semibold text-brand">
+                <SparklesIcon className="size-5 shrink-0" />
+                {card.bonus.label}
+              </p>
             )}
 
             {card.programType === "points" ? (
@@ -253,7 +350,7 @@ export function CardPanel({
               </div>
             ) : (
               <Button size="lg" className="h-20 text-2xl" onClick={earn} loading={busy === "earn"} disabled={busy !== null}>
-                + 1 tampon
+                + {card.bonus?.multiplier ?? 1} tampon{(card.bonus?.multiplier ?? 1) > 1 ? "s" : ""}
               </Button>
             )}
 

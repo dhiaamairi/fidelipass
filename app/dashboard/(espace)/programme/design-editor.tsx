@@ -1,27 +1,29 @@
 "use client";
 
-// Éditeur du design de la carte : modèle de départ, couleurs et palettes, forme et icône des
-// tampons, cases vides et case cadeau, bannière (couleur, dégradé, motif, photo de la bibliothèque
-// ou du commerce), logo et textes. Il ne fait que modifier le brouillon : l'enregistrement est
-// commun à la page.
-import { useRef, useState } from "react";
+// Éditeur du design de la carte : modèle de départ, couleurs et palettes, photo de fond, forme et
+// icône des tampons, cases vides et case cadeau, bannière (couleur, dégradé, motif, photo de la
+// bibliothèque ou du commerce), logo, textes, police et disposition. Il ne fait que modifier le
+// brouillon : l'enregistrement est commun à la page.
+import { useRef, useState, type ReactNode } from "react";
 import { CardStrip } from "@/components/loyalty-card";
 import { SegmentedControl } from "@/components/segmented-control";
 import { SvgTree } from "@/components/svg-tree";
-import { Button, Field, Input, Select, Slider, Switch, TextArea } from "@/components/ui";
+import { CARD_FONT_CLASS } from "@/components/card-fonts";
+import { Alert, Button, Field, Input, Select, Slider, Switch, TextArea } from "@/components/ui";
 import { mediaPath } from "@/lib/card-design/banner";
+import { CARD_FONTS, FONT_IDS, type FontId } from "@/lib/card-design/fonts";
 import { BANNER_LIBRARY, BANNER_LIBRARY_IDS, bannerLibraryPath, type BannerLibraryId } from "@/lib/card-design/library";
 import { applyPalette, PALETTES } from "@/lib/card-design/palettes";
 import { PATTERN_IDS, PATTERNS, type PatternId } from "@/lib/card-design/patterns";
 import { stripTree, type CardState } from "@/lib/card-design/render";
-import { FIELD_KINDS, FIELD_LABELS, type BannerDesign, type CardDesign, type FieldKind } from "@/lib/card-design/schema";
+import { FIELD_KINDS, FIELD_LABELS, type BackdropDesign, type BannerDesign, type CardDesign, type CardLayout, type FieldKind } from "@/lib/card-design/schema";
 import { applyTemplate, CARD_TEMPLATES, TEMPLATE_GROUPS, type TemplateGroup } from "@/lib/card-design/templates";
 import { AssistantSection } from "./assistant";
-import { assetsOf, Chips, Group, logoUrlOf, TILE, tileState, type DesignEditorProps } from "./editor-parts";
-import { BannerUpload, LogoUpload } from "./image-tools";
+import { assetsOf, backdropUrlOf, Chips, Group, logoUrlOf, TILE, tileState, type DesignEditorProps } from "./editor-parts";
+import { BackdropUpload, BannerUpload, LogoUpload } from "./image-tools";
 import { ColorField, IconPicker, ShapePicker, StampSwatch } from "./pickers";
 
-type Section = "assistant" | "templates" | "colors" | "stamps" | "banner" | "logo" | "texts";
+type Section = "assistant" | "templates" | "colors" | "backdrop" | "stamps" | "banner" | "logo" | "texts" | "font" | "layout";
 
 export type { DesignEditorProps } from "./editor-parts";
 
@@ -36,21 +38,36 @@ const FIELD_CHOICES: Record<FieldKind, string> = {
 
 export function DesignEditor(props: DesignEditorProps) {
   const [section, setSection] = useState<Section>("assistant");
+  const root = useRef<HTMLDivElement>(null);
   const stamps = props.type === "stamps";
   const sections: { value: Section; label: string }[] = [
     { value: "assistant", label: "Assistant" },
     { value: "templates", label: "Modèles" },
     { value: "colors", label: "Couleurs" },
+    { value: "backdrop", label: "Fond" },
     { value: "stamps", label: stamps ? "Tampons" : "Jauge" },
     { value: "banner", label: "Bannière" },
     { value: "logo", label: "Logo" },
     { value: "texts", label: "Textes" },
+    { value: "font", label: "Police" },
+    { value: "layout", label: "Disposition" },
   ];
+  // Onglet choisi depuis le bas d'un long réglage : on remonte au début du nouveau.
+  const open = (next: Section) => {
+    setSection(next);
+    const top = root.current?.getBoundingClientRect().top ?? 0;
+    if (top < 0) root.current?.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  };
 
   return (
-    <div className="flex flex-col gap-5">
-      {/* Sur plusieurs lignes : les 7 onglets restent visibles, même dans la colonne étroite de l'éditeur. */}
-      <div role="tablist" aria-label="Réglages de la carte" className="flex flex-wrap gap-1.5">
+    <div ref={root} className="flex scroll-mt-4 flex-col gap-5">
+      {/* Sur plusieurs lignes : tous les onglets restent visibles, même dans la colonne étroite de
+          l'éditeur ; sur ordinateur, ils restent en haut de l'écran pendant qu'on fait défiler. */}
+      <div
+        role="tablist"
+        aria-label="Réglages de la carte"
+        className="z-20 -mx-2 flex flex-wrap gap-1.5 rounded-2xl px-2 py-2 md:sticky md:top-3 md:bg-surface/85 md:shadow-[var(--elevation-card)] md:backdrop-blur-xl"
+      >
         {sections.map((s) => (
           <button
             key={s.value}
@@ -59,7 +76,7 @@ export function DesignEditor(props: DesignEditorProps) {
             id={`design-tab-${s.value}`}
             aria-selected={section === s.value}
             aria-controls={`design-panel-${s.value}`}
-            onClick={() => setSection(s.value)}
+            onClick={() => open(s.value)}
             className={`h-9 shrink-0 rounded-full px-4 text-sm font-semibold whitespace-nowrap transition-colors duration-150 ${
               section === s.value ? "bg-brand text-on-brand" : "bg-fill text-ink hover:bg-fill-strong"
             }`}
@@ -72,10 +89,13 @@ export function DesignEditor(props: DesignEditorProps) {
         {section === "assistant" && <AssistantSection {...props} />}
         {section === "templates" && <TemplatesSection {...props} />}
         {section === "colors" && <ColorsSection {...props} />}
+        {section === "backdrop" && <BackdropSection {...props} />}
         {section === "stamps" && <StampsSection {...props} />}
-        {section === "banner" && <BannerSection {...props} />}
+        {section === "banner" && <BannerSection {...props} onOpenBackdrop={() => open("backdrop")} />}
         {section === "logo" && <LogoSection {...props} />}
         {section === "texts" && <TextsSection {...props} />}
+        {section === "font" && <FontSection {...props} />}
+        {section === "layout" && <LayoutSection {...props} />}
       </div>
     </div>
   );
@@ -114,6 +134,7 @@ function TemplatesSection({ design, onChange, type, slug, readOnly }: DesignEdit
                   state={sample}
                   logoUrl={logoUrlOf(preview, slug)}
                   bannerUrl={preview.banner.kind === "image" ? mediaPath(slug, preview.banner.mediaId) : null}
+                  backdropUrl={backdropUrlOf(preview, slug)}
                 />
               </div>
               <span className="px-1 pb-1">
@@ -294,7 +315,26 @@ const PHOTO_GROUPS = [
   { id: "texture" as const, label: "Textures" },
 ];
 
-function BannerSection({ design, onChange, type, slug, readOnly, previewState }: DesignEditorProps) {
+function BannerSection({ design, onChange, type, slug, readOnly, previewState, onOpenBackdrop }: DesignEditorProps & { onOpenBackdrop: () => void }) {
+  if (design.backdrop.kind !== "color") {
+    return (
+      <div className="flex flex-col gap-3">
+        <Alert tone="info">
+          Votre carte a une photo de fond : sur la carte web, les tampons se posent directement dessus, et Apple et Google en font leur bandeau. Pour choisir
+          une bannière, repassez le fond en couleur unie.
+        </Alert>
+        <div>
+          <Button variant="secondary" onClick={onOpenBackdrop}>
+            Ouvrir l&apos;onglet Fond
+          </Button>
+        </div>
+      </div>
+    );
+  }
+  return <BannerChoices design={design} onChange={onChange} type={type} slug={slug} readOnly={readOnly} previewState={previewState} goal={0} />;
+}
+
+function BannerChoices({ design, onChange, type, slug, readOnly, previewState }: DesignEditorProps) {
   const banner = design.banner;
   // Réglages de chaque type gardés pendant l'édition : revenir au dégradé retrouve le sien.
   const memory = useRef<Partial<Record<BannerKind, BannerDesign>>>({ [banner.kind]: banner });
@@ -444,6 +484,217 @@ function BannerSection({ design, onChange, type, slug, readOnly, previewState }:
 }
 
 // ---------------------------------------------------------------------
+// Fond de la carte
+// ---------------------------------------------------------------------
+type BackdropKind = BackdropDesign["kind"];
+const BACKDROP_KINDS: { id: BackdropKind; label: string }[] = [
+  { id: "color", label: "Couleur unie" },
+  { id: "library", label: "Photos" },
+  { id: "image", label: "Ma photo" },
+];
+
+function BackdropSection({ design, onChange, slug, readOnly }: DesignEditorProps) {
+  const backdrop = design.backdrop;
+  const memory = useRef<Partial<Record<BackdropKind, BackdropDesign>>>({ [backdrop.kind]: backdrop });
+  const [photoMode, setPhotoMode] = useState(false);
+  const [photoGroup, setPhotoGroup] = useState<"trade" | "texture">(backdrop.kind === "library" ? BANNER_LIBRARY[backdrop.id].group : "trade");
+  const setBackdrop = (next: BackdropDesign) => {
+    memory.current[next.kind] = next;
+    onChange({ ...design, backdrop: next });
+  };
+  const dim = backdrop.kind === "color" ? 0.35 : backdrop.dim;
+  const choose = (kind: BackdropKind) => {
+    setPhotoMode(kind === "image");
+    const remembered = memory.current[kind];
+    if (remembered) return setBackdrop(remembered);
+    if (kind === "color") return setBackdrop({ kind });
+    // Les photos de la bibliothèque sont au format du bandeau : floutées, elles restent belles en grand.
+    if (kind === "library") return setBackdrop({ kind, id: design.banner.kind === "library" ? design.banner.id : "boutique", dim, blur: true });
+  };
+  const kind: BackdropKind = photoMode && backdrop.kind !== "image" ? "image" : backdrop.kind;
+
+  return (
+    <div className="flex flex-col gap-5">
+      <Group
+        title="Fond de la carte"
+        hint="Une couleur, ou une photo sur toute la carte web : les tampons se posent dessus. Apple et Google n'affichent pas de photo de fond : elle devient le bandeau de leurs cartes."
+      >
+        <Chips label="Type de fond" options={BACKDROP_KINDS} value={kind} onChange={choose} />
+      </Group>
+
+      {kind === "color" && (
+        <p className="text-sm text-muted">
+          La couleur du fond se règle dans l&apos;onglet Couleurs ; la zone des tampons, dans l&apos;onglet Bannière.
+        </p>
+      )}
+
+      {kind === "library" && backdrop.kind === "library" && (
+        <Group title="Photos de la bibliothèque" hint="Créées pour FidéliPass, libres d'utilisation sur vos cartes.">
+          <Chips label="Photos ou textures" options={PHOTO_GROUPS} value={photoGroup} onChange={setPhotoGroup} />
+          <div role="radiogroup" aria-label="Photos de fond" className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {BANNER_LIBRARY_IDS.filter((id) => BANNER_LIBRARY[id].group === photoGroup).map((id: BannerLibraryId) => (
+              <button
+                key={id}
+                type="button"
+                role="radio"
+                aria-checked={backdrop.id === id}
+                disabled={readOnly}
+                onClick={() => setBackdrop({ ...backdrop, id })}
+                className={`flex flex-col gap-1 p-1 text-left ${TILE} ${tileState(backdrop.id === id)}`}
+              >
+                {/* Photo de la bibliothèque (fichier statique). */}
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={bannerLibraryPath(id)} alt="" loading="lazy" className="aspect-[375/123] w-full rounded-lg object-cover" />
+                <span className="truncate px-1 pb-0.5 text-xs font-medium text-ink">{BANNER_LIBRARY[id].label}</span>
+              </button>
+            ))}
+          </div>
+        </Group>
+      )}
+
+      {kind === "image" && (
+        <Group title="Votre photo" hint="Votre vitrine, vos produits, votre équipe… Vous la cadrez ensuite en portrait, au format de la carte.">
+          {backdrop.kind === "image" && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={mediaPath(slug, backdrop.mediaId)} alt="Votre photo de fond actuelle" className="aspect-[2/3] w-32 rounded-xl object-cover" />
+          )}
+          <BackdropUpload
+            label={backdrop.kind === "image" ? "Changer de photo" : "Choisir une photo"}
+            disabled={readOnly}
+            dim={dim}
+            onUploaded={(mediaId) => setBackdrop({ kind: "image", mediaId, dim, blur: false })}
+          />
+        </Group>
+      )}
+
+      {backdrop.kind !== "color" && kind === backdrop.kind && (
+        <div className="flex flex-col gap-4">
+          <Slider
+            label="Assombrir la photo"
+            valueLabel={`${Math.round(backdrop.dim * 100)} %`}
+            min={0}
+            max={0.8}
+            step={0.05}
+            value={backdrop.dim}
+            disabled={readOnly}
+            onChange={(e) => setBackdrop({ ...backdrop, dim: Number(e.target.value) })}
+          />
+          <Switch
+            label="Flouter la photo"
+            hint="Un flou doux met en valeur les tampons et le texte (carte web)."
+            checked={backdrop.blur}
+            onChange={(blur) => setBackdrop({ ...backdrop, blur })}
+            disabled={readOnly}
+          />
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------
+// Police
+// ---------------------------------------------------------------------
+function FontSection({ design, onChange, readOnly }: DesignEditorProps) {
+  return (
+    <Group
+      title="Police d'écriture"
+      hint="Pour le nom du commerce, le compteur et les champs de la carte web. Apple Wallet et Google Wallet gardent leur propre police."
+    >
+      <div role="radiogroup" aria-label="Polices" className="grid gap-2 sm:grid-cols-2">
+        {FONT_IDS.map((id: FontId) => (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={design.font === id}
+            disabled={readOnly}
+            onClick={() => onChange({ ...design, font: id })}
+            className={`flex flex-col gap-1 px-3 py-2.5 text-left ${TILE} ${tileState(design.font === id)}`}
+          >
+            <span className={`truncate text-xl leading-snug text-ink ${CARD_FONT_CLASS[id]}`}>{CARD_FONTS[id].label}</span>
+            <span className="text-xs text-muted">{CARD_FONTS[id].hint}</span>
+          </button>
+        ))}
+      </div>
+    </Group>
+  );
+}
+
+// ---------------------------------------------------------------------
+// Disposition
+// ---------------------------------------------------------------------
+const ROW_OPTIONS = [
+  { value: "auto" as const, label: "Auto" },
+  { value: "1" as const, label: "1 rangée" },
+  { value: "2" as const, label: "2 rangées" },
+  { value: "3" as const, label: "3 rangées" },
+];
+const HEADER_OPTIONS = [
+  { value: "left" as const, label: "À gauche" },
+  { value: "center" as const, label: "Centré" },
+];
+const SIZE_OPTIONS = [
+  { value: "small" as const, label: "Petit" },
+  { value: "medium" as const, label: "Moyen" },
+  { value: "large" as const, label: "Grand" },
+];
+const CORNER_OPTIONS = [
+  { value: "square" as const, label: "Droits" },
+  { value: "rounded" as const, label: "Arrondis" },
+  { value: "round" as const, label: "Très arrondis" },
+];
+const ORDER_OPTIONS = [
+  { value: "stamps-first" as const, label: "Tampons, puis champs" },
+  { value: "fields-first" as const, label: "Champs, puis tampons" },
+];
+
+// Réglage à choix segmentés, avec son intitulé visible au-dessus.
+function Labeled({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span aria-hidden className="text-sm font-medium text-ink">
+        {label}
+      </span>
+      {children}
+    </div>
+  );
+}
+
+function LayoutSection({ design, onChange, type, goal }: DesignEditorProps) {
+  const set = (changes: Partial<CardLayout>) => onChange({ ...design, layout: { ...design.layout, ...changes } });
+  const { layout } = design;
+  return (
+    <div className="flex flex-col gap-5">
+      {type === "stamps" && (
+        <Group title="Rangées de tampons" hint={`Vos ${goal} tampons sur une, deux ou trois rangées. « Auto » choisit les cases les plus grandes. Aussi sur Apple et Google.`}>
+          <SegmentedControl label="Rangées de tampons" options={ROW_OPTIONS} value={layout.rows} onChange={(rows) => set({ rows })} className="w-full sm:w-[30rem]" />
+        </Group>
+      )}
+      <Group title="Carte web" hint="Apple Wallet et Google Wallet imposent leur mise en page : ces réglages ne changent que la carte web.">
+        <div className="flex flex-col gap-4">
+          <Labeled label="Logo et nom">
+            <SegmentedControl label="Logo et nom" options={HEADER_OPTIONS} value={layout.header} onChange={(header) => set({ header })} className="w-full sm:w-72" />
+          </Labeled>
+          <Labeled label="Taille du logo">
+            <SegmentedControl label="Taille du logo" options={SIZE_OPTIONS} value={layout.logoSize} onChange={(logoSize) => set({ logoSize })} className="w-full sm:w-80" />
+          </Labeled>
+          <Labeled label="Taille du QR code">
+            <SegmentedControl label="Taille du QR code" options={SIZE_OPTIONS} value={layout.qrSize} onChange={(qrSize) => set({ qrSize })} className="w-full sm:w-80" />
+          </Labeled>
+          <Labeled label="Coins de la carte">
+            <SegmentedControl label="Coins de la carte" options={CORNER_OPTIONS} value={layout.corners} onChange={(corners) => set({ corners })} className="w-full sm:w-96" />
+          </Labeled>
+          <Labeled label="Ordre des blocs">
+            <SegmentedControl label="Ordre des blocs" options={ORDER_OPTIONS} value={layout.order} onChange={(order) => set({ order })} className="w-full sm:w-[26rem]" />
+          </Labeled>
+        </div>
+      </Group>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------
 // Logo
 // ---------------------------------------------------------------------
 function LogoSection({ design, onChange, slug, readOnly }: DesignEditorProps) {
@@ -498,10 +749,12 @@ function LogoSection({ design, onChange, slug, readOnly }: DesignEditorProps) {
 // ---------------------------------------------------------------------
 // Textes
 // ---------------------------------------------------------------------
+const FIELD_PLACES = ["Champ 1 (sous le bandeau, à gauche)", "Champ 2 (à droite)", "Champ 3 (deuxième ligne, à gauche)", "Champ 4 (deuxième ligne, à droite)"] as const;
+
 function TextsSection({ design, onChange, type, goal, readOnly }: DesignEditorProps) {
   const stamps = type === "stamps";
-  const setField = (index: 0 | 1, changes: Partial<CardDesign["fields"][number]>) => {
-    const fields: CardDesign["fields"] = [{ ...design.fields[0] }, { ...design.fields[1] }];
+  const setField = (index: 0 | 1 | 2 | 3, changes: Partial<CardDesign["fields"][number]>) => {
+    const fields: CardDesign["fields"] = [{ ...design.fields[0] }, { ...design.fields[1] }, { ...design.fields[2] }, { ...design.fields[3] }];
     fields[index] = { ...fields[index], ...changes };
     onChange({ ...design, fields });
   };
@@ -516,11 +769,14 @@ function TextsSection({ design, onChange, type, goal, readOnly }: DesignEditorPr
           disabled={readOnly}
         />
       </Field>
-      {([0, 1] as const).map((index) => {
+      <p className="text-sm text-muted">
+        Jusqu&apos;à quatre champs, sur deux lignes. Apple Wallet les affiche sur une seule ligne sous le bandeau ; Google, dans le détail de la carte.
+      </p>
+      {([0, 1, 2, 3] as const).map((index) => {
         const field = design.fields[index];
         return (
           <div key={index} className="grid gap-3 sm:grid-cols-2">
-            <Field label={index === 0 ? "Champ de gauche (sous le bandeau)" : "Champ de droite"}>
+            <Field label={FIELD_PLACES[index]}>
               <Select value={field.kind} onChange={(e) => setField(index, { kind: e.target.value as FieldKind, label: "" })} disabled={readOnly}>
                 {FIELD_KINDS.map((kind) => (
                   <option key={kind} value={kind}>

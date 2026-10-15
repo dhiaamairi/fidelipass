@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import { sha256Hex, verifyPin } from "@/lib/auth/hashing";
 import { merchants, pairingCodes, programs, staff, stores } from "@/lib/db/schema";
 import { DEMO, seedDemo } from "@/scripts/seed/demo";
+import { demoSeedAllowed, demoSettings } from "@/scripts/seed/demo-account";
 import { superDb, setupTestDatabase } from "../helpers/db";
 
 setupTestDatabase();
@@ -56,5 +57,39 @@ describe("seed de démonstration", () => {
     expect(await superDb.select().from(staff)).toHaveLength(2);
     const [code] = await superDb.select().from(pairingCodes);
     expect(code?.usedAt).toBeNull();
+  });
+
+  it("démo hébergée : le patron de démo devient le compte indiqué, le code dure plus longtemps", async () => {
+    const userId = "6f2b9a51-3c4d-4e5f-8a7b-9c0d1e2f3a4b";
+    const first = await seedDemo(demoSettings({ DEMO_OWNER_USER_ID: userId, DEMO_OWNER_EMAIL: "patron@exemple.fr", DEMO_PAIRING_MINUTES: "1440" }));
+    const [merchant] = await superDb.select().from(merchants).where(eq(merchants.id, first.merchantId));
+    expect(merchant).toMatchObject({ ownerUserId: userId, ownerEmail: "patron@exemple.fr" });
+    const remainingMs = first.pairingCodeExpiresAt.getTime() - Date.now();
+    expect(remainingMs).toBeGreaterThan(23 * 3_600_000);
+    expect(remainingMs).toBeLessThanOrEqual(24 * 3_600_000 + 5_000);
+
+    // Relancé avec un autre compte : le commerce existant change de patron, rien n'est dupliqué.
+    const otherId = "0a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d";
+    await seedDemo(demoSettings({ DEMO_OWNER_USER_ID: otherId }));
+    const [updated] = await superDb.select().from(merchants).where(eq(merchants.id, first.merchantId));
+    expect(updated).toMatchObject({ ownerUserId: otherId, ownerEmail: DEMO.ownerEmail });
+    expect(await superDb.select().from(merchants)).toHaveLength(1);
+  });
+});
+
+describe("réglages du seed de démonstration", () => {
+  it("valeurs par défaut, variables vides ignorées, identifiant invalide refusé", () => {
+    expect(demoSettings({})).toEqual({ ownerUserId: DEMO.ownerUserId, ownerEmail: DEMO.ownerEmail, pairingMinutes: 10 });
+    expect(demoSettings({ DEMO_OWNER_USER_ID: "", DEMO_PAIRING_MINUTES: "" })).toEqual(demoSettings({}));
+    expect(() => demoSettings({ DEMO_OWNER_USER_ID: "pas-un-uuid" })).toThrow();
+    expect(() => demoSettings({ DEMO_PAIRING_MINUTES: "0" })).toThrow();
+  });
+
+  it("interdit en production, sauf démo publique assumée", () => {
+    expect(demoSeedAllowed({ NODE_ENV: "development" })).toBe(true);
+    expect(demoSeedAllowed({ NODE_ENV: "production" })).toBe(false);
+    expect(demoSeedAllowed({ VERCEL_ENV: "production" })).toBe(false);
+    expect(demoSeedAllowed({ VERCEL_ENV: "production", ALLOW_DEMO_SEED: "1" })).toBe(true);
+    expect(demoSeedAllowed({ NODE_ENV: "production", ALLOW_DEMO_SEED: "true" })).toBe(false);
   });
 });

@@ -2,13 +2,14 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import { bannerBackground, gradientCss } from "@/lib/card-design/banner";
+import { backdropPhoto, bannerBackground, designAssetUrls, gradientCss, walletStripBackground } from "@/lib/card-design/banner";
+import { FONT_IDS } from "@/lib/card-design/fonts";
 import { ICON_CATEGORIES, STAMP_ICONS, STAMP_ICON_IDS } from "@/lib/card-design/icons";
 import { BANNER_LIBRARY_IDS, bannerLibraryPath, STAMP_ART, stampArtPath, type StampArtId } from "@/lib/card-design/library";
 import { applyPalette, PALETTES } from "@/lib/card-design/palettes";
 import { PATTERN_IDS, patternTree } from "@/lib/card-design/patterns";
 import { stampGrid, STRIP, stripTree, svgToString, type RenderAssets, type SvgNode } from "@/lib/card-design/render";
-import { cardDesignSchema, DEFAULT_DESIGN, designHash, parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
+import { cardDesignSchema, DEFAULT_DESIGN, designHash, designMediaIds, NO_FIELD, parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
 import { SHAPE_IDS, STAMP_SHAPES } from "@/lib/card-design/shapes";
 import { applyTemplate, CARD_TEMPLATES, TEMPLATE_GROUPS } from "@/lib/card-design/templates";
 import { cardTexts } from "@/lib/card-design/texts";
@@ -63,6 +64,8 @@ describe("parseCardDesign", () => {
     expect(parsed.fields).toEqual([
       { kind: "firstName", label: "", value: "" },
       { kind: "reward", label: "Cadeau", value: "" },
+      NO_FIELD, // champs 3 et 4, ajoutés depuis : vides
+      NO_FIELD,
     ]);
   });
 
@@ -91,10 +94,7 @@ describe("cardDesignSchema (envoi par le patron)", () => {
     const rich = design({
       stamp: { ...DEFAULT_DESIGN.stamp, shape: "postage", empty: "dashed", tilt: true, numbers: true },
       banner: { kind: "pattern", pattern: "confetti", background: "#FFFFFF", color: "#E91E63", strength: 0.5 },
-      fields: [
-        { kind: "custom", label: "Offre", value: "-10 % le mardi" },
-        { kind: "reward", label: "", value: "" },
-      ],
+      fields: [{ kind: "custom", label: "Offre", value: "-10 % le mardi" }, { kind: "reward", label: "", value: "" }, NO_FIELD, NO_FIELD],
     });
     expect(cardDesignSchema.safeParse(rich).success).toBe(true);
     expect(cardDesignSchema.safeParse(design({ banner: { kind: "gradient", from: "#000000", to: "#FFFFFF", angle: 400 } })).success).toBe(false);
@@ -105,7 +105,7 @@ describe("cardDesignSchema (envoi par le patron)", () => {
 
 describe("textes de la carte", () => {
   it("champ libre : le texte du patron, le même pour tous les clients", () => {
-    const texts = cardTexts(design({ fields: [{ kind: "custom", label: "Offre", value: "-10 % le mardi" }, { kind: "custom", label: "", value: "" }] }), {
+    const texts = cardTexts(design({ fields: [{ kind: "custom", label: "Offre", value: "-10 % le mardi" }, { kind: "custom", label: "", value: "" }, NO_FIELD, NO_FIELD] }), {
       type: "stamps",
       balance: 2,
       goal: 10,
@@ -338,5 +338,99 @@ describe("bibliothèque d'images", () => {
       expect(cx - size / 2, id).toBeGreaterThanOrEqual(0);
       expect(cy + size / 2, id).toBeLessThanOrEqual(100);
     }
+  });
+});
+
+describe("police, photo de fond et disposition", () => {
+  const MEDIA = "22222222-2222-4222-8222-222222222222";
+
+  it("un design enregistré avant ces options : valeurs par défaut, champs 3 et 4 vides", () => {
+    const older = Object.fromEntries(Object.entries(DEFAULT_DESIGN).filter(([key]) => !["font", "layout", "backdrop"].includes(key)));
+    const parsed = parseCardDesign({ ...older, fields: DEFAULT_DESIGN.fields.slice(0, 2) });
+    expect(parsed.font).toBe("system");
+    expect(parsed.layout).toEqual(DEFAULT_DESIGN.layout);
+    expect(parsed.backdrop).toEqual({ kind: "color" });
+    expect(parsed.fields).toHaveLength(4);
+    expect(parsed.fields.slice(2)).toEqual([NO_FIELD, NO_FIELD]);
+    // L'API accepte aussi l'ancien envoi à deux champs, complété de la même façon.
+    const strict = cardDesignSchema.parse({ ...older, fields: DEFAULT_DESIGN.fields.slice(0, 2) });
+    expect(strict.fields).toHaveLength(4);
+    expect(strict.layout.rows).toBe("auto");
+  });
+
+  it("valeurs invalides : refusées à l'envoi, remplacées à la lecture", () => {
+    const bad = { ...DEFAULT_DESIGN, font: "comic-sans", layout: { ...DEFAULT_DESIGN.layout, rows: "5", qrSize: "géant" } };
+    expect(cardDesignSchema.safeParse(bad).success).toBe(false);
+    const parsed = parseCardDesign(bad);
+    expect(parsed.font).toBe("system");
+    expect(parsed.layout).toEqual({ ...DEFAULT_DESIGN.layout });
+    expect(cardDesignSchema.safeParse({ ...DEFAULT_DESIGN, backdrop: { kind: "image", mediaId: "pas-un-uuid", dim: 0.3, blur: false } }).success).toBe(false);
+    expect(cardDesignSchema.safeParse({ ...DEFAULT_DESIGN, backdrop: { kind: "library", id: "barbier", dim: 0.9, blur: true } }).success).toBe(false);
+    expect(cardDesignSchema.safeParse({ ...DEFAULT_DESIGN, fields: [...DEFAULT_DESIGN.fields, NO_FIELD] }).success).toBe(false); // cinq champs
+    for (const font of FONT_IDS) expect(cardDesignSchema.safeParse({ ...DEFAULT_DESIGN, font }).success).toBe(true);
+  });
+
+  it("photo de fond : carte web derrière les tampons, bandeau des cartes Apple et Google", () => {
+    const toUrl = (id: string) => `/media/${id}`;
+    const withPhoto = design({ backdrop: { kind: "image", mediaId: MEDIA, dim: 0.4, blur: true }, banner: { kind: "gradient", from: "#000000", to: "#FFFFFF", angle: 90 } });
+    expect(backdropPhoto(withPhoto, toUrl)).toEqual({ image: `/media/${MEDIA}`, dim: 0.4, blur: true });
+    expect(walletStripBackground(withPhoto, toUrl)).toMatchObject({ image: `/media/${MEDIA}`, photo: "backdrop", dim: 0.4, gradient: null });
+    expect(designMediaIds(withPhoto)).toEqual({ banner: null, logo: null, backdrop: MEDIA });
+    expect(designAssetUrls(withPhoto, "barbier-demo").backdropUrl).toBe(`/api/v1/public/merchants/barbier-demo/media/${MEDIA}`);
+
+    const library = design({ backdrop: { kind: "library", id: "barbier", dim: 0.2, blur: false } });
+    expect(walletStripBackground(library, toUrl)).toMatchObject({ image: bannerLibraryPath("barbier"), photo: "library" });
+    // Fond uni : le bandeau reste celui choisi.
+    expect(backdropPhoto(DEFAULT_DESIGN, toUrl)).toBeNull();
+    expect(walletStripBackground(DEFAULT_DESIGN, toUrl)).toEqual(bannerBackground(DEFAULT_DESIGN, toUrl));
+    expect(designAssetUrls(DEFAULT_DESIGN, "barbier-demo").backdropUrl).toBeNull();
+  });
+
+  it("rangées de tampons imposées, jamais de rangée vide ; « auto » inchangé", () => {
+    const rowsOf = (grid: ReturnType<typeof stampGrid>) => new Set(grid.positions.map((p) => p.y)).size;
+    expect(rowsOf(stampGrid(10, STRIP.width, STRIP.height, "1"))).toBe(1);
+    expect(rowsOf(stampGrid(10, STRIP.width, STRIP.height, "2"))).toBe(2);
+    expect(rowsOf(stampGrid(10, STRIP.width, STRIP.height, "3"))).toBe(3);
+    expect(rowsOf(stampGrid(4, STRIP.width, STRIP.height, "3"))).toBe(2); // 2 + 2 plutôt qu'une rangée vide
+    expect(rowsOf(stampGrid(1, STRIP.width, STRIP.height, "3"))).toBe(1);
+    expect(stampGrid(10, STRIP.width, STRIP.height, "auto")).toEqual(stampGrid(10, STRIP.width, STRIP.height));
+    for (const rows of ["1", "2", "3"] as const) expect(stampGrid(12, STRIP.width, STRIP.height, rows).positions).toHaveLength(12);
+    const tree = stripTree(design({ layout: { ...DEFAULT_DESIGN.layout, rows: "1" } }), { type: "stamps", balance: 3, goal: 8 }, assets);
+    expect(new Set(stampGroups(tree).map((g) => String(g.attrs.transform).split(" ")[1])).size).toBe(1);
+  });
+
+  it("quatre champs : clés distinctes, champs vides ignorés", () => {
+    const texts = cardTexts(
+      design({
+        fields: [
+          { kind: "firstName", label: "", value: "" },
+          { kind: "none", label: "", value: "" },
+          { kind: "custom", label: "Instagram", value: "@barbier" },
+          { kind: "remaining", label: "", value: "" },
+        ],
+      }),
+      { type: "stamps", balance: 3, goal: 10, rewardLabel: "Coupe offerte", firstName: "Lina" },
+    );
+    expect(texts.fields.map((f) => [f.key, f.label, f.value])).toEqual([
+      ["field1", "PRÉNOM", "Lina"],
+      ["field3", "INSTAGRAM", "@barbier"],
+      ["field4", "AVANT LA RÉCOMPENSE", "7 tampons"],
+    ]);
+  });
+
+  it("un modèle garde la police, la disposition et la photo de fond envoyée ; pas celle de la bibliothèque", () => {
+    const sushi = CARD_TEMPLATES.find((t) => t.id === "sushi");
+    if (!sushi) throw new Error("modèle sushi attendu");
+    const mine = design({
+      font: "elegant",
+      layout: { ...DEFAULT_DESIGN.layout, rows: "3", header: "center", corners: "square" },
+      backdrop: { kind: "image", mediaId: MEDIA, dim: 0.3, blur: false },
+    });
+    const applied = applyTemplate(mine, sushi);
+    expect(applied.font).toBe("elegant");
+    expect(applied.layout).toEqual(mine.layout);
+    expect(applied.backdrop).toEqual(mine.backdrop);
+    expect(applied.colors).toEqual(sushi.design.colors);
+    expect(applyTemplate(design({ backdrop: { kind: "library", id: "cafe", dim: 0.3, blur: true } }), sushi).backdrop).toEqual({ kind: "color" });
   });
 });

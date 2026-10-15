@@ -30,13 +30,26 @@ export function usesStampGrid(state: CardState): boolean {
   return state.type === "stamps" && state.goal >= 1 && state.goal <= MAX_STAMP_SLOTS;
 }
 
-// Cases aussi grandes que possible : on essaie 1 à 4 rangées, la dernière centrée si incomplète.
-export function stampGrid(count: number, width: number, height: number): { size: number; positions: { x: number; y: number }[] } {
+// Cases aussi grandes que possible : on essaie 1 à 4 rangées (ou celles choisies par le commerce),
+// la dernière centrée si incomplète.
+export function stampGrid(
+  count: number,
+  width: number,
+  height: number,
+  wanted: CardDesign["layout"]["rows"] = "auto",
+): { size: number; positions: { x: number; y: number }[] } {
   const padX = width * 0.06;
   const padY = height * 0.12;
   const gapRatio = 0.22;
+  // Rangées imposées : jamais de rangée vide (3 rangées pour 4 tampons en donnent 2).
+  const fit = (rows: number) => {
+    let r = Math.max(1, Math.min(rows, count));
+    while (r > 1 && (r - 1) * Math.ceil(count / r) >= count) r--;
+    return r;
+  };
+  const choices = wanted === "auto" ? [1, 2, 3, 4] : [fit(Number(wanted))];
   let best = { size: 0, rows: 1, cols: count };
-  for (let rows = 1; rows <= 4; rows++) {
+  for (const rows of choices) {
     const cols = Math.ceil(count / rows);
     if (rows > 1 && (rows - 1) * cols >= count) continue; // rangée vide
     const byWidth = (width - 2 * padX) / (cols + (cols - 1) * gapRatio);
@@ -174,7 +187,7 @@ export function stampNode(
 }
 
 function stampsChildren(design: CardDesign, state: CardState, assets: RenderAssets, width: number, height: number): SvgNode[] {
-  const { size, positions } = stampGrid(state.goal, width, height);
+  const { size, positions } = stampGrid(state.goal, width, height, design.layout.rows);
   const filled = Math.max(0, Math.min(state.balance, state.goal));
   return positions.map((p, i) => stampNode(design, { ...p, size, filled: i < filled, reward: i === state.goal - 1, index: i }, assets));
 }

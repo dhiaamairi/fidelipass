@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ExclamationTriangleIcon, GiftIcon, SignpostIcon } from "@/components/icons";
+import { ExclamationTriangleIcon, GiftIcon, SignpostIcon, SparklesIcon } from "@/components/icons";
 import { LoyaltyCard } from "@/components/loyalty-card";
 import { Turnstile } from "@/components/turnstile";
-import { Alert, Button, buttonClass, Card, EmptyState, Field, Input, Skeleton } from "@/components/ui";
+import { Alert, Button, buttonClass, Card, EmptyState, Field, Input, Select, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import type { PublicMerchant } from "@/lib/client/card";
 import { firstNameError, phoneError } from "@/lib/client/validation";
@@ -91,12 +91,19 @@ export function EnrollFlow({ slug }: { slug: string }) {
             {program.welcomeStamps > 1 ? "s offerts" : " offert"} à l&apos;inscription
           </span>
         )}
+        {program.bonuses.map((bonus) => (
+          <span key={bonus} className="inline-flex items-center gap-1.5 rounded-full bg-fill px-3 py-1 text-sm font-medium">
+            <SparklesIcon className="size-4 text-brand" />
+            {bonus}
+          </span>
+        ))}
       </header>
 
       <LoyaltyCard
         merchantName={merchant.name}
         logoUrl={merchant.logoUrl}
         bannerUrl={program.bannerUrl}
+        backdropUrl={program.backdropUrl}
         design={program.design}
         state={{ type: program.type, balance: Math.min(program.welcomeStamps, program.goal), goal: program.goal }}
         rewardLabel={program.rewardLabel}
@@ -129,6 +136,7 @@ function EnrollForm({
   const [phone, setPhone] = useState("");
   const [touched, setTouched] = useState({ firstName: false, phone: false });
   const [consent, setConsent] = useState(false); // jamais coché par défaut (RGPD)
+  const [birthday, setBirthday] = useState({ day: "", month: "" }); // facultatif, sans l'année
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
   const [error, setError] = useState<ApiClientError | null>(null);
   const [loading, setLoading] = useState(false);
@@ -137,7 +145,8 @@ function EnrollForm({
   // Erreurs affichées dès que le champ est quitté, pas seulement à l'envoi.
   const firstNameIssue = error?.fieldMessage("firstName") ?? (touched.firstName ? firstNameError(firstName) : null);
   const phoneIssue = error?.fieldMessage("phone") ?? (touched.phone ? phoneError(phone) : null);
-  const ready = !firstNameError(firstName) && !phoneError(phone) && (!needsTurnstile || Boolean(turnstileToken));
+  const birthdayIssue = birthdayError(birthday);
+  const ready = !firstNameError(firstName) && !phoneError(phone) && !birthdayIssue && (!needsTurnstile || Boolean(turnstileToken));
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -148,7 +157,14 @@ function EnrollForm({
     try {
       const result = await api<{ status: "created"; cardId: string } | { status: "otp_required" }>("/api/v1/public/enroll", {
         method: "POST",
-        body: { slug, firstName, phone, consentMarketing: consent, turnstileToken: turnstileToken ?? undefined },
+        body: {
+          slug,
+          firstName,
+          phone,
+          consentMarketing: consent,
+          ...(birthday.day && birthday.month ? { birthday: { day: Number(birthday.day), month: Number(birthday.month) } } : {}),
+          turnstileToken: turnstileToken ?? undefined,
+        },
       });
       if (result.status === "created") onCreated(result.cardId);
       else onKnownPhone(phone);
@@ -191,6 +207,26 @@ function EnrollForm({
               placeholder="06 12 34 56 78"
             />
           </Field>
+          <Field label="Anniversaire (facultatif)" hint="Pour une attention le jour J. L'année n'est pas demandée." error={birthdayIssue}>
+            <div className="grid grid-cols-[6rem_1fr] gap-2">
+              <Select aria-label="Jour" value={birthday.day} onChange={(e) => setBirthday((b) => ({ ...b, day: e.target.value }))} autoComplete="bday-day">
+                <option value="">Jour</option>
+                {Array.from({ length: 31 }, (_, i) => (
+                  <option key={i + 1} value={i + 1}>
+                    {i + 1}
+                  </option>
+                ))}
+              </Select>
+              <Select aria-label="Mois" value={birthday.month} onChange={(e) => setBirthday((b) => ({ ...b, month: e.target.value }))} autoComplete="bday-month">
+                <option value="">Mois</option>
+                {MONTHS.map((name, i) => (
+                  <option key={name} value={i + 1}>
+                    {name}
+                  </option>
+                ))}
+              </Select>
+            </div>
+          </Field>
           <label className="flex items-start gap-3 text-sm text-muted">
             <input type="checkbox" checked={consent} onChange={(e) => setConsent(e.target.checked)} className="mt-0.5 size-5 shrink-0 accent-brand" />
             <span>J&apos;accepte de recevoir les offres de ce commerce sur ma carte (facultatif, désactivable à tout moment).</span>
@@ -213,6 +249,16 @@ function EnrollForm({
       </Button>
     </div>
   );
+}
+
+const MONTHS = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+const MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+
+// Les deux ou aucun ; un jour qui existe dans le mois (29 février accepté).
+function birthdayError(birthday: { day: string; month: string }): string | null {
+  if (!birthday.day && !birthday.month) return null;
+  if (!birthday.day || !birthday.month) return "Choisissez le jour et le mois, ou laissez vide";
+  return Number(birthday.day) > (MONTH_DAYS[Number(birthday.month) - 1] ?? 31) ? "Ce jour n'existe pas dans ce mois" : null;
 }
 
 function RecoverForm({ slug, onSent, onBack }: { slug: string; onSent: (phone: string) => void; onBack: () => void }) {

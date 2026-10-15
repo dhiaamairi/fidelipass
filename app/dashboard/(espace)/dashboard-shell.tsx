@@ -5,13 +5,18 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import {
   ArrowUpRightIcon,
+  BoltIcon,
   ChartIcon,
+  ClockIcon,
   CreditCardIcon,
   ExclamationTriangleIcon,
   ExitIcon,
+  GearIcon,
   IdBadgeIcon,
+  MegaphoneIcon,
   PeopleIcon,
   QrCodeIcon,
+  ShieldIcon,
   TabletIcon,
   TicketIcon,
 } from "@/components/icons";
@@ -27,10 +32,15 @@ import { DashboardContext } from "./dashboard-context";
 const NAV = [
   { href: "/dashboard", label: "Activité", Icon: ChartIcon },
   { href: "/dashboard/clients", label: "Clients", Icon: PeopleIcon },
+  { href: "/dashboard/campagnes", label: "Campagnes", Icon: MegaphoneIcon },
+  { href: "/dashboard/automatisations", label: "Automatisations", Icon: BoltIcon },
+  { href: "/dashboard/historique", label: "Historique", Icon: ClockIcon },
+  { href: "/dashboard/alertes", label: "Alertes", Icon: ShieldIcon },
   { href: "/dashboard/programme", label: "Programme", Icon: TicketIcon },
   { href: "/dashboard/equipe", label: "Équipe", Icon: IdBadgeIcon },
   { href: "/dashboard/appareils", label: "Appareils", Icon: TabletIcon },
   { href: "/dashboard/abonnement", label: "Abonnement", Icon: CreditCardIcon },
+  { href: "/dashboard/reglages", label: "Réglages", Icon: GearIcon },
 ] as const;
 
 export function DashboardShell({ children }: { children: ReactNode }) {
@@ -132,7 +142,7 @@ function Navigation({ merchantName, slug, footer }: { merchantName: string; slug
   });
 
   return (
-    <aside className="material-bar scroll-edge sticky top-0 z-30 print:hidden md:flex md:h-dvh md:w-64 md:shrink-0 md:flex-col md:shadow-[inset_-1px_0_0_var(--color-line)] md:after:hidden">
+    <aside className="material-bar scroll-edge sticky top-0 z-30 print:hidden md:flex md:h-dvh md:w-64 md:shrink-0 md:flex-col md:overflow-y-auto md:shadow-[inset_-1px_0_0_var(--color-line)] md:after:hidden">
       <div className="flex items-center justify-between gap-3 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-2 md:px-5 md:pt-6 md:pb-4">
         <div className="min-w-0">
           <p className="text-xs font-semibold tracking-wide text-brand uppercase">FidéliPass</p>

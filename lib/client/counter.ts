@@ -15,6 +15,7 @@ export type CounterCardSheet = {
   rewardAvailable: boolean;
   rewardLabel: string;
   programType: "stamps" | "points";
+  bonus: { multiplier: number; until: string | null; label: string } | null; // règle bonus en cours
   recent: {
     transactionId: string;
     type: "earn" | "redeem" | "adjust";
@@ -29,6 +30,20 @@ export type CounterCardSheet = {
 export type CardView = { firstName: string; balance: number; goal: number; rewardAvailable: boolean; rewardLabel: string };
 export type OperationResult = { transactionId: string; card: CardView; replay: boolean };
 export type CounterEnrollResult = { status: "created" | "existing"; cardId: string; cardToken: string; card: CardView };
+
+// Demande de tampon envoyée par un client qui a scanné le QR du comptoir.
+export type CheckinRequest = {
+  id: string;
+  createdAt: string;
+  expiresAt: string;
+  firstName: string;
+  balance: number;
+  goal: number;
+  programType: "stamps" | "points";
+  rewardLabel: string;
+  rewardAvailable: boolean;
+};
+export type CounterQrResponse = { path: string; merchantName: string; expiresAt: string };
 
 // Même délai que le serveur (VOID_WINDOW_MINUTES) : au-delà, seul un manager ou le patron annule.
 export const VOID_WINDOW_MS = 5 * 60 * 1000;
@@ -81,12 +96,16 @@ export const staffStore = {
 };
 
 // Appel authentifié : jeton d'appareil + session employé ; clé d'idempotence pour les écritures.
-export function counterApi<T>(path: string, options: { method?: string; body?: unknown; idempotencyKey?: string } = {}): Promise<T> {
+// `sessionToken` : envoi sous la session d'un autre employé (opérations faites hors ligne).
+export function counterApi<T>(
+  path: string,
+  options: { method?: string; body?: unknown; idempotencyKey?: string; sessionToken?: string } = {},
+): Promise<T> {
   const headers: Record<string, string> = {};
   const device = deviceStore.get();
   if (device) headers.authorization = `Bearer ${device}`;
-  const staff = staffStore.get();
-  if (staff) headers["x-staff-session"] = staff.sessionToken;
+  const session = options.sessionToken ?? staffStore.get()?.sessionToken;
+  if (session) headers["x-staff-session"] = session;
   if (options.idempotencyKey) headers["idempotency-key"] = options.idempotencyKey;
   return api<T>(path, { method: options.method, body: options.body, headers });
 }

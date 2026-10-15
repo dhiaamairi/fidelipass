@@ -1,10 +1,13 @@
 // Création du compte commerçant après le premier lien magique (SPEC §6.4).
 import { randomBytes, randomUUID } from "node:crypto";
+import { asc, eq } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
 import type { OwnerUser } from "@/lib/auth/owner";
+import { effectivePlan, planFeatures, STAFF_LIMIT } from "@/lib/billing/plans";
+import { integrationStatus } from "@/lib/system/integrations";
 import { findMerchantByOwnerUserId, findMerchantBySlug } from "@/lib/db/admin";
 import { isUniqueViolation } from "@/lib/db/errors";
-import { merchants, programs, stores, subscriptions } from "@/lib/db/schema";
+import { auditLogs, merchants, programs, stores, subscriptions } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { notifyProgramChanged } from "@/lib/loyalty/programs";
 
@@ -97,6 +100,40 @@ export async function getAccount(merchantId: string) {
         trialEnd: subscriptions.trialEnd,
       })
       .from(subscriptions);
-    return { merchant, subscription: subscription ?? null };
+    // Offre en vigueur et ce qu'elle comprend : le tableau de bord affiche les fonctions Pro verrouillées.
+    const plan = effectivePlan(subscription);
+    return {
+      merchant,
+      subscription: subscription ?? null,
+      plan,
+      features: planFeatures(plan),
+      staffLimit: STAFF_LIMIT[plan],
+      // Services extérieurs branchés ou non : le tableau de bord ne promet rien qui ne peut pas marcher.
+      integrations: integrationStatus(),
+    };
+  });
+}
+
+// Infos du commerce (dossier initial §9, « Paramètres ») : nom affiché sur les cartes et email qui
+// reçoit le rapport du lundi. Le slug ne change pas : il est imprimé sur les affiches QR.
+export async function updateMerchant(merchantId: string, userId: string, changes: { name?: string; ownerEmail?: string }) {
+  return withMerchant(merchantId, async (tx) => {
+    const [before] = await tx.select({ name: merchants.name, ownerEmail: merchants.ownerEmail }).from(merchants);
+    if (!before) throw new ApiError(404, "MERCHANT_NOT_FOUND");
+    const next = { name: changes.name ?? before.name, ownerEmail: changes.ownerEmail ?? before.ownerEmail };
+    await tx.update(merchants).set(next).where(eq(merchants.id, merchantId));
+    if (next.name !== before.name) {
+      // Le nom est sur toutes les cartes (Apple : organisation et logo ; Google : la classe).
+      const [program] = await tx.select({ id: programs.id }).from(programs).where(eq(programs.active, true)).orderBy(asc(programs.createdAt)).limit(1);
+      if (program) await notifyProgramChanged(tx, program.id, { refreshCards: true });
+    }
+    await tx.insert(auditLogs).values({
+      merchantId,
+      actor: `owner:${userId}`,
+      action: "merchant.update",
+      target: `merchant:${merchantId}`,
+      metadata: { name: next.name !== before.name, ownerEmail: next.ownerEmail !== before.ownerEmail },
+    });
+    return next;
   });
 }

@@ -3,6 +3,7 @@
 // Ne jamais utiliser `drizzle-kit push` : il ignore cette migration et pourrait désactiver la RLS.
 import { sql } from "drizzle-orm";
 import {
+  bigint,
   bigserial,
   boolean,
   char,
@@ -11,6 +12,7 @@ import {
   date,
   doublePrecision,
   index,
+  uniqueIndex,
   integer,
   jsonb,
   numeric,
@@ -42,7 +44,7 @@ export const deviceKind = pgEnum("device_kind", ["counter", "nfc_stand"]);
 export const requestStatus = pgEnum("request_status", ["pending", "confirmed", "rejected", "expired"]);
 export const outboxStatus = pgEnum("outbox_status", ["pending", "done", "failed"]);
 export const subStatus = pgEnum("sub_status", ["trialing", "active", "past_due", "paused", "canceled"]);
-export const mediaKind = pgEnum("media_kind", ["logo", "banner"]);
+export const mediaKind = pgEnum("media_kind", ["logo", "banner", "backdrop"]);
 
 // Octets bruts d'une image (bytea) : Buffer côté Node, sans conversion.
 const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
@@ -63,6 +65,8 @@ export const merchants = pgTable("merchants", {
   timezone: text("timezone").notNull().default("Europe/Paris"),
   logoUrl: text("logo_url"),
   stripeCustomerId: text("stripe_customer_id").unique(),
+  // Messages automatiques réglés par le patron (lib/dashboard/automations.ts) ; {} = textes par défaut.
+  automations: jsonb("automations").notNull().default({}),
   createdAt: createdAt(),
 });
 
@@ -145,6 +149,8 @@ export const programs = pgTable(
     maxPerDay: integer("max_per_day").notNull().default(3),
     rewardLabel: text("reward_label").notNull(),
     design: jsonb("design").notNull().default({}),
+    // Règles bonus (lib/loyalty/bonus.ts) : multiplicateur selon le jour et l'heure du commerce.
+    bonusRules: jsonb("bonus_rules").notNull().default([]),
     googleClassId: text("google_class_id").unique(),
     active: boolean("active").notNull().default(true),
     createdAt: createdAt(),
@@ -244,24 +250,37 @@ export const transactions = pgTable(
   ],
 );
 
-export const checkinRequests = pgTable("checkin_requests", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  merchantId: uuid("merchant_id")
-    .notNull()
-    .references(() => merchants.id),
-  storeId: uuid("store_id")
-    .notNull()
-    .references(() => stores.id),
-  cardId: uuid("card_id")
-    .notNull()
-    .references(() => cards.id),
-  method: txMethod("method").notNull(),
-  status: requestStatus("status").notNull().default("pending"),
-  expiresAt: timestamp("expires_at", { withTimezone: true })
-    .notNull()
-    .default(sql`(now() + '00:05:00'::interval)`),
-  createdAt: createdAt(),
-});
+export const checkinRequests = pgTable(
+  "checkin_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id),
+    storeId: uuid("store_id")
+      .notNull()
+      .references(() => stores.id),
+    cardId: uuid("card_id")
+      .notNull()
+      .references(() => cards.id),
+    method: txMethod("method").notNull(),
+    status: requestStatus("status").notNull().default("pending"),
+    expiresAt: timestamp("expires_at", { withTimezone: true })
+      .notNull()
+      .default(sql`(now() + '00:05:00'::interval)`),
+    // QR du comptoir : créneau de 30 s scanné (un client n'utilise qu'une fois chaque QR).
+    qrSlot: bigint("qr_slot", { mode: "number" }),
+    // Traitement par l'employé : qui, quand, et le tampon créé.
+    resolvedBy: uuid("resolved_by").references(() => staff.id),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+    transactionId: uuid("transaction_id").references(() => transactions.id),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("checkin_requests_card_slot_key").on(t.cardId, t.qrSlot),
+    index("checkin_requests_store_status_idx").on(t.storeId, t.status, t.expiresAt),
+  ],
+);
 
 export const walletRegistrations = pgTable(
   "wallet_registrations",

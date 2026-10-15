@@ -1,18 +1,26 @@
 "use client";
 
-import { useState, useSyncExternalStore } from "react";
+import { useEffect, useState, useSyncExternalStore } from "react";
 import { PageSpinner } from "@/components/ui";
 import { ApiClientError } from "@/lib/client/api";
 import { counterApi, deviceStore, staffStore, type StaffSession } from "@/lib/client/counter";
 import { ActivateScreen } from "./activate-screen";
 import { CounterStage } from "./counter-stage";
 import { PinScreen } from "./pin-screen";
+import { useWakeLock } from "./use-wake-lock";
 
 const noSubscribe = () => () => {};
 
 // Les jetons sont dans le stockage du navigateur : rien à afficher avant d'être côté client.
 export function CounterApp() {
   const mounted = useSyncExternalStore(noSubscribe, () => true, () => false);
+  // Hors ligne, une tablette rechargée rouvre quand même le comptoir (public/counter-sw.js).
+  useEffect(() => {
+    if (process.env.NODE_ENV !== "production" || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.register("/counter-sw.js", { scope: "/counter" }).catch(() => {
+      // navigateur sans service worker : le comptoir fonctionne, sans rechargement hors ligne
+    });
+  }, []);
   return mounted ? <CounterRoot /> : <PageSpinner />;
 }
 
@@ -20,6 +28,7 @@ function CounterRoot() {
   const [hasDevice, setHasDevice] = useState(() => deviceStore.get() !== null);
   const [session, setSession] = useState<StaffSession | null>(() => staffStore.get());
   const [notice, setNotice] = useState<string | null>(null);
+  useWakeLock(hasDevice); // appareil activé : écran toujours allumé au comptoir
 
   // Jeton d'appareil refusé (révoqué par le patron) ou session employé expirée : retour à l'étape voulue.
   function handleAuthError(error: unknown): boolean {

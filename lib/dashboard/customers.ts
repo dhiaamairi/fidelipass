@@ -3,9 +3,11 @@
 import { and, desc, eq, ilike, isNull, lt, or, sql, type SQL } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
 import { auditLogs, cards, customers, merchants, staff, transactions } from "@/lib/db/schema";
-import { withMerchant } from "@/lib/db/tenant";
+import { merchantPlanWithinTx, planHas } from "@/lib/billing/plans";
+import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { adjust, type OperationResult } from "@/lib/loyalty/transactions";
 import { normalizePhone } from "@/lib/phone";
+import { audienceCondition, SEGMENTS, type Segment } from "./segments";
 
 export function maskPhone(e164: string): string {
   return e164.length > 6 ? `${e164.slice(0, 4)}${"•".repeat(e164.length - 6)}${e164.slice(-2)}` : "••••";
@@ -24,12 +26,36 @@ function decodeCursor(cursor: string): { createdAt: string; id: string } {
   return { createdAt, id };
 }
 
+// Taille de chaque groupe (clients non anonymisés ayant une carte active ; « tous » : tous les clients).
+async function segmentCounts(tx: Tx): Promise<Record<Segment, number>> {
+  const [row] = await tx.execute<Record<Segment, number>>(sql`
+    SELECT
+      (SELECT count(*)::int FROM customers WHERE deleted_at IS NULL) AS "all",
+      ${sql.join(
+        SEGMENTS.filter((segment) => segment !== "all").map(
+          (segment) => sql`count(DISTINCT cu.id) FILTER (WHERE ${audienceCondition(segment, { consentOnly: false })})::int AS ${sql.identifier(segment)}`,
+        ),
+        sql`, `,
+      )}
+    FROM cards c JOIN customers cu ON cu.id = c.customer_id`);
+  return row ?? (Object.fromEntries(SEGMENTS.map((segment) => [segment, 0])) as Record<Segment, number>);
+}
+
+// Groupes (offre Pro) : filtre `segment` et, en première page, la taille de chaque groupe.
 export async function listCustomers(
   merchantId: string,
-  input: { search?: string; cursor?: string; limit: number },
-): Promise<{ items: unknown[]; nextCursor: string | null }> {
+  input: { search?: string; segment?: Segment; cursor?: string; limit: number },
+): Promise<{ items: unknown[]; nextCursor: string | null; counts: Record<Segment, number> | null }> {
   return withMerchant(merchantId, async (tx) => {
+    const segmentsAllowed = planHas(await merchantPlanWithinTx(tx), "segments");
+    const segment = input.segment ?? "all";
+    if (segment !== "all" && !segmentsAllowed) throw new ApiError(403, "PLAN_UPGRADE_REQUIRED");
     const conditions: (SQL | undefined)[] = [isNull(customers.deletedAt)];
+    if (segment !== "all") {
+      // « customers » (sans alias) désigne la ligne de la liste ; la sous-requête nomme les siens c et cu.
+      conditions.push(sql`EXISTS (SELECT 1 FROM cards c JOIN customers cu ON cu.id = c.customer_id
+        WHERE c.customer_id = "customers"."id" AND ${audienceCondition(segment, { consentOnly: false })})`);
+    }
     if (input.search) {
       const [merchant] = await tx.select({ country: merchants.country }).from(merchants);
       const phone = normalizePhone(input.search, merchant?.country ?? "FR");
@@ -64,6 +90,7 @@ export async function listCustomers(
     return {
       items: page.map(({ phoneE164, ...row }) => ({ ...row, phone: maskPhone(phoneE164), consentMarketing: row.consentMarketingAt !== null })),
       nextCursor: rows.length > input.limit && last ? encodeCursor(last.createdAt, last.id) : null,
+      counts: segmentsAllowed && !input.cursor ? await segmentCounts(tx) : null,
     };
   });
 }

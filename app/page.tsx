@@ -33,10 +33,13 @@ import {
   TicketIcon,
   UndoIcon,
   BellIcon,
+  BoltIcon,
+  ClockIcon,
+  SignpostIcon,
 } from "@/components/icons";
 import { LoyaltyCard, QrCode } from "@/components/loyalty-card";
 import { CARD_TEMPLATES } from "@/lib/card-design/templates";
-import { PLANS } from "@/lib/client/dashboard";
+import { PLAN_HIGHLIGHTS, PLANS, yearlySaving } from "@/lib/client/dashboard";
 
 // Accueil public de FidéliPass (vitrine) : fond chaud, grande carte noire, titres serrés en
 // minuscules, blocs de chiffres, téléphones qui montrent les vraies cartes et le vrai comptoir.
@@ -86,6 +89,10 @@ function SectionTitle({ eyebrow, title, text, center = true }: { eyebrow?: strin
 
 function Pill({ children }: { children: ReactNode }) {
   return <span className="rounded-full bg-violet-500/12 px-3 py-1 text-sm font-medium text-violet-700 dark:text-violet-300">{children}</span>;
+}
+
+function ProBadge() {
+  return <span className="rounded-full bg-violet-500/12 px-2 py-0.5 text-xs font-semibold text-violet-700 dark:text-violet-300">Offre Pro</span>;
 }
 
 // Pastille d'icône façon icône d'application, en dégradé.
@@ -378,24 +385,49 @@ function Messages() {
             vos clients
           </h2>
           <p className="max-w-2xl text-lg text-muted sm:text-xl">
-            Ils arrivent sur la carte du client, au bon moment, sans que vous ayez rien à faire : bienvenue, récompense, relance des absents.
+            Ils arrivent sur la carte du client, au bon moment, sans que vous ayez rien à faire : bienvenue, « presque là », récompense, anniversaire,
+            relance des absents, et vos campagnes.
           </p>
-          <div className="flex gap-2">
+          <div className="flex flex-wrap justify-center gap-2">
             <Pill>automatiques</Pill>
             <Pill>sur la carte</Pill>
+            <Pill>vos propres textes</Pill>
           </div>
         </header>
 
-        <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2">
+        <div className="mt-12 grid gap-x-6 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
           {NOTICES.map((notice) => (
             <div key={notice.title} className="reveal flex flex-col gap-4">
               <Notification header={notice.header} body={notice.body} />
               <div className="px-1">
-                <h3 className="text-xl font-semibold tracking-[-0.01em]">{notice.title}</h3>
+                <h3 className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.01em]">
+                  {notice.title}
+                  {notice.pro && <ProBadge />}
+                </h3>
                 <p className="mt-1 text-muted">{notice.text}</p>
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="reveal mt-12 grid items-center gap-6 rounded-[1.75rem] bg-paper p-6 ring-1 ring-line/60 sm:p-8 lg:grid-cols-[1fr_1.1fr]">
+          <div className="flex flex-col items-start gap-3">
+            <h3 className="text-2xl font-bold tracking-[-0.03em]">Chaque message se règle</h3>
+            <p className="text-muted">
+              Marche ou arrêt, titre, texte : vous écrivez comme vous parlez à vos clients. Le prénom, le solde et la récompense se remplissent tout seuls,
+              pour chaque client.
+            </p>
+          </div>
+          <div aria-hidden className="flex flex-col gap-3 rounded-2xl bg-surface p-4 shadow-[var(--elevation-card)]">
+            <p className="rounded-xl bg-fill px-3 py-2 font-mono text-sm">
+              {"{prenom}"}, plus que {"{reste}"} avant : {"{recompense}"} !
+            </p>
+            <p className="flex items-center gap-2 text-sm text-muted">
+              <ChevronDownIcon className="size-4" />
+              devient, sur la carte de Léa
+            </p>
+            <p className="rounded-xl bg-violet-500/10 px-3 py-2 text-sm font-semibold">Léa, plus que 1 tampon avant : Un café offert !</p>
+          </div>
         </div>
 
         <div className="reveal mt-12 grid items-center gap-8 rounded-[1.75rem] bg-pastel p-6 sm:p-10 lg:grid-cols-2">
@@ -454,6 +486,7 @@ function Counter() {
     { icon: <IdBadgeIcon />, label: "Un code PIN par employé" },
     { icon: <UndoIcon />, label: "Annulation en un geste" },
     { icon: <ShieldIcon />, label: "Pas de tampon en double" },
+    { icon: <ClockIcon />, label: "Marche même sans internet" },
   ];
   return (
     <section id="comptoir" className="mt-24 scroll-mt-20 bg-paper-deep py-20 sm:mt-32 sm:py-28">
@@ -476,6 +509,24 @@ function Counter() {
               </li>
             ))}
           </ul>
+          <div className="reveal flex w-full items-start gap-4 rounded-[1.5rem] bg-surface p-5 ring-1 ring-line">
+            <span aria-hidden className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-ink text-surface [&>svg]:size-6">
+              <QrCodeIcon />
+            </span>
+            <div className="flex flex-col gap-1">
+              <p className="flex flex-wrap items-center gap-2 font-semibold">
+                Ou bien c&apos;est le client qui scanne
+                <ProBadge />
+              </p>
+              <p className="text-[15px] text-muted">
+                La tablette affiche un QR code qui change toutes les 30 secondes. Le client le scanne avec sa carte, la demande apparaît au comptoir et
+                l&apos;employé la valide d&apos;un geste.
+              </p>
+            </div>
+          </div>
+          <p className="reveal text-[15px] text-muted">
+            Coupure de réseau ? Les tampons sont gardés sur la tablette et partent tout seuls au retour d&apos;internet, sans jamais compter deux fois.
+          </p>
           <CtaLink href="/counter" className="reveal">
             Ouvrir le comptoir
           </CtaLink>
@@ -496,21 +547,46 @@ function Dashboard() {
     { label: "Récompenses", value: "11", hint: "remises" },
     { label: "Taux de retour", value: "64 %", hint: "clients revenus" },
   ];
-  const features = [
+  const features: { icon: ReactNode; title: string; text: string; pro?: boolean }[] = [
     {
       icon: <TicketIcon />,
       title: "Votre programme, vos règles",
-      text: "Récompense, nombre de tampons, carte et tampon de bienvenue : modifiables à tout moment, sans casser les cartes en cours.",
+      text: "Tampons ou points, récompense, tampon de bienvenue : modifiables à tout moment, sans casser les cartes en cours.",
     },
-    { icon: <IdBadgeIcon />, title: "Une équipe, des codes PIN", text: "Chaque tampon est signé par l'employé qui l'a donné, et une activité inhabituelle vous est signalée." },
-    { icon: <PeopleIcon />, title: "Vos clients, à vous", text: "Recherche par prénom ou téléphone, clients à relancer sur 30, 60 ou 90 jours, et export en CSV." },
+    {
+      icon: <BoltIcon />,
+      title: "Double tampon aux heures creuses",
+      text: "Le mardi, ou de 14 h à 17 h : chaque passage compte double ou triple, à l'heure de votre commerce.",
+    },
+    {
+      icon: <PeopleIcon />,
+      title: "Vos clients, à vous",
+      text: "Recherche par prénom ou téléphone, historique de chaque carte, clients absents depuis 30, 60 ou 90 jours, export en CSV.",
+    },
+    {
+      icon: <SignpostIcon />,
+      title: "Des groupes prêts à l'emploi",
+      text: "Nouveaux, fidèles, proches d'une récompense, à risque, perdus : vous voyez qui ils sont et vous leur écrivez en une campagne.",
+      pro: true,
+    },
+    {
+      icon: <ShieldIcon />,
+      title: "Alertes de sécurité",
+      text: "Tampons en boucle sur une carte, employé atypique, PIN faux à répétition, annulations répétées, tablette retirée : tout est signalé.",
+      pro: true,
+    },
+    {
+      icon: <IdBadgeIcon />,
+      title: "Une équipe, des codes PIN",
+      text: "Chaque tampon est signé par l'employé qui l'a donné. Jusqu'à 3 employés en Essentiel, illimités en Pro.",
+    },
   ];
   return (
     <section id="patron" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 pt-24 sm:px-6 sm:pt-32">
       <SectionTitle
         eyebrow="Pour le patron"
         title="tout se pilote depuis votre tableau de bord"
-        text="Sur ordinateur ou sur téléphone : qui revient, qui ne revient plus, et votre programme à vos règles."
+        text="Sur ordinateur ou sur téléphone : qui revient, qui ne revient plus, votre programme à vos règles, et ce qui se passe au comptoir."
       />
       <div className="reveal mt-12 rounded-[2rem] bg-pastel p-4 sm:p-8">
         <div aria-hidden className="rounded-[1.5rem] bg-surface p-5 shadow-[var(--elevation-raised)] sm:p-7">
@@ -544,7 +620,10 @@ function Dashboard() {
             <span aria-hidden className="flex size-11 items-center justify-center rounded-xl bg-ink text-surface [&>svg]:size-6">
               {feature.icon}
             </span>
-            <h3 className="text-xl font-semibold tracking-[-0.01em]">{feature.title}</h3>
+            <h3 className="flex flex-wrap items-center gap-2 text-xl font-semibold tracking-[-0.01em]">
+              {feature.title}
+              {feature.pro && <ProBadge />}
+            </h3>
             <p className="text-muted">{feature.text}</p>
           </div>
         ))}
@@ -558,13 +637,19 @@ function Dashboard() {
 // ---------------------------------------------------------------------------------------------
 
 function Pricing() {
-  const included = ["30 jours d'essai, sans carte bancaire", "Paiement mensuel ou annuel", "Par carte ou prélèvement SEPA"];
+  const terms = ["30 jours d'essai, sans carte bancaire", "Mensuel sans engagement", "Carte ou prélèvement SEPA"];
   return (
     <section id="tarifs" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 pt-24 sm:px-6 sm:pt-32">
-      <SectionTitle eyebrow="Tarifs" title="des tarifs simples" text="Un abonnement par commerce, aucun matériel spécial à acheter." />
-      <div className="mx-auto mt-12 grid max-w-4xl gap-4 sm:grid-cols-2">
-        {PLANS.map((plan, i) => {
-          const dark = i === PLANS.length - 1;
+      <SectionTitle
+        eyebrow="Tarifs"
+        title="des tarifs simples"
+        text="Un abonnement par commerce, sans matériel à acheter. Clients illimités dans les deux offres."
+      />
+      <div className="mx-auto mt-12 grid max-w-4xl items-stretch gap-4 md:grid-cols-2">
+        {PLANS.map((plan) => {
+          const dark = plan.id === "pro";
+          const highlights = PLAN_HIGHLIGHTS[plan.id];
+          const muted = dark ? "text-zinc-400" : "text-muted";
           return (
             <div
               key={plan.id}
@@ -576,40 +661,64 @@ function Pricing() {
                 <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(70%_60%_at_100%_0%,rgb(255_196_70/0.28),transparent_70%)]" />
               )}
               <div className="relative flex flex-col gap-2">
-                <h3 className="text-xl font-semibold">{plan.name}</h3>
-                <p className="flex items-baseline gap-2">
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="text-xl font-semibold">{plan.name}</h3>
+                  {dark && <span className="rounded-full bg-highlight px-3 py-1 text-xs font-bold text-zinc-900">Recommandé</span>}
+                </div>
+                <p className={muted}>{plan.pitch}</p>
+                <p className="mt-2 flex items-baseline gap-2">
                   <span className="text-6xl font-bold tracking-[-0.05em] tabular-nums">{plan.month} €</span>
-                  <span className={dark ? "text-zinc-400" : "text-muted"}>HT / mois</span>
+                  <span className={muted}>HT / mois</span>
                 </p>
-                <p className={`text-sm ${dark ? "text-zinc-400" : "text-muted"}`}>
+                <p className={`text-sm ${muted}`}>
                   ou {plan.year} € HT par an, soit {Math.round(plan.year / 12)} € par mois
                 </p>
+                <p>
+                  <span
+                    className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ${
+                      dark ? "bg-highlight/15 text-highlight" : "bg-success-soft text-success"
+                    }`}
+                  >
+                    {`En annuel : ${yearlySaving(plan)}\u00a0€ économisés`}
+                  </span>
+                </p>
               </div>
-              <ul className="relative flex flex-col gap-2.5">
-                {included.map((item) => (
-                  <li key={item} className="flex items-center gap-2.5 text-[15px]">
-                    <CheckIcon className={`size-5 ${dark ? "text-highlight" : "text-success"}`} />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-              <div className="relative mt-auto">
+              <div className="relative">
                 {dark ? (
                   <Link
                     href="/dashboard"
                     className="inline-flex h-11 items-center rounded-[10px] bg-white px-5 text-[15px] font-semibold text-zinc-900 transition-colors hover:bg-zinc-200 active:scale-[0.97]"
                   >
-                    Essayer 30 jours
+                    Essayer Pro 30 jours
                   </Link>
                 ) : (
                   <CtaLink href="/dashboard">Essayer 30 jours</CtaLink>
                 )}
               </div>
+              <div className={`relative flex flex-col gap-3 border-t pt-6 ${dark ? "border-white/10" : "border-line"}`}>
+                <p className="text-sm font-semibold">{highlights.intro}</p>
+                <ul className="flex flex-col gap-2.5">
+                  {highlights.items.map((item) => (
+                    <li key={item} className="flex items-start gap-2.5 text-[15px]">
+                      <CheckIcon className={`mt-0.5 size-5 shrink-0 ${dark ? "text-highlight" : "text-success"}`} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           );
         })}
       </div>
-      <p className="reveal mt-6 flex items-center justify-center gap-2 text-center text-sm text-muted">
+      <ul className="reveal mx-auto mt-6 flex max-w-4xl flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm text-muted">
+        {terms.map((term) => (
+          <li key={term} className="flex items-center gap-2">
+            <CheckIcon className="size-4 text-success" />
+            {term}
+          </li>
+        ))}
+      </ul>
+      <p className="reveal mt-3 flex items-center justify-center gap-2 text-center text-sm text-muted">
         <ShieldIcon className="size-4 shrink-0" />
         Un impayé ne coupe jamais le comptoir ni les cartes de vos clients.
       </p>

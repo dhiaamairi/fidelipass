@@ -16,7 +16,12 @@ import { cardView, grantWelcomeStampsWithinTx, type CardView, type TransactionAc
 
 const CUSTOMER_PHONE_CONSTRAINT = "customers_merchant_id_phone_e164_key";
 
-export type EnrollInput = { firstName: string; phone: string; consentMarketing: boolean };
+export type EnrollInput = { firstName: string; phone: string; consentMarketing: boolean; birthday?: { month: number; day: number } };
+
+// L'année n'est pas demandée : l'anniversaire est rangé en 2000, année bissextile (29 février possible).
+export function birthdayDate(birthday: { month: number; day: number } | undefined): string | null {
+  return birthday ? `2000-${String(birthday.month).padStart(2, "0")}-${String(birthday.day).padStart(2, "0")}` : null;
+}
 type EnrollActor = Omit<TransactionActor, "idempotencyKey">;
 type ActiveProgram = { id: string; goal: number; welcomeStamps: number };
 
@@ -81,7 +86,7 @@ async function createCustomerWithCard(
   tx: Tx,
   actor: EnrollActor,
   program: ActiveProgram,
-  input: { firstName: string; phoneE164: string; consentMarketing: boolean },
+  input: { firstName: string; phoneE164: string; consentMarketing: boolean; birthday?: { month: number; day: number } },
 ) {
   const [customer] = await tx
     .insert(customers)
@@ -89,6 +94,7 @@ async function createCustomerWithCard(
       merchantId: actor.merchantId,
       firstName: input.firstName,
       phoneE164: input.phoneE164,
+      birthday: birthdayDate(input.birthday),
       // Consentement jamais coché par défaut, horodaté quand il est donné (CLAUDE.md règle 9).
       consentMarketingAt: input.consentMarketing ? sql`now()` : null,
     })

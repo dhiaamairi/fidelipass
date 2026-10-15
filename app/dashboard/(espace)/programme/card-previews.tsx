@@ -18,6 +18,7 @@ export type PreviewProps = {
   rewardLabel: string;
   logoUrl: string | null;
   bannerUrl: string | null;
+  backdropUrl: string | null;
   state: CardState;
   firstName: string;
 };
@@ -42,6 +43,7 @@ export function CardPreviews(props: PreviewProps) {
             design={props.design}
             logoUrl={props.logoUrl}
             bannerUrl={props.bannerUrl}
+            backdropUrl={props.backdropUrl}
             state={props.state}
             rewardLabel={props.rewardLabel}
             firstName={props.firstName}
@@ -53,9 +55,10 @@ export function CardPreviews(props: PreviewProps) {
       </div>
       <p className="px-1 text-xs text-muted">
         {target === "web" && "La carte que le client garde dans son navigateur, sans application."}
-        {target === "apple" && "Le compteur s'affiche en haut à droite, les tampons dans le bandeau et les conditions au dos de la carte."}
+        {target === "apple" &&
+          "Le compteur s'affiche en haut à droite, les tampons dans le bandeau et les conditions au dos de la carte. Apple garde sa police et sa mise en page ; une photo de fond devient le bandeau."}
         {target === "google" &&
-          "Google choisit seul la couleur du texte selon le fond. Les champs et les conditions s'affichent dans le détail de la carte."}
+          "Google choisit seul la couleur du texte selon le fond. Les champs et les conditions s'affichent dans le détail de la carte ; une photo de fond devient la bannière."}
       </p>
     </div>
   );
@@ -85,14 +88,15 @@ function ApplePreview(props: PreviewProps) {
           <p className="text-lg leading-tight tabular-nums">{texts.header.value}</p>
         </div>
       </div>
-      <CardStrip design={design} state={props.state} logoUrl={props.logoUrl} bannerUrl={props.bannerUrl} />
-      <div className="grid min-h-14 grid-cols-2 gap-3 px-3 pt-2.5">
+      <CardStrip design={design} state={props.state} logoUrl={props.logoUrl} bannerUrl={props.bannerUrl} backdropUrl={props.backdropUrl} />
+      {/* Champs secondaires et auxiliaires : une seule ligne sous le bandeau, quatre au plus. */}
+      <div className="grid min-h-14 gap-3 px-3 pt-2.5" style={{ gridTemplateColumns: `repeat(${Math.max(1, texts.fields.length)}, minmax(0, 1fr))` }}>
         {texts.fields.map((field, i) => (
-          <div key={field.key} className={`min-w-0 ${i === 1 ? "text-right" : ""}`}>
+          <div key={field.key} className={`min-w-0 ${i > 0 && i === texts.fields.length - 1 ? "text-right" : ""}`}>
             <p className="truncate text-[10px] font-semibold tracking-wide" style={{ color: colors.label }}>
               {field.label}
             </p>
-            <p className="truncate text-[15px]">{field.value}</p>
+            <p className={`truncate ${texts.fields.length > 2 ? "text-[13px]" : "text-[15px]"}`}>{field.value}</p>
           </div>
         ))}
       </div>
@@ -141,7 +145,7 @@ function GooglePreview(props: PreviewProps) {
           <QrCode value={SAMPLE_QR} label="QR code de la carte (exemple)" />
         </div>
       </div>
-      <CardStrip design={design} state={props.state} logoUrl={props.logoUrl} bannerUrl={props.bannerUrl} className="aspect-[1032/338]" />
+      <CardStrip design={design} state={props.state} logoUrl={props.logoUrl} bannerUrl={props.bannerUrl} backdropUrl={props.backdropUrl} className="aspect-[1032/338]" />
     </div>
   );
 }

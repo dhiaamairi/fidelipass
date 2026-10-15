@@ -18,7 +18,7 @@ CREATE TYPE device_kind     AS ENUM ('counter', 'nfc_stand');
 CREATE TYPE request_status  AS ENUM ('pending', 'confirmed', 'rejected', 'expired');
 CREATE TYPE outbox_status   AS ENUM ('pending', 'done', 'failed');
 CREATE TYPE sub_status      AS ENUM ('trialing', 'active', 'past_due', 'paused', 'canceled');
-CREATE TYPE media_kind      AS ENUM ('logo', 'banner');
+CREATE TYPE media_kind      AS ENUM ('logo', 'banner', 'backdrop');
 
 -- ---------------------------------------------------------------------
 -- 2. Tables métier
@@ -34,6 +34,7 @@ CREATE TABLE merchants (
   timezone            text NOT NULL DEFAULT 'Europe/Paris',
   logo_url            text,                              -- URL HTTPS publique (exigée par Google)
   stripe_customer_id  text UNIQUE,
+  automations         jsonb NOT NULL DEFAULT '{}',       -- messages automatiques (lib/dashboard/automations.ts)
   created_at          timestamptz NOT NULL DEFAULT now()
 );
 
@@ -98,6 +99,7 @@ CREATE TABLE programs (
   max_per_day       integer NOT NULL DEFAULT 3,
   reward_label      text NOT NULL,                       -- « Coupe offerte »
   design            jsonb NOT NULL DEFAULT '{}',         -- design de la carte (lib/card-design/schema.ts)
+  bonus_rules       jsonb NOT NULL DEFAULT '[]',         -- double tampon le mardi, etc. (lib/loyalty/bonus.ts)
   google_class_id   text UNIQUE,
   active            boolean NOT NULL DEFAULT true,
   created_at        timestamptz NOT NULL DEFAULT now()
@@ -172,8 +174,15 @@ CREATE TABLE checkin_requests (                          -- V2 (NFC, QR comptoir
   method       tx_method NOT NULL,
   status       request_status NOT NULL DEFAULT 'pending',
   expires_at   timestamptz NOT NULL DEFAULT now() + interval '5 minutes',
+  qr_slot      bigint,                                   -- QR du comptoir : créneau de 30 s scanné
+  resolved_by  uuid REFERENCES staff(id),                -- employé qui a validé ou refusé
+  resolved_at  timestamptz,
+  transaction_id uuid REFERENCES transactions(id),       -- tampon créé à la validation
   created_at   timestamptz NOT NULL DEFAULT now()
 );
+-- Un client n'utilise qu'une fois chaque QR du comptoir ; la tablette lit les demandes de sa boutique.
+CREATE UNIQUE INDEX checkin_requests_card_slot_key ON checkin_requests (card_id, qr_slot);
+CREATE INDEX checkin_requests_store_status_idx ON checkin_requests (store_id, status, expires_at);
 
 CREATE TABLE wallet_registrations (                      -- iPhone à prévenir (web service Apple)
   device_library_id  text NOT NULL,
@@ -225,7 +234,7 @@ CREATE TABLE subscriptions (
   updated_at          timestamptz NOT NULL DEFAULT now()
 );
 
-CREATE TABLE media (                                      -- logo et bannière envoyés par le commerçant
+CREATE TABLE media (                                      -- logo, bannière et photo de fond envoyés par le commerçant
   id            uuid PRIMARY KEY DEFAULT gen_random_uuid(),
   merchant_id   uuid NOT NULL REFERENCES merchants(id) ON DELETE CASCADE,
   kind          media_kind NOT NULL,

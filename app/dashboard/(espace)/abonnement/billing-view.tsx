@@ -1,11 +1,21 @@
 "use client";
 
 import { useEffect, useEffectEvent, useState } from "react";
-import { CheckIcon } from "@/components/icons";
+import { CheckIcon, XMarkIcon } from "@/components/icons";
 import { SegmentedControl } from "@/components/segmented-control";
 import { Alert, Button, Card } from "@/components/ui";
 import { api, errorText } from "@/lib/client/api";
-import { formatDate, PLANS, subscriptionLabel, type BillingInterval, type Plan } from "@/lib/client/dashboard";
+import {
+  formatDate,
+  PLAN_FEATURES,
+  PLAN_HIGHLIGHTS,
+  planName,
+  PLANS,
+  subscriptionLabel,
+  yearlySaving,
+  type BillingInterval,
+  type Plan,
+} from "@/lib/client/dashboard";
 import { useDashboard } from "../dashboard-context";
 
 const INTERVALS = [
@@ -51,12 +61,16 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
         <h1 className="text-3xl font-bold">Abonnement</h1>
         <p className="mt-1 text-muted">Le comptoir et les cartes de vos clients fonctionnent toujours, même en cas d&apos;impayé.</p>
       </div>
+      {!account.integrations.payments && (
+        <Alert tone="warning">Le paiement en ligne (Stripe) n&apos;est pas encore branché sur ce serveur : le choix d&apos;une offre ne peut pas aboutir pour l&apos;instant.</Alert>
+      )}
       {checkoutDone && <Alert tone="success">Merci ! Votre abonnement est enregistré ; son statut s&apos;actualise dans quelques secondes.</Alert>}
       {error && <Alert>{error}</Alert>}
 
       <Card className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">Offre actuelle</p>
         <p className="text-2xl font-semibold">{subscriptionLabel(subscription)}</p>
+        {!subscription && <p className="text-sm">En attendant votre choix, toutes les fonctions de l&apos;offre Pro sont ouvertes.</p>}
         {subscription?.status === "trialing" && subscription.trialEnd && <p className="text-sm">Essai gratuit jusqu&apos;au {formatDate(subscription.trialEnd)}.</p>}
         {subscription && subscription.status !== "trialing" && subscription.currentPeriodEnd && (
           <p className="text-sm">
@@ -79,14 +93,23 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
           <div className="grid gap-4 sm:grid-cols-2">
             {PLANS.map((plan) => (
               <Card key={plan.id} className="flex flex-col gap-4">
-                <p className="text-lg font-semibold">{plan.name}</p>
+                <div>
+                  <p className="flex items-center gap-2 text-lg font-semibold">
+                    {plan.name}
+                    {plan.id === "pro" && <span className="rounded-full bg-brand-soft px-2.5 py-0.5 text-xs font-semibold text-brand">Recommandé</span>}
+                  </p>
+                  <p className="text-sm text-muted">{plan.pitch}</p>
+                </div>
                 <div>
                   <p>
                     <span className="text-4xl font-bold tabular-nums">{interval === "month" ? plan.month : plan.year} €</span>{" "}
                     <span className="text-muted">HT / {interval === "month" ? "mois" : "an"}</span>
                   </p>
                   {interval === "year" && (
-                    <p className="mt-1 text-sm text-success tabular-nums">Soit {(Math.round((plan.year / 12) * 100) / 100).toLocaleString("fr-FR")} € HT par mois</p>
+                    <p className="mt-1 text-sm text-success tabular-nums">
+                      Soit {(Math.round((plan.year / 12) * 100) / 100).toLocaleString("fr-FR")} € HT par mois,{" "}
+                      <span className="font-semibold">{yearlySaving(plan)} € économisés par an</span>
+                    </p>
                   )}
                 </div>
                 {!subscription && (
@@ -95,6 +118,17 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
                     30 jours d&apos;essai, sans carte bancaire
                   </p>
                 )}
+                <div className="flex flex-col gap-2 border-t border-line pt-4">
+                  <p className="text-sm font-semibold">{PLAN_HIGHLIGHTS[plan.id].intro}</p>
+                  <ul className="flex flex-col gap-1.5 text-sm">
+                    {PLAN_HIGHLIGHTS[plan.id].items.map((item) => (
+                      <li key={item} className="flex items-start gap-2">
+                        <CheckIcon className="mt-0.5 size-4 shrink-0 text-success" strokeWidth={2.5} />
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
                 <Button size="lg" onClick={() => go(plan.id)} loading={pending === plan.id} disabled={pending !== null} className="mt-auto">
                   {subscription ? "Choisir" : "Essayer gratuitement"}
                 </Button>
@@ -108,6 +142,49 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
           </p>
         </>
       )}
+      <PlanComparison current={account.plan} />
     </>
+  );
+}
+
+// Ce que comprend chaque offre (dossier initial §4).
+function PlanComparison({ current }: { current: Plan }) {
+  const cell = (value: boolean | string) =>
+    typeof value === "string" ? (
+      <span className="font-semibold tabular-nums">{value}</span>
+    ) : value ? (
+      <CheckIcon className="mx-auto size-5 text-success" strokeWidth={2.5} aria-label="Compris" />
+    ) : (
+      <XMarkIcon className="mx-auto size-4 text-muted" aria-label="Non compris" />
+    );
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-xl font-semibold">Ce que comprend chaque offre</h2>
+      <Card className="overflow-x-auto p-0">
+        <table className="w-full text-left text-sm">
+          <thead className="text-xs tracking-wide text-muted uppercase">
+            <tr className="border-b border-line">
+              <th className="px-5 py-3 font-semibold">Fonction</th>
+              {PLANS.map((plan) => (
+                <th key={plan.id} className={`w-28 px-3 py-3 text-center font-semibold ${plan.id === current ? "text-brand" : ""}`}>
+                  {plan.name}
+                  {plan.id === current && <span className="block text-[0.6875rem] normal-case">votre offre</span>}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-line">
+            {PLAN_FEATURES.map((feature) => (
+              <tr key={feature.label}>
+                <td className="px-5 py-3">{feature.label}</td>
+                <td className="px-3 py-3 text-center">{cell(feature.essential)}</td>
+                <td className="px-3 py-3 text-center">{cell(feature.pro)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </Card>
+      <p className="text-xs text-muted">Offre en vigueur : {planName(current)}. Le comptoir et les cartes de vos clients fonctionnent avec les deux offres.</p>
+    </section>
   );
 }

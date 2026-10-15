@@ -6,10 +6,11 @@ import { ApiError } from "@/lib/api/errors";
 import type { StaffCounterCtx } from "@/lib/api/handlers";
 import type { StaffRole } from "@/lib/auth/staff";
 import { isUniqueViolation } from "@/lib/db/errors";
-import { auditLogs, cards, customers, programs, transactions } from "@/lib/db/schema";
+import { auditLogs, cards, customers, merchants, programs, transactions } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
-import { computeDelta, rewardAvailable, rewardJustUnlocked } from "./engine";
+import { parseBonusRules } from "./bonus";
+import { computeDelta, nearRewardJustReached, rewardAvailable, rewardJustUnlocked } from "./engine";
 
 const IDEMPOTENCY_CONSTRAINT = "transactions_merchant_id_idempotency_key_key";
 export const VOID_WINDOW_MINUTES = 5;
@@ -174,12 +175,18 @@ export async function earnWithinTx(tx: Tx, actor: TransactionActor, input: EarnI
       pointsPerUnit: programs.pointsPerUnit,
       cooldownMinutes: programs.cooldownMinutes,
       maxPerDay: programs.maxPerDay,
+      bonusRules: programs.bonusRules,
+      timezone: merchants.timezone,
     })
     .from(programs)
+    .innerJoin(merchants, eq(merchants.id, programs.merchantId))
     .where(eq(programs.id, card.programId));
   if (!program) throw new Error("programme de la carte introuvable");
 
-  const delta = computeDelta(program, { amount: input.amount, at: new Date() });
+  const delta = computeDelta(
+    { ...program, bonusRules: parseBonusRules(program.bonusRules) },
+    { amount: input.amount, at: new Date(), timezone: program.timezone },
+  );
   if (input.method !== "enroll") await assertEarnAllowed(tx, card.id, program);
   if (input.amount !== undefined && input.amount > HIGH_AMOUNT_ALERT) {
     await tx.insert(auditLogs).values({
@@ -210,10 +217,13 @@ export async function earnWithinTx(tx: Tx, actor: TransactionActor, input: EarnI
 
   const balance = await applyDelta(tx, card.id, delta);
   await touchCustomer(tx, card.customerId);
-  await enqueueOutbox(tx, "wallet.update", {
-    cardId: card.id,
-    reason: rewardJustUnlocked(card.balance, balance, card.goal) ? "reward" : "earn",
-  });
+  // Récompense débloquée ou « presque là » : la carte affiche aussi le message automatique.
+  const reason = rewardJustUnlocked(card.balance, balance, card.goal)
+    ? "reward"
+    : nearRewardJustReached(program.type, card.balance, balance, card.goal)
+      ? "near_reward"
+      : "earn";
+  await enqueueOutbox(tx, "wallet.update", { cardId: card.id, reason });
   return { transactionId: row.id, card: await cardView(tx, card.id), replay: false };
 }
 

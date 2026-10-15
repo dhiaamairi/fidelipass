@@ -9,6 +9,7 @@ import { BALANCE_CHANGE_MESSAGE, cardTexts } from "@/lib/card-design/texts";
 import { loadDesignMedia } from "@/lib/dashboard/media";
 import { requireEnv } from "@/lib/db/client";
 import { cards, customers, merchants, programs, stores } from "@/lib/db/schema";
+import { describeBonusRule, parseBonusRules } from "@/lib/loyalty/bonus";
 import type { Tx } from "@/lib/db/tenant";
 import { appleImages } from "./card-images";
 
@@ -22,7 +23,7 @@ export type ApplePassData = {
   lastMessage: string | null;
   firstName: string;
   merchant: { name: string; logoUrl: string | null };
-  program: { type: "stamps" | "points"; rewardLabel: string; design: CardDesign; images: DesignImages };
+  program: { type: "stamps" | "points"; rewardLabel: string; design: CardDesign; images: DesignImages; bonuses?: string[] };
   stores: { address: string | null; lat: number | null; lng: number | null }[];
 };
 
@@ -64,6 +65,7 @@ export async function loadApplePassData(tx: Tx, cardId: string): Promise<ApplePa
       type: programs.type,
       rewardLabel: programs.rewardLabel,
       design: programs.design,
+      bonusRules: programs.bonusRules,
     })
     .from(cards)
     .innerJoin(customers, eq(customers.id, cards.customerId))
@@ -88,7 +90,13 @@ export async function loadApplePassData(tx: Tx, cardId: string): Promise<ApplePa
     lastMessage: row.lastMessage,
     firstName: row.firstName,
     merchant: { name: row.merchantName, logoUrl: row.logoUrl },
-    program: { type: row.type, rewardLabel: row.rewardLabel, design, images: await loadDesignMedia(tx, design) },
+    program: {
+      type: row.type,
+      rewardLabel: row.rewardLabel,
+      design,
+      images: await loadDesignMedia(tx, design),
+      bonuses: parseBonusRules(row.bonusRules).map((rule) => describeBonusRule(rule, row.type)),
+    },
     stores: storeRows,
   };
 }
@@ -142,8 +150,11 @@ export async function buildApplePass(data: ApplePassData): Promise<Buffer> {
   pass.type = "storeCard";
   // Compteur en haut à droite ; le bandeau (strip) montre les tampons, sans texte par-dessus.
   pass.headerFields.push({ key: "balance", label: texts.header.label, value: texts.header.value, changeMessage: BALANCE_CHANGE_MESSAGE });
+  // Jusqu'à quatre champs : les deux premiers en champs secondaires, les suivants en champs
+  // auxiliaires (une carte magasin en affiche quatre au plus, sous le bandeau).
   texts.fields.forEach((field, i) => {
-    pass.secondaryFields.push({ key: field.key, label: field.label, value: field.value, ...(i === 1 ? { textAlignment: "PKTextAlignmentRight" as const } : {}) });
+    const entry = { key: field.key, label: field.label, value: field.value, ...(i % 2 === 1 ? { textAlignment: "PKTextAlignmentRight" as const } : {}) };
+    (i < 2 ? pass.secondaryFields : pass.auxiliaryFields).push(entry);
   });
   pass.backFields.push(
     {
@@ -154,6 +165,8 @@ export async function buildApplePass(data: ApplePassData): Promise<Buffer> {
     { key: "news", label: "Actualité", value: data.lastMessage ?? "", changeMessage: "%@" },
     { key: "address", label: "Adresse", value: data.stores[0]?.address ?? "" },
   );
+  // Règles bonus du programme (« Double tampon le mardi »), sous les règles.
+  if (data.program.bonuses?.length) pass.backFields.splice(1, 0, { key: "bonus", label: "Bonus", value: data.program.bonuses.join("\n") });
   pass.setBarcodes({ message: `fp:${data.qrToken}`, format: "PKBarcodeFormatQR", messageEncoding: "iso-8859-1" });
   const locations = data.stores.flatMap((s) =>
     s.lat !== null && s.lng !== null

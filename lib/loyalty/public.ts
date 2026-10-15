@@ -9,6 +9,7 @@ import { cards, customers, merchants, programs } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { appleWalletConfigured } from "@/lib/wallet/apple";
 import { googleWalletConfigured } from "@/lib/wallet/google-http";
+import { describeBonusRule, parseBonusRules } from "./bonus";
 import { progress, rewardAvailable } from "./engine";
 
 export async function getPublicMerchant(slug: string) {
@@ -26,20 +27,31 @@ export async function getPublicMerchant(slug: string) {
         rewardLabel: programs.rewardLabel,
         welcomeStamps: programs.welcomeStamps,
         design: programs.design,
+        bonusRules: programs.bonusRules,
       })
       .from(merchants)
       .innerJoin(programs, and(eq(programs.merchantId, merchants.id), eq(programs.active, true)))
       .orderBy(asc(programs.createdAt))
       .limit(1);
     if (!row) throw new ApiError(404, "MERCHANT_NOT_FOUND");
-    const { programName, type, goal, rewardLabel, welcomeStamps, ...merchant } = row;
+    const { programName, type, goal, rewardLabel, welcomeStamps, bonusRules, ...merchant } = row;
     const design = parseCardDesign(row.design);
     const urls = designAssetUrls(design, row.slug);
     return {
       name: merchant.name,
       slug: merchant.slug,
       logoUrl: urls.logoUrl ?? merchant.logoUrl,
-      program: { name: programName, type, goal, rewardLabel, welcomeStamps, design, bannerUrl: urls.bannerUrl },
+      program: {
+        name: programName,
+        type,
+        goal,
+        rewardLabel,
+        welcomeStamps,
+        design,
+        bannerUrl: urls.bannerUrl,
+        backdropUrl: urls.backdropUrl,
+        bonuses: parseBonusRules(bonusRules).map((rule) => describeBonusRule(rule, type)),
+      },
     };
   });
 }
@@ -62,6 +74,7 @@ export async function getCustomerCard(session: CustomerSession, cardId: string) 
         type: programs.type,
         rewardLabel: programs.rewardLabel,
         design: programs.design,
+        bonusRules: programs.bonusRules,
       })
       .from(cards)
       .innerJoin(customers, eq(customers.id, cards.customerId))
@@ -75,7 +88,15 @@ export async function getCustomerCard(session: CustomerSession, cardId: string) 
       cardId: row.cardId,
       firstName: row.firstName,
       merchant: { name: row.merchantName, logoUrl: urls.logoUrl ?? row.logoUrl },
-      program: { name: row.programName, type: row.type, rewardLabel: row.rewardLabel, design, bannerUrl: urls.bannerUrl },
+      program: {
+        name: row.programName,
+        type: row.type,
+        rewardLabel: row.rewardLabel,
+        design,
+        bannerUrl: urls.bannerUrl,
+        backdropUrl: urls.backdropUrl,
+        bonuses: parseBonusRules(row.bonusRules).map((rule) => describeBonusRule(rule, row.type)),
+      },
       balance: row.balance,
       goal: row.goal,
       remaining: progress(row).remaining,
