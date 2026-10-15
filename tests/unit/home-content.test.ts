@@ -5,6 +5,8 @@ import { FAQ, HERO_CARDS, JOURNEY, MORE_CARDS, NOTICES, SHOWCASE, STATS, templat
 import { JOURNEY_STAGES, journeyAt, sectionProgress } from "@/components/home/journey";
 import { cardDesignSchema } from "@/lib/card-design/schema";
 import { CARD_TEMPLATES } from "@/lib/card-design/templates";
+import { AUTOMATION_KINDS, PRO_AUTOMATIONS } from "@/lib/automations/settings";
+import { planHas } from "@/lib/billing/plans";
 
 describe("contenu de la page d'accueil", () => {
   it("chaque carte montrée est un vrai modèle de la bibliothèque, dans un état possible", () => {
@@ -27,6 +29,14 @@ describe("contenu de la page d'accueil", () => {
       expect(text.trim().length, text).toBeGreaterThan(0);
     }
     expect(WEEKLY_REPORT.subject).toContain("Café du Centre");
+  });
+
+  it("chaque message automatique est présenté, avec la bonne offre", () => {
+    expect(NOTICES.map((n) => n.kind).filter((k) => k !== "campaign").sort()).toEqual([...AUTOMATION_KINDS].sort());
+    for (const notice of NOTICES) {
+      const pro = notice.kind === "campaign" ? !planHas("essential", "campaigns") : PRO_AUTOMATIONS.includes(notice.kind);
+      expect(Boolean(notice.pro), notice.title).toBe(pro);
+    }
   });
 
   it("les métiers du grand titre tiennent sur une ligne, les blocs de chiffres remplissent la grille", () => {

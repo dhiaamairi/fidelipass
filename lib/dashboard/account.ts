@@ -4,6 +4,7 @@ import { asc, eq } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
 import type { OwnerUser } from "@/lib/auth/owner";
 import { effectivePlan, planFeatures, STAFF_LIMIT } from "@/lib/billing/plans";
+import { integrationStatus } from "@/lib/system/integrations";
 import { findMerchantByOwnerUserId, findMerchantBySlug } from "@/lib/db/admin";
 import { isUniqueViolation } from "@/lib/db/errors";
 import { auditLogs, merchants, programs, stores, subscriptions } from "@/lib/db/schema";
@@ -101,7 +102,15 @@ export async function getAccount(merchantId: string) {
       .from(subscriptions);
     // Offre en vigueur et ce qu'elle comprend : le tableau de bord affiche les fonctions Pro verrouillées.
     const plan = effectivePlan(subscription);
-    return { merchant, subscription: subscription ?? null, plan, features: planFeatures(plan), staffLimit: STAFF_LIMIT[plan] };
+    return {
+      merchant,
+      subscription: subscription ?? null,
+      plan,
+      features: planFeatures(plan),
+      staffLimit: STAFF_LIMIT[plan],
+      // Services extérieurs branchés ou non : le tableau de bord ne promet rien qui ne peut pas marcher.
+      integrations: integrationStatus(),
+    };
   });
 }
 

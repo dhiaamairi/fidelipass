@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
-import { Alert, Button, Card, Field, Input } from "@/components/ui";
+import { Alert, Badge, Button, Card, Field, Input } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
+import { INTEGRATION_INFO, INTEGRATIONS, type Account } from "@/lib/client/dashboard";
 import { useDashboard } from "../dashboard-context";
 
 const noSubscription = () => () => {};
@@ -94,6 +95,37 @@ export function SettingsView() {
           Politique de confidentialité
         </Link>
       </Card>
+
+      <IntegrationsCard integrations={account.integrations} />
     </>
+  );
+}
+
+// Services extérieurs de la plateforme : ce qui est branché sur ce serveur, ce que chacun permet.
+function IntegrationsCard({ integrations }: { integrations: Account["integrations"] }) {
+  const missing = INTEGRATIONS.filter((id) => !integrations[id]);
+  return (
+    <Card className="flex max-w-2xl flex-col gap-3">
+      <div>
+        <h2 className="text-xl font-semibold">Services de la plateforme</h2>
+        <p className="text-sm text-muted">
+          {missing.length === 0
+            ? "Tous les services sont branchés : toutes les fonctions de votre offre marchent."
+            : "Certaines fonctions ont besoin d'un service extérieur. Tant qu'il n'est pas branché, elles ne partent pas (le reste fonctionne)."}
+        </p>
+      </div>
+      <ul className="divide-y divide-line">
+        {INTEGRATIONS.map((id) => (
+          <li key={id} className="flex items-start justify-between gap-3 py-3">
+            <div className="min-w-0">
+              <p className="font-medium">{INTEGRATION_INFO[id].name}</p>
+              <p className="text-sm text-muted">{INTEGRATION_INFO[id].enables}</p>
+              {!integrations[id] && <p className="mt-0.5 text-xs text-muted">À brancher : {INTEGRATION_INFO[id].provider}</p>}
+            </div>
+            {integrations[id] ? <Badge tone="success">Branché</Badge> : <Badge tone="danger">À brancher</Badge>}
+          </li>
+        ))}
+      </ul>
+    </Card>
   );
 }

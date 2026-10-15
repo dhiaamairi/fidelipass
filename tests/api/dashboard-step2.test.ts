@@ -60,7 +60,10 @@ async function counterSession(): Promise<string> {
 
 describe("offre en vigueur", () => {
   it("sans abonnement : Pro ; Essentiel : sans les fonctions Pro et 3 employés", async () => {
-    expect((await call(getAccount)).body).toMatchObject({ plan: "pro", features: ["campaigns", "automations", "segments", "alerts", "counter_qr"], staffLimit: null });
+    const account = await call(getAccount);
+    expect(account.body).toMatchObject({ plan: "pro", features: ["campaigns", "automations", "segments", "alerts", "counter_qr"], staffLimit: null });
+    // État des services : des booléens seulement, jamais une valeur de variable d'environnement.
+    expect(Object.values(account.body.integrations as Record<string, unknown>).every((v) => typeof v === "boolean")).toBe(true);
     await essential();
     expect((await call(getAccount)).body).toMatchObject({ plan: "essential", features: [], staffLimit: 3 });
   });
