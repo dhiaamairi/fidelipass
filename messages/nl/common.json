@@ -1,0 +1,117 @@
+{
+  "card": {
+    "stamps": "Stempels",
+    "points": "Punten",
+    "units": {
+      "stamps": {
+        "one": "stempel",
+        "other": "stempels"
+      },
+      "points": {
+        "one": "punt",
+        "other": "punten"
+      }
+    },
+    "countUnit": "{count} {unit}",
+    "rewardReady": "Beloning klaar",
+    "noneYet": "Nog geen",
+    "available": {
+      "one": "{count} beschikbaar",
+      "other": "{count} beschikbaar"
+    },
+    "fields": {
+      "firstName": "Voornaam",
+      "reward": "Beloning",
+      "remaining": "Tot de beloning",
+      "rewardsAvailable": "Beloningen",
+      "custom": "Info"
+    },
+    "progress": "{balance} {unit} van {goal}",
+    "qrLabel": "QR-code van je kaart, toon hem aan de kassa",
+    "showAtCounter": "Toon aan de kassa"
+  },
+  "api": {
+    "network": "Geen verbinding. Controleer je netwerk en probeer het opnieuw.",
+    "unexpected": "Onverwachte fout, probeer het opnieuw.",
+    "retryIn": "{message} (probeer het over {delay} opnieuw)."
+  },
+  "delay": {
+    "seconds": "{n} s",
+    "minutes": "{n} min",
+    "hours": "{h} u",
+    "hoursMinutes": "{h} u {m} min"
+  },
+  "language": {
+    "label": "Taal"
+  },
+  "meta": {
+    "description": "De klantenkaart in de telefoon van je klanten, zonder app te installeren."
+  },
+  "site": {
+    "merchantArea": "Ondernemersruimte",
+    "tagline": "FidéliPass · klantenkaarten gehost in Europa",
+    "usefulLinks": "Nuttige links",
+    "privacy": "Privacy",
+    "counter": "Kassa"
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "home": "FidéliPass-startpagina",
+    "body": "De link is misschien onvolledig. Scan de QR-code van de zaak opnieuw om je klantenkaart terug te vinden."
+  },
+  "error": {
+    "title": "Er is iets misgegaan",
+    "retry": "Opnieuw proberen",
+    "home": "FidéliPass-startpagina",
+    "body": "Probeer het zo meteen opnieuw.",
+    "reference": "Referentie voor de support:"
+  },
+  "loading": "Laden…",
+  "validation": {
+    "firstNameRequired": "Voornaam verplicht",
+    "max50": "Maximaal 50 tekens",
+    "firstNameChars": "Alleen letters, spaties, apostroffen en koppeltekens",
+    "phoneRequired": "Nummer verplicht",
+    "digitsOnly": "Alleen cijfers",
+    "phoneIncomplete": "Onvolledig nummer",
+    "phoneTooLong": "Nummer te lang",
+    "emailRequired": "Adres verplicht",
+    "emailIncomplete": "Onvolledig e-mailadres",
+    "pin": "4 cijfers",
+    "range": "Tussen {min} en {max}"
+  },
+  "labels": {
+    "remaining": "Nog {count} {unit} tot: {reward}",
+    "rewardNow": "{reward}: tijd om ervan te genieten!",
+    "opRedeem": "Beloning gebruikt",
+    "opEarn": "{sign}{count} {unit}",
+    "opAdjust": "Correctie {sign}{count} {unit}",
+    "justNow": "zojuist",
+    "minutesAgo": "{n} min geleden",
+    "roles": {
+      "owner": "Eigenaar",
+      "manager": "Manager",
+      "staff": "Medewerker"
+    },
+    "plans": {
+      "essential": "Essentieel",
+      "pro": "Pro"
+    },
+    "noSubscription": "Nog geen abonnement",
+    "subscriptionStatus": {
+      "trialing": "gratis proefperiode",
+      "active": "actief",
+      "past_due": "betaling mislukt",
+      "paused": "gepauzeerd",
+      "canceled": "opgezegd"
+    },
+    "planStatus": "{plan} · {status}",
+    "neverVisited": "Nooit geweest",
+    "today": "Vandaag",
+    "yesterday": "Gisteren",
+    "daysAgo": {
+      "one": "{count} dag geleden",
+      "other": "{count} dagen geleden"
+    }
+  }
+}

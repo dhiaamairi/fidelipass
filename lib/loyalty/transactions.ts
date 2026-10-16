@@ -2,7 +2,7 @@
 // dans cet ordre : idempotence → verrou de la carte (FOR UPDATE) → règles et anti-fraude →
 // INSERT transactions → solde (cache) → last_visit_at → outbox. Aucun appel externe ici.
 import { and, eq, sql } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import type { StaffCounterCtx } from "@/lib/api/handlers";
 import type { StaffRole } from "@/lib/auth/staff";
 import { isUniqueViolation } from "@/lib/db/errors";
@@ -368,10 +368,10 @@ export async function adjust(
 ): Promise<OperationResult> {
   const reason = input.reason.trim();
   if (reason.length < 5) {
-    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "reason", message: "5 caractères minimum" }] });
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "reason", message: validationKey("reasonMin") }] });
   }
   if (!Number.isInteger(input.delta) || input.delta === 0) {
-    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "delta", message: "Entier non nul attendu" }] });
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "delta", message: validationKey("nonZeroInteger") }] });
   }
 
   return retryOnIdempotencyConflict(() =>

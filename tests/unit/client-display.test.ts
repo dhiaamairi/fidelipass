@@ -2,6 +2,9 @@
 import { describe, expect, it } from "vitest";
 import { ApiClientError, errorText, formatDelay } from "@/lib/client/api";
 import { detectPlatform, progressPercent, remainingLabel, stampSlots, walletOrder } from "@/lib/client/card";
+import { translator } from "@/lib/i18n/catalog";
+
+const common = translator("fr", "common");
 
 describe("stampSlots", () => {
   it("remplit autant de cases que de tampons", () => {
@@ -32,17 +35,19 @@ describe("remainingLabel", () => {
   const base = { goal: 10, type: "stamps" as const, rewardLabel: "Une coupe offerte" };
 
   it("accorde l'unité au singulier et au pluriel", () => {
-    expect(remainingLabel({ ...base, balance: 9 })).toBe("Plus que 1 tampon avant : Une coupe offerte");
-    expect(remainingLabel({ ...base, balance: 4 })).toBe("Plus que 6 tampons avant : Une coupe offerte");
-    expect(remainingLabel({ ...base, type: "points", goal: 100, balance: 99 })).toBe("Plus que 1 point avant : Une coupe offerte");
+    expect(remainingLabel({ ...base, balance: 9 }, common)).toBe("Plus que 1 tampon avant : Une coupe offerte");
+    expect(remainingLabel({ ...base, balance: 4 }, common)).toBe("Plus que 6 tampons avant : Une coupe offerte");
+    expect(remainingLabel({ ...base, type: "points", goal: 100, balance: 99 }, common)).toBe("Plus que 1 point avant : Une coupe offerte");
+    expect(remainingLabel({ ...base, balance: 9 }, translator("en", "common"))).toBe("Only 1 stamp to go before: Une coupe offerte");
+    expect(remainingLabel({ ...base, balance: 4 }, translator("de", "common"))).toBe("Nur noch 6 Stempel bis: Une coupe offerte");
   });
 
   it("compte depuis zéro quand le solde est négatif", () => {
-    expect(remainingLabel({ ...base, balance: -1 })).toBe("Plus que 10 tampons avant : Une coupe offerte");
+    expect(remainingLabel({ ...base, balance: -1 }, common)).toBe("Plus que 10 tampons avant : Une coupe offerte");
   });
 
   it("annonce la récompense quand l'objectif est atteint", () => {
-    expect(remainingLabel({ ...base, balance: 10 })).toBe("Une coupe offerte : c'est le moment d'en profiter !");
+    expect(remainingLabel({ ...base, balance: 10 }, common)).toBe("Une coupe offerte : c'est le moment d'en profiter !");
   });
 });
 

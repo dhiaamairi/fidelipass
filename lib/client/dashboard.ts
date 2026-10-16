@@ -1,5 +1,8 @@
 // Tableau de bord côté navigateur : types renvoyés par /api/v1/dashboard/*, libellés et règles
 // d'affichage (sans réseau, testables).
+import type { Locale } from "@/lib/i18n/config";
+import { formatDate as formatLocaleDate, formatDateTime as formatLocaleDateTime, formatNumber } from "@/lib/i18n/format";
+import type { Translator } from "@/lib/i18n/translator";
 import type { CardDesign } from "@/lib/card-design/schema";
 
 export type SubscriptionStatus = "trialing" | "active" | "past_due" | "paused" | "canceled";
@@ -93,25 +96,24 @@ export type StaffActivity = {
 // ---------------------------------------------------------------------
 // Libellés
 // ---------------------------------------------------------------------
-export const ROLE_LABELS: Record<StaffRole, string> = { owner: "Patron", manager: "Manager", staff: "Employé" };
+export function roleLabel(role: StaffRole, t: Translator<"common">): string {
+  return t(`labels.roles.${role}`);
+}
 
 // Tarifs de SPEC §10 (HT). Le contenu de chaque offre reste à définir par FidéliPass.
-export const PLANS: { id: Plan; name: string; month: number; year: number }[] = [
-  { id: "essential", name: "Essentiel", month: 29, year: 288 },
-  { id: "pro", name: "Pro", month: 49, year: 468 },
+export const PLANS: { id: Plan; month: number; year: number }[] = [
+  { id: "essential", month: 29, year: 288 },
+  { id: "pro", month: 49, year: 468 },
 ];
 
-export function subscriptionLabel(subscription: Account["subscription"]): string {
-  if (!subscription) return "Pas encore d'abonnement";
-  const plan = PLANS.find((p) => p.id === subscription.plan)?.name ?? subscription.plan;
-  const labels: Record<SubscriptionStatus, string> = {
-    trialing: "essai gratuit",
-    active: "actif",
-    past_due: "paiement en échec",
-    paused: "en pause",
-    canceled: "résilié",
-  };
-  return `${plan} · ${labels[subscription.status]}`;
+export function planName(plan: string, t: Translator<"common">): string {
+  return t.dynamic(`labels.plans.${plan}`) ?? plan;
+}
+
+export function subscriptionLabel(subscription: Account["subscription"], t: Translator<"common">): string {
+  if (!subscription) return t("labels.noSubscription");
+  const status: SubscriptionStatus = subscription.status;
+  return t("labels.planStatus", { plan: planName(subscription.plan, t), status: t(`labels.subscriptionStatus.${status}`) });
 }
 
 // SPEC §10 : paused/canceled → tableau de bord en lecture seule (comptoir et cartes toujours actifs).
@@ -122,16 +124,14 @@ export function isReadOnly(subscription: Account["subscription"]): boolean {
 // ---------------------------------------------------------------------
 // Dates (affichage en heure de Paris)
 // ---------------------------------------------------------------------
-const PARIS = "Europe/Paris";
-
-export function formatDate(iso: string | null): string {
+export function formatDate(iso: string | null, locale: Locale): string {
   if (!iso) return "—";
-  return new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeZone: PARIS }).format(new Date(iso));
+  return formatLocaleDate(locale, iso, { dateStyle: "medium" });
 }
 
-export function formatDateTime(iso: string | null): string {
+export function formatDateTime(iso: string | null, locale: Locale): string {
   if (!iso) return "—";
-  return new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeStyle: "short", timeZone: PARIS }).format(new Date(iso));
+  return formatLocaleDateTime(locale, iso, { dateStyle: "short", timeStyle: "short" });
 }
 
 export function daysSince(iso: string | null, now: number): number | null {
@@ -139,16 +139,16 @@ export function daysSince(iso: string | null, now: number): number | null {
   return Math.max(0, Math.floor((now - new Date(iso).getTime()) / 86_400_000));
 }
 
-export function lastVisitLabel(iso: string | null, now: number): string {
+export function lastVisitLabel(iso: string | null, now: number, t: Translator<"common">): string {
   const days = daysSince(iso, now);
-  if (days === null) return "Jamais venu";
-  if (days === 0) return "Aujourd'hui";
-  if (days === 1) return "Hier";
-  return `Il y a ${days} jours`;
+  if (days === null) return t("labels.neverVisited");
+  if (days === 0) return t("labels.today");
+  if (days === 1) return t("labels.yesterday");
+  return t("labels.daysAgo", { count: days });
 }
 
-export function percent(rate: number | null): string {
-  return rate === null ? "—" : `${Math.round(rate * 100)} %`;
+export function percent(rate: number | null, locale: Locale): string {
+  return rate === null ? "—" : formatNumber(locale, Math.round(rate * 100) / 100, { style: "percent" });
 }
 
 // Période de l'accueil : jusqu'à la fin de la minute en cours (le tampon donné à l'instant est

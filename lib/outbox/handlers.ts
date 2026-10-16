@@ -38,7 +38,7 @@ const smsSend: OutboxHandler<"sms.send"> = {
       const [merchant] = await tx.select({ name: merchants.name }).from(merchants);
       return merchant?.name ?? "FidéliPass";
     });
-    const text = renderSms(payload.template, { merchant: merchantName, ...payload.vars, ...secretVars });
+    const text = renderSms(payload.template, { merchant: merchantName, ...payload.vars, ...secretVars }, payload.locale);
     await sendSms(payload.phone, text, payload.template);
   },
 };
@@ -95,7 +95,7 @@ const campaignBatch: OutboxHandler<"campaign.batch"> = {
 const emailSend: OutboxHandler<"email.send"> = {
   schema: outboxPayloadSchemas["email.send"],
   run: async (payload) => {
-    const { subject, text } = renderEmail(payload.template, payload.vars);
+    const { subject, text } = renderEmail(payload.template, payload.vars, payload.locale);
     await sendEmail(payload.to, subject, text);
   },
 };

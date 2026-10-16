@@ -1,0 +1,117 @@
+{
+  "card": {
+    "stamps": "Stempel",
+    "points": "Punkte",
+    "units": {
+      "stamps": {
+        "one": "Stempel",
+        "other": "Stempel"
+      },
+      "points": {
+        "one": "Punkt",
+        "other": "Punkte"
+      }
+    },
+    "countUnit": "{count} {unit}",
+    "rewardReady": "Prämie bereit",
+    "noneYet": "Noch keine",
+    "available": {
+      "one": "{count} verfügbar",
+      "other": "{count} verfügbar"
+    },
+    "fields": {
+      "firstName": "Vorname",
+      "reward": "Prämie",
+      "remaining": "Bis zur Prämie",
+      "rewardsAvailable": "Prämien",
+      "custom": "Info"
+    },
+    "progress": "{balance} {unit} von {goal}",
+    "qrLabel": "QR-Code Ihrer Karte, an der Kasse vorzeigen",
+    "showAtCounter": "An der Kasse vorzeigen"
+  },
+  "api": {
+    "network": "Keine Verbindung. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
+    "unexpected": "Unerwarteter Fehler, bitte erneut versuchen.",
+    "retryIn": "{message} (erneut versuchen in {delay})."
+  },
+  "delay": {
+    "seconds": "{n} Sek.",
+    "minutes": "{n} Min.",
+    "hours": "{h} Std.",
+    "hoursMinutes": "{h} Std. {m} Min."
+  },
+  "language": {
+    "label": "Sprache"
+  },
+  "meta": {
+    "description": "Die Treuekarte im Handy Ihrer Kunden, ohne App-Installation."
+  },
+  "site": {
+    "merchantArea": "Händlerbereich",
+    "tagline": "FidéliPass · Treuekarten, gehostet in Europa",
+    "usefulLinks": "Nützliche Links",
+    "privacy": "Datenschutz",
+    "counter": "Kasse"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "home": "FidéliPass-Startseite",
+    "body": "Der Link ist vielleicht unvollständig. Um Ihre Treuekarte wiederzufinden, scannen Sie den QR-Code des Geschäfts erneut."
+  },
+  "error": {
+    "title": "Ein Problem ist aufgetreten",
+    "retry": "Erneut versuchen",
+    "home": "FidéliPass-Startseite",
+    "body": "Versuchen Sie es gleich noch einmal.",
+    "reference": "Referenz für den Support:"
+  },
+  "loading": "Wird geladen…",
+  "validation": {
+    "firstNameRequired": "Vorname erforderlich",
+    "max50": "Höchstens 50 Zeichen",
+    "firstNameChars": "Nur Buchstaben, Leerzeichen, Apostrophe und Bindestriche",
+    "phoneRequired": "Nummer erforderlich",
+    "digitsOnly": "Nur Ziffern",
+    "phoneIncomplete": "Nummer unvollständig",
+    "phoneTooLong": "Nummer zu lang",
+    "emailRequired": "Adresse erforderlich",
+    "emailIncomplete": "E-Mail-Adresse unvollständig",
+    "pin": "4 Ziffern",
+    "range": "Zwischen {min} und {max}"
+  },
+  "labels": {
+    "remaining": "Nur noch {count} {unit} bis: {reward}",
+    "rewardNow": "{reward}: Jetzt einlösen!",
+    "opRedeem": "Prämie eingelöst",
+    "opEarn": "{sign}{count} {unit}",
+    "opAdjust": "Korrektur {sign}{count} {unit}",
+    "justNow": "gerade eben",
+    "minutesAgo": "vor {n} Min.",
+    "roles": {
+      "owner": "Inhaber",
+      "manager": "Manager",
+      "staff": "Mitarbeiter"
+    },
+    "plans": {
+      "essential": "Essenziell",
+      "pro": "Pro"
+    },
+    "noSubscription": "Noch kein Abo",
+    "subscriptionStatus": {
+      "trialing": "kostenloser Test",
+      "active": "aktiv",
+      "past_due": "Zahlung fehlgeschlagen",
+      "paused": "pausiert",
+      "canceled": "gekündigt"
+    },
+    "planStatus": "{plan} · {status}",
+    "neverVisited": "Noch nie da",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "daysAgo": {
+      "one": "Vor {count} Tag",
+      "other": "Vor {count} Tagen"
+    }
+  }
+}

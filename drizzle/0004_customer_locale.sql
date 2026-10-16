@@ -1,0 +1,1 @@
+ALTER TABLE "customers" ADD COLUMN "locale" text DEFAULT 'fr' NOT NULL;

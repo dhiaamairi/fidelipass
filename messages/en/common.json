@@ -1,0 +1,117 @@
+{
+  "card": {
+    "stamps": "Stamps",
+    "points": "Points",
+    "units": {
+      "stamps": {
+        "one": "stamp",
+        "other": "stamps"
+      },
+      "points": {
+        "one": "point",
+        "other": "points"
+      }
+    },
+    "countUnit": "{count} {unit}",
+    "rewardReady": "Reward ready",
+    "noneYet": "None yet",
+    "available": {
+      "one": "{count} available",
+      "other": "{count} available"
+    },
+    "fields": {
+      "firstName": "First name",
+      "reward": "Reward",
+      "remaining": "Until reward",
+      "rewardsAvailable": "Rewards",
+      "custom": "Info"
+    },
+    "progress": "{balance} {unit} out of {goal}",
+    "qrLabel": "QR code of your card, to show at the counter",
+    "showAtCounter": "Show at the counter"
+  },
+  "api": {
+    "network": "Cannot connect. Check your network and try again.",
+    "unexpected": "Unexpected error, try again.",
+    "retryIn": "{message} (try again in {delay})."
+  },
+  "delay": {
+    "seconds": "{n} s",
+    "minutes": "{n} min",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m} min"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "meta": {
+    "description": "The loyalty card in your customers' phones, with no app to install."
+  },
+  "site": {
+    "merchantArea": "Business area",
+    "tagline": "FidéliPass · loyalty cards hosted in Europe",
+    "usefulLinks": "Useful links",
+    "privacy": "Privacy",
+    "counter": "Counter"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "home": "FidéliPass home",
+    "body": "The link may be incomplete. To find your loyalty card, scan the business's QR code again."
+  },
+  "error": {
+    "title": "Something went wrong",
+    "retry": "Try again",
+    "home": "FidéliPass home",
+    "body": "Try again in a moment.",
+    "reference": "Reference for support:"
+  },
+  "loading": "Loading…",
+  "validation": {
+    "firstNameRequired": "First name required",
+    "max50": "50 characters maximum",
+    "firstNameChars": "Letters, spaces, apostrophes and hyphens only",
+    "phoneRequired": "Number required",
+    "digitsOnly": "Digits only",
+    "phoneIncomplete": "Incomplete number",
+    "phoneTooLong": "Number too long",
+    "emailRequired": "Address required",
+    "emailIncomplete": "Incomplete email address",
+    "pin": "4 digits",
+    "range": "Between {min} and {max}"
+  },
+  "labels": {
+    "remaining": "Only {count} {unit} to go before: {reward}",
+    "rewardNow": "{reward}: time to enjoy it!",
+    "opRedeem": "Reward used",
+    "opEarn": "{sign}{count} {unit}",
+    "opAdjust": "Correction {sign}{count} {unit}",
+    "justNow": "just now",
+    "minutesAgo": "{n} min ago",
+    "roles": {
+      "owner": "Owner",
+      "manager": "Manager",
+      "staff": "Employee"
+    },
+    "plans": {
+      "essential": "Essential",
+      "pro": "Pro"
+    },
+    "noSubscription": "No subscription yet",
+    "subscriptionStatus": {
+      "trialing": "free trial",
+      "active": "active",
+      "past_due": "payment failed",
+      "paused": "paused",
+      "canceled": "cancelled"
+    },
+    "planStatus": "{plan} · {status}",
+    "neverVisited": "Never visited",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "daysAgo": {
+      "one": "{count} day ago",
+      "other": "{count} days ago"
+    }
+  }
+}

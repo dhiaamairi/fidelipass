@@ -8,6 +8,9 @@ import { cardTexts } from "@/lib/card-design/texts";
 import { requireEnv } from "@/lib/db/client";
 import { cards, customers, merchants, programs } from "@/lib/db/schema";
 import type { Tx } from "@/lib/db/tenant";
+import { translator } from "@/lib/i18n/catalog";
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
+import { unitLabel } from "@/lib/messaging/templates";
 import { PermanentOutboxError } from "@/lib/outbox/errors";
 import { googleHeroUrl, googleLogoUrl } from "./card-images";
 import { googlePrivateKey, type GoogleWalletHttp, type GoogleWalletResponse } from "./google-http";
@@ -18,7 +21,7 @@ export type GoogleProgramData = {
   type: "stamps" | "points";
   rewardLabel: string;
   design: CardDesign;
-  merchant: { name: string; slug: string; logoUrl: string | null; country: string };
+  merchant: { name: string; slug: string; logoUrl: string | null; country: string; locale: Locale };
 };
 
 export type GoogleCardData = {
@@ -28,6 +31,7 @@ export type GoogleCardData = {
   goal: number;
   expired: boolean;
   firstName: string;
+  locale: Locale; // langue du client : libellés et messages de sa carte
   googleObjectId: string | null;
   program: GoogleProgramData;
 };
@@ -49,6 +53,7 @@ const programColumns = {
   slug: merchants.slug,
   logoUrl: merchants.logoUrl,
   country: merchants.country,
+  merchantLocale: merchants.locale,
 };
 
 function toProgram(row: {
@@ -61,6 +66,7 @@ function toProgram(row: {
   slug: string;
   logoUrl: string | null;
   country: string;
+  merchantLocale: string;
 }): GoogleProgramData {
   return {
     programId: row.programId,
@@ -68,7 +74,13 @@ function toProgram(row: {
     type: row.type,
     rewardLabel: row.rewardLabel,
     design: parseCardDesign(row.design),
-    merchant: { name: row.merchantName, slug: row.slug, logoUrl: row.logoUrl, country: row.country },
+    merchant: {
+      name: row.merchantName,
+      slug: row.slug,
+      logoUrl: row.logoUrl,
+      country: row.country,
+      locale: isLocale(row.merchantLocale) ? row.merchantLocale : DEFAULT_LOCALE,
+    },
   };
 }
 
@@ -92,6 +104,7 @@ export async function loadGoogleCardData(tx: Tx, cardId: string): Promise<Google
       status: cards.status,
       googleObjectId: cards.googleObjectId,
       firstName: customers.firstName,
+      locale: customers.locale,
     })
     .from(cards)
     .innerJoin(customers, eq(customers.id, cards.customerId))
@@ -106,6 +119,7 @@ export async function loadGoogleCardData(tx: Tx, cardId: string): Promise<Google
     goal: row.goal,
     expired: row.status !== "active",
     firstName: row.firstName,
+    locale: isLocale(row.locale) ? row.locale : DEFAULT_LOCALE,
     googleObjectId: row.googleObjectId,
     program: toProgram(row),
   };
@@ -128,14 +142,14 @@ function logoUri(program: GoogleProgramData): string {
     : `${requireEnv("APP_URL")}/wallet/logo.png`;
 }
 
-const text = (value: string) => ({ defaultValue: { language: "fr", value } });
+const text = (value: string, language: Locale) => ({ defaultValue: { language, value } });
 
 export function buildLoyaltyClass(program: GoogleProgramData) {
   return {
     id: googleClassId(program.programId),
     issuerName: program.merchant.name,
     programName: program.name,
-    programLogo: { sourceUri: { uri: logoUri(program) }, contentDescription: text(program.merchant.name) },
+    programLogo: { sourceUri: { uri: logoUri(program) }, contentDescription: text(program.merchant.name, program.merchant.locale) },
     hexBackgroundColor: program.design.colors.background,
     countryCode: program.merchant.country,
     reviewStatus: "UNDER_REVIEW",
@@ -147,10 +161,10 @@ export function buildLoyaltyClass(program: GoogleProgramData) {
 export function buildLoyaltyObject(card: GoogleCardData) {
   const { program } = card;
   const state = { type: program.type, balance: card.balance, goal: card.goal };
-  const texts = cardTexts(program.design, { ...state, rewardLabel: program.rewardLabel, firstName: card.firstName });
-  const unit = program.type === "stamps" ? "tampon" : "point";
+  const t = translator(card.locale, "notifications");
+  const texts = cardTexts(program.design, { ...state, rewardLabel: program.rewardLabel, firstName: card.firstName }, translator(card.locale, "common"));
   const shown = Math.max(0, Math.min(card.balance, card.goal));
-  const rules = program.design.rulesText ?? `${program.rewardLabel} au bout de ${card.goal} ${unit}s. Montrez votre carte au comptoir.`;
+  const rules = program.design.rulesText ?? t("pass.defaultRules", { reward: program.rewardLabel, goal: card.goal, unit: unitLabel(program.type, card.goal, card.locale) });
   return {
     id: googleObjectId(card.cardId),
     classId: googleClassId(program.programId),
@@ -158,15 +172,15 @@ export function buildLoyaltyObject(card: GoogleCardData) {
     accountId: card.cardId,
     accountName: card.firstName,
     loyaltyPoints: { label: texts.header.label, balance: { int: card.balance } },
-    secondaryLoyaltyPoints: { label: "OBJECTIF", balance: { int: card.goal } },
+    secondaryLoyaltyPoints: { label: t("pass.goal").toLocaleUpperCase(card.locale), balance: { int: card.goal } },
     barcode: { type: "QR_CODE", value: `fp:${card.qrToken}` },
     heroImage: {
       sourceUri: { uri: googleHeroUrl(program.merchant.slug, program.design, state) },
-      contentDescription: text(`${shown} ${unit}${shown > 1 ? "s" : ""} sur ${card.goal}`),
+      contentDescription: text(t("pass.progress", { shown, unit: unitLabel(program.type, shown, card.locale), goal: card.goal }), card.locale),
     },
     textModulesData: [
       ...texts.fields.map((field) => ({ id: field.key, header: field.label, body: field.value })),
-      { id: "rules", header: "Règles", body: rules },
+      { id: "rules", header: t("pass.rules"), body: rules },
     ],
   };
 }

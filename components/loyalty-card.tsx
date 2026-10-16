@@ -11,6 +11,7 @@ import { patternTree } from "@/lib/card-design/patterns";
 import { stripTree, usesStampGrid, type CardState } from "@/lib/card-design/render";
 import type { CardDesign } from "@/lib/card-design/schema";
 import { cardTexts } from "@/lib/card-design/texts";
+import { useT } from "@/lib/i18n/client";
 import { SvgTree } from "./svg-tree";
 
 type Props = {
@@ -27,7 +28,8 @@ type Props = {
 export function LoyaltyCard(props: Props) {
   const { design, state } = props;
   const { colors } = design;
-  const texts = cardTexts(design, { ...state, rewardLabel: props.rewardLabel, firstName: props.firstName ?? null });
+  const t = useT("common");
+  const texts = cardTexts(design, { ...state, rewardLabel: props.rewardLabel, firstName: props.firstName ?? null }, t);
   const showName = design.logo.showName || !props.logoUrl;
 
   return (
@@ -91,6 +93,7 @@ export function CardStrip({
   bannerUrl: string | null; // photo envoyée par le commerce, déjà résolue (bibliothèque : chemin public)
   className?: string;
 }) {
+  const t = useT("common");
   const background = bannerBackground(design, () => bannerUrl ?? "");
   const image = background.image || null;
   const tree = stripTree(design, state, { art: stampArtPath, logo: logoUrl });
@@ -118,7 +121,11 @@ export function CardStrip({
         node={tree}
         fresh={fresh}
         className="absolute inset-0 size-full"
-        label={state.type === "stamps" ? `${state.balance} tampons sur ${state.goal}` : `${state.balance} points sur ${state.goal}`}
+        label={t("card.progress", {
+          balance: state.balance,
+          unit: t(state.type === "stamps" ? "card.units.stamps" : "card.units.points", { count: state.balance }),
+          goal: state.goal,
+        })}
       />
     </div>
   );
@@ -127,6 +134,7 @@ export function CardStrip({
 // QR code généré localement (SVG). Par défaut celui de la carte, à présenter au comptoir ;
 // `label` le décrit autrement (affiche d'inscription), sans la mention « au comptoir ».
 export function QrCode({ value, label }: { value: string; label?: string }) {
+  const t = useT("common");
   const svg = renderSVG(value, { ecc: "M", border: 2, pixelSize: 8, whiteColor: "#ffffff", blackColor: "#000000" });
   if (label) {
     return (
@@ -142,11 +150,11 @@ export function QrCode({ value, label }: { value: string; label?: string }) {
     <div className="flex flex-col items-center gap-2 px-4 pt-1 pb-5">
       <div
         role="img"
-        aria-label="QR code de votre carte, à présenter au comptoir"
+        aria-label={t("card.qrLabel")}
         className="w-48 max-w-full rounded-2xl bg-white p-3 shadow-[0_8px_24px_-8px_rgb(0_0_0/0.35)] [&>svg]:h-auto [&>svg]:w-full"
         dangerouslySetInnerHTML={{ __html: svg }}
       />
-      <p className="text-xs font-medium opacity-80">À présenter au comptoir</p>
+      <p className="text-xs font-medium opacity-80">{t("card.showAtCounter")}</p>
     </div>
   );
 }

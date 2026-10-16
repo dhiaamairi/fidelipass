@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "title": "Kasse"
+  },
+  "brand": "FidéliPass · Kasse",
+  "activate": {
+    "title": "Dieses Gerät aktivieren",
+    "body": "Öffnen Sie in Ihrem Dashboard „Geräte“, erstellen Sie einen Kopplungscode und geben Sie ihn hier ein.",
+    "code": "Kopplungscode",
+    "deviceName": "Gerätename",
+    "deviceNameHint": "Optional, zum Beispiel „Kasse“ oder „Tablet hinten“.",
+    "submit": "Aktivieren"
+  },
+  "camera": {
+    "unavailable": "Kamera nicht verfügbar: Erlauben Sie den Kamerazugriff oder suchen Sie den Kunden über die Telefonnummer."
+  },
+  "pin": {
+    "title": "Geben Sie Ihren Code ein",
+    "typed": "{n} von 4 Ziffern eingegeben",
+    "delete": "Löschen",
+    "refused": "{message}. {attempts}.",
+    "attemptsLeft": {
+      "one": "Noch {count} Versuch",
+      "other": "Noch {count} Versuche"
+    },
+    "lastAttempt": "Letzter Versuch vor der Sperre"
+  },
+  "stage": {
+    "label": "Kasse",
+    "switch": "Wechseln",
+    "switchStaff": "Mitarbeiter wechseln",
+    "notACard": "Dieser QR-Code ist keine Treuekarte.",
+    "hintCameraOff": "Handscanner oder Suche über Telefon",
+    "hint": "Halten Sie den QR-Code der Karte vor die Kamera",
+    "byPhone": "Über Telefon",
+    "newCustomer": "Neuer Kunde",
+    "sheets": {
+      "phone": "Kunden finden",
+      "enroll": "Neuer Kunde",
+      "card": "Kundenkarte"
+    }
+  },
+  "card": {
+    "unknown": "Unbekannte oder deaktivierte Karte.",
+    "stampAdded": "Stempel hinzugefügt",
+    "pointsAdded": "+{count} {unit}",
+    "flash": "{added} · {balance} / {goal}",
+    "unlocked": "Prämie freigeschaltet!",
+    "rewardGiven": "Prämie übergeben: {reward}",
+    "voided": "Vorgang storniert · {balance} / {goal}",
+    "fallbackTitle": "Karte",
+    "backToScan": "Zurück zum Scannen",
+    "loading": "Karte wird geladen",
+    "rewardAvailable": "Prämie verfügbar: {reward}",
+    "notNow": "Nicht jetzt",
+    "confirmRedeem": "Übergabe bestätigen",
+    "useReward": "Prämie einlösen",
+    "undo": "Rückgängig",
+    "amount": "Einkaufsbetrag (€)",
+    "amountPlaceholder": "12,50",
+    "addPoints": "Punkte hinzufügen",
+    "addStamp": "+ 1 Stempel",
+    "recent": "Letzte Vorgänge",
+    "voidedTag": "storniert",
+    "voidConfirm": "Diesen Vorgang stornieren?",
+    "no": "Nein",
+    "yes": "Ja"
+  },
+  "enroll": {
+    "title": "Neuer Kunde",
+    "subtitle": "Anmeldung an der Kasse.",
+    "firstName": "Vorname",
+    "phone": "Telefon",
+    "consent": "Der Kunde möchte die Angebote des Geschäfts auf seiner Karte erhalten (fragen Sie ihn).",
+    "submit": "Karte erstellen",
+    "existing": "{name} hatte schon eine Karte: Hier ist sie.",
+    "created": "Karte für {name} erstellt. Um sie aufs Handy zu bekommen: das Plakat des Geschäfts scannen, dann „Ich habe schon eine Karte“."
+  },
+  "search": {
+    "title": "Kunden finden",
+    "subtitle": "Für einen Kunden, der ohne Handy gekommen ist.",
+    "phone": "Telefonnummer des Kunden",
+    "enroll": "Anmelden",
+    "notFound": "Kein Kunde mit dieser Nummer.",
+    "submit": "Suchen"
+  }
+}

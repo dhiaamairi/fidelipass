@@ -3,6 +3,7 @@
 import { sql } from "drizzle-orm";
 import { campaignDeliveries, campaigns, merchants } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
+import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n/config";
 import { renderMessage } from "@/lib/messaging/templates";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 
@@ -29,16 +30,18 @@ export async function runWinbackForMerchant(merchantId: string): Promise<{ campa
       LIMIT ${MAX_PER_RUN}`);
     if (eligible.length === 0) return { campaignId: null, cards: 0 };
 
-    const [merchant] = await tx.select({ name: merchants.name }).from(merchants);
+    const [merchant] = await tx.select({ name: merchants.name, locale: merchants.locale }).from(merchants);
+    // Texte enregistré dans la langue du patron (historique) ; chaque client le reçoit dans la sienne.
+    const locale = isLocale(merchant?.locale) ? merchant.locale : DEFAULT_LOCALE;
     const [campaign] = await tx
       .insert(campaigns)
       .values({
         merchantId,
         kind: "winback",
         segment: "absents_30j",
-        header: renderMessage("winbackHeader", {}),
+        header: renderMessage("winbackHeader", {}, locale),
         // {balance} et {goal} sont remplis carte par carte au moment de l'envoi.
-        body: renderMessage("winbackBody", { merchant: merchant?.name ?? "" }),
+        body: renderMessage("winbackBody", { merchant: merchant?.name ?? "" }, locale),
         scheduledAt: sql`now()`,
         recipients: eligible.length,
       })

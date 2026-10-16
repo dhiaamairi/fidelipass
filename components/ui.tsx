@@ -184,14 +184,8 @@ export function Skeleton({ className = "" }: { className?: string }) {
   return <span aria-hidden className={`block animate-pulse rounded-lg bg-fill motion-reduce:animate-none ${className}`} />;
 }
 
-export function PageSpinner({ label = "Chargement…" }: { label?: string }) {
-  return (
-    <div className="flex flex-1 items-center justify-center gap-3 p-10 text-muted" role="status">
-      <Spinner className="size-5" />
-      <span>{label}</span>
-    </div>
-  );
-}
+// Chargement d'une page entière : composant client (libellé traduit), utilisable partout.
+export { PageSpinner } from "./page-spinner";
 
 // Écran sans contenu (introuvable, supprimé, erreur) : dit où l'on est et propose une sortie.
 export function EmptyState({

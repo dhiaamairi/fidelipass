@@ -3,13 +3,14 @@
 // retrouverait par force brute). Le code ne voyage vers le fournisseur SMS que chiffré (outbox).
 import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
 import { and, desc, eq, isNull, sql } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { deriveKey } from "@/lib/crypto/keys";
 import { seal } from "@/lib/crypto/seal";
 import { findMerchantBySlug } from "@/lib/db/admin";
 import { cards, customers, merchants, otpCodes } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { assertRateLimit, rateLimitKeys } from "@/lib/fraud/rateLimit";
+import { isLocale, type Locale } from "@/lib/i18n/config";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 import { normalizePhone } from "@/lib/phone";
 
@@ -26,7 +27,7 @@ export async function normalizeMerchantPhone(merchantId: string, rawPhone: strin
     const [merchant] = await tx.select({ country: merchants.country }).from(merchants);
     return normalizePhone(rawPhone, merchant?.country ?? "FR");
   });
-  if (!phone) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "phone", message: "Numéro invalide" }] });
+  if (!phone) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "phone", message: validationKey("phone") }] });
   return phone;
 }
 
@@ -37,9 +38,9 @@ async function merchantIdFromSlug(slug: string): Promise<string> {
 }
 
 // POST /public/otp/send : réponse identique que le numéro soit client ou non.
-export async function sendRecoveryCode(slug: string, rawPhone: string): Promise<void> {
+export async function sendRecoveryCode(slug: string, rawPhone: string, locale?: Locale): Promise<void> {
   const merchantId = await merchantIdFromSlug(slug);
-  await requestOtp(merchantId, await normalizeMerchantPhone(merchantId, rawPhone));
+  await requestOtp(merchantId, await normalizeMerchantPhone(merchantId, rawPhone), locale);
 }
 
 // POST /public/otp/verify : renvoie de quoi poser le cookie du client.
@@ -60,11 +61,12 @@ export async function assertOtpPhoneLimits(phoneE164: string): Promise<void> {
 }
 
 // N'envoie un code qu'à un client existant du commerce, sans jamais révéler s'il existe.
-export async function requestOtp(merchantId: string, phoneE164: string): Promise<void> {
+// SMS dans la langue de la page qui le demande, sinon dans celle du client.
+export async function requestOtp(merchantId: string, phoneE164: string, locale?: Locale): Promise<void> {
   await assertOtpPhoneLimits(phoneE164);
   await withMerchant(merchantId, async (tx) => {
     const [customer] = await tx
-      .select({ id: customers.id })
+      .select({ id: customers.id, locale: customers.locale })
       .from(customers)
       .where(and(eq(customers.phoneE164, phoneE164), isNull(customers.deletedAt)));
     if (!customer) return;
@@ -76,7 +78,13 @@ export async function requestOtp(merchantId: string, phoneE164: string): Promise
       codeHash: hashCode(merchantId, phoneE164, code),
       expiresAt: sql`now() + make_interval(mins => ${OTP_TTL_MINUTES})`,
     });
-    await enqueueOutbox(tx, "sms.send", { phone: phoneE164, template: "otp", vars: {}, sealed: seal(JSON.stringify({ code })) });
+    await enqueueOutbox(tx, "sms.send", {
+      phone: phoneE164,
+      template: "otp",
+      vars: {},
+      sealed: seal(JSON.stringify({ code })),
+      locale: locale ?? (isLocale(customer.locale) ? customer.locale : undefined),
+    });
   });
 }
 

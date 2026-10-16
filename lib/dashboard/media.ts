@@ -3,7 +3,7 @@
 // recadre et les réduit avant l'envoi ; ici, on vérifie le format réel, le poids et les dimensions.
 import { createHash } from "node:crypto";
 import { eq, inArray } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { designMediaIds, type CardDesign } from "@/lib/card-design/schema";
 import { findMerchantBySlug } from "@/lib/db/admin";
 import { auditLogs, media } from "@/lib/db/schema";
@@ -15,15 +15,16 @@ export type MediaKind = "logo" | "banner";
 const RULES: Record<MediaKind, { maxBytes: number; check: (i: ImageInfo) => string | null }> = {
   logo: {
     maxBytes: 512 * 1024,
-    check: (i) => (i.width < 64 || i.height < 64 ? "Logo trop petit (64 px minimum)" : i.width > 2048 || i.height > 2048 ? "Logo trop grand (2048 px maximum)" : null),
+    check: (i) =>
+      i.width < 64 || i.height < 64 ? validationKey("logoTooSmall") : i.width > 2048 || i.height > 2048 ? validationKey("logoTooBig") : null,
   },
   banner: {
     maxBytes: 1024 * 1024,
     check: (i) => {
       const ratio = i.width / i.height;
-      if (i.width < 750 || i.height < 240) return "Bannière trop petite (750 × 246 px minimum)";
-      if (i.width > 2400 || i.height > 800) return "Bannière trop grande (2400 × 800 px maximum)";
-      return ratio < 2.6 || ratio > 3.5 ? "Bannière au format 3:1 attendue" : null;
+      if (i.width < 750 || i.height < 240) return validationKey("bannerTooSmall");
+      if (i.width > 2400 || i.height > 800) return validationKey("bannerTooBig");
+      return ratio < 2.6 || ratio > 3.5 ? validationKey("bannerRatio") : null;
     },
   },
 };
@@ -35,10 +36,10 @@ function invalid(path: string, message: string): ApiError {
 export async function uploadMedia(merchantId: string, userId: string, input: { kind: MediaKind; data: string }) {
   const bytes = Buffer.from(input.data, "base64");
   const rules = RULES[input.kind];
-  if (bytes.length === 0) throw invalid("data", "Image vide");
-  if (bytes.length > rules.maxBytes) throw invalid("data", `Image trop lourde (${Math.round(rules.maxBytes / 1024)} Ko maximum)`);
+  if (bytes.length === 0) throw invalid("data", validationKey("imageEmpty"));
+  if (bytes.length > rules.maxBytes) throw invalid("data", validationKey("imageTooHeavy", { max: Math.round(rules.maxBytes / 1024) }));
   const info = imageInfo(bytes);
-  if (!info) throw invalid("data", "Image PNG ou JPEG attendue");
+  if (!info) throw invalid("data", validationKey("imageFormat"));
   const issue = rules.check(info);
   if (issue) throw invalid("data", issue);
 
@@ -79,8 +80,8 @@ export async function assertDesignMedia(tx: Tx, design: CardDesign): Promise<voi
   if (ids.length === 0) return;
   const rows = await tx.select({ id: media.id, kind: media.kind }).from(media).where(inArray(media.id, ids));
   const kindOf = new Map(rows.map((r) => [r.id, r.kind]));
-  if (banner && kindOf.get(banner) !== "banner") throw invalid("design.banner.mediaId", "Bannière introuvable, envoyez-la à nouveau");
-  if (logo && kindOf.get(logo) !== "logo") throw invalid("design.logo.mediaId", "Logo introuvable, envoyez-le à nouveau");
+  if (banner && kindOf.get(banner) !== "banner") throw invalid("design.banner.mediaId", validationKey("bannerMissing"));
+  if (logo && kindOf.get(logo) !== "logo") throw invalid("design.logo.mediaId", validationKey("logoMissing"));
 }
 
 // Octets des images d'un design, pour dessiner les cartes Wallet (dans la transaction du commerce).

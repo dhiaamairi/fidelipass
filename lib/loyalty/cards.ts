@@ -1,6 +1,6 @@
 // Lectures du comptoir : fiche d'une carte et recherche par téléphone. Jamais le téléphone en réponse.
 import { and, desc, eq, isNull } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { cards, customers, merchants, programs, staff, transactions } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { normalizePhone } from "@/lib/phone";
@@ -78,7 +78,7 @@ export async function findCardByPhone(merchantId: string, rawPhone: string): Pro
   return withMerchant(merchantId, async (tx) => {
     const [merchant] = await tx.select({ country: merchants.country }).from(merchants);
     const phone = normalizePhone(rawPhone, merchant?.country ?? "FR");
-    if (!phone) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "phone", message: "Numéro invalide" }] });
+    if (!phone) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "phone", message: validationKey("phone") }] });
 
     const [found] = await tx
       .select({ firstName: customers.firstName, cardToken: cards.qrToken })

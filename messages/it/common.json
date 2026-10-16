@@ -1,0 +1,117 @@
+{
+  "card": {
+    "stamps": "Timbri",
+    "points": "Punti",
+    "units": {
+      "stamps": {
+        "one": "timbro",
+        "other": "timbri"
+      },
+      "points": {
+        "one": "punto",
+        "other": "punti"
+      }
+    },
+    "countUnit": "{count} {unit}",
+    "rewardReady": "Premio pronto",
+    "noneYet": "Nessuno per ora",
+    "available": {
+      "one": "{count} disponibile",
+      "other": "{count} disponibili"
+    },
+    "fields": {
+      "firstName": "Nome",
+      "reward": "Premio",
+      "remaining": "Al premio",
+      "rewardsAvailable": "Premi",
+      "custom": "Info"
+    },
+    "progress": "{balance} {unit} su {goal}",
+    "qrLabel": "Codice QR della tua carta, da mostrare alla cassa",
+    "showAtCounter": "Da mostrare alla cassa"
+  },
+  "api": {
+    "network": "Connessione impossibile. Controlla la rete e riprova.",
+    "unexpected": "Errore imprevisto, riprova.",
+    "retryIn": "{message} (riprova tra {delay})."
+  },
+  "delay": {
+    "seconds": "{n} s",
+    "minutes": "{n} min",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m} min"
+  },
+  "language": {
+    "label": "Lingua"
+  },
+  "meta": {
+    "description": "La carta fedeltà nel telefono dei tuoi clienti, senza app da installare."
+  },
+  "site": {
+    "merchantArea": "Area esercenti",
+    "tagline": "FidéliPass · carte fedeltà ospitate in Europa",
+    "usefulLinks": "Link utili",
+    "privacy": "Privacy",
+    "counter": "Cassa"
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "home": "Home FidéliPass",
+    "body": "Il link potrebbe essere incompleto. Per ritrovare la tua carta fedeltà, scansiona di nuovo il codice QR dell'attività."
+  },
+  "error": {
+    "title": "Si è verificato un problema",
+    "retry": "Riprova",
+    "home": "Home FidéliPass",
+    "body": "Riprova tra un attimo.",
+    "reference": "Riferimento per l'assistenza:"
+  },
+  "loading": "Caricamento…",
+  "validation": {
+    "firstNameRequired": "Nome obbligatorio",
+    "max50": "Massimo 50 caratteri",
+    "firstNameChars": "Solo lettere, spazi, apostrofi e trattini",
+    "phoneRequired": "Numero obbligatorio",
+    "digitsOnly": "Solo cifre",
+    "phoneIncomplete": "Numero incompleto",
+    "phoneTooLong": "Numero troppo lungo",
+    "emailRequired": "Indirizzo obbligatorio",
+    "emailIncomplete": "Indirizzo email incompleto",
+    "pin": "4 cifre",
+    "range": "Tra {min} e {max}"
+  },
+  "labels": {
+    "remaining": "Ancora {count} {unit} per: {reward}",
+    "rewardNow": "{reward}: è il momento di approfittarne!",
+    "opRedeem": "Premio utilizzato",
+    "opEarn": "{sign}{count} {unit}",
+    "opAdjust": "Correzione {sign}{count} {unit}",
+    "justNow": "proprio ora",
+    "minutesAgo": "{n} min fa",
+    "roles": {
+      "owner": "Titolare",
+      "manager": "Responsabile",
+      "staff": "Dipendente"
+    },
+    "plans": {
+      "essential": "Essenziale",
+      "pro": "Pro"
+    },
+    "noSubscription": "Nessun abbonamento per ora",
+    "subscriptionStatus": {
+      "trialing": "prova gratuita",
+      "active": "attivo",
+      "past_due": "pagamento non riuscito",
+      "paused": "in pausa",
+      "canceled": "disdetto"
+    },
+    "planStatus": "{plan} · {status}",
+    "neverVisited": "Mai venuto",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "daysAgo": {
+      "one": "{count} giorno fa",
+      "other": "{count} giorni fa"
+    }
+  }
+}

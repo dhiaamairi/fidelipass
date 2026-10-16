@@ -2,7 +2,7 @@
 // outbox (objet Google, message de bienvenue), dans une seule transaction.
 import { randomBytes, randomUUID } from "node:crypto";
 import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import type { CustomerSession } from "@/lib/auth/customer";
 import { requestOtp } from "@/lib/auth/otp";
 import { verifyTurnstile } from "@/lib/auth/turnstile";
@@ -10,13 +10,15 @@ import { findMerchantBySlug } from "@/lib/db/admin";
 import { isUniqueViolation } from "@/lib/db/errors";
 import { cards, customers, merchants, programs } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 import { normalizePhone } from "@/lib/phone";
 import { cardView, grantWelcomeStampsWithinTx, type CardView, type TransactionActor } from "./transactions";
 
 const CUSTOMER_PHONE_CONSTRAINT = "customers_merchant_id_phone_e164_key";
 
-export type EnrollInput = { firstName: string; phone: string; consentMarketing: boolean };
+// `locale` : langue de l'interface au moment de l'inscription (cartes Wallet, notifications, SMS).
+export type EnrollInput = { firstName: string; phone: string; consentMarketing: boolean; locale?: Locale };
 type EnrollActor = Omit<TransactionActor, "idempotencyKey">;
 type ActiveProgram = { id: string; goal: number; welcomeStamps: number };
 
@@ -34,7 +36,7 @@ async function retryOnDuplicatePhone<T>(run: () => Promise<T>): Promise<T> {
 async function normalizeForMerchant(tx: Tx, rawPhone: string): Promise<string> {
   const [merchant] = await tx.select({ country: merchants.country }).from(merchants);
   const phone = normalizePhone(rawPhone, merchant?.country ?? "FR");
-  if (!phone) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "phone", message: "Numéro invalide" }] });
+  if (!phone) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "phone", message: validationKey("phone") }] });
   return phone;
 }
 
@@ -81,7 +83,7 @@ async function createCustomerWithCard(
   tx: Tx,
   actor: EnrollActor,
   program: ActiveProgram,
-  input: { firstName: string; phoneE164: string; consentMarketing: boolean },
+  input: { firstName: string; phoneE164: string; consentMarketing: boolean; locale?: Locale },
 ) {
   const [customer] = await tx
     .insert(customers)
@@ -91,6 +93,7 @@ async function createCustomerWithCard(
       phoneE164: input.phoneE164,
       // Consentement jamais coché par défaut, horodaté quand il est donné (CLAUDE.md règle 9).
       consentMarketingAt: input.consentMarketing ? sql`now()` : null,
+      locale: input.locale ?? DEFAULT_LOCALE,
     })
     .returning({ id: customers.id });
   if (!customer) throw new Error("client non créé");
@@ -126,7 +129,7 @@ export async function publicEnroll(
 ): Promise<PublicEnrollResult> {
   if (!(await verifyTurnstile(input.turnstileToken, ip))) {
     throw new ApiError(400, "INVALID_INPUT", {
-      fields: [{ path: "turnstileToken", message: "Vérification anti-robot échouée" }],
+      fields: [{ path: "turnstileToken", message: validationKey("turnstile") }],
     });
   }
   const merchant = await findMerchantBySlug(input.slug);
@@ -134,7 +137,7 @@ export async function publicEnroll(
   const result = await enrollFromPublicPage(merchant.merchantId, input);
   if (result.status === "otp_required") {
     try {
-      await requestOtp(merchant.merchantId, result.phoneE164);
+      await requestOtp(merchant.merchantId, result.phoneE164, input.locale);
     } catch (error) {
       if (!(error instanceof ApiError && error.code === "RATE_LIMITED")) throw error;
     }

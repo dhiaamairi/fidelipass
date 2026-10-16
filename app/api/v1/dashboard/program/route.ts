@@ -4,6 +4,7 @@ import { dashboardHandler } from "@/lib/api/handlers";
 import { cardDesignSchema } from "@/lib/card-design/schema";
 import { getProgram, updateProgram } from "@/lib/dashboard/program";
 import { dispatchOutboxSoon } from "@/lib/outbox/dispatch";
+import { validationKey } from "@/lib/api/errors";
 
 const changesSchema = z
   .object({
@@ -17,7 +18,7 @@ const changesSchema = z
     design: cardDesignSchema, // design complet (lib/card-design) : l'éditeur envoie toujours tout
   })
   .partial()
-  .refine((changes) => Object.keys(changes).length > 0, "Aucune modification");
+  .refine((changes) => Object.keys(changes).length > 0, validationKey("noChanges"));
 
 export const GET = dashboardHandler(z.object({}), async (ctx) => getProgram(ctx.merchantId), { permission: "program:read" });
 

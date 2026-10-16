@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "title": "Comptoir"
+  },
+  "brand": "FidéliPass · Comptoir",
+  "activate": {
+    "title": "Activer cet appareil",
+    "body": "Dans votre tableau de bord, ouvrez « Appareils » et créez un code d'appairage, puis saisissez-le ici.",
+    "code": "Code d'appairage",
+    "deviceName": "Nom de l'appareil",
+    "deviceNameHint": "Facultatif, par exemple « Caisse » ou « Tablette du fond ».",
+    "submit": "Activer"
+  },
+  "camera": {
+    "unavailable": "Caméra indisponible : autorisez l'accès à la caméra, ou retrouvez le client par son téléphone."
+  },
+  "pin": {
+    "title": "Entrez votre code",
+    "typed": "{n} chiffres saisis sur 4",
+    "delete": "Effacer",
+    "refused": "{message}. {attempts}.",
+    "attemptsLeft": {
+      "one": "{count} essai restant",
+      "other": "{count} essais restants"
+    },
+    "lastAttempt": "Dernier essai avant blocage"
+  },
+  "stage": {
+    "label": "Comptoir",
+    "switch": "Changer",
+    "switchStaff": "Changer d'employé",
+    "notACard": "Ce QR code n'est pas une carte de fidélité.",
+    "hintCameraOff": "Douchette, ou recherche par téléphone",
+    "hint": "Présentez le QR code de la carte devant la caméra",
+    "byPhone": "Par téléphone",
+    "newCustomer": "Nouveau client",
+    "sheets": {
+      "phone": "Retrouver un client",
+      "enroll": "Nouveau client",
+      "card": "Carte du client"
+    }
+  },
+  "card": {
+    "unknown": "Carte inconnue ou désactivée.",
+    "stampAdded": "Tampon ajouté",
+    "pointsAdded": "+{count} {unit}",
+    "flash": "{added} · {balance} / {goal}",
+    "unlocked": "Récompense débloquée !",
+    "rewardGiven": "Récompense remise : {reward}",
+    "voided": "Opération annulée · {balance} / {goal}",
+    "fallbackTitle": "Carte",
+    "backToScan": "Retour au scan",
+    "loading": "Chargement de la carte",
+    "rewardAvailable": "Récompense disponible : {reward}",
+    "notNow": "Pas maintenant",
+    "confirmRedeem": "Confirmer la remise",
+    "useReward": "Utiliser la récompense",
+    "undo": "Annuler",
+    "amount": "Montant du passage (€)",
+    "amountPlaceholder": "12,50",
+    "addPoints": "Ajouter les points",
+    "addStamp": "+ 1 tampon",
+    "recent": "Dernières opérations",
+    "voidedTag": "annulée",
+    "voidConfirm": "Annuler cette opération ?",
+    "no": "Non",
+    "yes": "Oui"
+  },
+  "enroll": {
+    "title": "Nouveau client",
+    "subtitle": "Inscription au comptoir.",
+    "firstName": "Prénom",
+    "phone": "Téléphone",
+    "consent": "Le client accepte de recevoir les offres du commerce sur sa carte (demandez-lui).",
+    "submit": "Créer la carte",
+    "existing": "{name} avait déjà une carte : la voici.",
+    "created": "Carte créée pour {name}. Pour l'avoir dans son téléphone : scanner l'affiche du commerce, puis « J'ai déjà une carte »."
+  },
+  "search": {
+    "title": "Retrouver un client",
+    "subtitle": "Pour un client venu sans son téléphone.",
+    "phone": "Numéro de téléphone du client",
+    "enroll": "Inscrire",
+    "notFound": "Aucun client avec ce numéro.",
+    "submit": "Rechercher"
+  }
+}

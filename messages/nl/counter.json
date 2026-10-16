@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "title": "Kassa"
+  },
+  "brand": "FidéliPass · Kassa",
+  "activate": {
+    "title": "Dit apparaat activeren",
+    "body": "Open in je dashboard \"Apparaten\", maak een koppelcode aan en voer hem hier in.",
+    "code": "Koppelcode",
+    "deviceName": "Naam van het apparaat",
+    "deviceNameHint": "Optioneel, bijvoorbeeld \"Kassa\" of \"Tablet achteraan\".",
+    "submit": "Activeren"
+  },
+  "camera": {
+    "unavailable": "Camera niet beschikbaar: geef toegang tot de camera of zoek de klant op telefoonnummer."
+  },
+  "pin": {
+    "title": "Voer je code in",
+    "typed": "{n} van 4 cijfers ingevoerd",
+    "delete": "Wissen",
+    "refused": "{message}. {attempts}.",
+    "attemptsLeft": {
+      "one": "Nog {count} poging",
+      "other": "Nog {count} pogingen"
+    },
+    "lastAttempt": "Laatste poging voor blokkering"
+  },
+  "stage": {
+    "label": "Kassa",
+    "switch": "Wisselen",
+    "switchStaff": "Medewerker wisselen",
+    "notACard": "Deze QR-code is geen klantenkaart.",
+    "hintCameraOff": "Handscanner, of zoeken op telefoon",
+    "hint": "Houd de QR-code van de kaart voor de camera",
+    "byPhone": "Op telefoon",
+    "newCustomer": "Nieuwe klant",
+    "sheets": {
+      "phone": "Een klant terugvinden",
+      "enroll": "Nieuwe klant",
+      "card": "Kaart van de klant"
+    }
+  },
+  "card": {
+    "unknown": "Onbekende of gedeactiveerde kaart.",
+    "stampAdded": "Stempel toegevoegd",
+    "pointsAdded": "+{count} {unit}",
+    "flash": "{added} · {balance} / {goal}",
+    "unlocked": "Beloning vrijgespeeld!",
+    "rewardGiven": "Beloning overhandigd: {reward}",
+    "voided": "Handeling geannuleerd · {balance} / {goal}",
+    "fallbackTitle": "Kaart",
+    "backToScan": "Terug naar scannen",
+    "loading": "Kaart laden",
+    "rewardAvailable": "Beloning beschikbaar: {reward}",
+    "notNow": "Niet nu",
+    "confirmRedeem": "Overhandiging bevestigen",
+    "useReward": "Beloning gebruiken",
+    "undo": "Ongedaan maken",
+    "amount": "Aankoopbedrag (€)",
+    "amountPlaceholder": "12,50",
+    "addPoints": "Punten toevoegen",
+    "addStamp": "+ 1 stempel",
+    "recent": "Laatste handelingen",
+    "voidedTag": "geannuleerd",
+    "voidConfirm": "Deze handeling annuleren?",
+    "no": "Nee",
+    "yes": "Ja"
+  },
+  "enroll": {
+    "title": "Nieuwe klant",
+    "subtitle": "Inschrijving aan de kassa.",
+    "firstName": "Voornaam",
+    "phone": "Telefoon",
+    "consent": "De klant wil de aanbiedingen van de zaak op zijn kaart ontvangen (vraag het hem).",
+    "submit": "Kaart aanmaken",
+    "existing": "{name} had al een kaart: hier is hij.",
+    "created": "Kaart aangemaakt voor {name}. Om hem op de telefoon te krijgen: de affiche van de zaak scannen, dan \"Ik heb al een kaart\"."
+  },
+  "search": {
+    "title": "Een klant terugvinden",
+    "subtitle": "Voor een klant die zonder telefoon is gekomen.",
+    "phone": "Telefoonnummer van de klant",
+    "enroll": "Inschrijven",
+    "notFound": "Geen klant met dit nummer.",
+    "submit": "Zoeken"
+  }
+}

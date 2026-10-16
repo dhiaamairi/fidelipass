@@ -1,0 +1,2155 @@
+{
+  "data": {
+    "iconCategories": {
+      "general": "Général et symboles",
+      "cafe": "Café, boulangerie, douceurs",
+      "food": "Restauration",
+      "drinks": "Boissons",
+      "beauty": "Beauté et bien-être",
+      "health": "Santé",
+      "sport": "Sport",
+      "leisure": "Loisirs et culture",
+      "shops": "Boutiques et high-tech",
+      "home": "Maison et jardin",
+      "mobility": "Auto et transport",
+      "animals": "Animaux",
+      "travel": "Voyage et nature",
+      "services": "Services"
+    },
+    "icons": {
+      "check": {
+        "label": "Coche",
+        "keywords": "valide ok"
+      },
+      "star": {
+        "label": "Étoile",
+        "keywords": "favori"
+      },
+      "heart": {
+        "label": "Cœur",
+        "keywords": "amour"
+      },
+      "sparkles": {
+        "label": "Étincelles",
+        "keywords": "magie brillant"
+      },
+      "crown": {
+        "label": "Couronne",
+        "keywords": "vip roi"
+      },
+      "gift": {
+        "label": "Cadeau",
+        "keywords": "offert récompense"
+      },
+      "smile": {
+        "label": "Sourire",
+        "keywords": "content dentiste"
+      },
+      "award": {
+        "label": "Médaille",
+        "keywords": "prix ruban"
+      },
+      "zap": {
+        "label": "Éclair",
+        "keywords": "énergie"
+      },
+      "gem": {
+        "label": "Diamant",
+        "keywords": "bijou luxe bijouterie"
+      },
+      "flame": {
+        "label": "Flamme",
+        "keywords": "feu grill"
+      },
+      "party-popper": {
+        "label": "Fête",
+        "keywords": "anniversaire"
+      },
+      "rocket": {
+        "label": "Fusée",
+        "keywords": "rapide"
+      },
+      "badge-check": {
+        "label": "Validé",
+        "keywords": "certifié"
+      },
+      "thumbs-up": {
+        "label": "Pouce levé",
+        "keywords": "j'aime super top"
+      },
+      "hand-heart": {
+        "label": "Main et cœur",
+        "keywords": "merci solidaire"
+      },
+      "handshake": {
+        "label": "Poignée de main",
+        "keywords": "accord partenaire"
+      },
+      "badge-percent": {
+        "label": "Promo",
+        "keywords": "réduction remise pourcentage soldes"
+      },
+      "percent": {
+        "label": "Pourcentage",
+        "keywords": "réduction promo"
+      },
+      "tag": {
+        "label": "Étiquette",
+        "keywords": "prix promo"
+      },
+      "coins": {
+        "label": "Pièces",
+        "keywords": "argent cagnotte monnaie"
+      },
+      "piggy-bank": {
+        "label": "Tirelire",
+        "keywords": "économies cagnotte"
+      },
+      "euro": {
+        "label": "Euro",
+        "keywords": "argent prix"
+      },
+      "target": {
+        "label": "Cible",
+        "keywords": "objectif"
+      },
+      "flag": {
+        "label": "Drapeau",
+        "keywords": "arrivée objectif"
+      },
+      "bell": {
+        "label": "Cloche",
+        "keywords": "notification"
+      },
+      "clover": {
+        "label": "Trèfle",
+        "keywords": "chance"
+      },
+      "moon-star": {
+        "label": "Lune",
+        "keywords": "nuit soirée"
+      },
+      "snowflake": {
+        "label": "Flocon",
+        "keywords": "hiver neige noël"
+      },
+      "rainbow": {
+        "label": "Arc-en-ciel",
+        "keywords": "couleurs"
+      },
+      "umbrella": {
+        "label": "Parapluie",
+        "keywords": "pluie"
+      },
+      "infinity": {
+        "label": "Infini",
+        "keywords": "illimité"
+      },
+      "sparkle": {
+        "label": "Étincelle",
+        "keywords": "brillant"
+      },
+      "shield-check": {
+        "label": "Bouclier",
+        "keywords": "sécurité garantie confiance"
+      },
+      "coffee": {
+        "label": "Café",
+        "keywords": "tasse expresso bar"
+      },
+      "cup-soda": {
+        "label": "Boisson",
+        "keywords": "soda gobelet"
+      },
+      "milk": {
+        "label": "Lait",
+        "keywords": "crémerie"
+      },
+      "croissant": {
+        "label": "Croissant",
+        "keywords": "boulangerie viennoiserie"
+      },
+      "wheat": {
+        "label": "Blé",
+        "keywords": "pain boulangerie"
+      },
+      "cake-slice": {
+        "label": "Part de gâteau",
+        "keywords": "pâtisserie"
+      },
+      "cake": {
+        "label": "Gâteau",
+        "keywords": "pâtisserie anniversaire"
+      },
+      "cookie": {
+        "label": "Cookie",
+        "keywords": "biscuit"
+      },
+      "donut": {
+        "label": "Donut",
+        "keywords": "beignet"
+      },
+      "ice-cream-cone": {
+        "label": "Glace",
+        "keywords": "glacier cornet"
+      },
+      "ice-cream-bowl": {
+        "label": "Coupe glacée",
+        "keywords": "glacier dessert"
+      },
+      "lollipop": {
+        "label": "Sucette",
+        "keywords": "confiserie"
+      },
+      "candy": {
+        "label": "Bonbon",
+        "keywords": "confiserie"
+      },
+      "bean": {
+        "label": "Grain",
+        "keywords": "café torréfacteur"
+      },
+      "dessert": {
+        "label": "Dessert",
+        "keywords": "crème pâtisserie"
+      },
+      "candy-cane": {
+        "label": "Sucre d'orge",
+        "keywords": "noël confiserie"
+      },
+      "egg": {
+        "label": "Œuf frais",
+        "keywords": "brunch ferme"
+      },
+      "pizza": {
+        "label": "Pizza",
+        "keywords": "pizzeria italien"
+      },
+      "sandwich": {
+        "label": "Sandwich",
+        "keywords": "snack kebab tacos"
+      },
+      "beef": {
+        "label": "Viande",
+        "keywords": "burger boucherie steak"
+      },
+      "ham": {
+        "label": "Jambon",
+        "keywords": "charcuterie"
+      },
+      "fish": {
+        "label": "Poisson",
+        "keywords": "sushi poissonnerie"
+      },
+      "shell": {
+        "label": "Coquillage",
+        "keywords": "fruits de mer"
+      },
+      "soup": {
+        "label": "Soupe",
+        "keywords": "bol ramen"
+      },
+      "salad": {
+        "label": "Salade",
+        "keywords": "healthy bowl"
+      },
+      "drumstick": {
+        "label": "Poulet",
+        "keywords": "volaille fried chicken"
+      },
+      "egg-fried": {
+        "label": "Œuf",
+        "keywords": "brunch"
+      },
+      "chef-hat": {
+        "label": "Toque",
+        "keywords": "chef restaurant traiteur"
+      },
+      "cooking-pot": {
+        "label": "Marmite",
+        "keywords": "cuisine plat"
+      },
+      "hand-platter": {
+        "label": "Plat servi",
+        "keywords": "restaurant service"
+      },
+      "utensils": {
+        "label": "Couverts",
+        "keywords": "restaurant repas"
+      },
+      "carrot": {
+        "label": "Carotte",
+        "keywords": "légume primeur"
+      },
+      "apple": {
+        "label": "Pomme",
+        "keywords": "fruit primeur"
+      },
+      "cherry": {
+        "label": "Cerises",
+        "keywords": "fruit"
+      },
+      "citrus": {
+        "label": "Agrume",
+        "keywords": "jus fruit"
+      },
+      "grape": {
+        "label": "Raisin",
+        "keywords": "fruit vin"
+      },
+      "banana": {
+        "label": "Banane",
+        "keywords": "fruit"
+      },
+      "utensils-crossed": {
+        "label": "Couverts croisés",
+        "keywords": "restaurant menu"
+      },
+      "leafy-green": {
+        "label": "Salade verte",
+        "keywords": "légume bio"
+      },
+      "vegan": {
+        "label": "Végétal",
+        "keywords": "vegan végétarien"
+      },
+      "nut": {
+        "label": "Noisette",
+        "keywords": "fruits secs"
+      },
+      "fish-symbol": {
+        "label": "Poisson stylisé",
+        "keywords": "poissonnerie"
+      },
+      "popsicle": {
+        "label": "Glace à l'eau",
+        "keywords": "glacier été"
+      },
+      "wine": {
+        "label": "Vin",
+        "keywords": "cave verre"
+      },
+      "beer": {
+        "label": "Bière",
+        "keywords": "bar pinte"
+      },
+      "martini": {
+        "label": "Cocktail",
+        "keywords": "bar"
+      },
+      "glass-water": {
+        "label": "Verre",
+        "keywords": "eau boisson"
+      },
+      "amphora": {
+        "label": "Amphore",
+        "keywords": "huile vin épicerie fine"
+      },
+      "scissors": {
+        "label": "Ciseaux",
+        "keywords": "coiffeur barbier coupe"
+      },
+      "paintbrush": {
+        "label": "Pinceau",
+        "keywords": "ongles manucure maquillage"
+      },
+      "hand": {
+        "label": "Main",
+        "keywords": "massage ongles"
+      },
+      "flower": {
+        "label": "Fleur",
+        "keywords": "fleuriste spa"
+      },
+      "flower-2": {
+        "label": "Marguerite",
+        "keywords": "fleuriste"
+      },
+      "leaf": {
+        "label": "Feuille",
+        "keywords": "nature bio"
+      },
+      "droplet": {
+        "label": "Goutte",
+        "keywords": "soin spa eau"
+      },
+      "droplets": {
+        "label": "Gouttes",
+        "keywords": "lavage soin"
+      },
+      "bath": {
+        "label": "Bain",
+        "keywords": "spa hammam"
+      },
+      "waves": {
+        "label": "Vagues",
+        "keywords": "piscine spa"
+      },
+      "sun": {
+        "label": "Soleil",
+        "keywords": "bronzage été"
+      },
+      "spray-can": {
+        "label": "Spray",
+        "keywords": "parfum"
+      },
+      "palette": {
+        "label": "Palette",
+        "keywords": "couleur art"
+      },
+      "brush": {
+        "label": "Brosse",
+        "keywords": "coiffure maquillage"
+      },
+      "feather": {
+        "label": "Plume",
+        "keywords": "légèreté douceur"
+      },
+      "eye": {
+        "label": "Œil",
+        "keywords": "regard maquillage cils"
+      },
+      "shower-head": {
+        "label": "Douche",
+        "keywords": "spa soin"
+      },
+      "stethoscope": {
+        "label": "Stéthoscope",
+        "keywords": "médecin cabinet"
+      },
+      "pill": {
+        "label": "Gélule",
+        "keywords": "pharmacie médicament"
+      },
+      "syringe": {
+        "label": "Seringue",
+        "keywords": "vaccin infirmier"
+      },
+      "cross": {
+        "label": "Croix",
+        "keywords": "pharmacie santé"
+      },
+      "glasses": {
+        "label": "Lunettes",
+        "keywords": "opticien vue"
+      },
+      "bandage": {
+        "label": "Pansement",
+        "keywords": "soin"
+      },
+      "thermometer": {
+        "label": "Thermomètre",
+        "keywords": "santé fièvre"
+      },
+      "hospital": {
+        "label": "Hôpital",
+        "keywords": "clinique"
+      },
+      "ear": {
+        "label": "Oreille",
+        "keywords": "audition audioprothésiste"
+      },
+      "brain": {
+        "label": "Cerveau",
+        "keywords": "bien-être mental psy"
+      },
+      "hand-helping": {
+        "label": "Aide",
+        "keywords": "soin service aide à domicile"
+      },
+      "briefcase-medical": {
+        "label": "Trousse",
+        "keywords": "secours pharmacie"
+      },
+      "dumbbell": {
+        "label": "Haltère",
+        "keywords": "salle musculation fitness"
+      },
+      "bike": {
+        "label": "Vélo",
+        "keywords": "cycle"
+      },
+      "footprints": {
+        "label": "Pas",
+        "keywords": "marche course"
+      },
+      "heart-pulse": {
+        "label": "Cardio",
+        "keywords": "santé"
+      },
+      "trophy": {
+        "label": "Trophée",
+        "keywords": "victoire"
+      },
+      "medal": {
+        "label": "Médaille de sport",
+        "keywords": "compétition"
+      },
+      "volleyball": {
+        "label": "Ballon",
+        "keywords": "volley sport plage"
+      },
+      "goal": {
+        "label": "But",
+        "keywords": "football foot"
+      },
+      "timer": {
+        "label": "Chrono",
+        "keywords": "course temps"
+      },
+      "activity": {
+        "label": "Activité",
+        "keywords": "cardio rythme"
+      },
+      "biceps-flexed": {
+        "label": "Biceps",
+        "keywords": "musculation force"
+      },
+      "person-standing": {
+        "label": "Silhouette",
+        "keywords": "coach yoga pilates"
+      },
+      "mountain-snow": {
+        "label": "Montagne enneigée",
+        "keywords": "ski"
+      },
+      "sailboat": {
+        "label": "Voilier",
+        "keywords": "nautisme voile"
+      },
+      "popcorn": {
+        "label": "Pop-corn",
+        "keywords": "cinéma"
+      },
+      "book": {
+        "label": "Livre",
+        "keywords": "librairie"
+      },
+      "music": {
+        "label": "Musique",
+        "keywords": "disque concert"
+      },
+      "gamepad-2": {
+        "label": "Manette",
+        "keywords": "jeux vidéo"
+      },
+      "film": {
+        "label": "Film",
+        "keywords": "cinéma vidéo"
+      },
+      "ticket": {
+        "label": "Ticket",
+        "keywords": "entrée spectacle"
+      },
+      "camera": {
+        "label": "Appareil photo",
+        "keywords": "photographe"
+      },
+      "headphones": {
+        "label": "Casque",
+        "keywords": "musique audio"
+      },
+      "mic": {
+        "label": "Micro",
+        "keywords": "karaoké concert"
+      },
+      "guitar": {
+        "label": "Guitare",
+        "keywords": "musique cours"
+      },
+      "piano": {
+        "label": "Piano",
+        "keywords": "musique cours"
+      },
+      "drum": {
+        "label": "Tambour",
+        "keywords": "musique batterie"
+      },
+      "clapperboard": {
+        "label": "Clap",
+        "keywords": "cinéma tournage"
+      },
+      "dice-5": {
+        "label": "Dé",
+        "keywords": "jeux de société"
+      },
+      "puzzle": {
+        "label": "Puzzle",
+        "keywords": "jeux enfants"
+      },
+      "book-open": {
+        "label": "Livre ouvert",
+        "keywords": "lecture librairie"
+      },
+      "library": {
+        "label": "Bibliothèque",
+        "keywords": "livres"
+      },
+      "newspaper": {
+        "label": "Journal",
+        "keywords": "presse tabac"
+      },
+      "drama": {
+        "label": "Théâtre",
+        "keywords": "spectacle masques"
+      },
+      "ferris-wheel": {
+        "label": "Grande roue",
+        "keywords": "parc fête foraine"
+      },
+      "spade": {
+        "label": "Pique",
+        "keywords": "cartes jeux"
+      },
+      "shopping-bag": {
+        "label": "Sac",
+        "keywords": "boutique achat mode"
+      },
+      "shopping-basket": {
+        "label": "Panier",
+        "keywords": "épicerie courses"
+      },
+      "store": {
+        "label": "Magasin",
+        "keywords": "commerce"
+      },
+      "baby": {
+        "label": "Bébé",
+        "keywords": "puériculture"
+      },
+      "shopping-cart": {
+        "label": "Chariot",
+        "keywords": "supermarché épicerie"
+      },
+      "watch": {
+        "label": "Montre",
+        "keywords": "horlogerie bijouterie"
+      },
+      "backpack": {
+        "label": "Sac à dos",
+        "keywords": "école voyage maroquinerie"
+      },
+      "briefcase": {
+        "label": "Mallette",
+        "keywords": "bureau maroquinerie"
+      },
+      "package": {
+        "label": "Colis",
+        "keywords": "livraison"
+      },
+      "receipt": {
+        "label": "Ticket de caisse",
+        "keywords": "achat"
+      },
+      "scale": {
+        "label": "Balance",
+        "keywords": "épicerie vrac"
+      },
+      "printer": {
+        "label": "Imprimante",
+        "keywords": "imprimerie copie"
+      },
+      "smartphone": {
+        "label": "Smartphone",
+        "keywords": "téléphonie réparation"
+      },
+      "laptop": {
+        "label": "Ordinateur",
+        "keywords": "informatique"
+      },
+      "tv": {
+        "label": "Télévision",
+        "keywords": "électroménager"
+      },
+      "hammer": {
+        "label": "Marteau",
+        "keywords": "bricolage"
+      },
+      "house": {
+        "label": "Maison",
+        "keywords": "immobilier agence"
+      },
+      "sofa": {
+        "label": "Canapé",
+        "keywords": "meuble déco"
+      },
+      "lamp": {
+        "label": "Lampe",
+        "keywords": "déco luminaire"
+      },
+      "armchair": {
+        "label": "Fauteuil",
+        "keywords": "meuble tapissier"
+      },
+      "lightbulb": {
+        "label": "Ampoule",
+        "keywords": "idée électricien"
+      },
+      "sprout": {
+        "label": "Pousse",
+        "keywords": "jardinerie bio graine"
+      },
+      "tree-deciduous": {
+        "label": "Arbre",
+        "keywords": "jardin nature paysagiste"
+      },
+      "trees": {
+        "label": "Forêt",
+        "keywords": "nature"
+      },
+      "shovel": {
+        "label": "Pelle",
+        "keywords": "jardinage"
+      },
+      "paint-roller": {
+        "label": "Rouleau",
+        "keywords": "peinture bricolage"
+      },
+      "drill": {
+        "label": "Perceuse",
+        "keywords": "bricolage"
+      },
+      "plug": {
+        "label": "Prise",
+        "keywords": "électricien"
+      },
+      "ruler": {
+        "label": "Règle",
+        "keywords": "couture mesure retouche"
+      },
+      "car": {
+        "label": "Voiture",
+        "keywords": "garage lavage auto"
+      },
+      "car-front": {
+        "label": "Voiture de face",
+        "keywords": "garage auto-école"
+      },
+      "bus": {
+        "label": "Bus",
+        "keywords": "transport"
+      },
+      "truck": {
+        "label": "Camion",
+        "keywords": "livraison déménagement"
+      },
+      "fuel": {
+        "label": "Carburant",
+        "keywords": "station essence"
+      },
+      "gauge": {
+        "label": "Compteur",
+        "keywords": "vitesse contrôle technique"
+      },
+      "ship": {
+        "label": "Bateau",
+        "keywords": "croisière"
+      },
+      "train-front": {
+        "label": "Train",
+        "keywords": "voyage"
+      },
+      "circle-parking": {
+        "label": "Parking",
+        "keywords": "stationnement"
+      },
+      "plug-zap": {
+        "label": "Recharge",
+        "keywords": "voiture électrique borne"
+      },
+      "battery-charging": {
+        "label": "Batterie",
+        "keywords": "recharge"
+      },
+      "cog": {
+        "label": "Engrenage",
+        "keywords": "mécanique réparation"
+      },
+      "map-pin": {
+        "label": "Repère",
+        "keywords": "adresse lieu"
+      },
+      "navigation": {
+        "label": "Navigation",
+        "keywords": "itinéraire taxi vtc"
+      },
+      "caravan": {
+        "label": "Caravane",
+        "keywords": "camping"
+      },
+      "paw-print": {
+        "label": "Patte",
+        "keywords": "animalerie toilettage vétérinaire"
+      },
+      "dog": {
+        "label": "Chien",
+        "keywords": "toilettage"
+      },
+      "cat": {
+        "label": "Chat",
+        "keywords": "animalerie"
+      },
+      "bird": {
+        "label": "Oiseau",
+        "keywords": "nature"
+      },
+      "rabbit": {
+        "label": "Lapin",
+        "keywords": "rongeur animalerie"
+      },
+      "turtle": {
+        "label": "Tortue",
+        "keywords": "animalerie"
+      },
+      "squirrel": {
+        "label": "Écureuil",
+        "keywords": "nature"
+      },
+      "bone": {
+        "label": "Os",
+        "keywords": "chien friandise"
+      },
+      "snail": {
+        "label": "Escargot",
+        "keywords": "nature"
+      },
+      "bug": {
+        "label": "Insecte",
+        "keywords": "nature coccinelle"
+      },
+      "plane": {
+        "label": "Avion",
+        "keywords": "voyage agence"
+      },
+      "bed": {
+        "label": "Lit",
+        "keywords": "hôtel chambre"
+      },
+      "tree-palm": {
+        "label": "Palmier",
+        "keywords": "vacances"
+      },
+      "mountain": {
+        "label": "Montagne",
+        "keywords": "randonnée"
+      },
+      "anchor": {
+        "label": "Ancre",
+        "keywords": "marine"
+      },
+      "tent": {
+        "label": "Tente",
+        "keywords": "camping"
+      },
+      "luggage": {
+        "label": "Valise",
+        "keywords": "voyage bagage"
+      },
+      "map": {
+        "label": "Carte",
+        "keywords": "voyage plan"
+      },
+      "compass": {
+        "label": "Boussole",
+        "keywords": "orientation"
+      },
+      "globe": {
+        "label": "Globe",
+        "keywords": "monde voyage"
+      },
+      "sunset": {
+        "label": "Coucher de soleil",
+        "keywords": "vacances"
+      },
+      "hotel": {
+        "label": "Hôtel",
+        "keywords": "séjour"
+      },
+      "binoculars": {
+        "label": "Jumelles",
+        "keywords": "observation"
+      },
+      "shirt": {
+        "label": "Vêtement",
+        "keywords": "pressing mode"
+      },
+      "washing-machine": {
+        "label": "Lave-linge",
+        "keywords": "laverie pressing"
+      },
+      "key": {
+        "label": "Clé",
+        "keywords": "serrurier location"
+      },
+      "wrench": {
+        "label": "Clé à molette",
+        "keywords": "réparation garage"
+      },
+      "key-round": {
+        "label": "Clé ronde",
+        "keywords": "serrurier double"
+      },
+      "hand-coins": {
+        "label": "Paiement",
+        "keywords": "argent service"
+      },
+      "tooth": {
+        "label": "Dent",
+        "keywords": "dentiste dentaire sourire"
+      },
+      "comb": {
+        "label": "Peigne",
+        "keywords": "coiffeur coiffure barbier"
+      },
+      "razor": {
+        "label": "Rasoir",
+        "keywords": "barbier rasage barbe"
+      },
+      "nail-polish": {
+        "label": "Vernis",
+        "keywords": "onglerie ongles manucure"
+      },
+      "lipstick": {
+        "label": "Rouge à lèvres",
+        "keywords": "maquillage make-up beauté"
+      },
+      "hair-dryer": {
+        "label": "Sèche-cheveux",
+        "keywords": "coiffure brushing salon"
+      },
+      "burger": {
+        "label": "Burger",
+        "keywords": "snack hamburger fast-food"
+      },
+      "fries": {
+        "label": "Frites",
+        "keywords": "snack friterie"
+      },
+      "taco": {
+        "label": "Tacos",
+        "keywords": "mexicain street food"
+      },
+      "sushi": {
+        "label": "Maki",
+        "keywords": "sushi japonais"
+      },
+      "ramen": {
+        "label": "Bol de ramen",
+        "keywords": "asiatique nouilles soupe japonais"
+      },
+      "kebab": {
+        "label": "Kebab",
+        "keywords": "doner snack grec"
+      },
+      "hot-dog": {
+        "label": "Hot-dog",
+        "keywords": "snack street food"
+      },
+      "cupcake": {
+        "label": "Cupcake",
+        "keywords": "pâtisserie gâteau anniversaire"
+      },
+      "baguette": {
+        "label": "Baguette",
+        "keywords": "boulangerie pain"
+      },
+      "cheese": {
+        "label": "Fromage",
+        "keywords": "fromagerie crèmerie"
+      },
+      "wine-bottle": {
+        "label": "Bouteille de vin",
+        "keywords": "cave caviste vin"
+      },
+      "teapot": {
+        "label": "Théière",
+        "keywords": "thé salon de thé infusion"
+      },
+      "bubble-tea": {
+        "label": "Bubble tea",
+        "keywords": "boisson thé perles"
+      },
+      "shoe": {
+        "label": "Chaussure",
+        "keywords": "cordonnerie chausseur basket"
+      },
+      "spool": {
+        "label": "Bobine de fil",
+        "keywords": "couture retouche mercerie"
+      },
+      "steering-wheel": {
+        "label": "Volant",
+        "keywords": "auto-école conduite permis"
+      },
+      "lotus": {
+        "label": "Lotus",
+        "keywords": "yoga spa zen massage"
+      },
+      "stones": {
+        "label": "Galets",
+        "keywords": "spa massage bien-être zen"
+      },
+      "mortar-pestle": {
+        "label": "Mortier",
+        "keywords": "pharmacie herboristerie préparation"
+      },
+      "car-wash": {
+        "label": "Lavage",
+        "keywords": "lavage auto station"
+      }
+    },
+    "art": {
+      "sushi": {
+        "label": "Sushi",
+        "keywords": "japonais poisson"
+      },
+      "pizza": {
+        "label": "Pizza",
+        "keywords": "pizzeria italien"
+      },
+      "burger": {
+        "label": "Burger",
+        "keywords": "snack fast-food"
+      },
+      "kebab": {
+        "label": "Kebab",
+        "keywords": "snack sandwich tacos"
+      },
+      "frites": {
+        "label": "Frites",
+        "keywords": "snack friterie"
+      },
+      "croissant": {
+        "label": "Croissant",
+        "keywords": "boulangerie viennoiserie"
+      },
+      "baguette": {
+        "label": "Baguette",
+        "keywords": "boulangerie pain"
+      },
+      "macaron": {
+        "label": "Macarons",
+        "keywords": "pâtisserie"
+      },
+      "donut": {
+        "label": "Donut",
+        "keywords": "beignet douceur"
+      },
+      "glace": {
+        "label": "Glace",
+        "keywords": "glacier dessert"
+      },
+      "cafe": {
+        "label": "Cappuccino",
+        "keywords": "café bar"
+      },
+      "bubble-tea": {
+        "label": "Bubble tea",
+        "keywords": "boisson thé"
+      },
+      "cocktail": {
+        "label": "Cocktail",
+        "keywords": "bar boisson"
+      },
+      "barbier": {
+        "label": "Ciseaux et peigne",
+        "keywords": "barbier coiffeur"
+      },
+      "vernis": {
+        "label": "Vernis",
+        "keywords": "onglerie manucure"
+      },
+      "soin": {
+        "label": "Soins",
+        "keywords": "beauté esthétique crème"
+      },
+      "tulipe": {
+        "label": "Tulipe",
+        "keywords": "fleuriste fleur"
+      },
+      "haltere": {
+        "label": "Haltère",
+        "keywords": "sport fitness salle"
+      },
+      "patte": {
+        "label": "Patte",
+        "keywords": "animalerie toilettage"
+      },
+      "cadeau": {
+        "label": "Cadeau",
+        "keywords": "récompense offert"
+      },
+      "tacos": {
+        "label": "Tacos",
+        "keywords": "mexicain street food"
+      },
+      "poulet": {
+        "label": "Poulet frit",
+        "keywords": "fried chicken snack"
+      },
+      "ramen": {
+        "label": "Ramen",
+        "keywords": "japonais nouilles bol"
+      },
+      "poke": {
+        "label": "Poké bowl",
+        "keywords": "healthy hawaïen saumon"
+      },
+      "crepe": {
+        "label": "Crêpe",
+        "keywords": "crêperie bretonne"
+      },
+      "gaufre": {
+        "label": "Gaufre",
+        "keywords": "dessert goûter"
+      },
+      "cupcake": {
+        "label": "Cupcake",
+        "keywords": "pâtisserie gâteau"
+      },
+      "gateau": {
+        "label": "Part de gâteau",
+        "keywords": "pâtisserie anniversaire"
+      },
+      "cookie": {
+        "label": "Cookie",
+        "keywords": "biscuit goûter"
+      },
+      "chocolat": {
+        "label": "Chocolat",
+        "keywords": "chocolaterie confiserie"
+      },
+      "the": {
+        "label": "Thé",
+        "keywords": "salon de thé tasse"
+      },
+      "jus": {
+        "label": "Jus d'orange",
+        "keywords": "bar à jus smoothie fruit"
+      },
+      "biere": {
+        "label": "Bière",
+        "keywords": "bar brasserie pinte"
+      },
+      "vin": {
+        "label": "Vin",
+        "keywords": "cave bar à vin raisin"
+      },
+      "hotdog": {
+        "label": "Hot-dog",
+        "keywords": "snack street food"
+      },
+      "fromage": {
+        "label": "Fromage",
+        "keywords": "fromagerie crémerie"
+      },
+      "viande": {
+        "label": "Viande",
+        "keywords": "boucherie steak"
+      },
+      "poisson": {
+        "label": "Poisson",
+        "keywords": "poissonnerie marée"
+      },
+      "rasoir": {
+        "label": "Rasoir",
+        "keywords": "barbier rasage barbe"
+      },
+      "rouge": {
+        "label": "Rouge à lèvres",
+        "keywords": "maquillage beauté"
+      },
+      "seche-cheveux": {
+        "label": "Sèche-cheveux",
+        "keywords": "coiffure brushing"
+      },
+      "lotus": {
+        "label": "Lotus",
+        "keywords": "yoga spa zen massage"
+      },
+      "livre": {
+        "label": "Livres",
+        "keywords": "librairie lecture"
+      },
+      "lunettes": {
+        "label": "Lunettes",
+        "keywords": "opticien vue"
+      },
+      "dent": {
+        "label": "Dent",
+        "keywords": "dentiste sourire"
+      },
+      "voiture": {
+        "label": "Voiture",
+        "keywords": "garage auto lavage"
+      },
+      "etoile": {
+        "label": "Étoile",
+        "keywords": "récompense favori"
+      },
+      "couronne": {
+        "label": "Couronne",
+        "keywords": "vip roi récompense"
+      },
+      "diamant": {
+        "label": "Diamant",
+        "keywords": "bijouterie luxe"
+      },
+      "coeur": {
+        "label": "Cœur",
+        "keywords": "amour fidélité"
+      }
+    },
+    "library": {
+      "boutique": "Boutique",
+      "barbier": "Barbier",
+      "coiffure": "Salon de coiffure",
+      "cafe": "Café",
+      "boulangerie": "Boulangerie",
+      "patisserie": "Pâtisserie",
+      "chocolaterie": "Chocolaterie",
+      "creperie": "Crêperie",
+      "glacier": "Glacier",
+      "sushi": "Sushi",
+      "pizzeria": "Pizzeria",
+      "snack": "Snack",
+      "streetfood": "Street food",
+      "healthy": "Healthy",
+      "boucherie": "Boucherie",
+      "poissonnerie": "Poissonnerie",
+      "fromagerie": "Fromagerie",
+      "primeur": "Primeur",
+      "cave": "Cave à vin",
+      "bar": "Bar de nuit",
+      "beaute": "Beauté",
+      "onglerie": "Onglerie",
+      "spa": "Spa",
+      "sport": "Sport",
+      "librairie": "Librairie",
+      "fleuriste": "Fleuriste",
+      "pressing": "Pressing",
+      "garage": "Garage",
+      "lavage": "Lavage auto",
+      "animalerie": "Animalerie",
+      "marbre": "Marbre",
+      "bois": "Bois clair",
+      "kraft": "Papier kraft",
+      "terrazzo": "Terrazzo",
+      "aquarelle": "Aquarelle",
+      "tropical": "Feuillage",
+      "neon": "Néon",
+      "confettis": "Confettis"
+    },
+    "shapes": {
+      "circle": "Rond",
+      "squircle": "Arrondi doux",
+      "rounded": "Carré arrondi",
+      "square": "Carré",
+      "arch": "Arche",
+      "blob": "Galet",
+      "hexagon": "Hexagone",
+      "pentagon": "Pentagone",
+      "octagon": "Octogone",
+      "diamond": "Losange",
+      "rosette": "Sceau",
+      "burst": "Éclat",
+      "scallop": "Fleur",
+      "quatrefoil": "Trèfle",
+      "star": "Étoile",
+      "shield": "Écusson",
+      "heart": "Cœur",
+      "drop": "Goutte",
+      "leaf": "Feuille",
+      "cloud": "Nuage",
+      "bubble": "Bulle",
+      "ticket": "Ticket",
+      "postage": "Timbre"
+    },
+    "styles": {
+      "sober": "Sobre et pro",
+      "warm": "Chaleureux",
+      "luxe": "Luxe",
+      "fun": "Coloré",
+      "nature": "Nature",
+      "modern": "Moderne"
+    },
+    "themes": {
+      "signature": "Signature",
+      "epure": "Épuré",
+      "monochrome": "Monochrome",
+      "vitrine": "Vitrine",
+      "luxe": "Noir et or",
+      "vif": "Couleur vive",
+      "chaleureux": "Fait main",
+      "nature": "Nature"
+    },
+    "palettes": {
+      "nuit": "Bleu nuit",
+      "encre": "Noir et or",
+      "creme": "Crème et café",
+      "bordeaux": "Bordeaux",
+      "foret": "Vert forêt",
+      "menthe": "Menthe",
+      "corail": "Corail",
+      "peche": "Pêche",
+      "lavande": "Lavande",
+      "violet": "Violet électrique",
+      "rose": "Rose poudré",
+      "fuchsia": "Fuchsia",
+      "ocean": "Océan",
+      "ciel": "Ciel",
+      "soleil": "Soleil",
+      "terracotta": "Terracotta",
+      "olive": "Olive",
+      "sable": "Sable",
+      "ardoise": "Ardoise",
+      "blanc": "Blanc minimal",
+      "noir": "Noir intense",
+      "cerise": "Cerise",
+      "emeraude": "Émeraude et or",
+      "pastel": "Pastel"
+    },
+    "patterns": {
+      "dots": "Pois",
+      "stripes": "Rayures",
+      "grid": "Quadrillage",
+      "waves": "Vagues",
+      "zigzag": "Zigzag",
+      "checks": "Damier",
+      "confetti": "Confettis",
+      "stars": "Étoiles",
+      "hearts": "Cœurs",
+      "crosses": "Croix"
+    },
+    "templateGroups": {
+      "pro": "Pro et sobre",
+      "food": "Restauration",
+      "sweet": "Douceurs",
+      "drinks": "Cafés et bars",
+      "beauty": "Beauté",
+      "shops": "Commerces",
+      "services": "Services",
+      "styles": "Styles"
+    },
+    "templates": {
+      "corporate": {
+        "name": "Corporate",
+        "sector": "Bleu institutionnel"
+      },
+      "graphite": {
+        "name": "Graphite",
+        "sector": "Gris anthracite"
+      },
+      "ivoire": {
+        "name": "Ivoire",
+        "sector": "Clair et raffiné"
+      },
+      "marine-or": {
+        "name": "Marine et or",
+        "sector": "Élégant"
+      },
+      "sauge": {
+        "name": "Sauge",
+        "sector": "Doux et naturel"
+      },
+      "bordeaux-pro": {
+        "name": "Bordeaux",
+        "sector": "Chic et chaleureux"
+      },
+      "cabinet": {
+        "name": "Cabinet",
+        "sector": "Santé, professions libérales"
+      },
+      "atelier": {
+        "name": "Atelier",
+        "sector": "Artisans, réparation"
+      },
+      "studio": {
+        "name": "Studio",
+        "sector": "Beauté, mode"
+      },
+      "signature": {
+        "name": "Signature",
+        "sector": "Noir intense"
+      },
+      "sushi": {
+        "name": "Sushi",
+        "sector": "Restaurant japonais"
+      },
+      "ramen": {
+        "name": "Ramen",
+        "sector": "Cuisine asiatique"
+      },
+      "pizzeria": {
+        "name": "Pizzeria",
+        "sector": "Pizzeria"
+      },
+      "snack": {
+        "name": "Snack",
+        "sector": "Burger, kebab"
+      },
+      "tacos": {
+        "name": "Tacos",
+        "sector": "Street food mexicaine"
+      },
+      "poulet": {
+        "name": "Poulet frit",
+        "sector": "Fried chicken, snack"
+      },
+      "poke": {
+        "name": "Poké et healthy",
+        "sector": "Bowls, salades"
+      },
+      "boulangerie": {
+        "name": "Boulangerie",
+        "sector": "Boulangerie, viennoiserie"
+      },
+      "patisserie": {
+        "name": "Pâtisserie",
+        "sector": "Pâtisserie fine"
+      },
+      "chocolaterie": {
+        "name": "Chocolaterie",
+        "sector": "Chocolats, confiserie"
+      },
+      "creperie": {
+        "name": "Crêperie",
+        "sector": "Crêpes, galettes"
+      },
+      "glacier": {
+        "name": "Glacier",
+        "sector": "Glaces, desserts"
+      },
+      "gouter": {
+        "name": "Goûter",
+        "sector": "Cookies, biscuits"
+      },
+      "cupcakes": {
+        "name": "Cupcakes",
+        "sector": "Gâteaux, anniversaires"
+      },
+      "cafe": {
+        "name": "Café",
+        "sector": "Coffee shop"
+      },
+      "salon-the": {
+        "name": "Salon de thé",
+        "sector": "Thés, infusions"
+      },
+      "bubble-tea": {
+        "name": "Bubble tea",
+        "sector": "Boissons, thés glacés"
+      },
+      "bar-jus": {
+        "name": "Bar à jus",
+        "sector": "Jus, smoothies"
+      },
+      "bar": {
+        "name": "Bar à cocktails",
+        "sector": "Bar, lounge"
+      },
+      "brasserie": {
+        "name": "Brasserie",
+        "sector": "Bières, pub"
+      },
+      "cave": {
+        "name": "Cave à vin",
+        "sector": "Vins, bar à vin"
+      },
+      "barbier": {
+        "name": "Barbier",
+        "sector": "Coiffure homme"
+      },
+      "barbier-vintage": {
+        "name": "Barbier vintage",
+        "sector": "Rasage, barbe"
+      },
+      "coiffure": {
+        "name": "Salon de coiffure",
+        "sector": "Coiffure, couleur"
+      },
+      "beaute": {
+        "name": "Institut de beauté",
+        "sector": "Beauté, esthétique"
+      },
+      "maquillage": {
+        "name": "Maquillage",
+        "sector": "Make-up, cils"
+      },
+      "onglerie": {
+        "name": "Onglerie",
+        "sector": "Ongles, manucure"
+      },
+      "spa": {
+        "name": "Spa et massage",
+        "sector": "Bien-être, yoga"
+      },
+      "primeur": {
+        "name": "Primeur",
+        "sector": "Fruits et légumes"
+      },
+      "boucherie": {
+        "name": "Boucherie",
+        "sector": "Boucherie, charcuterie"
+      },
+      "poissonnerie": {
+        "name": "Poissonnerie",
+        "sector": "Poissons, fruits de mer"
+      },
+      "fromagerie": {
+        "name": "Fromagerie",
+        "sector": "Fromages, crèmerie"
+      },
+      "fleuriste": {
+        "name": "Fleuriste",
+        "sector": "Fleurs, décoration"
+      },
+      "librairie": {
+        "name": "Librairie",
+        "sector": "Livres, papeterie"
+      },
+      "opticien": {
+        "name": "Opticien",
+        "sector": "Lunettes, vue"
+      },
+      "bijouterie": {
+        "name": "Bijouterie",
+        "sector": "Bijoux, montres"
+      },
+      "animalerie": {
+        "name": "Animalerie",
+        "sector": "Animaux, toilettage"
+      },
+      "lavage": {
+        "name": "Lavage auto",
+        "sector": "Lavage, détailing"
+      },
+      "garage": {
+        "name": "Garage",
+        "sector": "Mécanique, entretien"
+      },
+      "pressing": {
+        "name": "Pressing",
+        "sector": "Pressing, laverie"
+      },
+      "dentiste": {
+        "name": "Cabinet dentaire",
+        "sector": "Santé, soins"
+      },
+      "sport": {
+        "name": "Salle de sport",
+        "sector": "Sport, fitness"
+      },
+      "classique": {
+        "name": "Classique",
+        "sector": "Tous commerces"
+      },
+      "minimal": {
+        "name": "Minimal",
+        "sector": "Sobre et élégant"
+      },
+      "nuit": {
+        "name": "Nuit étoilée",
+        "sector": "Service premium"
+      },
+      "noir-or": {
+        "name": "Noir et or",
+        "sector": "Luxe"
+      },
+      "tampon-encreur": {
+        "name": "Tampon encreur",
+        "sector": "Fait main, artisan"
+      },
+      "neon": {
+        "name": "Néon",
+        "sector": "Soirée, gaming"
+      },
+      "pastel": {
+        "name": "Pastel",
+        "sector": "Doux et coloré"
+      },
+      "retro": {
+        "name": "Rétro",
+        "sector": "Années 70"
+      },
+      "fete": {
+        "name": "Fête",
+        "sector": "Événements, enfants"
+      },
+      "tropical": {
+        "name": "Tropical",
+        "sector": "Été, vacances"
+      },
+      "terrazzo": {
+        "name": "Terrazzo",
+        "sector": "Déco, concept store"
+      },
+      "aquarelle": {
+        "name": "Aquarelle",
+        "sector": "Doux, artistique"
+      }
+    },
+    "sectors": {
+      "restauration": {
+        "label": "Restauration",
+        "specialties": {
+          "pizzeria": {
+            "label": "Pizzeria",
+            "keywords": "pizza italien"
+          },
+          "japonais": {
+            "label": "Sushi et japonais",
+            "keywords": "sushi maki japonais"
+          },
+          "asiatique": {
+            "label": "Cuisine asiatique",
+            "keywords": "wok ramen thaï vietnamien chinois"
+          },
+          "burger": {
+            "label": "Burger",
+            "keywords": "burger snack fast-food"
+          },
+          "kebab": {
+            "label": "Kebab",
+            "keywords": "kebab grec doner snack"
+          },
+          "tacos": {
+            "label": "Tacos",
+            "keywords": "tacos mexicain street food"
+          },
+          "poulet": {
+            "label": "Poulet frit",
+            "keywords": "fried chicken poulet"
+          },
+          "street-food": {
+            "label": "Hot-dog et street food",
+            "keywords": "hot-dog food truck"
+          },
+          "healthy": {
+            "label": "Healthy et poké",
+            "keywords": "poké salade bowl healthy"
+          },
+          "restaurant": {
+            "label": "Restaurant traditionnel",
+            "keywords": "restaurant brasserie bistrot"
+          },
+          "traiteur": {
+            "label": "Traiteur",
+            "keywords": "traiteur plats à emporter"
+          }
+        }
+      },
+      "douceurs": {
+        "label": "Boulangerie et douceurs",
+        "specialties": {
+          "boulangerie": {
+            "label": "Boulangerie",
+            "keywords": "pain viennoiserie"
+          },
+          "patisserie": {
+            "label": "Pâtisserie",
+            "keywords": "gâteaux pâtisserie fine"
+          },
+          "chocolaterie": {
+            "label": "Chocolaterie",
+            "keywords": "chocolats pralines"
+          },
+          "glacier": {
+            "label": "Glacier",
+            "keywords": "glaces sorbets"
+          },
+          "creperie": {
+            "label": "Crêperie",
+            "keywords": "crêpes galettes gaufres"
+          },
+          "confiserie": {
+            "label": "Confiserie, goûter",
+            "keywords": "bonbons cookies donuts"
+          }
+        }
+      },
+      "cafes": {
+        "label": "Cafés et bars",
+        "specialties": {
+          "cafe": {
+            "label": "Café, coffee shop",
+            "keywords": "café expresso brunch"
+          },
+          "the": {
+            "label": "Salon de thé",
+            "keywords": "thé infusion"
+          },
+          "bubble-tea": {
+            "label": "Bubble tea",
+            "keywords": "thé perles boissons"
+          },
+          "jus": {
+            "label": "Bar à jus",
+            "keywords": "jus smoothies fruits"
+          },
+          "cocktail": {
+            "label": "Bar à cocktails",
+            "keywords": "bar lounge soirée"
+          },
+          "brasserie": {
+            "label": "Brasserie, pub",
+            "keywords": "bières pub"
+          },
+          "cave": {
+            "label": "Cave et bar à vin",
+            "keywords": "vins caviste"
+          }
+        }
+      },
+      "beaute": {
+        "label": "Beauté et bien-être",
+        "specialties": {
+          "barbier": {
+            "label": "Barbier",
+            "keywords": "barbe rasage coiffure homme"
+          },
+          "coiffure": {
+            "label": "Salon de coiffure",
+            "keywords": "coiffeur couleur brushing"
+          },
+          "onglerie": {
+            "label": "Onglerie",
+            "keywords": "ongles manucure"
+          },
+          "institut": {
+            "label": "Institut de beauté",
+            "keywords": "soins esthétique"
+          },
+          "maquillage": {
+            "label": "Maquillage, cils",
+            "keywords": "make-up cils sourcils"
+          },
+          "spa": {
+            "label": "Spa et massage",
+            "keywords": "massage hammam"
+          },
+          "yoga": {
+            "label": "Yoga, pilates",
+            "keywords": "yoga pilates méditation"
+          },
+          "tatouage": {
+            "label": "Tatouage, piercing",
+            "keywords": "tattoo piercing"
+          }
+        }
+      },
+      "sante": {
+        "label": "Santé",
+        "specialties": {
+          "pharmacie": {
+            "label": "Pharmacie",
+            "keywords": "pharmacie parapharmacie"
+          },
+          "opticien": {
+            "label": "Opticien",
+            "keywords": "lunettes vue lentilles"
+          },
+          "dentiste": {
+            "label": "Cabinet dentaire",
+            "keywords": "dentiste sourire"
+          },
+          "kine": {
+            "label": "Kiné, ostéo",
+            "keywords": "kinésithérapeute ostéopathe"
+          },
+          "audition": {
+            "label": "Audioprothésiste",
+            "keywords": "audition appareils"
+          },
+          "veterinaire": {
+            "label": "Vétérinaire",
+            "keywords": "vétérinaire animaux"
+          }
+        }
+      },
+      "alimentation": {
+        "label": "Commerces de bouche",
+        "specialties": {
+          "boucherie": {
+            "label": "Boucherie, charcuterie",
+            "keywords": "viande traiteur"
+          },
+          "poissonnerie": {
+            "label": "Poissonnerie",
+            "keywords": "poissons fruits de mer"
+          },
+          "fromagerie": {
+            "label": "Fromagerie",
+            "keywords": "fromages crèmerie"
+          },
+          "primeur": {
+            "label": "Primeur",
+            "keywords": "fruits légumes"
+          },
+          "epicerie": {
+            "label": "Épicerie fine",
+            "keywords": "épicerie produits fins"
+          },
+          "bio": {
+            "label": "Bio et vrac",
+            "keywords": "bio vrac zéro déchet"
+          }
+        }
+      },
+      "boutiques": {
+        "label": "Boutiques",
+        "specialties": {
+          "fleuriste": {
+            "label": "Fleuriste",
+            "keywords": "fleurs bouquets"
+          },
+          "librairie": {
+            "label": "Librairie, papeterie",
+            "keywords": "livres papeterie"
+          },
+          "bijouterie": {
+            "label": "Bijouterie, horlogerie",
+            "keywords": "bijoux montres"
+          },
+          "mode": {
+            "label": "Prêt-à-porter",
+            "keywords": "vêtements mode boutique"
+          },
+          "chaussures": {
+            "label": "Chaussures",
+            "keywords": "chaussures baskets"
+          },
+          "deco": {
+            "label": "Déco, concept store",
+            "keywords": "décoration cadeaux"
+          },
+          "animalerie": {
+            "label": "Animalerie, toilettage",
+            "keywords": "animaux toilettage"
+          },
+          "jouets": {
+            "label": "Jouets et jeux",
+            "keywords": "jouets jeux enfants"
+          }
+        }
+      },
+      "services": {
+        "label": "Services",
+        "specialties": {
+          "pressing": {
+            "label": "Pressing, laverie",
+            "keywords": "pressing laverie blanchisserie"
+          },
+          "cordonnerie": {
+            "label": "Cordonnerie, clés",
+            "keywords": "cordonnier clés serrurier"
+          },
+          "couture": {
+            "label": "Retouche, couture",
+            "keywords": "retouches couture mercerie"
+          },
+          "telephonie": {
+            "label": "Réparation téléphone",
+            "keywords": "téléphone informatique réparation"
+          },
+          "imprimerie": {
+            "label": "Imprimerie, photo",
+            "keywords": "impression photo copies"
+          }
+        }
+      },
+      "auto": {
+        "label": "Auto et mobilité",
+        "specialties": {
+          "garage": {
+            "label": "Garage",
+            "keywords": "garage mécanique entretien"
+          },
+          "lavage": {
+            "label": "Lavage auto",
+            "keywords": "lavage auto détailing"
+          },
+          "auto-ecole": {
+            "label": "Auto-école",
+            "keywords": "auto-école permis conduite"
+          },
+          "velo": {
+            "label": "Vélo",
+            "keywords": "vélo cycles réparation"
+          },
+          "taxi": {
+            "label": "Taxi, VTC",
+            "keywords": "taxi vtc chauffeur"
+          }
+        }
+      },
+      "loisirs": {
+        "label": "Sport et loisirs",
+        "specialties": {
+          "salle": {
+            "label": "Salle de sport",
+            "keywords": "fitness musculation"
+          },
+          "danse": {
+            "label": "Danse, musique",
+            "keywords": "danse musique cours"
+          },
+          "jeux": {
+            "label": "Jeux, escape game",
+            "keywords": "escape game bowling jeux"
+          },
+          "cinema": {
+            "label": "Cinéma, spectacle",
+            "keywords": "cinéma théâtre spectacle"
+          },
+          "hotel": {
+            "label": "Hôtel, gîte",
+            "keywords": "hôtel chambre d'hôtes gîte"
+          }
+        }
+      }
+    }
+  },
+  "program": {
+    "title": "Programme de fidélité",
+    "subtitle": "Créez votre carte : modèle, couleurs, forme des tampons, photo, logo et textes. Puis les règles du programme.",
+    "min2": "2 caractères minimum",
+    "pointsFormat": "Nombre, deux décimales maximum",
+    "savedGoal": "Enregistré. Le nouvel objectif s'applique aux nouvelles cartes ; les cartes en cours gardent le leur.",
+    "saved": "Enregistré. Les cartes déjà installées chez vos clients se mettent à jour dans quelques minutes.",
+    "livePreview": "Aperçu en direct",
+    "rewardFallback": "Récompense",
+    "sampleFirstName": "Camille",
+    "previewStamps": "Tampons sur l'aperçu",
+    "previewPoints": "Points sur l'aperçu",
+    "appearance": "Apparence de la carte",
+    "appearanceHint": "La même sur la carte web, dans Apple Wallet et dans Google Wallet.",
+    "rules": "Règles",
+    "programName": "Nom du programme",
+    "programNameHint": "Affiché sur la carte Google.",
+    "reward": "Récompense",
+    "goalStamps": "Tampons pour la récompense",
+    "goalPoints": "Points pour la récompense",
+    "goalHint": "Nouvelles cartes seulement : les cartes en cours gardent leur objectif.",
+    "welcomeStamps": "Tampons offerts à l'inscription",
+    "welcomePoints": "Points offerts à l'inscription",
+    "cooldown": "Délai entre deux tampons (minutes)",
+    "cooldownHint": "Évite les tampons en double. 0 = aucun délai.",
+    "maxPerDay": "Maximum par jour et par carte",
+    "pointsPerEuro": "Points par euro dépensé",
+    "typeStamps": "Type de programme : tampons (non modifiable, pour ne pas fausser les cartes en cours).",
+    "typePoints": "Type de programme : points (non modifiable, pour ne pas fausser les cartes en cours).",
+    "unsaved": "Modifications non enregistrées",
+    "fixErrors": "Corrigez les champs en rouge pour enregistrer"
+  },
+  "previews": {
+    "label": "Aperçu",
+    "web": "Carte web",
+    "apple": "Apple",
+    "google": "Google",
+    "webHint": "La carte que le client garde dans son navigateur, sans application.",
+    "appleHint": "Le compteur s'affiche en haut à droite, les tampons dans le bandeau et les conditions au dos de la carte.",
+    "googleHint": "Google choisit seul la couleur du texte selon le fond. Les champs et les conditions s'affichent dans le détail de la carte.",
+    "sampleQr": "QR code de la carte (exemple)",
+    "goal": "Objectif"
+  },
+  "design": {
+    "fieldChoices": {
+      "firstName": "Prénom du client",
+      "reward": "Récompense",
+      "remaining": "Tampons restants avant la récompense",
+      "remainingPoints": "Points restants avant la récompense",
+      "rewardsAvailable": "Récompenses disponibles",
+      "custom": "Texte libre (offre, horaires, réseau social…)",
+      "none": "Rien"
+    },
+    "tabs": {
+      "assistant": "Assistant",
+      "templates": "Modèles",
+      "colors": "Couleurs",
+      "stamps": "Tampons",
+      "gauge": "Jauge",
+      "banner": "Bannière",
+      "logo": "Logo",
+      "texts": "Textes"
+    },
+    "tablist": "Réglages de la carte",
+    "templatesTitle": "Partir d'un modèle ({count})",
+    "templatesHint": "Couleurs, tampons et bannière d'un coup ; votre logo, votre photo et vos textes sont gardés. Tout reste modifiable ensuite.",
+    "families": "Familles de modèles",
+    "all": "Tous",
+    "cards": "Modèles de carte",
+    "palettes": "Palettes",
+    "palettesHint": "{count} harmonies prêtes et lisibles : carte, tampons et fond du bandeau (sauf photo).",
+    "cardColors": "Couleurs de la carte",
+    "cardColorsHint": "Le fond, le texte et les petits libellés (au-dessus des valeurs).",
+    "background": "Fond",
+    "text": "Texte",
+    "labels": "Libellés",
+    "theBackground": "le fond",
+    "weights": {
+      "thin": "Trait fin",
+      "regular": "Normal",
+      "bold": "Épais"
+    },
+    "empty": {
+      "outline": "Contour",
+      "dashed": "Pointillés",
+      "faded": "Transparent",
+      "solid": "Plein"
+    },
+    "shapeStamps": "Forme des tampons",
+    "shapeBadge": "Forme du badge de récompense",
+    "iconStamps": "Icône des tampons",
+    "iconBadge": "Icône du badge",
+    "iconHint": "Plus de 200 icônes au trait par thème, 50 illustrations en couleur, ou votre logo.",
+    "noIcon": "Sans icône (forme seule)",
+    "weight": "Épaisseur du trait des icônes",
+    "colorsStamp": "Couleurs du tampon",
+    "colorsGauge": "Couleurs de la jauge",
+    "stamp": "Tampon",
+    "gaugeFilled": "Jauge remplie",
+    "icon": "Icône",
+    "theStamp": "le tampon",
+    "border": "Bordure autour du tampon",
+    "borderColor": "Bordure",
+    "tilt": "Tampons penchés",
+    "tiltHint": "Chaque tampon est légèrement incliné, comme donné à la main avec un tampon encreur.",
+    "emptyStamps": "Cases encore vides",
+    "emptyGauge": "Partie vide de la jauge",
+    "emptyStyle": "Style des cases vides",
+    "emptySlot": "Case vide",
+    "filledSlot": "Case remplie",
+    "emptyColor": "Couleur des cases vides",
+    "numbers": "Numéroter les cases vides",
+    "numbersHint": "1, 2, 3… : le client voit d'un coup d'œil où il en est.",
+    "emptyIcon": "Icône visible en transparence sur les cases vides",
+    "emptyIconHint": "Les numéros remplacent l'icône sur les cases vides.",
+    "rewardStamps": "Dernière case : la récompense",
+    "rewardGauge": "Récompense au bout de la jauge",
+    "rewardHint": "Son icône reste visible, même vide : le client sait ce qui l'attend.",
+    "rewardIcon": "Icône de la récompense",
+    "rewardNone": "Comme les autres cases",
+    "bannerKinds": {
+      "color": "Couleur",
+      "gradient": "Dégradé",
+      "pattern": "Motif",
+      "library": "Photos",
+      "image": "Ma photo"
+    },
+    "photoGroups": {
+      "trade": "Métiers",
+      "texture": "Textures"
+    },
+    "bannerTitle": "Fond du bandeau",
+    "bannerHint": "La zone des tampons, au milieu de la carte (bannière en bas de la carte Google).",
+    "bannerKind": "Type de bannière",
+    "bannerColor": "Couleur du bandeau",
+    "from": "Première couleur",
+    "to": "Seconde couleur",
+    "angle": "Direction du dégradé",
+    "patterns": "Motifs",
+    "patternColor": "Motif",
+    "strength": "Intensité du motif",
+    "libraryTitle": "Photos de la bibliothèque",
+    "libraryHint": "Créées pour FidéliPass, libres d'utilisation sur vos cartes.",
+    "photoOrTexture": "Photos ou textures",
+    "yourPhoto": "Votre photo",
+    "yourPhotoHint": "Une photo de votre vitrine, de vos produits ou de votre équipe. Vous la cadrez ensuite au format du bandeau (3 : 1).",
+    "currentPhoto": "Votre photo actuelle",
+    "changePhoto": "Changer de photo",
+    "choosePhoto": "Choisir une photo",
+    "dim": "Assombrir la photo",
+    "logoTitle": "Logo du commerce",
+    "logoHint": "En haut de la carte (et dans le rond de la carte Google). PNG à fond transparent conseillé.",
+    "yourLogo": "Votre logo",
+    "noLogo": "Aucun logo",
+    "replaceLogo": "Remplacer le logo",
+    "uploadLogo": "Envoyer un logo",
+    "remove": "Retirer",
+    "showName": "Afficher le nom du commerce à côté du logo",
+    "showNameHint": "Désactivez-le si votre logo contient déjà le nom.",
+    "showNameNoLogo": "Sans logo, le nom est toujours affiché.",
+    "counter": "Libellé du compteur",
+    "counterHint": "En haut à droite de la carte. Vide : « {label} ».",
+    "counterPlaceholderStamps": "Tampons, Coupes, Cafés…",
+    "counterPlaceholderPoints": "Points",
+    "leftField": "Champ de gauche (sous le bandeau)",
+    "rightField": "Champ de droite",
+    "fieldLabel": "Son libellé",
+    "fieldLabelHint": "Vide : « {label} ».",
+    "customText": "Texte affiché",
+    "customHint": "30 caractères maximum, le même pour tous vos clients.",
+    "customPlaceholder": "-10 % le mardi, @moncommerce…",
+    "conditions": "Conditions (au dos de la carte)",
+    "conditionsHint": "Facultatif, 500 caractères maximum.",
+    "conditionsPlaceholder": "Votre récompense au bout de {goal} {unit}. Montrez votre carte au comptoir."
+  },
+  "pickers": {
+    "lowContrast": "Peu lisible sur {against} (contraste {ratio}:1).",
+    "pickColor": "{label} : choisir une couleur",
+    "colorCode": "{label} : code couleur",
+    "shapes": "Forme des tampons",
+    "library": "{label} — bibliothèque",
+    "modes": {
+      "icons": "Icônes",
+      "art": "Illustrations",
+      "more": "Autres"
+    },
+    "searchIcons": "Rechercher : café, ciseaux, pizza…",
+    "searchArt": "Rechercher : sushi, glace, fleur…",
+    "search": "{label} : rechercher",
+    "themes": "Thèmes",
+    "allIcons": "Toutes",
+    "noIcon": "Aucune icône pour « {query} ». Essayez les illustrations.",
+    "noArt": "Aucune illustration pour « {query} ».",
+    "myLogo": "Mon logo",
+    "myLogoHint": "Votre logo dans chaque tampon",
+    "uploadLogoFirst": "Envoyez d'abord votre logo (onglet Logo)"
+  },
+  "assistant": {
+    "weights": {
+      "thin": "Fin",
+      "regular": "Normal",
+      "bold": "Épais"
+    },
+    "noLogoColor": "Pas de couleur nette dans votre logo : choisissez-la ci-dessous.",
+    "logoUnreadable": "Logo illisible : choisissez la couleur ci-dessous.",
+    "activity": "Votre activité",
+    "activityHint": "On vous propose ensuite des thèmes, des icônes et des modèles faits pour votre métier.",
+    "domain": "Domaine",
+    "specialty": "Votre spécialité",
+    "specialtyLabel": "Spécialité",
+    "brand": "Votre marque",
+    "brandHint": "La couleur de votre enseigne et le style que vous voulez donner à votre carte.",
+    "brandColor": "Couleur de la marque",
+    "logoColor": "Prendre la couleur de mon logo",
+    "style": "Style",
+    "allStyles": "Tous les styles",
+    "themesFor": "Thèmes pro pour « {specialty} »",
+    "themesForBrand": "Thèmes pro pour votre marque",
+    "themesHint": "Calculés à partir de votre couleur : textes toujours lisibles. Votre logo, votre photo et vos textes sont gardés.",
+    "themes": "Thèmes pro",
+    "yourBusiness": "Votre commerce",
+    "tradeIcons": "Icônes simples du métier",
+    "tradeIconsHint": "Au trait, sobres et lisibles. Touchez-en une pour l'utiliser dans vos tampons.",
+    "tradeIconsLabel": "Icônes du métier",
+    "illustration": "Illustration : {label}",
+    "tradeTemplates": "Modèles de votre métier",
+    "tradeTemplatesHint": "Des cartes toutes prêtes, avec photo et illustrations.",
+    "tradeTemplatesLabel": "Modèles du métier"
+  },
+  "images": {
+    "unreadableChoose": "Image illisible. Choisissez une photo JPEG ou PNG.",
+    "noCanvas": "Votre navigateur ne permet pas de préparer l'image.",
+    "tooDetailed": "Photo trop détaillée : essayez une autre image.",
+    "logoTooSmall": "Logo trop petit : 64 pixels de côté au minimum.",
+    "logoTooHeavy": "Logo trop lourd : essayez une version plus simple (PNG).",
+    "unreadable": "Image illisible.",
+    "crop": "Cadrer la photo",
+    "cropHint": "Glissez la photo pour choisir la partie visible ; les tampons se posent par-dessus.",
+    "bannerPhoto": "Photo de la bannière",
+    "zoom": "Zoom",
+    "usePhoto": "Utiliser cette photo"
+  }
+}

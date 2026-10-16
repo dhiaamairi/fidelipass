@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "title": "Counter"
+  },
+  "brand": "FidéliPass · Counter",
+  "activate": {
+    "title": "Activate this device",
+    "body": "In your dashboard, open \"Devices\" and create a pairing code, then enter it here.",
+    "code": "Pairing code",
+    "deviceName": "Device name",
+    "deviceNameHint": "Optional, for example \"Till\" or \"Back tablet\".",
+    "submit": "Activate"
+  },
+  "camera": {
+    "unavailable": "Camera unavailable: allow access to the camera, or find the customer by phone number."
+  },
+  "pin": {
+    "title": "Enter your code",
+    "typed": "{n} of 4 digits entered",
+    "delete": "Delete",
+    "refused": "{message}. {attempts}.",
+    "attemptsLeft": {
+      "one": "{count} attempt left",
+      "other": "{count} attempts left"
+    },
+    "lastAttempt": "Last attempt before lock"
+  },
+  "stage": {
+    "label": "Counter",
+    "switch": "Switch",
+    "switchStaff": "Switch employee",
+    "notACard": "This QR code is not a loyalty card.",
+    "hintCameraOff": "Barcode scanner, or search by phone",
+    "hint": "Hold the card's QR code in front of the camera",
+    "byPhone": "By phone",
+    "newCustomer": "New customer",
+    "sheets": {
+      "phone": "Find a customer",
+      "enroll": "New customer",
+      "card": "Customer card"
+    }
+  },
+  "card": {
+    "unknown": "Unknown or deactivated card.",
+    "stampAdded": "Stamp added",
+    "pointsAdded": "+{count} {unit}",
+    "flash": "{added} · {balance} / {goal}",
+    "unlocked": "Reward unlocked!",
+    "rewardGiven": "Reward given: {reward}",
+    "voided": "Operation cancelled · {balance} / {goal}",
+    "fallbackTitle": "Card",
+    "backToScan": "Back to scanning",
+    "loading": "Loading the card",
+    "rewardAvailable": "Reward available: {reward}",
+    "notNow": "Not now",
+    "confirmRedeem": "Confirm handover",
+    "useReward": "Use the reward",
+    "undo": "Undo",
+    "amount": "Purchase amount (€)",
+    "amountPlaceholder": "12.50",
+    "addPoints": "Add the points",
+    "addStamp": "+ 1 stamp",
+    "recent": "Latest operations",
+    "voidedTag": "cancelled",
+    "voidConfirm": "Cancel this operation?",
+    "no": "No",
+    "yes": "Yes"
+  },
+  "enroll": {
+    "title": "New customer",
+    "subtitle": "Sign-up at the counter.",
+    "firstName": "First name",
+    "phone": "Phone",
+    "consent": "The customer agrees to receive the business's offers on their card (ask them).",
+    "submit": "Create the card",
+    "existing": "{name} already had a card: here it is.",
+    "created": "Card created for {name}. To get it on their phone: scan the business's poster, then \"I already have a card\"."
+  },
+  "search": {
+    "title": "Find a customer",
+    "subtitle": "For a customer who came without their phone.",
+    "phone": "Customer's phone number",
+    "enroll": "Sign up",
+    "notFound": "No customer with this number.",
+    "submit": "Search"
+  }
+}

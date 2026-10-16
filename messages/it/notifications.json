@@ -1,0 +1,45 @@
+{
+  "sms": {
+    "otp": "{merchant}: il tuo codice è {code}. Valido 10 minuti. Non comunicarlo a nessuno."
+  },
+  "wallet": {
+    "welcomeHeader": "Benvenuto da {merchant}",
+    "welcomeBody": "La tua carta fedeltà è pronta: {reward} dopo {goal} {unit}.",
+    "rewardHeader": "Premio disponibile",
+    "rewardBody": "{reward}: mostra la tua carta alla cassa.",
+    "redeemHeader": "Premio utilizzato",
+    "redeemBody": "Grazie! La tua carta riparte da capo.",
+    "winbackHeader": "Ci manchi!",
+    "winbackBody": "Torna da {merchant}: la tua carta ti aspetta ({balance} / {goal})."
+  },
+  "pass": {
+    "description": "Carta fedeltà {merchant}",
+    "balanceChanged": "La tua carta: %@",
+    "rules": "Regole",
+    "news": "Novità",
+    "address": "Indirizzo",
+    "defaultRules": "{reward} dopo {goal} {unit}. Mostra la tua carta alla cassa.",
+    "nearby": "Sei vicino a {merchant}!",
+    "goal": "Obiettivo",
+    "progress": "{shown} {unit} su {goal}"
+  },
+  "email": {
+    "payment_failed": {
+      "subject": "{merchant}: il pagamento del tuo abbonamento FidéliPass non è andato a buon fine",
+      "text": "Ciao,\n\nL'ultimo pagamento del tuo abbonamento FidéliPass non è stato effettuato. La tua cassa e le carte dei tuoi clienti continuano a funzionare normalmente.\n\nPer evitare che la dashboard passi in sola lettura, aggiorna il metodo di pagamento dalla scheda Abbonamento.\n\nIl team FidéliPass"
+    },
+    "trial_will_end": {
+      "subject": "{merchant}: la tua prova FidéliPass termina il {trialEnd}",
+      "text": "Ciao,\n\nLa tua prova gratuita di FidéliPass termina il {trialEnd}. Per continuare senza interruzioni, aggiungi un metodo di pagamento dalla scheda Abbonamento della dashboard.\n\nSenza metodo di pagamento, l'abbonamento verrà sospeso: la cassa e le carte dei tuoi clienti continueranno a funzionare, ma la dashboard passerà in sola lettura.\n\nIl team FidéliPass"
+    },
+    "weekly_report": {
+      "subject": "{merchant}: la tua settimana FidéliPass ({visits} visite)",
+      "text": "Ciao,\n\nEcco la tua settimana dal {weekStart} al {weekEnd}:\n\n- Visite: {visits} ({trend} rispetto alla settimana precedente, {visitsPrevious} visite)\n- Nuovi clienti: {newCustomers}\n- Premi offerti: {rewards}\n- Clienti tornati dopo un promemoria: {winbackReturned}\n- Clienti da ricontattare (assenti da 30 giorni): {atRisk}\n\nTrovi i dettagli nella tua dashboard.\n\nIl team FidéliPass"
+    }
+  },
+  "trend": {
+    "stable": "stabile",
+    "up": "in aumento",
+    "percent": "{sign}{value}%"
+  }
+}

@@ -8,9 +8,10 @@ import { STAMP_ICON_IDS } from "./icons";
 import { BANNER_LIBRARY_IDS, STAMP_ART_VALUES } from "./library";
 import { PATTERN_IDS } from "./patterns";
 import { SHAPE_IDS } from "./shapes";
+import { validationKey } from "@/lib/i18n/keys";
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
-const hex = z.string().regex(HEX, "Couleur #RRGGBB attendue");
+const hex = z.string().regex(HEX, validationKey("hexColor"));
 
 export const EMPTY_STYLES = ["outline", "dashed", "faded", "solid"] as const;
 export const ICON_WEIGHTS = ["thin", "regular", "bold"] as const;
@@ -18,15 +19,6 @@ export const ICON_WEIGHTS = ["thin", "regular", "bold"] as const;
 export const BRAND_STYLES = ["sober", "warm", "luxe", "fun", "nature", "modern"] as const;
 export const FIELD_KINDS = ["firstName", "reward", "remaining", "rewardsAvailable", "custom", "none"] as const;
 export type FieldKind = (typeof FIELD_KINDS)[number];
-
-export const FIELD_LABELS: Record<FieldKind, string> = {
-  firstName: "Prénom",
-  reward: "Récompense",
-  remaining: "Avant la récompense",
-  rewardsAvailable: "Récompenses",
-  custom: "Info",
-  none: "",
-};
 
 // Icône d'un tampon : tracé de la bibliothèque, tampon illustré (« art:sushi »), logo du commerce ou rien.
 const stampIcon = z.union([z.enum(STAMP_ICON_IDS), z.enum(STAMP_ART_VALUES), z.literal("logo"), z.literal("none")]);

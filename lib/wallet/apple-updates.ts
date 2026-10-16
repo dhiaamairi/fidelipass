@@ -1,9 +1,10 @@
 // Côté outbox : prévenir les iPhone qu'une carte a changé, et le message de bienvenue.
 import { and, eq, inArray, sql } from "drizzle-orm";
-import { cards, merchants, programs, walletRegistrations } from "@/lib/db/schema";
+import { cards, customers, merchants, programs, walletRegistrations } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { logInfo } from "@/lib/log";
-import { renderMessage } from "@/lib/messaging/templates";
+import { DEFAULT_LOCALE, isLocale } from "@/lib/i18n/config";
+import { renderMessage, unitLabel } from "@/lib/messaging/templates";
 import { createApnsTransport, type ApnsTransport } from "./apns";
 
 // Aucun appel APNs dans une transaction : lecture, envoi, puis nettoyage dans une autre transaction.
@@ -47,21 +48,24 @@ export async function pushAppleUpdate(
   return { sent: results.length - gone.length, removed };
 }
 
-// Message de bienvenue affiché au dos de la carte (champ « Actualité »). Rejouable : même texte.
+// Message de bienvenue affiché au dos de la carte (champ « Actualité »), dans la langue du client.
+// Rejouable : même texte.
 export async function setWelcomeMessage(merchantId: string, cardId: string): Promise<string | null> {
   return withMerchant(merchantId, async (tx) => {
     const [row] = await tx
-      .select({ merchant: merchants.name, reward: programs.rewardLabel, goal: cards.goal, type: programs.type })
+      .select({ merchant: merchants.name, reward: programs.rewardLabel, goal: cards.goal, type: programs.type, locale: customers.locale })
       .from(cards)
       .innerJoin(programs, eq(programs.id, cards.programId))
+      .innerJoin(customers, eq(customers.id, cards.customerId))
       .innerJoin(merchants, eq(merchants.id, cards.merchantId))
       .where(eq(cards.id, cardId));
     if (!row) return null;
-    const text = renderMessage("welcomeBody", {
-      reward: row.reward,
-      goal: String(row.goal),
-      unit: row.type === "stamps" ? "tampons" : "points",
-    });
+    const locale = isLocale(row.locale) ? row.locale : DEFAULT_LOCALE;
+    const text = renderMessage(
+      "welcomeBody",
+      { reward: row.reward, goal: String(row.goal), unit: unitLabel(row.type, row.goal, locale) },
+      locale,
+    );
     await tx.update(cards).set({ lastMessage: text, updatedAt: sql`now()` }).where(eq(cards.id, cardId));
     return text;
   });

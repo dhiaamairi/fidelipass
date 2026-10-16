@@ -5,7 +5,7 @@ import type { CustomerSession } from "@/lib/auth/customer";
 import { cards } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { logInfo } from "@/lib/log";
-import { renderMessage } from "@/lib/messaging/templates";
+import { renderMessage, unitLabel } from "@/lib/messaging/templates";
 import { PermanentOutboxError } from "@/lib/outbox/errors";
 import type { WalletUpdateReason } from "@/lib/outbox/payloads";
 import {
@@ -70,8 +70,8 @@ export async function updateGoogleCard(
   const vars = { reward: card.program.rewardLabel };
   await addMessage(http, cardId, {
     id: `evt-${eventId}`, // même identifiant si l'événement est rejoué
-    header: renderMessage(reason === "reward" ? "rewardHeader" : "redeemHeader", vars),
-    body: renderMessage(reason === "reward" ? "rewardBody" : "redeemBody", vars),
+    header: renderMessage(reason === "reward" ? "rewardHeader" : "redeemHeader", vars, card.locale),
+    body: renderMessage(reason === "reward" ? "rewardBody" : "redeemBody", vars, card.locale),
     notify,
   });
 }
@@ -87,11 +87,11 @@ export async function welcomeGoogleCard(
   const card = await withMerchant(merchantId, (tx) => loadGoogleCardData(tx, cardId));
   if (!card || card.expired) return;
   if (!card.googleObjectId) throw new Error("carte Google pas encore créée");
-  const unit = card.program.type === "stamps" ? "tampons" : "points";
+  const unit = unitLabel(card.program.type, card.goal, card.locale);
   await addMessage(http, cardId, {
     id: `evt-${eventId}`,
-    header: renderMessage("welcomeHeader", { merchant: card.program.merchant.name }),
-    body: renderMessage("welcomeBody", { reward: card.program.rewardLabel, goal: String(card.goal), unit }),
+    header: renderMessage("welcomeHeader", { merchant: card.program.merchant.name }, card.locale),
+    body: renderMessage("welcomeBody", { reward: card.program.rewardLabel, goal: String(card.goal), unit }, card.locale),
     notify: false,
   });
 }

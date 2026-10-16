@@ -5,6 +5,7 @@
 // tronqué. Purement décoratifs : masqués aux lecteurs d'écran, le texte voisin dit la même chose.
 import type { ReactNode } from "react";
 import { LoyaltyCard } from "@/components/loyalty-card";
+import { getT } from "@/lib/i18n/server";
 import { templateDesign, type ShowcaseCard } from "./content";
 
 // `cut` : seul le haut du téléphone est montré (la carte), coupé net comme une capture recadrée.
@@ -68,15 +69,16 @@ export function WalletPhone({ card, className = "", qr = true, cut = false }: { 
 }
 
 // L'écran du comptoir juste après un tampon : caméra, fiche de la cliente, « Annuler ».
-export function CounterPhone({ className = "" }: { className?: string }) {
+export async function CounterPhone({ className = "" }: { className?: string }) {
+  const t = await getT("home");
   return (
     <Phone tone="dark" className={className}>
       <div className="flex items-center justify-between px-5 pb-3">
         <div>
-          <p className="text-[11px] font-semibold tracking-wide text-zinc-500 uppercase">Comptoir</p>
-          <p className="text-[17px] font-semibold">Employé Démo</p>
+          <p className="text-[11px] font-semibold tracking-wide text-zinc-500 uppercase">{t("counter.phoneLabel")}</p>
+          <p className="text-[17px] font-semibold">{t("counter.phoneStaff")}</p>
         </div>
-        <span className="rounded-full bg-zinc-800 px-3.5 py-1.5 text-[13px] font-semibold">Changer</span>
+        <span className="rounded-full bg-zinc-800 px-3.5 py-1.5 text-[13px] font-semibold">{t("counter.phoneSwitch")}</span>
       </div>
       <div className="relative mx-4 flex flex-1 items-center justify-center overflow-hidden rounded-3xl bg-[radial-gradient(circle_at_50%_40%,#3f3f46,#18181b_70%)]">
         <div className="relative size-36">
@@ -89,8 +91,8 @@ export function CounterPhone({ className = "" }: { className?: string }) {
       </div>
       <div className="mt-4 rounded-t-[2rem] bg-zinc-900 px-5 pt-3 pb-9">
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-zinc-700" />
-        <p className="text-2xl leading-tight font-semibold">Sofia</p>
-        <p className="text-sm text-zinc-400">3 / 10 tampons</p>
+        <p className="text-2xl leading-tight font-semibold">{t("counter.phoneCustomer")}</p>
+        <p className="text-sm text-zinc-400">{t("counter.phoneProgress")}</p>
         <div className="mt-4 grid grid-cols-5 gap-2.5">
           {Array.from({ length: 10 }, (_, i) => (
             <span
@@ -102,10 +104,10 @@ export function CounterPhone({ className = "" }: { className?: string }) {
           ))}
         </div>
         <div className="mt-4 flex items-center justify-between gap-2 rounded-2xl bg-emerald-950/80 px-4 py-3 text-sm text-emerald-400">
-          <span>Tampon ajouté · 3 / 10</span>
-          <span className="rounded-full bg-black/60 px-3 py-1 font-semibold text-white">Annuler</span>
+          <span>{t("counter.phoneAdded")}</span>
+          <span className="rounded-full bg-black/60 px-3 py-1 font-semibold text-white">{t("counter.phoneUndo")}</span>
         </div>
-        <div className="mt-4 flex h-14 items-center justify-center rounded-2xl bg-[#82a9dd] text-lg font-semibold text-[#0b1a2e]">+ 1 tampon</div>
+        <div className="mt-4 flex h-14 items-center justify-center rounded-2xl bg-[#82a9dd] text-lg font-semibold text-[#0b1a2e]">{t("counter.phoneAddStamp")}</div>
       </div>
     </Phone>
   );

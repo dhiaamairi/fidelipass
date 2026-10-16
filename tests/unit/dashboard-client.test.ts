@@ -1,6 +1,9 @@
 // Tableau de bord côté navigateur : statut d'abonnement, dates, différences à enregistrer.
 import { describe, expect, it } from "vitest";
 import { changedFields, daysSince, formatDate, formatDateTime, formatPhone, isReadOnly, overviewPeriod, lastVisitLabel, percent, PLANS, subscriptionLabel } from "@/lib/client/dashboard";
+import { translator } from "@/lib/i18n/catalog";
+
+const common = translator("fr", "common");
 
 const sub = (status: "trialing" | "active" | "past_due" | "paused" | "canceled") => ({
   plan: "essential" as const,
@@ -20,15 +23,16 @@ describe("abonnement", () => {
   });
 
   it("libellé lisible", () => {
-    expect(subscriptionLabel(null)).toBe("Pas encore d'abonnement");
-    expect(subscriptionLabel(sub("trialing"))).toBe("Essentiel · essai gratuit");
-    expect(subscriptionLabel({ ...sub("past_due"), plan: "pro" })).toBe("Pro · paiement en échec");
+    expect(subscriptionLabel(null, common)).toBe("Pas encore d'abonnement");
+    expect(subscriptionLabel(sub("trialing"), common)).toBe("Essentiel · essai gratuit");
+    expect(subscriptionLabel({ ...sub("past_due"), plan: "pro" }, common)).toBe("Pro · paiement en échec");
+    expect(subscriptionLabel(sub("trialing"), translator("de", "common"))).toBe("Essenziell · kostenloser Test");
   });
 
   it("tarifs de la spec (HT)", () => {
     expect(PLANS).toEqual([
-      { id: "essential", name: "Essentiel", month: 29, year: 288 },
-      { id: "pro", name: "Pro", month: 49, year: 468 },
+      { id: "essential", month: 29, year: 288 },
+      { id: "pro", month: 49, year: 468 },
     ]);
   });
 });
@@ -37,22 +41,26 @@ describe("dates en heure de Paris", () => {
   const now = Date.parse("2026-10-12T10:00:00Z");
 
   it("formate en français, fuseau Europe/Paris", () => {
-    expect(formatDate("2026-10-11T23:30:00Z")).toBe("12 oct. 2026"); // déjà le 12 à Paris
-    expect(formatDateTime("2026-10-11T16:05:00Z")).toBe("11/10/2026 18:05");
-    expect(formatDate(null)).toBe("—");
+    expect(formatDate("2026-10-11T23:30:00Z", "fr")).toBe("12 oct. 2026"); // déjà le 12 à Paris
+    expect(formatDateTime("2026-10-11T16:05:00Z", "fr")).toBe("11/10/2026 18:05");
+    expect(formatDate(null, "fr")).toBe("—");
+    expect(formatDate("2026-10-11T23:30:00Z", "de")).toBe("12.10.2026");
+    expect(formatDateTime("2026-10-11T16:05:00Z", "en")).toBe("11/10/2026, 18:05");
   });
 
   it("dernière visite relative", () => {
     expect(daysSince(null, now)).toBeNull();
-    expect(lastVisitLabel(null, now)).toBe("Jamais venu");
-    expect(lastVisitLabel("2026-10-12T08:00:00Z", now)).toBe("Aujourd'hui");
-    expect(lastVisitLabel("2026-10-11T08:00:00Z", now)).toBe("Hier");
-    expect(lastVisitLabel("2026-09-01T10:00:00Z", now)).toBe("Il y a 41 jours");
+    expect(lastVisitLabel(null, now, common)).toBe("Jamais venu");
+    expect(lastVisitLabel("2026-10-12T08:00:00Z", now, common)).toBe("Aujourd'hui");
+    expect(lastVisitLabel("2026-10-11T08:00:00Z", now, common)).toBe("Hier");
+    expect(lastVisitLabel("2026-09-01T10:00:00Z", now, common)).toBe("Il y a 41 jours");
+    expect(lastVisitLabel("2026-09-01T10:00:00Z", now, translator("en", "common"))).toBe("41 days ago");
   });
 
   it("pourcentage arrondi, ou tiret sans donnée", () => {
-    expect(percent(0.4567)).toBe("46 %");
-    expect(percent(null)).toBe("—");
+    expect(percent(0.4567, "fr")).toMatch(/^46\s%$/u); // espace fine insécable en français
+    expect(percent(0.4567, "en")).toBe("46%");
+    expect(percent(null, "fr")).toBe("—");
   });
 });
 

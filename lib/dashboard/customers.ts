@@ -1,7 +1,9 @@
 // Clients du commerce vus par le patron (SPEC §6.4). Le patron est responsable du traitement :
 // il voit les numéros (fiche, export), mais la liste ne les affiche que masqués.
 import { and, desc, eq, ilike, isNull, lt, or, sql, type SQL } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { translator } from "@/lib/i18n/catalog";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { auditLogs, cards, customers, merchants, staff, transactions } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { adjust, type OperationResult } from "@/lib/loyalty/transactions";
@@ -19,7 +21,7 @@ function encodeCursor(createdAt: Date, id: string): string {
 function decodeCursor(cursor: string): { createdAt: string; id: string } {
   const [createdAt, id] = Buffer.from(cursor, "base64url").toString("utf8").split("|");
   if (!createdAt || !id || Number.isNaN(Date.parse(createdAt)) || !/^[0-9a-f-]{36}$/.test(id)) {
-    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "cursor", message: "Curseur invalide" }] });
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "cursor", message: validationKey("cursor") }] });
   }
   return { createdAt, id };
 }
@@ -164,7 +166,10 @@ function csvCell(value: string | number | null): string {
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
-export async function exportCustomersCsv(merchantId: string, userId: string): Promise<string> {
+// En-têtes et séparateur dans la langue du patron (« ; » pour un tableur français, allemand…).
+export async function exportCustomersCsv(merchantId: string, userId: string, locale: Locale = DEFAULT_LOCALE): Promise<string> {
+  const t = translator(locale, "dashboard");
+  const separator = t("customers.csv.separator");
   return withMerchant(merchantId, async (tx) => {
     const rows = await tx
       .select({
@@ -186,7 +191,9 @@ export async function exportCustomersCsv(merchantId: string, userId: string): Pr
       action: "customers.export",
       metadata: { rows: rows.length },
     });
-    const header = ["Prénom", "Téléphone", "Solde", "Objectif", "Dernière visite", "Inscrit le", "Consentement marketing"];
+    const header = (["firstName", "phone", "balance", "goal", "lastVisit", "createdAt", "consent"] as const).map((column) =>
+      t(`customers.csv.columns.${column}`),
+    );
     const lines = rows.map((r) =>
       [
         r.firstName,
@@ -198,9 +205,9 @@ export async function exportCustomersCsv(merchantId: string, userId: string): Pr
         r.consentMarketingAt?.toISOString() ?? null,
       ]
         .map(csvCell)
-        .join(";"),
+        .join(separator),
     );
-    // BOM UTF-8 + point-virgule : ouverture directe dans Excel en français.
-    return `﻿${[header.map(csvCell).join(";"), ...lines].join("\r\n")}\r\n`;
+    // BOM UTF-8 + séparateur de la langue : ouverture directe dans Excel.
+    return `﻿${[header.map(csvCell).join(separator), ...lines].join("\r\n")}\r\n`;
   });
 }

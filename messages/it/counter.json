@@ -1,0 +1,87 @@
+{
+  "meta": {
+    "title": "Cassa"
+  },
+  "brand": "FidéliPass · Cassa",
+  "activate": {
+    "title": "Attiva questo dispositivo",
+    "body": "Nella tua dashboard apri «Dispositivi» e crea un codice di abbinamento, poi inseriscilo qui.",
+    "code": "Codice di abbinamento",
+    "deviceName": "Nome del dispositivo",
+    "deviceNameHint": "Facoltativo, per esempio «Cassa» o «Tablet sul retro».",
+    "submit": "Attiva"
+  },
+  "camera": {
+    "unavailable": "Fotocamera non disponibile: consenti l'accesso alla fotocamera oppure cerca il cliente per telefono."
+  },
+  "pin": {
+    "title": "Inserisci il tuo codice",
+    "typed": "{n} cifre inserite su 4",
+    "delete": "Cancella",
+    "refused": "{message}. {attempts}.",
+    "attemptsLeft": {
+      "one": "{count} tentativo rimasto",
+      "other": "{count} tentativi rimasti"
+    },
+    "lastAttempt": "Ultimo tentativo prima del blocco"
+  },
+  "stage": {
+    "label": "Cassa",
+    "switch": "Cambia",
+    "switchStaff": "Cambia dipendente",
+    "notACard": "Questo codice QR non è una carta fedeltà.",
+    "hintCameraOff": "Lettore di codici, o ricerca per telefono",
+    "hint": "Mostra il codice QR della carta davanti alla fotocamera",
+    "byPhone": "Per telefono",
+    "newCustomer": "Nuovo cliente",
+    "sheets": {
+      "phone": "Ritrova un cliente",
+      "enroll": "Nuovo cliente",
+      "card": "Carta del cliente"
+    }
+  },
+  "card": {
+    "unknown": "Carta sconosciuta o disattivata.",
+    "stampAdded": "Timbro aggiunto",
+    "pointsAdded": "+{count} {unit}",
+    "flash": "{added} · {balance} / {goal}",
+    "unlocked": "Premio sbloccato!",
+    "rewardGiven": "Premio consegnato: {reward}",
+    "voided": "Operazione annullata · {balance} / {goal}",
+    "fallbackTitle": "Carta",
+    "backToScan": "Torna alla scansione",
+    "loading": "Caricamento della carta",
+    "rewardAvailable": "Premio disponibile: {reward}",
+    "notNow": "Non ora",
+    "confirmRedeem": "Conferma la consegna",
+    "useReward": "Usa il premio",
+    "undo": "Annulla",
+    "amount": "Importo dell'acquisto (€)",
+    "amountPlaceholder": "12,50",
+    "addPoints": "Aggiungi i punti",
+    "addStamp": "+ 1 timbro",
+    "recent": "Ultime operazioni",
+    "voidedTag": "annullata",
+    "voidConfirm": "Annullare questa operazione?",
+    "no": "No",
+    "yes": "Sì"
+  },
+  "enroll": {
+    "title": "Nuovo cliente",
+    "subtitle": "Iscrizione alla cassa.",
+    "firstName": "Nome",
+    "phone": "Telefono",
+    "consent": "Il cliente accetta di ricevere le offerte dell'attività sulla sua carta (chiediglielo).",
+    "submit": "Crea la carta",
+    "existing": "{name} aveva già una carta: eccola.",
+    "created": "Carta creata per {name}. Per averla nel telefono: scansionare il poster dell'attività, poi «Ho già una carta»."
+  },
+  "search": {
+    "title": "Ritrova un cliente",
+    "subtitle": "Per un cliente venuto senza telefono.",
+    "phone": "Numero di telefono del cliente",
+    "enroll": "Iscrivi",
+    "notFound": "Nessun cliente con questo numero.",
+    "submit": "Cerca"
+  }
+}
