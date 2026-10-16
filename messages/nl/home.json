@@ -283,5 +283,60 @@
     "b5Title": "Je taal",
     "b5Text": "Als je met de keuzelijst een taal kiest, wordt die keuze een jaar bewaard in een voorkeurscookie (fp_locale), alleen op je toestel.",
     "provisional": "Voorlopige pagina: het volledige privacybeleid (gegevens van de verantwoordelijke, bewaartermijnen, rechten, verwerkers) moet voor de lancering met een jurist worden opgesteld."
+  },
+  "marquee": {
+    "text": "Barbiers, cafés, bakkerijen, nagelstudio's, garages… {count} kaartsjablonen, in jouw kleuren."
+  },
+  "moreCards": {
+    "glacier": {
+      "merchant": "IJssalon Gelato",
+      "firstName": "Emma",
+      "reward": "Een gratis ijsje"
+    },
+    "spa": {
+      "merchant": "Spa Sereniteit",
+      "firstName": "Julie",
+      "reward": "Een gratis massage"
+    },
+    "bubble-tea": {
+      "merchant": "Bubble Time",
+      "firstName": "Lina",
+      "reward": "Een gratis bubble tea"
+    },
+    "librairie": {
+      "merchant": "Boekhandel der Kunsten",
+      "firstName": "Paul",
+      "reward": "€ 10 korting"
+    },
+    "garage": {
+      "merchant": "Garage aan de Rotonde",
+      "firstName": "Mark",
+      "reward": "Een gratis olieverversing"
+    },
+    "cupcakes": {
+      "merchant": "Sweet Cupcakes",
+      "firstName": "Fien",
+      "reward": "Een gratis cupcake"
+    },
+    "coiffure": {
+      "merchant": "Salon Elegantie",
+      "firstName": "Sofie",
+      "reward": "Een gratis brushing"
+    },
+    "pressing": {
+      "merchant": "Droogkuis Centrum",
+      "firstName": "Thomas",
+      "reward": "Een gratis hemd"
+    }
+  },
+  "journey": {
+    "eyebrow": "Live",
+    "title": "scroll: de kaart vult zich",
+    "welcomeTitle": "De klant schrijft zich in 30 seconden in",
+    "welcomeText": "Hij scant de QR-code aan de kassa: zijn kaart komt in zijn telefoon, met een welkomstbericht.",
+    "stampsTitle": "Bij elk bezoek een stempel",
+    "stampsText": "De medewerker scant de kaart en tikt zijn pincode in: de stempel verschijnt meteen bij de klant.",
+    "rewardTitle": "De laatste stempel geeft de beloning",
+    "rewardText": "De klant krijgt een bericht op zijn kaart. Hij hoeft ze alleen nog te komen halen."
   }
 }

@@ -8,6 +8,7 @@ import { translator } from "@/lib/i18n/catalog";
 import type { Locale } from "@/lib/i18n/config";
 import type { Translator } from "@/lib/i18n/translator";
 import { renderMessage, unitLabel } from "@/lib/messaging/templates";
+import type { JourneyStage } from "./journey";
 
 type T = Translator<"home">;
 
@@ -17,14 +18,12 @@ export function trades(t: T): string[] {
   return t("hero.trades").split("|");
 }
 
-export type ShowcaseCard = {
-  template: string; // identifiant d'un modèle de CARD_TEMPLATES
+// Carte d'exemple réduite à ce qu'affiche une carte (bandeau défilant, mosaïque).
+export type MiniCardData = { template: string; merchant: string; firstName: string; reward: string; state: CardState };
+
+export type ShowcaseCard = MiniCardData & {
   title: string;
   text: string;
-  merchant: string;
-  firstName: string;
-  reward: string;
-  state: CardState;
 };
 
 const SHOWCASE_STATES = {
@@ -61,6 +60,28 @@ export function heroCards(t: T): { front: ShowcaseCard; back: ShowcaseCard } {
   return { front: showcaseCard("barbier", t), back: showcaseCard("cafe", t) };
 }
 
+// Seconde rangée du bandeau qui défile : d'autres métiers, d'autres modèles de la bibliothèque.
+const MORE_STATES = {
+  glacier: { type: "stamps", balance: 5, goal: 8 },
+  spa: { type: "stamps", balance: 3, goal: 6 },
+  "bubble-tea": { type: "stamps", balance: 6, goal: 9 },
+  librairie: { type: "points", balance: 70, goal: 100 },
+  garage: { type: "stamps", balance: 2, goal: 5 },
+  cupcakes: { type: "stamps", balance: 7, goal: 10 },
+  coiffure: { type: "stamps", balance: 3, goal: 8 },
+  pressing: { type: "stamps", balance: 6, goal: 10 },
+} as const satisfies Record<string, CardState>;
+
+export function moreCards(t: T): MiniCardData[] {
+  return (Object.keys(MORE_STATES) as (keyof typeof MORE_STATES)[]).map((id) => ({
+    template: id,
+    merchant: t(`moreCards.${id}.merchant`),
+    firstName: t(`moreCards.${id}.firstName`),
+    reward: t(`moreCards.${id}.reward`),
+    state: MORE_STATES[id],
+  }));
+}
+
 export function templateDesign(id: string): CardDesign {
   return CARD_TEMPLATES.find((template) => template.id === id)?.design ?? DEFAULT_DESIGN;
 }
@@ -81,11 +102,16 @@ export function stats(t: T): Stat[] {
 
 export type WalletNotice = { header: string; body: string; title: string; text: string };
 
-// Messages Wallet réels, remplis pour le café d'exemple de la vitrine.
-export function notices(locale: Locale): WalletNotice[] {
+// Vrais messages Wallet, remplis pour le café d'exemple de la vitrine.
+function exampleMessages(locale: Locale) {
   const t = translator(locale, "home");
   const example = { merchant: t("showcase.cafe.merchant"), reward: t("showcase.cafe.reward"), goal: "8", unit: unitLabel("stamps", 8, locale) };
   const message = (key: Parameters<typeof renderMessage>[0], vars: Record<string, string> = example) => renderMessage(key, vars, locale);
+  return { t, example, message };
+}
+
+export function notices(locale: Locale): WalletNotice[] {
+  const { t, example, message } = exampleMessages(locale);
   return [
     { header: message("welcomeHeader"), body: message("welcomeBody"), title: t("messages.welcomeTitle"), text: t("messages.welcomeText") },
     { header: message("rewardHeader"), body: message("rewardBody"), title: t("messages.rewardTitle"), text: t("messages.rewardText") },
@@ -119,4 +145,18 @@ export type Question = { q: string; a: string };
 
 export function faq(t: T): Question[] {
   return ([1, 2, 3, 4, 5, 6] as const).map((n) => ({ q: t(`questions.q${n}`), a: t(`questions.a${n}`) }));
+}
+
+// Parcours d'une carte au défilement : les étapes (texte de gauche) et les vrais messages que la
+// carte reçoit (bienvenue et récompense de Google Wallet, compteur d'Apple Wallet).
+export function journey(locale: Locale) {
+  const { t, message } = exampleMessages(locale);
+  const stages: JourneyStage[] = ["welcome", "stamps", "reward"];
+  return {
+    card: showcaseCard("cafe", t),
+    steps: stages.map((stage) => ({ stage, title: t(`journey.${stage}Title`), text: t(`journey.${stage}Text`) })),
+    welcome: { header: message("welcomeHeader"), body: message("welcomeBody") },
+    reward: { header: message("rewardHeader"), body: message("rewardBody") },
+    stampMessage: translator(locale, "notifications")("pass.balanceChanged"),
+  };
 }

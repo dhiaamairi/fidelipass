@@ -283,5 +283,60 @@
     "b5Title": "Ihre Sprache",
     "b5Text": "Wenn Sie über die Auswahl eine Sprache wählen, wird diese Wahl ein Jahr lang in einem Präferenz-Cookie (fp_locale) gespeichert, nur auf Ihrem Gerät.",
     "provisional": "Vorläufige Seite: Die vollständige Datenschutzerklärung (Kontaktdaten des Verantwortlichen, Fristen, Rechte, Auftragsverarbeiter) muss vor dem Start mit einem Juristen verfasst werden."
+  },
+  "marquee": {
+    "text": "Barbiere, Cafés, Bäckereien, Nagelstudios, Werkstätten… {count} Kartenvorlagen in Ihren Farben."
+  },
+  "moreCards": {
+    "glacier": {
+      "merchant": "Eiscafé Gelato",
+      "firstName": "Emma",
+      "reward": "Ein Gratis-Eis"
+    },
+    "spa": {
+      "merchant": "Spa Gelassenheit",
+      "firstName": "Julia",
+      "reward": "Eine Gratis-Massage"
+    },
+    "bubble-tea": {
+      "merchant": "Bubble Time",
+      "firstName": "Lina",
+      "reward": "Ein Gratis-Bubble-Tea"
+    },
+    "librairie": {
+      "merchant": "Buchhandlung der Künste",
+      "firstName": "Paul",
+      "reward": "10 € geschenkt"
+    },
+    "garage": {
+      "merchant": "Werkstatt am Kreisel",
+      "firstName": "Markus",
+      "reward": "Ein Gratis-Ölwechsel"
+    },
+    "cupcakes": {
+      "merchant": "Sweet Cupcakes",
+      "firstName": "Clara",
+      "reward": "Ein Gratis-Cupcake"
+    },
+    "coiffure": {
+      "merchant": "Salon Eleganz",
+      "firstName": "Sophie",
+      "reward": "Ein Gratis-Föhnen"
+    },
+    "pressing": {
+      "merchant": "Reinigung im Zentrum",
+      "firstName": "Thomas",
+      "reward": "Ein Gratis-Hemd"
+    }
+  },
+  "journey": {
+    "eyebrow": "Live",
+    "title": "scrollen Sie: die Karte füllt sich",
+    "welcomeTitle": "Der Kunde meldet sich in 30 Sekunden an",
+    "welcomeText": "Er scannt den QR-Code an der Kasse: Seine Karte kommt aufs Handy, mit einer Willkommensnachricht.",
+    "stampsTitle": "Bei jedem Besuch ein Stempel",
+    "stampsText": "Der Mitarbeiter scannt die Karte und tippt seine PIN: Der Stempel erscheint sofort beim Kunden.",
+    "rewardTitle": "Der letzte Stempel schaltet die Prämie frei",
+    "rewardText": "Der Kunde wird auf seiner Karte benachrichtigt. Er muss sie nur noch abholen."
   }
 }

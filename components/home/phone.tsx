@@ -5,8 +5,8 @@
 // tronqué. Purement décoratifs : masqués aux lecteurs d'écran, le texte voisin dit la même chose.
 import type { ReactNode } from "react";
 import { LoyaltyCard } from "@/components/loyalty-card";
-import { getT } from "@/lib/i18n/server";
-import { templateDesign, type ShowcaseCard } from "./content";
+import type { CardDesign } from "@/lib/card-design/schema";
+import type { MiniCardData } from "./content";
 
 // `cut` : seul le haut du téléphone est montré (la carte), coupé net comme une capture recadrée.
 export function Phone({ children, className = "", tone = "light", cut = false }: { children: ReactNode; className?: string; tone?: "light" | "dark"; cut?: boolean }) {
@@ -45,13 +45,30 @@ function StatusIcons() {
 }
 
 // La carte de fidélité d'un commerce d'exemple, telle qu'elle s'affiche dans le téléphone du client.
-export function WalletPhone({ card, className = "", qr = true, cut = false }: { card: ShowcaseCard; className?: string; qr?: boolean; cut?: boolean }) {
+// Le design est résolu par l'appelant (templateDesign) : ce fichier n'embarque pas le catalogue des
+// modèles, il peut donc servir dans un composant client.
+export function WalletPhone({
+  card,
+  design,
+  className = "",
+  qr = true,
+  cut = false,
+  notice,
+}: {
+  card: MiniCardData;
+  design: CardDesign;
+  className?: string;
+  qr?: boolean;
+  cut?: boolean;
+  notice?: ReactNode; // notification affichée au-dessus de la carte, dans une place de hauteur fixe
+}) {
   return (
     <Phone className={className} cut={cut}>
       <div className="flex flex-1 flex-col px-4 pt-2">
+        {notice !== undefined && <div className="relative mb-3 h-[132px] shrink-0">{notice}</div>}
         <LoyaltyCard
           merchantName={card.merchant}
-          design={templateDesign(card.template)}
+          design={design}
           logoUrl={null}
           bannerUrl={null}
           state={card.state}
@@ -68,17 +85,44 @@ export function WalletPhone({ card, className = "", qr = true, cut = false }: { 
   );
 }
 
-// L'écran du comptoir juste après un tampon : caméra, fiche de la cliente, « Annuler ».
-export async function CounterPhone({ className = "" }: { className?: string }) {
-  const t = await getT("home");
+// Notification de l'écran de verrouillage (place `notice` de WalletPhone). Elle descend en
+// apparaissant (simple fondu avec « Réduire les animations ») ; changer sa `key` la rejoue.
+export function PhoneNotice({ app, header, body, now }: { app: string; header: string; body?: string; now: string }) {
+  return (
+    <div className="animate-notice-in rounded-[1.6rem] bg-white/85 p-4 text-zinc-900 shadow-[0_12px_32px_-10px_rgb(0_0_0/0.45)] ring-1 ring-black/5 backdrop-blur-xl">
+      <div className="flex items-center gap-2 text-[13px] text-zinc-500">
+        <span className="flex size-6 items-center justify-center rounded-md bg-[#3E2723] text-[12px] font-bold text-white">{app.slice(0, 1)}</span>
+        <span className="font-medium tracking-wide uppercase">{app}</span>
+        <span className="ml-auto">{now}</span>
+      </div>
+      <p className="mt-2 text-[17px] font-semibold">{header}</p>
+      {body && <p className="text-[16px] leading-snug">{body}</p>}
+    </div>
+  );
+}
+
+export type CounterPhoneLabels = {
+  label: string;
+  staff: string;
+  switch: string;
+  customer: string;
+  progress: string;
+  added: string;
+  undo: string;
+  addStamp: string;
+};
+
+// L'écran du comptoir juste après un tampon : caméra, fiche de la cliente, « Annuler ». Textes
+// fournis par la page (langue de la page) : ce fichier reste utilisable côté navigateur.
+export function CounterPhone({ className = "", labels }: { className?: string; labels: CounterPhoneLabels }) {
   return (
     <Phone tone="dark" className={className}>
       <div className="flex items-center justify-between px-5 pb-3">
         <div>
-          <p className="text-[11px] font-semibold tracking-wide text-zinc-500 uppercase">{t("counter.phoneLabel")}</p>
-          <p className="text-[17px] font-semibold">{t("counter.phoneStaff")}</p>
+          <p className="text-[11px] font-semibold tracking-wide text-zinc-500 uppercase">{labels.label}</p>
+          <p className="text-[17px] font-semibold">{labels.staff}</p>
         </div>
-        <span className="rounded-full bg-zinc-800 px-3.5 py-1.5 text-[13px] font-semibold">{t("counter.phoneSwitch")}</span>
+        <span className="rounded-full bg-zinc-800 px-3.5 py-1.5 text-[13px] font-semibold">{labels.switch}</span>
       </div>
       <div className="relative mx-4 flex flex-1 items-center justify-center overflow-hidden rounded-3xl bg-[radial-gradient(circle_at_50%_40%,#3f3f46,#18181b_70%)]">
         <div className="relative size-36">
@@ -91,8 +135,8 @@ export async function CounterPhone({ className = "" }: { className?: string }) {
       </div>
       <div className="mt-4 rounded-t-[2rem] bg-zinc-900 px-5 pt-3 pb-9">
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-zinc-700" />
-        <p className="text-2xl leading-tight font-semibold">{t("counter.phoneCustomer")}</p>
-        <p className="text-sm text-zinc-400">{t("counter.phoneProgress")}</p>
+        <p className="text-2xl leading-tight font-semibold">{labels.customer}</p>
+        <p className="text-sm text-zinc-400">{labels.progress}</p>
         <div className="mt-4 grid grid-cols-5 gap-2.5">
           {Array.from({ length: 10 }, (_, i) => (
             <span
@@ -104,10 +148,10 @@ export async function CounterPhone({ className = "" }: { className?: string }) {
           ))}
         </div>
         <div className="mt-4 flex items-center justify-between gap-2 rounded-2xl bg-emerald-950/80 px-4 py-3 text-sm text-emerald-400">
-          <span>{t("counter.phoneAdded")}</span>
-          <span className="rounded-full bg-black/60 px-3 py-1 font-semibold text-white">{t("counter.phoneUndo")}</span>
+          <span>{labels.added}</span>
+          <span className="rounded-full bg-black/60 px-3 py-1 font-semibold text-white">{labels.undo}</span>
         </div>
-        <div className="mt-4 flex h-14 items-center justify-center rounded-2xl bg-[#82a9dd] text-lg font-semibold text-[#0b1a2e]">{t("counter.phoneAddStamp")}</div>
+        <div className="mt-4 flex h-14 items-center justify-center rounded-2xl bg-[#82a9dd] text-lg font-semibold text-[#0b1a2e]">{labels.addStamp}</div>
       </div>
     </Phone>
   );

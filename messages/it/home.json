@@ -283,5 +283,60 @@
     "b5Title": "La tua lingua",
     "b5Text": "Se scegli una lingua con il selettore, la scelta viene conservata per un anno in un cookie di preferenza (fp_locale), solo sul tuo dispositivo.",
     "provisional": "Pagina provvisoria: l'informativa completa sulla privacy (dati del titolare, durate, diritti, responsabili) deve essere redatta con un legale prima della pubblicazione."
+  },
+  "marquee": {
+    "text": "Barbieri, bar, panetterie, onicotecniche, officine… {count} modelli di carta, con i tuoi colori."
+  },
+  "moreCards": {
+    "glacier": {
+      "merchant": "Gelateria Gelato",
+      "firstName": "Emma",
+      "reward": "Un gelato in omaggio"
+    },
+    "spa": {
+      "merchant": "Spa Serenità",
+      "firstName": "Giulia",
+      "reward": "Un massaggio in omaggio"
+    },
+    "bubble-tea": {
+      "merchant": "Bubble Time",
+      "firstName": "Lina",
+      "reward": "Un bubble tea in omaggio"
+    },
+    "librairie": {
+      "merchant": "Libreria delle Arti",
+      "firstName": "Paolo",
+      "reward": "10 € in omaggio"
+    },
+    "garage": {
+      "merchant": "Officina della Rotonda",
+      "firstName": "Marco",
+      "reward": "Un cambio olio in omaggio"
+    },
+    "cupcakes": {
+      "merchant": "Sweet Cupcakes",
+      "firstName": "Chiara",
+      "reward": "Un cupcake in omaggio"
+    },
+    "coiffure": {
+      "merchant": "Salone Eleganza",
+      "firstName": "Sofia",
+      "reward": "Una piega in omaggio"
+    },
+    "pressing": {
+      "merchant": "Lavanderia del Centro",
+      "firstName": "Tommaso",
+      "reward": "Una camicia in omaggio"
+    }
+  },
+  "journey": {
+    "eyebrow": "In diretta",
+    "title": "scorri: la carta si riempie",
+    "welcomeTitle": "Il cliente si iscrive in 30 secondi",
+    "welcomeText": "Scansiona il codice QR della cassa: la sua carta arriva nel telefono, con un messaggio di benvenuto.",
+    "stampsTitle": "A ogni visita, un timbro",
+    "stampsText": "Il dipendente scansiona la carta e digita il suo PIN: il timbro appare subito dal cliente.",
+    "rewardTitle": "L'ultimo timbro sblocca il premio",
+    "rewardText": "Il cliente viene avvisato sulla sua carta. Deve solo tornare a ritirarlo."
   }
 }

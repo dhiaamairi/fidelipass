@@ -1,10 +1,25 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CardCarousel } from "@/components/home/card-carousel";
+import { CardMarquee } from "@/components/home/card-marquee";
 import { CtaLink, HomeFooter, HomeHeader } from "@/components/home/chrome";
-import { faq, heroCards, notices, showcase, stats, templateDesign, trades, weeklyReport, type ShowcaseCard, type Stat } from "@/components/home/content";
+import {
+  faq,
+  heroCards,
+  journey,
+  moreCards,
+  notices,
+  showcase,
+  stats,
+  templateDesign,
+  trades,
+  weeklyReport,
+  type MiniCardData,
+  type Stat,
+} from "@/components/home/content";
 import { CounterPhone, WalletPhone } from "@/components/home/phone";
 import { RotatingWord } from "@/components/home/rotating-word";
+import { StampJourney } from "@/components/home/stamp-journey";
 import {
   ChartIcon,
   CheckIcon,
@@ -32,8 +47,10 @@ export default function Home() {
       <HomeHeader />
       <main className="flex flex-1 flex-col">
         <Hero />
+        <Marquee />
         <Problem />
         <HowItWorks />
+        <Journey />
         <Templates />
         <Messages />
         <Counter />
@@ -132,14 +149,33 @@ async function Hero() {
           <div className="relative h-[330px] sm:h-[430px] lg:h-auto">
             <WalletPhone
               card={cards.back}
-              className="absolute top-14 left-1/2 z-0 translate-x-[2%] [--phone-zoom:0.53] sm:[--phone-zoom:0.62] lg:top-32 lg:right-2 lg:left-auto lg:translate-x-0"
+              design={templateDesign(cards.back.template)}
+              className="parallax-back absolute top-14 left-1/2 z-0 translate-x-[2%] [--phone-zoom:0.53] sm:[--phone-zoom:0.62] lg:top-32 lg:right-2 lg:left-auto lg:translate-x-0"
             />
             <WalletPhone
               card={cards.front}
-              className="absolute top-0 left-1/2 z-10 -translate-x-[82%] [--phone-zoom:0.58] sm:[--phone-zoom:0.69] lg:top-16 lg:left-2 lg:translate-x-0"
+              design={templateDesign(cards.front.template)}
+              className="parallax-front absolute top-0 left-1/2 z-10 -translate-x-[82%] [--phone-zoom:0.58] sm:[--phone-zoom:0.69] lg:top-16 lg:left-2 lg:translate-x-0"
             />
           </div>
         </div>
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
+// Bandeau de cartes qui défile
+// ---------------------------------------------------------------------------------------------
+
+async function Marquee() {
+  const t = await getT("home");
+  const withDesign = (cards: MiniCardData[]) => cards.map((card) => ({ ...card, design: templateDesign(card.template) }));
+  return (
+    <section className="pt-14 sm:pt-20">
+      <p className="reveal px-4 text-center text-sm font-medium text-muted">{t("marquee.text", { count: CARD_TEMPLATES.length })}</p>
+      <div className="mt-6">
+        <CardMarquee rows={[withDesign(showcase(t)), withDesign(moreCards(t))]} />
       </div>
     </section>
   );
@@ -291,6 +327,24 @@ async function WinbackVisual() {
 }
 
 // ---------------------------------------------------------------------------------------------
+// Parcours d'une carte au défilement
+// ---------------------------------------------------------------------------------------------
+
+async function Journey() {
+  const t = await getT("home");
+  const data = journey(t.locale);
+  return (
+    <StampJourney
+      {...data}
+      design={templateDesign(data.card.template)}
+      eyebrow={t("journey.eyebrow")}
+      title={t("journey.title")}
+      now={t("messages.now")}
+    />
+  );
+}
+
+// ---------------------------------------------------------------------------------------------
 // Modèles de carte
 // ---------------------------------------------------------------------------------------------
 
@@ -305,7 +359,7 @@ async function Templates() {
         <CardCarousel label={t("templates.carousel")} roleDescription={t("templates.carouselRole")} previous={t("templates.prev")} next={t("templates.next")}>
           {showcase(t).map((card) => (
             <figure key={card.template}>
-              <WalletPhone card={card} cut className="[--phone-zoom:0.636] sm:[--phone-zoom:0.697]" />
+              <WalletPhone card={card} design={templateDesign(card.template)} cut className="[--phone-zoom:0.636] sm:[--phone-zoom:0.697]" />
               <figcaption className="mt-5 px-1">
                 <h3 className="text-xl font-semibold tracking-[-0.01em]">{card.title}</h3>
                 <p className="mt-1.5 text-muted">{card.text}</p>
@@ -419,7 +473,19 @@ async function Counter() {
     <section id="comptoir" className="mt-24 scroll-mt-20 bg-paper-deep py-20 sm:mt-32 sm:py-28">
       <div className="mx-auto grid w-full max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
         <div className="reveal mx-auto">
-          <CounterPhone className="[--phone-zoom:0.64] sm:[--phone-zoom:0.69]" />
+          <CounterPhone
+            className="[--phone-zoom:0.64] sm:[--phone-zoom:0.69]"
+            labels={{
+              label: t("counter.phoneLabel"),
+              staff: t("counter.phoneStaff"),
+              switch: t("counter.phoneSwitch"),
+              customer: t("counter.phoneCustomer"),
+              progress: t("counter.phoneProgress"),
+              added: t("counter.phoneAdded"),
+              undo: t("counter.phoneUndo"),
+              addStamp: t("counter.phoneAddStamp"),
+            }}
+          />
         </div>
         <div className="flex flex-col items-start gap-6">
           <SectionTitle
@@ -648,7 +714,7 @@ async function FinalCall() {
   );
 }
 
-function MiniCard({ card }: { card: ShowcaseCard }) {
+function MiniCard({ card }: { card: MiniCardData }) {
   return (
     <LoyaltyCard
       merchantName={card.merchant}

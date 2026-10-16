@@ -64,6 +64,7 @@ export async function HomeHeader() {
   const links = sections(t);
   return (
     <header className="sticky top-0 z-40 bg-paper/80 pt-[env(safe-area-inset-top)] backdrop-blur-xl backdrop-saturate-150">
+      <div aria-hidden className="scroll-progress pointer-events-none absolute inset-x-0 bottom-0 h-[3px] origin-left bg-highlight" />
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-6 px-4 sm:px-6">
         <Logo />
         <nav aria-label={t("nav.sections")} className="hidden items-center gap-7 text-[15px] whitespace-nowrap text-muted lg:flex">
