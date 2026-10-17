@@ -1,0 +1,178 @@
+{
+  "card": {
+    "stamps": "Timbri",
+    "points": "Punti",
+    "units": {
+      "stamps": {
+        "one": "timbro",
+        "other": "timbri"
+      },
+      "points": {
+        "one": "punto",
+        "other": "punti"
+      }
+    },
+    "countUnit": "{count} {unit}",
+    "rewardReady": "Premio pronto",
+    "noneYet": "Nessuno per ora",
+    "available": {
+      "one": "{count} disponibile",
+      "other": "{count} disponibili"
+    },
+    "fields": {
+      "firstName": "Nome",
+      "reward": "Premio",
+      "remaining": "Al premio",
+      "rewardsAvailable": "Premi",
+      "custom": "Info"
+    },
+    "progress": "{balance} {unit} su {goal}",
+    "qrLabel": "Codice QR della tua carta, da mostrare alla cassa",
+    "showAtCounter": "Da mostrare alla cassa"
+  },
+  "api": {
+    "network": "Connessione impossibile. Controlla la rete e riprova.",
+    "unexpected": "Errore imprevisto, riprova.",
+    "retryIn": "{message} (riprova tra {delay})."
+  },
+  "delay": {
+    "seconds": "{n} s",
+    "minutes": "{n} min",
+    "hours": "{h} h",
+    "hoursMinutes": "{h} h {m} min"
+  },
+  "language": {
+    "label": "Lingua"
+  },
+  "meta": {
+    "description": "La carta fedeltà nel telefono dei tuoi clienti, senza app da installare."
+  },
+  "site": {
+    "merchantArea": "Area esercenti",
+    "tagline": "FidéliPass · carte fedeltà ospitate in Europa",
+    "usefulLinks": "Link utili",
+    "privacy": "Privacy",
+    "counter": "Cassa",
+    "close": "Chiudi"
+  },
+  "notFound": {
+    "title": "Pagina non trovata",
+    "home": "Home FidéliPass",
+    "body": "Il link potrebbe essere incompleto. Per ritrovare la tua carta fedeltà, scansiona di nuovo il codice QR dell'attività."
+  },
+  "error": {
+    "title": "Si è verificato un problema",
+    "retry": "Riprova",
+    "home": "Home FidéliPass",
+    "body": "Riprova tra un attimo.",
+    "reference": "Riferimento per l'assistenza:"
+  },
+  "loading": "Caricamento…",
+  "validation": {
+    "firstNameRequired": "Nome obbligatorio",
+    "max50": "Massimo 50 caratteri",
+    "firstNameChars": "Solo lettere, spazi, apostrofi e trattini",
+    "phoneRequired": "Numero obbligatorio",
+    "digitsOnly": "Solo cifre",
+    "phoneIncomplete": "Numero incompleto",
+    "phoneTooLong": "Numero troppo lungo",
+    "emailRequired": "Indirizzo obbligatorio",
+    "emailIncomplete": "Indirizzo email incompleto",
+    "pin": "4 cifre",
+    "range": "Tra {min} e {max}"
+  },
+  "labels": {
+    "remaining": "Ancora {count} {unit} per: {reward}",
+    "rewardNow": "{reward}: è il momento di approfittarne!",
+    "opRedeem": "Premio utilizzato",
+    "opEarn": "{sign}{count} {unit}",
+    "opAdjust": "Correzione {sign}{count} {unit}",
+    "justNow": "proprio ora",
+    "minutesAgo": "{n} min fa",
+    "roles": {
+      "owner": "Titolare",
+      "manager": "Responsabile",
+      "staff": "Dipendente"
+    },
+    "plans": {
+      "essential": "Essenziale",
+      "pro": "Pro"
+    },
+    "noSubscription": "Nessun abbonamento per ora",
+    "subscriptionStatus": {
+      "trialing": "prova gratuita",
+      "active": "attivo",
+      "past_due": "pagamento non riuscito",
+      "paused": "in pausa",
+      "canceled": "disdetto"
+    },
+    "planStatus": "{plan} · {status}",
+    "neverVisited": "Mai venuto",
+    "today": "Oggi",
+    "yesterday": "Ieri",
+    "daysAgo": {
+      "one": "{count} giorno fa",
+      "other": "{count} giorni fa"
+    }
+  },
+  "offers": {
+    "pitch": {
+      "essential": "La carta fedeltà digitale, semplicemente.",
+      "pro": "Per far tornare i tuoi clienti, automaticamente."
+    },
+    "unlimited": "Illimitati",
+    "features": {
+      "wallet": "Carta Apple Wallet, Google Wallet e web",
+      "counter": "Cassa: scansione, ricerca per telefono, PIN per dipendente",
+      "poster": "Locandina QR di iscrizione, editor della carta",
+      "bonus": "Regole bonus (timbro doppio)",
+      "messages": "Messaggi di benvenuto e di premio",
+      "stats": "Statistiche e cronologia",
+      "staff": "Dipendenti",
+      "segments": "Gruppi di clienti (fedeli, a rischio…)",
+      "campaigns": "Campagne (2 a settimana)",
+      "automations": "Automazioni: quasi fatto, compleanno, promemoria",
+      "alerts": "Avvisi di sicurezza",
+      "checkin": "QR code della cassa: il cliente scansiona, il dipendente conferma"
+    },
+    "highlights": {
+      "essential": {
+        "intro": "Incluso:",
+        "items": {
+          "customers": "Clienti e carte illimitati",
+          "wallet": "Carta Apple Wallet, Google Wallet o web, senza app",
+          "counter": "Cassa su tablet o telefono, un PIN per dipendente, anche senza internet",
+          "editor": "Editor della carta e locandina QR da stampare",
+          "bonus": "Timbro doppio in certi giorni o a certe ore",
+          "messages": "Messaggi di benvenuto e di premio",
+          "stats": "Statistiche, cronologia e report ogni lunedì",
+          "staff": "Fino a {count} dipendenti"
+        }
+      },
+      "pro": {
+        "intro": "Tutto Essenziale, più:",
+        "items": {
+          "campaigns": "Campagne: 2 messaggi a settimana sulla carta dei tuoi clienti",
+          "automations": "Automazioni: «quasi fatto», compleanno, promemoria per gli assenti",
+          "segments": "Gruppi di clienti: fedeli, a rischio, vicini a un premio…",
+          "alerts": "Avvisi di sicurezza: timbri a ripetizione, dipendente anomalo, tablet bloccato",
+          "checkin": "QR code della cassa che cambia ogni 30 s: il cliente scansiona, il dipendente conferma",
+          "staff": "Dipendenti illimitati"
+        }
+      }
+    }
+  },
+  "bonus": {
+    "double": "Timbro doppio",
+    "triple": "Timbro triplo",
+    "points": "Punti × {multiplier}",
+    "everyDay": "tutti i giorni",
+    "days": "il {days}",
+    "rule": "{name} {days}",
+    "ruleHours": "{name} {days} dalle {from} alle {to}",
+    "hour": "{h}:00",
+    "hourMinutes": "{h}:{m}",
+    "activeUntil": "{name} fino alle {until}",
+    "activeToday": "{name} oggi"
+  }
+}

@@ -171,6 +171,8 @@ export const customers = pgTable(
     consentMarketingAt: timestamp("consent_marketing_at", { withTimezone: true }),
     lastVisitAt: timestamp("last_visit_at", { withTimezone: true }),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
+    // Langue du client (celle de son inscription) : cartes Wallet, notifications et SMS.
+    locale: text("locale").notNull().default("fr"),
     createdAt: createdAt(),
   },
   (t) => [unique("customers_merchant_id_phone_e164_key").on(t.merchantId, t.phoneE164)],

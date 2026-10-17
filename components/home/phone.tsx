@@ -87,13 +87,13 @@ export function WalletPhone({
 
 // Notification de l'écran de verrouillage (place `notice` de WalletPhone). Elle descend en
 // apparaissant (simple fondu avec « Réduire les animations ») ; changer sa `key` la rejoue.
-export function PhoneNotice({ app, header, body }: { app: string; header: string; body?: string }) {
+export function PhoneNotice({ app, header, body, now }: { app: string; header: string; body?: string; now: string }) {
   return (
     <div className="animate-notice-in rounded-[1.6rem] bg-white/85 p-4 text-zinc-900 shadow-[0_12px_32px_-10px_rgb(0_0_0/0.45)] ring-1 ring-black/5 backdrop-blur-xl">
       <div className="flex items-center gap-2 text-[13px] text-zinc-500">
         <span className="flex size-6 items-center justify-center rounded-md bg-[#3E2723] text-[12px] font-bold text-white">{app.slice(0, 1)}</span>
         <span className="font-medium tracking-wide uppercase">{app}</span>
-        <span className="ml-auto">maintenant</span>
+        <span className="ml-auto">{now}</span>
       </div>
       <p className="mt-2 text-[17px] font-semibold">{header}</p>
       {body && <p className="text-[16px] leading-snug">{body}</p>}
@@ -101,16 +101,28 @@ export function PhoneNotice({ app, header, body }: { app: string; header: string
   );
 }
 
-// L'écran du comptoir juste après un tampon : caméra, fiche de la cliente, « Annuler ».
-export function CounterPhone({ className = "" }: { className?: string }) {
+export type CounterPhoneLabels = {
+  label: string;
+  staff: string;
+  switch: string;
+  customer: string;
+  progress: string;
+  added: string;
+  undo: string;
+  addStamp: string;
+};
+
+// L'écran du comptoir juste après un tampon : caméra, fiche de la cliente, « Annuler ». Textes
+// fournis par la page (langue de la page) : ce fichier reste utilisable côté navigateur.
+export function CounterPhone({ className = "", labels }: { className?: string; labels: CounterPhoneLabels }) {
   return (
     <Phone tone="dark" className={className}>
       <div className="flex items-center justify-between px-5 pb-3">
         <div>
-          <p className="text-[11px] font-semibold tracking-wide text-zinc-500 uppercase">Comptoir</p>
-          <p className="text-[17px] font-semibold">Employé Démo</p>
+          <p className="text-[11px] font-semibold tracking-wide text-zinc-500 uppercase">{labels.label}</p>
+          <p className="text-[17px] font-semibold">{labels.staff}</p>
         </div>
-        <span className="rounded-full bg-zinc-800 px-3.5 py-1.5 text-[13px] font-semibold">Changer</span>
+        <span className="rounded-full bg-zinc-800 px-3.5 py-1.5 text-[13px] font-semibold">{labels.switch}</span>
       </div>
       <div className="relative mx-4 flex flex-1 items-center justify-center overflow-hidden rounded-3xl bg-[radial-gradient(circle_at_50%_40%,#3f3f46,#18181b_70%)]">
         <div className="relative size-36">
@@ -123,8 +135,8 @@ export function CounterPhone({ className = "" }: { className?: string }) {
       </div>
       <div className="mt-4 rounded-t-[2rem] bg-zinc-900 px-5 pt-3 pb-9">
         <div className="mx-auto mb-4 h-1.5 w-12 rounded-full bg-zinc-700" />
-        <p className="text-2xl leading-tight font-semibold">Sofia</p>
-        <p className="text-sm text-zinc-400">3 / 10 tampons</p>
+        <p className="text-2xl leading-tight font-semibold">{labels.customer}</p>
+        <p className="text-sm text-zinc-400">{labels.progress}</p>
         <div className="mt-4 grid grid-cols-5 gap-2.5">
           {Array.from({ length: 10 }, (_, i) => (
             <span
@@ -136,10 +148,10 @@ export function CounterPhone({ className = "" }: { className?: string }) {
           ))}
         </div>
         <div className="mt-4 flex items-center justify-between gap-2 rounded-2xl bg-emerald-950/80 px-4 py-3 text-sm text-emerald-400">
-          <span>Tampon ajouté · 3 / 10</span>
-          <span className="rounded-full bg-black/60 px-3 py-1 font-semibold text-white">Annuler</span>
+          <span>{labels.added}</span>
+          <span className="rounded-full bg-black/60 px-3 py-1 font-semibold text-white">{labels.undo}</span>
         </div>
-        <div className="mt-4 flex h-14 items-center justify-center rounded-2xl bg-[#82a9dd] text-lg font-semibold text-[#0b1a2e]">+ 1 tampon</div>
+        <div className="mt-4 flex h-14 items-center justify-center rounded-2xl bg-[#82a9dd] text-lg font-semibold text-[#0b1a2e]">{labels.addStamp}</div>
       </div>
     </Phone>
   );

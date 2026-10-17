@@ -1,0 +1,39 @@
+{
+  "sms": {
+    "otp": "{merchant}: Ihr Code lautet {code}. 10 Minuten gültig. Geben Sie ihn an niemanden weiter."
+  },
+  "wallet": {
+    "redeemHeader": "Prämie eingelöst",
+    "redeemBody": "Danke! Ihre Karte startet eine neue Runde."
+  },
+  "pass": {
+    "description": "Treuekarte {merchant}",
+    "balanceChanged": "Ihre Karte: %@",
+    "rules": "Regeln",
+    "news": "Neuigkeiten",
+    "address": "Adresse",
+    "defaultRules": "{reward} nach {goal} {unit}. Zeigen Sie Ihre Karte an der Kasse.",
+    "nearby": "Sie sind in der Nähe von {merchant}!",
+    "goal": "Ziel",
+    "progress": "{shown} {unit} von {goal}"
+  },
+  "email": {
+    "payment_failed": {
+      "subject": "{merchant}: Die Zahlung für Ihr FidéliPass-Abo ist fehlgeschlagen",
+      "text": "Guten Tag,\n\ndie letzte Zahlung für Ihr FidéliPass-Abo konnte nicht durchgeführt werden. Ihre Kasse und die Karten Ihrer Kunden funktionieren weiterhin normal.\n\nDamit Ihr Dashboard nicht in den Lesemodus wechselt, aktualisieren Sie Ihre Zahlungsmethode im Reiter Abonnement.\n\nIhr FidéliPass-Team"
+    },
+    "trial_will_end": {
+      "subject": "{merchant}: Ihr FidéliPass-Test endet am {trialEnd}",
+      "text": "Guten Tag,\n\nIhr kostenloser FidéliPass-Test endet am {trialEnd}. Um ohne Unterbrechung weiterzumachen, fügen Sie im Reiter Abonnement Ihres Dashboards eine Zahlungsmethode hinzu.\n\nOhne Zahlungsmethode wird Ihr Abo pausiert: Die Kasse und die Karten Ihrer Kunden funktionieren weiter, aber das Dashboard ist dann nur noch lesbar.\n\nIhr FidéliPass-Team"
+    },
+    "weekly_report": {
+      "subject": "{merchant}: Ihre FidéliPass-Woche ({visits} Besuche)",
+      "text": "Guten Tag,\n\nhier ist Ihre Woche vom {weekStart} bis {weekEnd}:\n\n- Besuche: {visits} ({trend} im Vergleich zur Vorwoche, {visitsPrevious} Besuche)\n- Neue Kunden: {newCustomers}\n- Vergebene Prämien: {rewards}\n- Nach einer Erinnerung zurückgekehrte Kunden: {winbackReturned}\n- Zu erinnernde Kunden (seit 30 Tagen nicht da): {atRisk}\n\nDie Details finden Sie in Ihrem Dashboard.\n\nIhr FidéliPass-Team"
+    }
+  },
+  "trend": {
+    "stable": "stabil",
+    "up": "steigend",
+    "percent": "{sign}{value} %"
+  }
+}

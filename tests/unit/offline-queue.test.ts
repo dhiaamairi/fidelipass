@@ -2,6 +2,7 @@
 // absent sans plantage, fiches gardées pour l'affichage hors ligne, résumé de l'envoi.
 import { describe, expect, it } from "vitest";
 import type { CounterCardSheet } from "@/lib/client/counter";
+import { translator } from "@/lib/i18n/catalog";
 import {
   createCardCache,
   createOfflineQueue,
@@ -9,6 +10,7 @@ import {
   isNetworkError,
   OFFLINE_LIMIT,
   OfflineQueueFullError,
+  OfflineStorageError,
   syncSummary,
   type KeyValueStorage,
   type QueuedOperation,
@@ -49,7 +51,7 @@ describe("file hors ligne", () => {
   it("sans stockage (navigation privée) : rien n'est gardé, l'erreur est claire", () => {
     const queue = createOfflineQueue(null);
     expect(queue.count()).toBe(0);
-    expect(() => queue.add(op(1))).toThrow(/Stockage de la tablette indisponible/);
+    expect(() => queue.add(op(1))).toThrow(OfflineStorageError);
   });
 
   it("un lot par session d'employé, dans l'ordre", () => {
@@ -74,9 +76,11 @@ describe("file hors ligne", () => {
           { idempotencyKey: "3", status: "rejected", code: "COOLDOWN_ACTIVE" },
         ],
         1,
+        translator("fr", "counter"),
       ),
     ).toBe("2 opérations hors ligne envoyées · 1 refusée par les règles (délai ou plafond du jour) · 1 perdue : session de l'employé expirée");
-    expect(syncSummary([], 0)).toBe("");
+    expect(syncSummary([], 0, translator("fr", "counter"))).toBe("");
+    expect(syncSummary([{ idempotencyKey: "1", status: "accepted", card }], 0, translator("de", "counter"))).toBe("1 Offline-Vorgang gesendet");
   });
 });
 

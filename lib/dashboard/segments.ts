@@ -5,16 +5,7 @@ import { sql, type SQL } from "drizzle-orm";
 export const SEGMENTS = ["all", "new", "loyal", "near_reward", "reward_ready", "at_risk", "lapsed"] as const;
 export type Segment = (typeof SEGMENTS)[number];
 
-export const SEGMENT_LABELS: Record<Segment, string> = {
-  all: "Tous les clients",
-  new: "Nouveaux (moins de 30 jours)",
-  loyal: "Fidèles (3 visites ou plus en 90 jours)",
-  near_reward: "Proches d'une récompense",
-  reward_ready: "Récompense disponible",
-  at_risk: "À risque (absents depuis 30 jours)",
-  lapsed: "Perdus de vue (absents depuis 60 jours)",
-};
-
+// Libellés affichés : dashboard.json, segments.<id> (lib/client/dashboard.ts).
 // « Proche » : il manque au plus 20 % de l'objectif de la carte (au moins un tampon).
 export function segmentCondition(segment: Segment): SQL {
   switch (segment) {

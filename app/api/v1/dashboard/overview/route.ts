@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { dashboardHandler } from "@/lib/api/handlers";
 import { getOverview } from "@/lib/dashboard/overview";
 
@@ -13,7 +13,7 @@ export const GET = dashboardHandler(
     const to = input.to ? new Date(input.to) : new Date();
     const from = input.from ? new Date(input.from) : new Date(to.getTime() - 7 * DAY_MS);
     if (from >= to || to.getTime() - from.getTime() > 366 * DAY_MS) {
-      throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "from", message: "Période invalide (366 jours maximum)" }] });
+      throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "from", message: validationKey("periodTooLong") }] });
     }
     return getOverview(ctx.merchantId, { from, to });
   },

@@ -1,7 +1,7 @@
 // Abonnements du commerçant (SPEC §10) : Checkout, portail client, webhooks.
 import type Stripe from "stripe";
 import { eq } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { requireEnv } from "@/lib/db/client";
 import { findMerchantByStripeCustomerId } from "@/lib/db/admin";
 import { appDb } from "@/lib/db/client";
@@ -9,6 +9,8 @@ import { pgError } from "@/lib/db/errors";
 import { merchants, processedWebhooks, subscriptions } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { reportMessage } from "@/lib/monitoring";
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
+import { formatDate } from "@/lib/i18n/format";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 import { stripeClient } from "./stripe-client";
 
@@ -51,9 +53,11 @@ function requireBilling(priceEnv?: string): void {
   throw new ApiError(503, "BILLING_UNAVAILABLE");
 }
 
+// `locale` : langue du tableau de bord du patron (pages Stripe dans la même langue).
 export async function createCheckoutSession(
   merchantId: string,
   input: { plan: Plan; interval: BillingInterval },
+  locale: Locale = DEFAULT_LOCALE,
 ): Promise<{ url: string }> {
   requireBilling(PRICE_ENV[input.plan][input.interval]);
   const price = requireEnv(PRICE_ENV[input.plan][input.interval]);
@@ -64,7 +68,7 @@ export async function createCheckoutSession(
     customer: customerId,
     line_items: [{ price, quantity: 1 }],
     payment_method_collection: "if_required", // essai sans carte bancaire
-    locale: "fr",
+    locale,
     subscription_data: {
       // L'essai de 30 jours n'est offert qu'une fois par commerce. Sans moyen de paiement à la
       // fin de l'essai, l'abonnement passe en pause (comptoir et cartes restent actifs).
@@ -82,11 +86,12 @@ export async function createCheckoutSession(
   return { url: session.url };
 }
 
-export async function createPortalSession(merchantId: string): Promise<{ url: string }> {
+export async function createPortalSession(merchantId: string, locale: Locale = DEFAULT_LOCALE): Promise<{ url: string }> {
   requireBilling();
   const { customerId } = await ensureStripeCustomer(merchantId);
   const session = await stripeClient().billingPortal.sessions.create({
     customer: customerId,
+    locale,
     return_url: `${requireEnv("APP_URL")}/dashboard/abonnement`,
   });
   return { url: session.url };
@@ -144,10 +149,16 @@ async function upsertSubscription(tx: Tx, merchantId: string, subscription: Stri
     .onConflictDoUpdate({ target: subscriptions.merchantId, set: values });
 }
 
-async function emailOwner(tx: Tx, template: "payment_failed" | "trial_will_end", vars: Record<string, string> = {}) {
-  const [merchant] = await tx.select({ name: merchants.name, email: merchants.ownerEmail }).from(merchants);
+// Email dans la langue du commerce (celle choisie par le patron dans son tableau de bord).
+async function emailOwner(
+  tx: Tx,
+  template: "payment_failed" | "trial_will_end",
+  vars: (locale: Locale) => Record<string, string> = () => ({}),
+) {
+  const [merchant] = await tx.select({ name: merchants.name, email: merchants.ownerEmail, locale: merchants.locale }).from(merchants);
   if (!merchant) return;
-  await enqueueOutbox(tx, "email.send", { to: merchant.email, template, vars: { merchant: merchant.name, ...vars } });
+  const locale = isLocale(merchant.locale) ? merchant.locale : DEFAULT_LOCALE;
+  await enqueueOutbox(tx, "email.send", { to: merchant.email, template, vars: { merchant: merchant.name, ...vars(locale) }, locale });
 }
 
 async function merchantForEvent(event: Stripe.Event): Promise<string | null> {
@@ -178,7 +189,7 @@ export async function handleStripeWebhook(rawBody: string, signature: string | n
     if (!signature) throw new Error("signature absente");
     event = stripeClient().webhooks.constructEvent(rawBody, signature, requireEnv("STRIPE_WEBHOOK_SECRET"));
   } catch {
-    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "stripe-signature", message: "Signature Stripe invalide" }] });
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "stripe-signature", message: validationKey("stripeSignature") }] });
   }
   if (!HANDLED.has(event.type)) return "ignored";
 
@@ -205,8 +216,7 @@ export async function handleStripeWebhook(rawBody: string, signature: string | n
           break;
         case "customer.subscription.trial_will_end": {
           const end = event.data.object.trial_end;
-          const trialEnd = end ? new Date(end * 1000).toLocaleDateString("fr-FR", { timeZone: "Europe/Paris" }) : "";
-          await emailOwner(tx, "trial_will_end", { trialEnd });
+          await emailOwner(tx, "trial_will_end", (locale) => ({ trialEnd: end ? formatDate(locale, end * 1000) : "" }));
           break;
         }
         case "invoice.payment_failed":

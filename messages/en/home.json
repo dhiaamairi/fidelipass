@@ -1,0 +1,371 @@
+{
+  "nav": {
+    "how": "How it works",
+    "templates": "Card templates",
+    "counter": "Counter",
+    "pricing": "Pricing",
+    "questions": "Questions",
+    "sections": "Page sections",
+    "menu": "Menu",
+    "login": "Sign in",
+    "try": "Try for 30 days",
+    "merchantArea": "Business area"
+  },
+  "footer": {
+    "tagline1": "Every visit",
+    "tagline2": "counts.",
+    "tryLabel": "Try FidéliPass for 30 days",
+    "description": "The loyalty card in your customers' phones, with no app to install.",
+    "colPage": "This page",
+    "colAccess": "Access",
+    "colInfo": "Information",
+    "openCounter": "Open the counter",
+    "privacy": "Privacy",
+    "siteLinks": "Site links",
+    "copyright": "© FidéliPass · Loyalty cards hosted in Europe",
+    "madeFor": "Made for neighbourhood businesses."
+  },
+  "hero": {
+    "titleBefore": "The simplest loyalty card for",
+    "titleAfter": "",
+    "trades": "barbers|cafés|bakeries|snack bars|nail salons|florists|pizzerias|greengrocers",
+    "tradesLabel": "neighbourhood businesses",
+    "subtitle": "Added to Apple Wallet or Google Wallet in 30 seconds, with no app. You see who comes back, and you remind those who stop coming.",
+    "openCounter": "Open the counter",
+    "perk1": "30-day trial",
+    "perk2": "No bank card",
+    "perk3": "Hosted in Europe"
+  },
+  "problem": {
+    "titleBefore": "our mission",
+    "titleAfter": "bring your customers back",
+    "text": "Paper cards get lost, and a first visit is quickly forgotten. FidéliPass turns that first visit into a habit."
+  },
+  "stats": {
+    "s1": {
+      "value": "0 apps",
+      "title": "for your customers to install",
+      "text": "The card is added to Apple Wallet or Google Wallet, or stays on a simple web page."
+    },
+    "s2": {
+      "value": "30 s",
+      "title": "to create a card",
+      "text": "First name and phone, and the card is ready: with a welcome stamp if you like."
+    },
+    "s3": {
+      "value": "5 to 25×",
+      "title": "more expensive to win a customer than to keep one",
+      "text": "Depending on studies and trades (Harvard Business Review, 2014). Bringing customers back costs less."
+    },
+    "s4": {
+      "value": "30 days",
+      "title": "without a visit, and the reminder goes out on its own",
+      "text": "A message arrives on the card of absent customers who accepted your offers."
+    },
+    "s5": {
+      "value": "1 PIN",
+      "title": "per employee",
+      "text": "Each stamp is signed by whoever gave it, and unusual activity is flagged to you."
+    },
+    "s6": {
+      "value": "100%",
+      "title": "hosted in Europe",
+      "text": "Your customers are never shared with another business. Everyone can erase their data."
+    }
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "three steps, and no more paper cards",
+    "text": "Nothing to install for your customers, no special equipment for you.",
+    "step": "Step {n}",
+    "s1Title": "The customer scans",
+    "s1Text": "The QR code placed near the till. First name, phone: their card is ready, in their Wallet or on a web page.",
+    "s2Title": "The employee stamps",
+    "s2Text": "From the business's tablet or phone, with their PIN. The stamp appears on the card right away.",
+    "s3Title": "You send reminders",
+    "s3Text": "Customers away for 30 days are spotted for you, and every Monday a report arrives by email.",
+    "posterKicker": "Loyalty card",
+    "posterQr": "Example QR code",
+    "posterScan": "Scan it, it's your card!",
+    "stampAdded": "Stamp added · 4 / 10",
+    "daysWithout": "{days} days without a visit",
+    "reminderSent": "Reminder sent"
+  },
+  "templates": {
+    "eyebrow": "Card templates",
+    "title": "a card for every business",
+    "text": "{count} ready-to-use templates, all customisable: logo, colours, stamp shape, photo and texts.",
+    "carousel": "Examples of loyalty cards",
+    "carouselRole": "carousel",
+    "prev": "Previous template",
+    "next": "Next template"
+  },
+  "showcase": {
+    "barbier": {
+      "title": "Barber",
+      "text": "One haircut, one stamp. The free haircut comes on the tenth visit.",
+      "merchant": "Market Barber",
+      "firstName": "Liam",
+      "reward": "Free haircut"
+    },
+    "cafe": {
+      "title": "Café",
+      "text": "One coffee, one stamp. The customer sees at a glance how far along they are.",
+      "merchant": "Town Café",
+      "firstName": "Emma",
+      "reward": "A free coffee"
+    },
+    "pizzeria": {
+      "title": "Pizzeria",
+      "text": "A photo of your oven as the banner, a free pizza as the reward.",
+      "merchant": "Pizzeria Bella",
+      "firstName": "Lucas",
+      "reward": "A free pizza"
+    },
+    "onglerie": {
+      "title": "Nail salon",
+      "text": "Illustrated stamps in your style, a free set of nails at the end.",
+      "merchant": "Nails & Co",
+      "firstName": "Chloe",
+      "reward": "A free set of nails"
+    },
+    "boulangerie": {
+      "title": "Bakery",
+      "text": "For the morning regulars: a free pastry, with no card to forget.",
+      "merchant": "Park Bakery",
+      "firstName": "Sarah",
+      "reward": "A free pastry"
+    },
+    "sushi": {
+      "title": "Sushi",
+      "text": "Takeaway or eat-in platters: one stamp per order.",
+      "merchant": "Sushi Maki",
+      "firstName": "Nora",
+      "reward": "A free platter"
+    },
+    "fleuriste": {
+      "title": "Florist",
+      "text": "A soft card in the shop's colours, for bouquet regulars.",
+      "merchant": "Flower Studio",
+      "firstName": "Grace",
+      "reward": "A free bouquet"
+    },
+    "primeur": {
+      "title": "Greengrocer, with points",
+      "text": "Points based on the purchase amount, the reward at the threshold.",
+      "merchant": "The Greengrocer",
+      "firstName": "Adam",
+      "reward": "€5 off"
+    }
+  },
+  "messages": {
+    "badge": "Automatic messages",
+    "titleBefore": "messages that bring",
+    "titleHighlight": "back",
+    "titleAfter": "your customers",
+    "text": "They arrive on the customer's card at the right moment, without you doing anything: welcome, “almost there”, reward, birthday, reminders for absent customers, and your campaigns.",
+    "pill1": "automatic",
+    "pill2": "on the card",
+    "welcomeTitle": "Welcome",
+    "welcomeText": "As soon as they sign up, a message recalls the reward and the number of stamps.",
+    "rewardTitle": "Reward",
+    "rewardText": "At the last stamp, the reward shows up on the customer's card.",
+    "winbackTitle": "Win back absent customers",
+    "winbackText": "After 30, 45, 60 or 90 days without a visit: once per absence, without you thinking about it.",
+    "now": "now",
+    "reportTitle": "Every Monday, your report",
+    "reportText": "An email sums up your week: visits, new customers, rewards given, and reminded customers who came back.",
+    "reportFrom": "From: FidéliPass · Monday 8 am",
+    "reportVisits": "Visits",
+    "reportVisitsHint": "+12% on the previous week",
+    "reportNew": "New customers",
+    "reportRewards": "Rewards given",
+    "reportReturned": "Reminded customers who came back",
+    "reportToRemind": "To remind",
+    "reportToRemindHint": "away for 30 days",
+    "pill3": "your own words",
+    "nearRewardTitle": "Almost there",
+    "nearRewardText": "When only one stamp is left: just the thing to make them come back soon.",
+    "birthdayTitle": "Birthday",
+    "birthdayText": "On the day itself at 9 a.m., once a year, to customers who accepted your offers.",
+    "campaignTitle": "Your campaigns",
+    "campaignText": "A message to your regulars, your absent customers or everyone, twice a week at most.",
+    "campaignHeader": "Double stamps this weekend",
+    "campaignBody": "{firstname}, on Saturday and Sunday, every visit counts double ({progress}).",
+    "customTitle": "Every message can be adjusted",
+    "customText": "On or off, title, text: you write the way you talk to your customers. The first name, the balance and the reward fill in by themselves, for each customer.",
+    "customExample": "{firstname}, only {remaining} to go before: {reward}!",
+    "customBecomes": "becomes, on {name}'s card"
+  },
+  "counter": {
+    "chipDevice": "Tablet or phone",
+    "chipPin": "One PIN per employee",
+    "chipUndo": "Undo in one tap",
+    "chipNoDouble": "No duplicate stamps",
+    "eyebrow": "Counter",
+    "title": "stamp with no extra equipment",
+    "text": "The business's tablet or phone is enough. Scan the card's QR code, the employee types their PIN, and the stamp appears instantly for the customer. A USB barcode scanner works too.",
+    "open": "Open the counter",
+    "phoneLabel": "Counter",
+    "phoneStaff": "Demo employee",
+    "phoneSwitch": "Switch",
+    "phoneCustomer": "Sofia",
+    "phoneProgress": "3 / 10 stamps",
+    "phoneAdded": "Stamp added · 3 / 10",
+    "phoneUndo": "Undo",
+    "phoneAddStamp": "+ 1 stamp",
+    "chipOffline": "Works even offline",
+    "qrTitle": "Or the customer does the scanning",
+    "qrText": "The tablet shows a QR code that changes every 30 seconds. The customer scans it with their card, the request appears at the counter and the employee approves it with one tap.",
+    "offlineText": "Network outage? Stamps are kept on the tablet and go out on their own when the internet is back, never counted twice."
+  },
+  "dashboard": {
+    "tileVisits": "Visits",
+    "tileNew": "New customers",
+    "tileRewards": "Rewards",
+    "tileReturn": "Return rate",
+    "over30": "over 30 days",
+    "given": "given",
+    "returned": "customers who came back",
+    "returnValue": "64%",
+    "f1Title": "Your programme, your rules",
+    "f1Text": "Stamps or points, reward, welcome stamp: changeable at any time, without breaking current cards.",
+    "f2Title": "Double stamps at quiet times",
+    "f2Text": "On Tuesdays, or from 2 to 5 p.m.: every visit counts double or triple, on your business's local time.",
+    "f3Title": "Your customers, yours",
+    "f3Text": "Search by first name or phone, history of every card, customers absent for 30, 60 or 90 days, CSV export.",
+    "eyebrow": "For the owner",
+    "title": "everything is managed from your dashboard",
+    "text": "On computer or phone: who comes back, who stopped coming, your programme on your terms, and what happens at the counter.",
+    "activity": "Activity",
+    "activityText": "What is happening at {merchant}.",
+    "range7": "7 days",
+    "range30": "30 days",
+    "range90": "90 days",
+    "f4Title": "Ready-made groups",
+    "f4Text": "New, loyal, close to a reward, at risk, lapsed: you see who they are and write to them in one campaign.",
+    "f5Title": "Security alerts",
+    "f5Text": "Repeated stamps on one card, unusual employee, wrong PINs over and over, repeated cancellations, removed tablet: everything is flagged.",
+    "f6Title": "A team, PIN codes",
+    "f6Text": "Every stamp is signed by the employee who gave it. Up to 3 employees with Essential, unlimited with Pro."
+  },
+  "pricing": {
+    "included1": "30-day trial, no bank card",
+    "included2": "Monthly, no commitment",
+    "included3": "Card or SEPA direct debit",
+    "eyebrow": "Pricing",
+    "title": "simple pricing",
+    "text": "One subscription per business, no equipment to buy. Unlimited customers on both plans.",
+    "price": "€{price}",
+    "perMonth": "excl. VAT / month",
+    "yearly": "or €{year} excl. VAT per year, that is €{month} per month",
+    "note": "A failed payment never cuts off the counter or your customers' cards.",
+    "recommended": "Recommended",
+    "yearlySaving": "Yearly: €{amount} saved",
+    "tryPro": "Try Pro for 30 days"
+  },
+  "questions": {
+    "title": "Frequently asked questions",
+    "text": "Everything you need to know before you start.",
+    "helpTitle": "Need help launching your programme?",
+    "helpText": "Templates ready for your trade, a QR poster to print, and your counter ready in a few minutes.",
+    "q1": "Do my customers need to install an app?",
+    "a1": "No. They scan the QR code at the counter, give their first name and phone number, and the card is added to Apple Wallet or Google Wallet, or stays on a web page.",
+    "q2": "What equipment do I need at the counter?",
+    "a2": "A tablet or phone with a browser. The camera reads the card's QR code; a USB barcode scanner works too. Each employee has their own PIN.",
+    "q3": "What if a customer changes phones?",
+    "a3": "They find their card on your business's page with \"I already have a card\": a code is sent to them by text message. Their stamps are kept.",
+    "q4": "Can I change my card and my rules later?",
+    "a4": "Yes, at any time: template, colours, reward, number of stamps. Cards already in progress keep the goal they had.",
+    "q5": "What happens if a payment fails?",
+    "a5": "The counter and your customers' cards keep working. Only the dashboard becomes read-only until the payment is updated.",
+    "q6": "Is my customers' data protected?",
+    "a6": "It is hosted in Europe and never shared with another business. Each customer can erase their data from their card; after 3 years without a visit, it is erased automatically.",
+    "q7": "What if the internet goes down at the counter?",
+    "a7": "The tablet keeps stamping: stamps are kept on it (50 at most) and go out on their own when the network is back, never counted twice. Rewards, however, wait for the internet to return.",
+    "q8": "What is the difference between Essential and Pro?",
+    "a8": "Essential covers the card, the counter, double stamps, welcome and reward messages, statistics and the Monday report, with up to 3 employees. Pro adds campaigns, automatic messages (almost there, birthday, win-back of absent customers), customer groups, security alerts, the counter QR code and unlimited employees."
+  },
+  "final": {
+    "trialValue": "30 days",
+    "trialLabel": "free trial",
+    "appValue": "0 apps",
+    "appLabel": "for your customers to install",
+    "templatesLabel": "card templates",
+    "title": "Ready to put away the paper cards?",
+    "cta": "Start the free trial",
+    "note": "Create your account with your email: no password, no bank card for the trial."
+  },
+  "privacy": {
+    "meta": "Privacy",
+    "title": "Your data",
+    "subtitle": "What your loyalty card keeps about you, and how to erase it.",
+    "b1Title": "Who is responsible",
+    "b1Text": "Your loyalty card is offered by the business where you signed up, which is responsible for processing your data. FidéliPass hosts the card for it, in Europe.",
+    "b2Title": "What is kept",
+    "b2Text": "Your first name, your phone number (to find your card again) and your visit history. This data is never shared with another business.",
+    "b3Title": "Offers",
+    "b3Text": "You receive offers on your card only if you accepted them when signing up.",
+    "b4Title": "Erasing your data",
+    "b4Text": "At any time from your card, with \"Delete my data\". After 3 years without a visit, it is erased automatically.",
+    "b5Title": "Your language",
+    "b5Text": "If you choose a language with the selector, that choice is kept for one year in a preference cookie (fp_locale), on your device only.",
+    "provisional": "Provisional page: the full privacy policy (controller details, retention periods, rights, processors) must be written with a lawyer before going live."
+  },
+  "marquee": {
+    "text": "Barbers, cafés, bakeries, nail salons, garages… {count} card templates, in your colours."
+  },
+  "moreCards": {
+    "glacier": {
+      "merchant": "Gelato Corner",
+      "firstName": "Emma",
+      "reward": "A free ice cream"
+    },
+    "spa": {
+      "merchant": "Serenity Spa",
+      "firstName": "Julia",
+      "reward": "A free massage"
+    },
+    "bubble-tea": {
+      "merchant": "Bubble Time",
+      "firstName": "Lina",
+      "reward": "A free bubble tea"
+    },
+    "librairie": {
+      "merchant": "Arts Bookshop",
+      "firstName": "Paul",
+      "reward": "€10 off"
+    },
+    "garage": {
+      "merchant": "Roundabout Garage",
+      "firstName": "Mark",
+      "reward": "A free oil change"
+    },
+    "cupcakes": {
+      "merchant": "Sweet Cupcakes",
+      "firstName": "Chloe",
+      "reward": "A free cupcake"
+    },
+    "coiffure": {
+      "merchant": "Elegance Salon",
+      "firstName": "Sophie",
+      "reward": "A free blow-dry"
+    },
+    "pressing": {
+      "merchant": "Town Dry Cleaner",
+      "firstName": "Thomas",
+      "reward": "A free shirt"
+    }
+  },
+  "journey": {
+    "eyebrow": "Live",
+    "title": "scroll: the card fills up",
+    "welcomeTitle": "The customer signs up in 30 seconds",
+    "welcomeText": "They scan the counter QR code: their card arrives in their phone, with a welcome message.",
+    "stampsTitle": "One stamp per visit",
+    "stampsText": "The employee scans the card and types their PIN: the stamp appears instantly for the customer.",
+    "rewardTitle": "The last stamp unlocks the reward",
+    "rewardText": "The customer is notified on their card. All they have to do is come back for it."
+  },
+  "proBadge": "Pro plan"
+}

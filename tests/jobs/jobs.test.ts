@@ -222,6 +222,7 @@ describe("rapport du lundi", () => {
     expect(email?.payload).toMatchObject({
       template: "weekly_report",
       vars: { merchant: "Comptoir Test", visits: "6", visitsPrevious: "4", trend: "+50 %", newCustomers: "1" },
+      locale: "fr", // langue du commerce
     });
   });
 
@@ -230,6 +231,8 @@ describe("rapport du lundi", () => {
     expect(formatTrend(3, 4)).toBe("-25 %");
     expect(formatTrend(4, 4)).toBe("stable");
     expect(formatTrend(5, 0)).toBe("en hausse");
+    expect(formatTrend(6, 4, "en")).toBe("+50%");
+    expect(formatTrend(5, 0, "de")).toBe("steigend");
   });
 });
 

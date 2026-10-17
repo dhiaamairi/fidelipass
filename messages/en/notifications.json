@@ -1,0 +1,39 @@
+{
+  "sms": {
+    "otp": "{merchant}: your code is {code}. Valid for 10 minutes. Do not share it with anyone."
+  },
+  "wallet": {
+    "redeemHeader": "Reward used",
+    "redeemBody": "Thank you! Your card starts a new round."
+  },
+  "pass": {
+    "description": "{merchant} loyalty card",
+    "balanceChanged": "Your card: %@",
+    "rules": "Rules",
+    "news": "News",
+    "address": "Address",
+    "defaultRules": "{reward} after {goal} {unit}. Show your card at the counter.",
+    "nearby": "You are near {merchant}!",
+    "goal": "Goal",
+    "progress": "{shown} {unit} out of {goal}"
+  },
+  "email": {
+    "payment_failed": {
+      "subject": "{merchant}: the payment for your FidéliPass subscription failed",
+      "text": "Hello,\n\nThe latest payment for your FidéliPass subscription could not be made. Your counter and your customers' cards keep working normally.\n\nTo prevent your dashboard from switching to read-only, update your payment method from the Subscription tab.\n\nThe FidéliPass team"
+    },
+    "trial_will_end": {
+      "subject": "{merchant}: your FidéliPass trial ends on {trialEnd}",
+      "text": "Hello,\n\nYour free FidéliPass trial ends on {trialEnd}. To continue without interruption, add a payment method from the Subscription tab of your dashboard.\n\nWithout a payment method, your subscription will be paused: the counter and your customers' cards will keep working, but the dashboard will become read-only.\n\nThe FidéliPass team"
+    },
+    "weekly_report": {
+      "subject": "{merchant}: your FidéliPass week ({visits} visits)",
+      "text": "Hello,\n\nHere is your week from {weekStart} to {weekEnd}:\n\n- Visits: {visits} ({trend} compared with the previous week, {visitsPrevious} visits)\n- New customers: {newCustomers}\n- Rewards given: {rewards}\n- Customers who came back after a reminder: {winbackReturned}\n- Customers to remind (away for 30 days): {atRisk}\n\nSee the details in your dashboard.\n\nThe FidéliPass team"
+    }
+  },
+  "trend": {
+    "stable": "stable",
+    "up": "up",
+    "percent": "{sign}{value}%"
+  }
+}

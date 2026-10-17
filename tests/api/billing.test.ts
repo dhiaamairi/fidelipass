@@ -82,6 +82,7 @@ describe("Checkout et portail", () => {
         customer: "cus_nouveau",
         line_items: [{ price: "price_pro_year", quantity: 1 }],
         payment_method_collection: "if_required",
+        locale: "fr",
         metadata: { merchant_id: f.merchantId },
         subscription_data: {
           trial_period_days: 30,
@@ -107,7 +108,8 @@ describe("Checkout et portail", () => {
     await superDb.update(merchants).set({ stripeCustomerId: "cus_existant" }).where(eq(merchants.id, f.merchantId));
     const res = await call(portal, { method: "POST" });
     expect(res.body).toEqual({ url: "https://billing.stripe.com/p/session/test" });
-    expect(stripeApi.portalCreate).toHaveBeenCalledWith({ customer: "cus_existant", return_url: "https://fidelipass.test/dashboard/abonnement" });
+    // Pages Stripe dans la langue du tableau de bord (français par défaut, sans préférence).
+    expect(stripeApi.portalCreate).toHaveBeenCalledWith({ customer: "cus_existant", locale: "fr", return_url: "https://fidelipass.test/dashboard/abonnement" });
   });
 });
 
@@ -201,8 +203,9 @@ describe("webhook Stripe", () => {
     await send(subscriptionEvent("evt_4", "customer.subscription.trial_will_end", "trialing"));
     const emails = await superDb.select().from(outboxEvents).where(eq(outboxEvents.kind, "email.send")).orderBy(outboxEvents.id);
     expect(emails.map((e) => e.payload)).toEqual([
-      { to: owner.user?.email, template: "payment_failed", vars: { merchant: "Comptoir Test" } },
-      { to: owner.user?.email, template: "trial_will_end", vars: { merchant: "Comptoir Test", trialEnd: expect.any(String) } },
+      // Langue du commerce (merchants.locale) : français par défaut.
+      { to: owner.user?.email, template: "payment_failed", vars: { merchant: "Comptoir Test" }, locale: "fr" },
+      { to: owner.user?.email, template: "trial_will_end", vars: { merchant: "Comptoir Test", trialEnd: expect.any(String) }, locale: "fr" },
     ]);
     expect(await dispatchOutbox()).toMatchObject({ done: 2 });
     const sent = await superDb.select().from(outboxEvents).where(eq(outboxEvents.kind, "email.send")).orderBy(outboxEvents.id);

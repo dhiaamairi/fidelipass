@@ -13,7 +13,8 @@ ou une carte web, **sans application à installer** pour le client final.
 - Le **client final** scanne un QR au comptoir, s'inscrit (prénom + téléphone) et reçoit sa carte.
 - L'**employé** ajoute un tampon depuis une PWA (scan du QR de la carte) avec son PIN personnel.
 - Le **patron** suit ses clients, relance les absents et reçoit un rapport chaque lundi.
-Marché de lancement : France (puis Belgique, Luxembourg, Suisse). Langue : français d'abord.
+Marché de lancement : France (puis Belgique, Luxembourg, Suisse). Langues : français (référence),
+anglais, italien, allemand, néerlandais.
 
 ## 2. Stack (ne pas en changer sans demander)
 
@@ -80,11 +81,13 @@ Marché de lancement : France (puis Belgique, Luxembourg, Suisse). Langue : fran
 ## 4. Structure du dépôt
 
 ```text
+proxy.ts                        langue de la page (cookie fp_locale, puis navigateur) → app/[lang]/…
 app/
-  (public)/[slug]/              page d'inscription d'un commerce
-  (public)/c/[cardId]/          carte web
-  counter/                      PWA comptoir
-  dashboard/                    espace patron
+  [lang]/                       toutes les pages, une version par langue (adresses visibles inchangées)
+  [lang]/(public)/[slug]/       page d'inscription d'un commerce
+  [lang]/(public)/c/[cardId]/   carte web
+  [lang]/counter/               PWA comptoir
+  [lang]/dashboard/             espace patron
   api/v1/public/…               endpoints clients
   api/v1/counter/…              endpoints comptoir
   api/v1/dashboard/…            endpoints patron
@@ -95,6 +98,7 @@ app/
   api/inngest/                  point d'entrée Inngest
   api/health/                   santé (base joignable)
 lib/
+  i18n/                         langues, traducteur, catalogue (serveur), I18nProvider/useT (navigateur)
   db/schema.ts  db/client.ts  db/tenant.ts  db/admin.ts
   api/handlers.ts               publicHandler, counterHandler, dashboardHandler
   api/errors.ts                 ApiError + codes + format de réponse
@@ -121,7 +125,10 @@ Les PDF de `docs/reference/` sont **antérieurs** au kit : en cas de contradicti
 ## 5. Conventions de code
 
 - TypeScript `strict`, pas de `any` (utiliser `unknown` + Zod).
-- Noms de code en anglais ; textes affichés à l'utilisateur en français, dans `messages/fr.json`.
+- Noms de code en anglais ; textes affichés à l'utilisateur dans `messages/<langue>/<espace>.json`
+  (fr = référence ; en, it, de, nl avec exactement les mêmes clés, vérifié par `tests/unit/i18n.test.ts`).
+  Jamais de texte en dur : `getT` (composants serveur), `useT` (composants clients), `translator`
+  (routes, tâches), `validationKey` pour les messages de validation.
 - Colonnes SQL en `snake_case`, propriétés TypeScript en `camelCase` (mapping Drizzle).
 - Une route = une enveloppe (`counterHandler`, etc.) + un schéma Zod + un appel au service métier.
   Pas de logique métier dans les routes.

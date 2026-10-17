@@ -1,12 +1,16 @@
 // Règles bonus, variables des messages, réglages des automatisations, contenu des offres et textes
 // des alertes : fonctions pures.
 import { describe, expect, it } from "vitest";
-import { DEFAULT_AUTOMATIONS, parseAutomations } from "@/lib/automations/settings";
+import { customizedKinds, DEFAULT_AUTOMATIONS, defaultAutomations, mergeAutomations, parseAutomations } from "@/lib/automations/settings";
 import { effectivePlan, planHas, STAFF_LIMIT } from "@/lib/billing/plans";
-import { alertText, PLAN_FEATURES, type DashboardAlert } from "@/lib/client/dashboard";
+import { alertText, PLAN_FEATURES, planHighlights, type DashboardAlert } from "@/lib/client/dashboard";
+import { translator } from "@/lib/i18n/catalog";
 import { activeBonus, bonusMultiplier, bonusRuleSchema, describeBonusRule, localMoment, parseBonusRules, type BonusRule } from "@/lib/loyalty/bonus";
 import { computeDelta, nearRewardJustReached } from "@/lib/loyalty/engine";
-import { countLabel, fillMessage } from "@/lib/messaging/tokens";
+import { unitsIn } from "@/lib/messaging/templates";
+import { countLabel, fillMessage, localizeTokens, messageTokens } from "@/lib/messaging/tokens";
+
+const fr = translator("fr", "common");
 
 const rule = (r: Partial<BonusRule>): BonusRule => ({ weekdays: [2], multiplier: 2, from: null, to: null, ...r });
 // Mardi 13 octobre 2026, 15 h 30 à Paris (UTC+2 en été).
@@ -59,10 +63,14 @@ describe("règles bonus", () => {
   });
 
   it("description en français", () => {
-    expect(describeBonusRule(rule({}), "stamps")).toBe("Double tampon le mardi");
-    expect(describeBonusRule(rule({ weekdays: [6, 0], multiplier: 3, from: "14:00", to: "17:30" }), "stamps")).toBe("Triple tampon le samedi et dimanche de 14 h à 17 h 30");
-    expect(describeBonusRule(rule({ weekdays: [0, 1, 2, 3, 4, 5, 6] }), "points")).toBe("Points × 2 tous les jours");
-    expect(describeBonusRule(rule({ weekdays: [1, 3, 5] }), "stamps")).toBe("Double tampon le lundi, mercredi et vendredi");
+    expect(describeBonusRule(rule({}), "stamps", fr)).toBe("Double tampon le mardi");
+    expect(describeBonusRule(rule({ weekdays: [6, 0], multiplier: 3, from: "14:00", to: "17:30" }), "stamps", fr)).toBe("Triple tampon le samedi et dimanche de 14 h à 17 h 30");
+    expect(describeBonusRule(rule({ weekdays: [0, 1, 2, 3, 4, 5, 6] }), "points", fr)).toBe("Points × 2 tous les jours");
+    expect(describeBonusRule(rule({ weekdays: [1, 3, 5] }), "stamps", fr)).toBe("Double tampon le lundi, mercredi et vendredi");
+    expect(describeBonusRule(rule({ weekdays: [6, 0], from: "14:00", to: "17:30" }), "stamps", translator("en", "common"))).toBe(
+      "Double stamp on Saturday and Sunday from 14:00 to 17:30",
+    );
+    expect(describeBonusRule(rule({}), "points", translator("de", "common"))).toBe("Punkte × 2 am Dienstag");
   });
 });
 
@@ -94,6 +102,13 @@ describe("variables des messages", () => {
     expect(countLabel(1, "points")).toBe("1 point");
   });
 
+  it("variables comprises dans toutes les langues, unités dans la langue du message", () => {
+    expect(fillMessage("{firstname}, {remaining} ({progress})", { ...ctx, balance: 7 }, unitsIn("en"))).toBe("Léa, 3 stamps (7 / 10)");
+    expect(fillMessage("{vorname}: noch {rest} bis {belohnung}", ctx, unitsIn("de"))).toBe("Léa: noch 1 Stempel bis Un café offert");
+    expect(localizeTokens("{firstname}, {remaining} {unknown}", "it")).toBe("{nome}, {mancanti} {unknown}");
+    expect(messageTokens("nl").map((t) => t.token)).toContain("{voornaam}");
+  });
+
   it("anciennes variables {balance} et {goal} toujours comprises ; inconnues laissées telles quelles", () => {
     expect(fillMessage("({balance} / {goal}) {inconnu} {constructor} {toString}", ctx)).toBe("(9 / 10) {inconnu} {constructor} {toString}");
   });
@@ -122,6 +137,16 @@ describe("réglages des automatisations", () => {
     expect(parsed.winback).toEqual(DEFAULT_AUTOMATIONS.winback);
     expect(parsed.reward).toEqual(DEFAULT_AUTOMATIONS.reward);
   });
+
+  it("texte proposé : dans la langue de lecture, même coupé ; texte réécrit : tel quel", () => {
+    const stored = mergeAutomations(null, { welcome: { ...DEFAULT_AUTOMATIONS.welcome, enabled: false }, reward: { enabled: true, header: "Bravo", body: "{recompense} !" } });
+    expect(customizedKinds(stored)).toEqual(["reward"]);
+    const english = parseAutomations(stored, "en");
+    expect(english.welcome).toEqual({ ...defaultAutomations("en").welcome, enabled: false });
+    expect(english.reward).toEqual({ enabled: true, header: "Bravo", body: "{recompense} !" });
+    expect(english.birthday).toEqual(defaultAutomations("en").birthday);
+    expect(defaultAutomations("de").welcome.header).toBe("Willkommen bei {geschaeft}");
+  });
 });
 
 describe("offres", () => {
@@ -138,7 +163,7 @@ describe("offres", () => {
       expect(planHas("pro", feature)).toBe(true);
     }
     expect(STAFF_LIMIT).toEqual({ essential: 3, pro: null });
-    expect(PLAN_FEATURES.find((f) => f.label === "Employés")).toMatchObject({ essential: "3", pro: "Illimités" });
+    expect(PLAN_FEATURES.find((f) => f.id === "staff")).toMatchObject({ essential: STAFF_LIMIT.essential, pro: "unlimited" });
   });
 });
 
@@ -154,7 +179,8 @@ describe("textes des alertes", () => {
       { ...base, kind: "high_amount", count: 1, amount: 1500, customer: { id: "c", firstName: "Nora" } },
       { ...base, kind: "otp_spike", count: 30, average: 2 },
     ];
-    const titles = alerts.map((a) => alertText(a).title);
+    const t = translator("fr", "dashboard");
+    const titles = alerts.map((a) => alertText(a, t).title);
     expect(titles).toEqual([
       "Carte de Nora : 7 opérations en 24 h",
       "Karim a donné 40 tampons en 7 jours",
@@ -164,15 +190,16 @@ describe("textes des alertes", () => {
       `Passage de ${(1500).toLocaleString("fr-FR")} € sur la carte de Nora`,
       "30 codes SMS envoyés en 24 h",
     ]);
-    for (const a of alerts) expect(alertText(a).advice.length).toBeGreaterThan(10);
+    for (const a of alerts) expect(alertText(a, t).advice.length).toBeGreaterThan(10);
+    expect(alertText(alerts[3]!, translator("en", "dashboard")).title).toBe("The tablet “Caisse” was locked 2 times (wrong PIN)");
   });
 });
 
 describe("contenu des offres affiché", () => {
   it("même découpage que le serveur : Pro ajoute exactement les fonctions Pro ; économies de l'annuel", async () => {
-    const { PLAN_HIGHLIGHTS, PLANS, yearlySaving } = await import("@/lib/client/dashboard");
-    expect(PLAN_HIGHLIGHTS.essential.items).toContain(`Jusqu'à ${STAFF_LIMIT.essential} employés`);
-    const pro = PLAN_HIGHLIGHTS.pro.items.join(" ");
+    const { PLANS, yearlySaving } = await import("@/lib/client/dashboard");
+    expect(planHighlights("essential", fr).items).toContain(`Jusqu'à ${STAFF_LIMIT.essential} employés`);
+    const pro = planHighlights("pro", fr).items.join(" ");
     for (const word of ["Campagnes", "Automatisations", "Groupes de clients", "Alertes", "Employés illimités"]) expect(pro).toContain(word);
     expect(PLANS.map(yearlySaving)).toEqual([60, 120]);
   });

@@ -1,8 +1,10 @@
 // Lectures du comptoir : fiche d'une carte et recherche par téléphone. Jamais le téléphone en réponse.
 import { and, desc, eq, isNull } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { cards, customers, merchants, programs, staff, transactions } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
+import { translator } from "@/lib/i18n/catalog";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { normalizePhone } from "@/lib/phone";
 import { activeBonus, bonusName, hourLabel, parseBonusRules, type BonusRule } from "./bonus";
 import { progress, rewardAvailable } from "./engine";
@@ -29,14 +31,16 @@ export type CounterCardSheet = {
 };
 
 // Règle bonus en cours au comptoir : « Double tampon jusqu'à 17 h ». Même calcul que l'ajout.
-function counterBonus(rules: BonusRule[], type: "stamps" | "points", timezone: string): CounterCardSheet["bonus"] {
+function counterBonus(rules: BonusRule[], type: "stamps" | "points", timezone: string, locale: Locale): CounterCardSheet["bonus"] {
   const active = activeBonus(rules, new Date(), timezone);
   if (!active) return null;
-  const until = active.until ? ` jusqu'à ${hourLabel(active.until)}` : " aujourd'hui";
-  return { multiplier: active.multiplier, until: active.until, label: `${bonusName(active.multiplier, type)}${until}` };
+  const t = translator(locale, "common");
+  const name = bonusName(active.multiplier, type, t);
+  const label = active.until ? t("bonus.activeUntil", { name, until: hourLabel(active.until, t) }) : t("bonus.activeToday", { name });
+  return { multiplier: active.multiplier, until: active.until, label };
 }
 
-export async function getCounterCard(merchantId: string, cardToken: string): Promise<CounterCardSheet> {
+export async function getCounterCard(merchantId: string, cardToken: string, locale: Locale = DEFAULT_LOCALE): Promise<CounterCardSheet> {
   return withMerchant(merchantId, async (tx) => {
     const [card] = await tx
       .select({
@@ -81,7 +85,7 @@ export async function getCounterCard(merchantId: string, cardToken: string): Pro
       rewardAvailable: rewardAvailable(card),
       rewardLabel: card.rewardLabel,
       programType: card.programType,
-      bonus: counterBonus(parseBonusRules(card.bonusRules), card.programType, card.timezone),
+      bonus: counterBonus(parseBonusRules(card.bonusRules), card.programType, card.timezone, locale),
       recent: recent.map(({ voidedAt, ...op }) => ({ ...op, voided: voidedAt !== null })),
     };
   });
@@ -92,7 +96,7 @@ export async function findCardByPhone(merchantId: string, rawPhone: string): Pro
   return withMerchant(merchantId, async (tx) => {
     const [merchant] = await tx.select({ country: merchants.country }).from(merchants);
     const phone = normalizePhone(rawPhone, merchant?.country ?? "FR");
-    if (!phone) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "phone", message: "Numéro invalide" }] });
+    if (!phone) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "phone", message: validationKey("phone") }] });
 
     const [found] = await tx
       .select({ firstName: customers.firstName, cardToken: cards.qrToken })

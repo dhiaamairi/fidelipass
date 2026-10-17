@@ -1,0 +1,22 @@
+{
+  "welcome": {
+    "header": "Welkom bij {merchant}",
+    "body": "Je klantenkaart is klaar: {reward} na {target}."
+  },
+  "near_reward": {
+    "header": "Bijna zover!",
+    "body": "Nog {remaining} tot: {reward}."
+  },
+  "reward": {
+    "header": "Beloning beschikbaar",
+    "body": "{reward}: toon je kaart aan de kassa."
+  },
+  "birthday": {
+    "header": "Gefeliciteerd met je verjaardag!",
+    "body": "Het hele team van {merchant} wenst je een fantastische dag. Kom gerust langs!"
+  },
+  "winback": {
+    "header": "We missen je!",
+    "body": "Kom terug naar {merchant}: je kaart wacht op je ({progress})."
+  }
+}

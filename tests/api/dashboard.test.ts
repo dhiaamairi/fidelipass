@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as activate } from "@/app/api/v1/devices/activate/route";
 import { POST as login } from "@/app/api/v1/counter/staff-session/route";
 import { POST as counterEarn } from "@/app/api/v1/counter/transactions/route";
+import { PUT as putLocale } from "@/app/api/v1/dashboard/account/locale/route";
 import { GET as getAccount, POST as createAccount } from "@/app/api/v1/dashboard/account/route";
 import { GET as atRisk } from "@/app/api/v1/dashboard/customers/at-risk/route";
 import { GET as exportCsv } from "@/app/api/v1/dashboard/customers/export/route";
@@ -98,6 +99,29 @@ describe("création du compte commerçant", () => {
     owner.user = { id: randomUUID(), email: "c@exemple.fr" };
     const explicit = await call(createAccount, { method: "POST", body: { merchantName: "Autre café", slug: "cafe-atlas" } });
     expect(explicit.body).toMatchObject({ error: { code: "INVALID_INPUT", fields: [{ path: "slug" }] } });
+  });
+
+  it("langue du commerce : celle du tableau de bord à la création, puis celle choisie par le patron", async () => {
+    owner.user = { id: randomUUID(), email: "baecker@exemple.de" };
+    const created = await call(createAccount, { method: "POST", headers: { "accept-language": "de-DE,de;q=0.9" }, body: { merchantName: "Bäckerei Atlas" } });
+    const merchantId = String(created.body.merchantId);
+    expect((await superDb.select().from(merchants).where(eq(merchants.id, merchantId)))[0]?.locale).toBe("de");
+    // Textes par défaut du programme dans la langue du patron.
+    const [program] = await superDb.select().from(programs).where(eq(programs.merchantId, merchantId));
+    expect(program).toMatchObject({ name: "Treuekarte", rewardLabel: "Gratis-Prämie" });
+
+    expect((await call(putLocale, { method: "PUT", body: { locale: "it" } })).body).toEqual({ locale: "it" });
+    expect((await call(getAccount)).body).toMatchObject({ merchant: { locale: "it" } });
+    const refused = await call(putLocale, { method: "PUT", headers: { cookie: "fp_locale=nl" }, body: { locale: "es" } });
+    expect(refused.body).toMatchObject({ error: { code: "INVALID_INPUT", message: "Ongeldige gegevens" } });
+  });
+
+  it("les préfixes de langue et les pages de FidéliPass ne peuvent pas servir d'adresse de commerce", async () => {
+    owner.user = { id: randomUUID(), email: "en@exemple.fr" };
+    const res = await call(createAccount, { method: "POST", body: { merchantName: "English Café", slug: "en" } });
+    expect(res.body).toMatchObject({ error: { code: "INVALID_INPUT", fields: [{ path: "slug", message: "Adresse réservée, choisissez-en une autre" }] } });
+    const auto = await call(createAccount, { method: "POST", body: { merchantName: "Dashboard" } });
+    expect(auto.body.slug).toMatch(/^dashboard-[0-9a-f]{4}$/);
   });
 });
 

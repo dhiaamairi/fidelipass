@@ -1,6 +1,11 @@
 // Contenu de chaque type d'événement outbox (SPEC §7.3) : schémas Zod, source unique des types.
 // Règle : un handler reçoit de quoi identifier l'état à envoyer, jamais un delta (« +1 »).
 import { z } from "zod";
+import { LOCALES } from "@/lib/i18n/config";
+
+// Langue du message (client pour un SMS, commerce pour un email) ; absente dans les anciens
+// événements : français.
+const locale = z.enum(LOCALES).optional();
 
 export const walletUpdateReasons = ["earn", "near_reward", "reward", "redeem", "void", "adjust", "expire", "design"] as const;
 
@@ -18,8 +23,9 @@ export const outboxPayloadSchemas = {
     template: z.string(),
     vars: z.record(z.string(), z.string()),
     sealed: z.string().optional(),
+    locale,
   }),
-  "email.send": z.object({ to: z.string(), template: z.string(), vars: z.record(z.string(), z.string()) }),
+  "email.send": z.object({ to: z.string(), template: z.string(), vars: z.record(z.string(), z.string()), locale }),
 } as const;
 
 export type OutboxKind = keyof typeof outboxPayloadSchemas;

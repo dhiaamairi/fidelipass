@@ -70,7 +70,7 @@ export async function updateGoogleCard(
     if (reason === "reward" || reason === "near_reward") return renderCardMessage(tx, cardId, reason);
     if (reason !== "redeem") return null;
     const vars = { reward: card.program.rewardLabel };
-    return { header: renderMessage("redeemHeader", vars), body: renderMessage("redeemBody", vars) };
+    return { header: renderMessage("redeemHeader", vars, card.locale), body: renderMessage("redeemBody", vars, card.locale) };
   });
   if (!message) return;
   const notify = await withMerchant(merchantId, (tx) => tryConsumeNotificationQuota(tx, cardId));

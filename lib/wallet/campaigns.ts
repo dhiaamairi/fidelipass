@@ -1,11 +1,15 @@
 // Handler outbox campaign.batch (SPEC §7.3) : un lot de 100 cartes au plus.
 // Variables du message ({prenom}, {solde}, {reste}…) remplies avec l'état de chaque carte.
+// Relance et anniversaire au texte proposé : rédigés dans la langue de chaque client.
 // Apple : message au dos de la carte (« Actualité ») + signal APNs. Google : message notifié si le
 // quota de la carte le permet ; sinon la carte attend le lendemain (SPEC §7.4 : récompenses d'abord).
 import { and, eq, inArray, isNull, sql } from "drizzle-orm";
 import { campaignDeliveries, campaigns, cards, customers, merchants, programs } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
-import { fillMessage } from "@/lib/messaging/tokens";
+import { customizedKinds, defaultAutomations } from "@/lib/automations/settings";
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
+import { unitsIn } from "@/lib/messaging/templates";
+import { fillMessage, type MessageContext } from "@/lib/messaging/tokens";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 import { pushAppleUpdate } from "./apple-updates";
 import { addMessage } from "./google";
@@ -14,6 +18,19 @@ import { tryConsumeNotificationQuota } from "./quota";
 
 const DAY_MS = 86_400_000;
 
+type StoredCampaign = { kind: string; header: string; body: string };
+type Target = MessageContext & { locale: string };
+
+function messageFor(campaign: StoredCampaign, card: Target, proposed: boolean, merchantLocale: Locale): { header: string; body: string } {
+  if (proposed && (campaign.kind === "winback" || campaign.kind === "birthday")) {
+    const locale = isLocale(card.locale) ? card.locale : merchantLocale;
+    const text = defaultAutomations(locale)[campaign.kind];
+    return { header: fillMessage(text.header, card, unitsIn(locale)), body: fillMessage(text.body, card, unitsIn(locale)) };
+  }
+  const units = unitsIn(merchantLocale);
+  return { header: fillMessage(campaign.header, card, units), body: fillMessage(campaign.body, card, units) };
+}
+
 export async function deliverCampaignBatch(
   merchantId: string,
   campaignId: string,
@@ -21,8 +38,14 @@ export async function deliverCampaignBatch(
   http: GoogleWalletHttp = createGoogleWalletHttp(),
 ): Promise<{ sent: number; deferred: number }> {
   const prepared = await withMerchant(merchantId, async (tx) => {
-    const [campaign] = await tx.select({ header: campaigns.header, body: campaigns.body }).from(campaigns).where(eq(campaigns.id, campaignId));
+    const [campaign] = await tx
+      .select({ kind: campaigns.kind, header: campaigns.header, body: campaigns.body })
+      .from(campaigns)
+      .where(eq(campaigns.id, campaignId));
     if (!campaign) return null;
+    const [merchant] = await tx.select({ automations: merchants.automations, locale: merchants.locale }).from(merchants);
+    const merchantLocale = isLocale(merchant?.locale) ? merchant.locale : DEFAULT_LOCALE;
+    const proposed = !customizedKinds(merchant?.automations).some((kind) => kind === campaign.kind);
     const targets = await tx
       .select({
         id: cards.id,
@@ -33,6 +56,7 @@ export async function deliverCampaignBatch(
         merchant: merchants.name,
         reward: programs.rewardLabel,
         type: programs.type,
+        locale: customers.locale,
       })
       .from(cards)
       .innerJoin(customers, eq(customers.id, cards.customerId))
@@ -42,7 +66,7 @@ export async function deliverCampaignBatch(
     for (const card of targets) {
       await tx
         .update(cards)
-        .set({ lastMessage: fillMessage(campaign.body, card), updatedAt: sql`now()` })
+        .set({ lastMessage: messageFor(campaign, card, proposed, merchantLocale).body, updatedAt: sql`now()` })
         .where(eq(cards.id, card.id));
     }
     await tx
@@ -50,7 +74,7 @@ export async function deliverCampaignBatch(
       .values(targets.map((card) => ({ campaignId, cardId: card.id, merchantId })))
       .onConflictDoNothing();
     await tx.update(campaigns).set({ sentAt: sql`now()` }).where(and(eq(campaigns.id, campaignId), isNull(campaigns.sentAt)));
-    return { campaign, targets };
+    return { campaign, targets, proposed, merchantLocale };
   });
   if (!prepared) return { sent: 0, deferred: 0 };
 
@@ -65,8 +89,7 @@ export async function deliverCampaignBatch(
     }
     await addMessage(http, card.id, {
       id: `campaign-${campaignId}`, // rejouable : même identifiant pour la même campagne
-      header: fillMessage(prepared.campaign.header, card),
-      body: fillMessage(prepared.campaign.body, card),
+      ...messageFor(prepared.campaign, card, prepared.proposed, prepared.merchantLocale),
       notify: true,
     });
   }

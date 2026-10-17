@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "title": "Kasse"
+  },
+  "brand": "FidéliPass · Kasse",
+  "activate": {
+    "title": "Dieses Gerät aktivieren",
+    "body": "Öffnen Sie in Ihrem Dashboard „Geräte“, erstellen Sie einen Kopplungscode und geben Sie ihn hier ein.",
+    "code": "Kopplungscode",
+    "deviceName": "Gerätename",
+    "deviceNameHint": "Optional, zum Beispiel „Kasse“ oder „Tablet hinten“.",
+    "submit": "Aktivieren"
+  },
+  "camera": {
+    "unavailable": "Kamera nicht verfügbar: Erlauben Sie den Kamerazugriff oder suchen Sie den Kunden über die Telefonnummer."
+  },
+  "pin": {
+    "title": "Geben Sie Ihren Code ein",
+    "typed": "{n} von 4 Ziffern eingegeben",
+    "delete": "Löschen",
+    "refused": "{message}. {attempts}.",
+    "attemptsLeft": {
+      "one": "Noch {count} Versuch",
+      "other": "Noch {count} Versuche"
+    },
+    "lastAttempt": "Letzter Versuch vor der Sperre"
+  },
+  "stage": {
+    "label": "Kasse",
+    "switch": "Wechseln",
+    "switchStaff": "Mitarbeiter wechseln",
+    "notACard": "Dieser QR-Code ist keine Treuekarte.",
+    "hintCameraOff": "Handscanner oder Suche über Telefon",
+    "hint": "Halten Sie den QR-Code der Karte vor die Kamera",
+    "byPhone": "Über Telefon",
+    "newCustomer": "Neuer Kunde",
+    "sheets": {
+      "phone": "Kunden finden",
+      "enroll": "Neuer Kunde",
+      "card": "Kundenkarte",
+      "qr": "Kunden-QR-Code"
+    },
+    "qrButton": "Kunden-QR",
+    "hintOffline": "Offline: Scannen Sie die Karte (Kamera oder Handscanner), der Stempel wird gesendet, sobald das Netz zurück ist",
+    "hintOfflineCameraOff": "Offline: Scannen Sie die Karte (Handscanner), der Stempel wird gesendet, sobald das Netz zurück ist",
+    "statusSending": "Wird gesendet",
+    "statusOffline": "Offline",
+    "pending": {
+      "one": "{count} Vorgang wartet",
+      "other": "{count} Vorgänge warten"
+    },
+    "scanOnly": "nur Kartenscan"
+  },
+  "card": {
+    "unknown": "Unbekannte oder deaktivierte Karte.",
+    "stampAdded": {
+      "one": "Stempel hinzugefügt",
+      "other": "{count} Stempel hinzugefügt"
+    },
+    "pointsAdded": "+{count} {unit}",
+    "flash": "{added} · {balance} / {goal}",
+    "unlocked": "Prämie freigeschaltet!",
+    "rewardGiven": "Prämie übergeben: {reward}",
+    "voided": "Vorgang storniert · {balance} / {goal}",
+    "fallbackTitle": "Karte",
+    "backToScan": "Zurück zum Scannen",
+    "loading": "Karte wird geladen",
+    "rewardAvailable": "Prämie verfügbar: {reward}",
+    "notNow": "Nicht jetzt",
+    "confirmRedeem": "Übergabe bestätigen",
+    "useReward": "Prämie einlösen",
+    "undo": "Rückgängig",
+    "amount": "Einkaufsbetrag (€)",
+    "amountPlaceholder": "12,50",
+    "addPoints": "Punkte hinzufügen",
+    "addStamp": {
+      "one": "+ {count} Stempel",
+      "other": "+ {count} Stempel"
+    },
+    "recent": "Letzte Vorgänge",
+    "voidedTag": "storniert",
+    "voidConfirm": "Diesen Vorgang stornieren?",
+    "no": "Nein",
+    "yes": "Ja",
+    "offlineNeverOpened": "Offline, und diese Karte wurde auf diesem Tablet noch nie geöffnet: Versuchen Sie es erneut, sobald das Netz zurück ist.",
+    "queueFull": "Bereits {max} Vorgänge in der Warteschlange: Verbinden Sie das Tablet wieder, bevor Sie fortfahren.",
+    "storageUnavailable": "Speicher des Tablets nicht verfügbar: Vorgang nicht gespeichert.",
+    "queuedStamp": "Offline: Stempel auf dem Tablet gespeichert, wird gesendet, sobald das Netz zurück ist.",
+    "queuedPoints": "Offline: Punkte auf dem Tablet gespeichert, werden gesendet, sobald das Netz zurück ist.",
+    "queuedRemoved": "Wartender Vorgang entfernt.",
+    "staleTag": "nicht aktuell (offline)",
+    "staleNotice": "Offline: Stand vom letzten Besuch. Die Prämie kann ohne Netz nicht übergeben werden.",
+    "staleNoticeQueued": {
+      "one": "Offline: Stand vom letzten Besuch, plus {count} Vorgang, der noch gesendet werden muss. Die Prämie kann ohne Netz nicht übergeben werden.",
+      "other": "Offline: Stand vom letzten Besuch, plus {count} Vorgänge, die noch gesendet werden müssen. Die Prämie kann ohne Netz nicht übergeben werden."
+    }
+  },
+  "enroll": {
+    "title": "Neuer Kunde",
+    "subtitle": "Anmeldung an der Kasse.",
+    "firstName": "Vorname",
+    "phone": "Telefon",
+    "consent": "Der Kunde möchte die Angebote des Geschäfts auf seiner Karte erhalten (fragen Sie ihn).",
+    "submit": "Karte erstellen",
+    "existing": "{name} hatte schon eine Karte: Hier ist sie.",
+    "created": "Karte für {name} erstellt. Um sie aufs Handy zu bekommen: das Plakat des Geschäfts scannen, dann „Ich habe schon eine Karte“."
+  },
+  "search": {
+    "title": "Kunden finden",
+    "subtitle": "Für einen Kunden, der ohne Handy gekommen ist.",
+    "phone": "Telefonnummer des Kunden",
+    "enroll": "Anmelden",
+    "notFound": "Kein Kunde mit dieser Nummer.",
+    "submit": "Suchen"
+  },
+  "offline": {
+    "sent": {
+      "one": "{count} Offline-Vorgang gesendet",
+      "other": "{count} Offline-Vorgänge gesendet"
+    },
+    "rejected": {
+      "one": "{count} von den Regeln abgelehnt (Wartezeit oder Tageslimit)",
+      "other": "{count} von den Regeln abgelehnt (Wartezeit oder Tageslimit)"
+    },
+    "expired": {
+      "one": "{count} verloren: Sitzung des Mitarbeiters abgelaufen",
+      "other": "{count} verloren: Sitzung des Mitarbeiters abgelaufen"
+    }
+  },
+  "qr": {
+    "title": "Kunden-QR-Code",
+    "proOnly": "Der Kunden-QR-Code ist im Pro-Tarif enthalten. Der Inhaber kann ihn im Dashboard unter Abonnement wählen.",
+    "offline": "Offline: Der Kunden-QR-Code braucht das Netz. Stempel per Kartenscan sind weiterhin möglich.",
+    "label": "QR-Code zum Scannen, um einen Stempel anzufragen",
+    "scan": "Scannen Sie mit der Kamera Ihres Handys",
+    "help": "Ihre Stempelanfrage erscheint hier; der Mitarbeiter bestätigt sie. Der Code wechselt alle 30 Sekunden (noch {seconds} s)."
+  },
+  "requests": {
+    "label": "Stempelanfragen",
+    "count": {
+      "one": "{count} Stempelanfrage",
+      "other": "{count} Stempelanfragen"
+    },
+    "stampAdded": "Stempel für {name} hinzugefügt · {balance} / {goal}",
+    "pointsAdded": "Punkte für {name} hinzugefügt · {balance} / {goal}",
+    "rejected": "Anfrage von {name} abgelehnt",
+    "reject": "Ablehnen",
+    "confirm": "Bestätigen",
+    "amountPlaceholder": "Betrag (€)",
+    "amountLabel": "Einkaufsbetrag von {name}"
+  }
+}

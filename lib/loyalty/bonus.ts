@@ -3,28 +3,30 @@
 // horaire, dans le fuseau du commerce. Plusieurs règles applicables : la plus forte l'emporte
 // (jamais de cumul). Le tampon de bienvenue n'est jamais multiplié.
 import { z } from "zod";
+import { INTL_LOCALES, type Locale } from "@/lib/i18n/config";
+import { validationKey } from "@/lib/i18n/keys";
+import type { Translator } from "@/lib/i18n/translator";
 
 // Jours au format JavaScript (0 = dimanche), affichés du lundi au dimanche.
 export const WEEKDAY_ORDER = [1, 2, 3, 4, 5, 6, 0] as const;
-export const WEEKDAY_NAMES = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"] as const;
 export const BONUS_MULTIPLIERS = [2, 3] as const;
 export const MAX_BONUS_RULES = 10;
 
-const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, "Heure invalide (HH:MM)");
+const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, validationKey("bonusTime"));
 
 export const bonusRuleSchema = z
   .object({
     weekdays: z
       .array(z.number().int().min(0).max(6))
-      .min(1, "Choisissez au moins un jour")
+      .min(1, validationKey("bonusDays"))
       .max(7)
       .transform((days) => [...new Set(days)].sort((a, b) => a - b)),
     multiplier: z.union([z.literal(2), z.literal(3)]),
     from: time.nullable().default(null),
     to: time.nullable().default(null),
   })
-  .refine((rule) => (rule.from === null) === (rule.to === null), { message: "Indiquez le début et la fin", path: ["to"] })
-  .refine((rule) => rule.from === null || rule.to === null || rule.from < rule.to, { message: "La fin doit suivre le début", path: ["to"] });
+  .refine((rule) => (rule.from === null) === (rule.to === null), { message: validationKey("bonusBothTimes"), path: ["to"] })
+  .refine((rule) => rule.from === null || rule.to === null || rule.from < rule.to, { message: validationKey("bonusEndAfterStart"), path: ["to"] });
 
 export const bonusRulesSchema = z.array(bonusRuleSchema).max(MAX_BONUS_RULES);
 export type BonusRule = z.output<typeof bonusRuleSchema>;
@@ -72,29 +74,32 @@ export function bonusMultiplier(rules: readonly BonusRule[], at: Date, timezone:
   return activeBonus(rules, at, timezone)?.multiplier ?? 1;
 }
 
-// « 9 h », « 17 h 30 ».
-export function hourLabel(value: string): string {
+// Nom d'un jour (0 = dimanche) dans une langue : « mardi », « Tuesday », « mar. »…
+export function weekdayName(day: number, locale: Locale, style: "long" | "short" = "long"): string {
+  return new Intl.DateTimeFormat(INTL_LOCALES[locale], { weekday: style, timeZone: "UTC" }).format(new Date(Date.UTC(2023, 0, 1 + day)));
+}
+
+// « 9 h », « 17 h 30 » (français) ; « 9:00 », « 17:30 », « 17:30 Uhr »… selon la langue.
+export function hourLabel(value: string, t: Translator<"common">): string {
   const [h, m] = value.split(":");
-  return m === "00" ? `${Number(h)} h` : `${Number(h)} h ${m}`;
+  return m === "00" ? t("bonus.hour", { h: String(Number(h)) }) : t("bonus.hourMinutes", { h: String(Number(h)), m: m ?? "00" });
 }
 
 // « Double tampon », « Triple tampon », « Points × 2 ».
-export function bonusName(multiplier: number, type: "stamps" | "points"): string {
-  if (type === "points") return `Points × ${multiplier}`;
-  return multiplier === 2 ? "Double tampon" : "Triple tampon";
+export function bonusName(multiplier: number, type: "stamps" | "points", t: Translator<"common">): string {
+  if (type === "points") return t("bonus.points", { multiplier });
+  return multiplier === 2 ? t("bonus.double") : t("bonus.triple");
 }
 
-function daysLabel(weekdays: readonly number[]): string {
+function daysLabel(weekdays: readonly number[], t: Translator<"common">): string {
   const ordered = WEEKDAY_ORDER.filter((d) => weekdays.includes(d));
-  if (ordered.length === 7) return "tous les jours";
-  const names = ordered.map((d) => WEEKDAY_NAMES[d]);
-  if (names.length === 1) return `le ${names[0]}`;
-  return `le ${names.slice(0, -1).join(", ")} et ${names.at(-1)}`;
+  if (ordered.length === 7) return t("bonus.everyDay");
+  const names = ordered.map((d) => weekdayName(d, t.locale));
+  return t("bonus.days", { days: new Intl.ListFormat(INTL_LOCALES[t.locale], { style: "long", type: "conjunction" }).format(names) });
 }
 
 // « Double tampon le mardi et jeudi de 14 h à 17 h » (programme à tampons) ou « Points × 2 … ».
-export function describeBonusRule(rule: BonusRule, type: "stamps" | "points"): string {
-  const what = bonusName(rule.multiplier, type);
-  const hours = rule.from && rule.to ? ` de ${hourLabel(rule.from)} à ${hourLabel(rule.to)}` : "";
-  return `${what} ${daysLabel(rule.weekdays)}${hours}`;
+export function describeBonusRule(rule: BonusRule, type: "stamps" | "points", t: Translator<"common">): string {
+  const vars = { name: bonusName(rule.multiplier, type, t), days: daysLabel(rule.weekdays, t) };
+  return rule.from && rule.to ? t("bonus.ruleHours", { ...vars, from: hourLabel(rule.from, t), to: hourLabel(rule.to, t) }) : t("bonus.rule", vars);
 }

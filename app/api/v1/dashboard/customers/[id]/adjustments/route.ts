@@ -3,6 +3,7 @@ import { z } from "zod";
 import { dashboardHandler, json } from "@/lib/api/handlers";
 import { adjustCustomer } from "@/lib/dashboard/customers";
 import { dispatchOutboxSoon } from "@/lib/outbox/dispatch";
+import { validationKey } from "@/lib/api/errors";
 
 const schema = z.object({
   id: z.uuid(),
@@ -11,8 +12,8 @@ const schema = z.object({
     .int()
     .min(-1000)
     .max(1000)
-    .refine((value) => value !== 0, "Correction nulle"),
-  reason: z.string().trim().min(5, "Raison obligatoire (5 caractères minimum)").max(200),
+    .refine((value) => value !== 0, validationKey("adjustmentZero")),
+  reason: z.string().trim().min(5, validationKey("adjustmentReason")).max(200),
 });
 
 // Correction manuelle du solde (SPEC §5.4), raison obligatoire, tracée dans l'audit.

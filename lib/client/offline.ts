@@ -2,6 +2,7 @@
 // coupure, 50 au plus, envoyés au retour du réseau avec leur clé d'idempotence (jamais comptés deux
 // fois). Récompense, recherche par téléphone et inscription restent impossibles hors ligne : il faut
 // la base. Le stockage local est injectable pour les tests ; il peut manquer (navigation privée).
+import type { Translator } from "@/lib/i18n/translator";
 import type { CounterCardSheet, CounterMethod } from "./counter";
 
 export const OFFLINE_LIMIT = 50;
@@ -48,10 +49,18 @@ function writeJson(storage: KeyValueStorage | null, key: string, value: unknown)
   }
 }
 
+// Messages affichés : counter.json (card.queueFull, card.storageUnavailable).
 export class OfflineQueueFullError extends Error {
   constructor() {
     super(`${OFFLINE_LIMIT} opérations déjà en attente : reconnectez la tablette avant de continuer.`);
     this.name = "OfflineQueueFullError";
+  }
+}
+
+export class OfflineStorageError extends Error {
+  constructor() {
+    super("Stockage de la tablette indisponible : opération non gardée.");
+    this.name = "OfflineStorageError";
   }
 }
 
@@ -64,7 +73,7 @@ export function createOfflineQueue(storage: KeyValueStorage | null = browserStor
       const ops = list();
       if (ops.some((o) => o.idempotencyKey === op.idempotencyKey)) return; // même clé : déjà en attente
       if (ops.length >= OFFLINE_LIMIT) throw new OfflineQueueFullError();
-      if (!writeJson(storage, QUEUE_KEY, [...ops, op])) throw new Error("Stockage de la tablette indisponible : opération non gardée.");
+      if (!writeJson(storage, QUEUE_KEY, [...ops, op])) throw new OfflineStorageError();
     },
     remove(keys: string[]): void {
       const drop = new Set(keys);
@@ -113,12 +122,12 @@ export function groupBySession(ops: QueuedOperation[]): Map<string, QueuedOperat
 }
 
 // Résumé lisible après l'envoi : « 3 tampons envoyés », « 1 refusé (délai entre deux tampons) ».
-export function syncSummary(results: SyncResult[], expired: number): string {
+export function syncSummary(results: SyncResult[], expired: number, t: Translator<"counter">): string {
   const sent = results.filter((r) => r.status !== "rejected").length;
   const rejected = results.filter((r) => r.status === "rejected").length;
   const parts = [];
-  if (sent > 0) parts.push(`${sent} opération${sent > 1 ? "s" : ""} hors ligne envoyée${sent > 1 ? "s" : ""}`);
-  if (rejected > 0) parts.push(`${rejected} refusée${rejected > 1 ? "s" : ""} par les règles (délai ou plafond du jour)`);
-  if (expired > 0) parts.push(`${expired} perdue${expired > 1 ? "s" : ""} : session de l'employé expirée`);
+  if (sent > 0) parts.push(t("offline.sent", { count: sent }));
+  if (rejected > 0) parts.push(t("offline.rejected", { count: rejected }));
+  if (expired > 0) parts.push(t("offline.expired", { count: expired }));
   return parts.join(" · ");
 }

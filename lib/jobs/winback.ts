@@ -36,6 +36,8 @@ export async function runWinbackForMerchant(merchantId: string): Promise<{ campa
       LIMIT ${MAX_PER_RUN}`);
     if (eligible.length === 0) return { campaignId: null, cards: 0 };
 
+    // Texte enregistré dans la langue du commerce (historique) ; un texte proposé est envoyé à
+    // chaque client dans sa langue (lib/wallet/campaigns.ts).
     const [merchant] = await tx.select({ name: merchants.name }).from(merchants);
     const [campaign] = await tx
       .insert(campaigns)

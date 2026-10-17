@@ -5,12 +5,15 @@ import { asc, eq } from "drizzle-orm";
 import { PKPass } from "passkit-generator";
 import type { DesignImages } from "@/lib/card-design/png";
 import { parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
-import { BALANCE_CHANGE_MESSAGE, cardTexts } from "@/lib/card-design/texts";
+import { cardTexts } from "@/lib/card-design/texts";
 import { loadDesignMedia } from "@/lib/dashboard/media";
 import { requireEnv } from "@/lib/db/client";
 import { cards, customers, merchants, programs, stores } from "@/lib/db/schema";
 import { describeBonusRule, parseBonusRules } from "@/lib/loyalty/bonus";
 import type { Tx } from "@/lib/db/tenant";
+import { translator } from "@/lib/i18n/catalog";
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
+import { unitLabel } from "@/lib/messaging/templates";
 import { appleImages } from "./card-images";
 
 export type ApplePassData = {
@@ -22,6 +25,7 @@ export type ApplePassData = {
   expired: boolean;
   lastMessage: string | null;
   firstName: string;
+  locale: Locale; // langue du client : libellés de la carte et notifications
   merchant: { name: string; logoUrl: string | null };
   program: { type: "stamps" | "points"; rewardLabel: string; design: CardDesign; images: DesignImages; bonuses?: string[] };
   stores: { address: string | null; lat: number | null; lng: number | null }[];
@@ -60,6 +64,7 @@ export async function loadApplePassData(tx: Tx, cardId: string): Promise<ApplePa
       status: cards.status,
       lastMessage: cards.lastMessage,
       firstName: customers.firstName,
+      locale: customers.locale,
       merchantName: merchants.name,
       logoUrl: merchants.logoUrl,
       type: programs.type,
@@ -89,13 +94,14 @@ export async function loadApplePassData(tx: Tx, cardId: string): Promise<ApplePa
     expired: row.status !== "active",
     lastMessage: row.lastMessage,
     firstName: row.firstName,
+    locale: isLocale(row.locale) ? row.locale : DEFAULT_LOCALE,
     merchant: { name: row.merchantName, logoUrl: row.logoUrl },
     program: {
       type: row.type,
       rewardLabel: row.rewardLabel,
       design,
       images: await loadDesignMedia(tx, design),
-      bonuses: parseBonusRules(row.bonusRules).map((rule) => describeBonusRule(rule, row.type)),
+      bonuses: parseBonusRules(row.bonusRules).map((rule) => describeBonusRule(rule, row.type, translator(isLocale(row.locale) ? row.locale : DEFAULT_LOCALE, "common"))),
     },
     stores: storeRows,
   };
@@ -117,8 +123,9 @@ async function fetchLogo(url: string | null): Promise<Buffer | null> {
 export async function buildApplePass(data: ApplePassData): Promise<Buffer> {
   const { design } = data.program;
   const state = { type: data.program.type, balance: data.balance, goal: data.goal };
-  const texts = cardTexts(design, { ...state, rewardLabel: data.program.rewardLabel, firstName: data.firstName });
-  const unit = data.program.type === "stamps" ? "tampons" : "points";
+  const t = translator(data.locale, "notifications");
+  const texts = cardTexts(design, { ...state, rewardLabel: data.program.rewardLabel, firstName: data.firstName }, translator(data.locale, "common"));
+  const unit = unitLabel(data.program.type, data.goal, data.locale);
   const images = await appleImages(design, state, data.program.images);
   const hasLogo = images.some((f) => f.name === "logo.png");
   const pass = await PKPass.from(
@@ -138,7 +145,7 @@ export async function buildApplePass(data: ApplePassData): Promise<Buffer> {
       authenticationToken: data.authenticationToken,
       webServiceURL: `${requireEnv("APP_URL")}/api/wallet/apple`,
       organizationName: data.merchant.name,
-      description: `Carte de fidélité ${data.merchant.name}`,
+      description: t("pass.description", { merchant: data.merchant.name }),
       // Nom à côté du logo, sauf si le logo du commerce le contient déjà.
       ...(design.logo.showName || !hasLogo ? { logoText: data.merchant.name } : {}),
       backgroundColor: hexToRgb(design.colors.background),
@@ -149,7 +156,7 @@ export async function buildApplePass(data: ApplePassData): Promise<Buffer> {
   );
   pass.type = "storeCard";
   // Compteur en haut à droite ; le bandeau (strip) montre les tampons, sans texte par-dessus.
-  pass.headerFields.push({ key: "balance", label: texts.header.label, value: texts.header.value, changeMessage: BALANCE_CHANGE_MESSAGE });
+  pass.headerFields.push({ key: "balance", label: texts.header.label, value: texts.header.value, changeMessage: t("pass.balanceChanged") });
   // Jusqu'à quatre champs : les deux premiers en champs secondaires, les suivants en champs
   // auxiliaires (une carte magasin en affiche quatre au plus, sous le bandeau).
   texts.fields.forEach((field, i) => {
@@ -159,18 +166,18 @@ export async function buildApplePass(data: ApplePassData): Promise<Buffer> {
   pass.backFields.push(
     {
       key: "rules",
-      label: "Règles",
-      value: design.rulesText ?? `${data.program.rewardLabel} au bout de ${data.goal} ${unit}. Montrez votre carte au comptoir.`,
+      label: t("pass.rules"),
+      value: design.rulesText ?? t("pass.defaultRules", { reward: data.program.rewardLabel, goal: data.goal, unit }),
     },
-    { key: "news", label: "Actualité", value: data.lastMessage ?? "", changeMessage: "%@" },
-    { key: "address", label: "Adresse", value: data.stores[0]?.address ?? "" },
+    { key: "news", label: t("pass.news"), value: data.lastMessage ?? "", changeMessage: "%@" },
+    { key: "address", label: t("pass.address"), value: data.stores[0]?.address ?? "" },
   );
   // Règles bonus du programme (« Double tampon le mardi »), sous les règles.
   if (data.program.bonuses?.length) pass.backFields.splice(1, 0, { key: "bonus", label: "Bonus", value: data.program.bonuses.join("\n") });
   pass.setBarcodes({ message: `fp:${data.qrToken}`, format: "PKBarcodeFormatQR", messageEncoding: "iso-8859-1" });
   const locations = data.stores.flatMap((s) =>
     s.lat !== null && s.lng !== null
-      ? [{ latitude: s.lat, longitude: s.lng, relevantText: `Vous êtes près de ${data.merchant.name} !` }]
+      ? [{ latitude: s.lat, longitude: s.lng, relevantText: t("pass.nearby", { merchant: data.merchant.name }) }]
       : [],
   );
   if (locations.length > 0) pass.setLocations(...locations);

@@ -2,6 +2,9 @@
 // d'affichage (sans réseau, testables).
 import type { Automations, AutomationKind } from "@/lib/automations/settings";
 import type { Feature } from "@/lib/billing/plans";
+import { INTL_LOCALES, type Locale } from "@/lib/i18n/config";
+import { formatDate as formatLocaleDate, formatDateTime as formatLocaleDateTime, formatNumber } from "@/lib/i18n/format";
+import type { Translator } from "@/lib/i18n/translator";
 import type { CardDesign } from "@/lib/card-design/schema";
 import type { BonusRule } from "@/lib/loyalty/bonus";
 import type { Integration } from "@/lib/system/integrations";
@@ -27,18 +30,9 @@ export type Account = {
   integrations: Record<Integration, boolean>;
 };
 
-// Services extérieurs : ce que chacun rend possible, et qui le fournit (compte à créer).
-export const INTEGRATION_INFO: Record<Integration, { name: string; enables: string; provider: string }> = {
-  apple_wallet: { name: "Apple Wallet", enables: "Carte dans l'iPhone, notifications sur l'écran verrouillé", provider: "Compte Apple Developer (certificat de carte)" },
-  google_wallet: { name: "Google Wallet", enables: "Carte dans Android, notifications", provider: "Compte Google Wallet (émetteur) et compte de service Google Cloud" },
-  scheduler: { name: "Tâches planifiées", enables: "Anniversaire, relance des absents, rapport du lundi, contrôle des soldes", provider: "Inngest (offre gratuite), relié au site" },
-  email: { name: "E-mails", enables: "Rapport du lundi, messages sur l'abonnement", provider: "Brevo (clé d'API)" },
-  sms: { name: "SMS", enables: "Code pour retrouver sa carte (« J'ai déjà une carte »)", provider: "Brevo (clé d'API SMS et crédits)" },
-  payments: { name: "Paiement en ligne", enables: "Essai de 30 jours, abonnement mensuel ou annuel, factures", provider: "Stripe (clés, prix des deux offres, webhook)" },
-};
-
-// Ordre d'affichage (sans importer lib/system/integrations, réservé au serveur).
-export const INTEGRATIONS = Object.keys(INTEGRATION_INFO) as Integration[];
+// Services extérieurs, dans l'ordre d'affichage (sans importer lib/system/integrations, réservé au
+// serveur) ; ce que chacun rend possible et qui le fournit : dashboard.json, settings.integrations.
+export const INTEGRATIONS: Integration[] = ["apple_wallet", "google_wallet", "scheduler", "email", "sms", "payments"];
 
 export function walletConfigured(account: Pick<Account, "integrations">): boolean {
   return account.integrations.apple_wallet || account.integrations.google_wallet;
@@ -126,16 +120,16 @@ export type StaffActivity = {
 // ---------------------------------------------------------------------
 export type Segment = "all" | "new" | "loyal" | "near_reward" | "reward_ready" | "at_risk" | "lapsed";
 
-// Groupes de clients (mêmes définitions que lib/dashboard/segments.ts).
-export const SEGMENT_OPTIONS: { id: Segment; label: string; hint: string }[] = [
-  { id: "all", label: "Tous", hint: "Tous vos clients." },
-  { id: "new", label: "Nouveaux", hint: "Inscrits depuis moins de 30 jours." },
-  { id: "loyal", label: "Fidèles", hint: "Venus au moins 3 jours différents ces 90 derniers jours." },
-  { id: "near_reward", label: "Presque une récompense", hint: "Il leur manque peu de tampons : un petit coup de pouce." },
-  { id: "reward_ready", label: "Récompense à prendre", hint: "Leur récompense les attend : rappelez-la-leur." },
-  { id: "at_risk", label: "À risque", hint: "Pas venus depuis 30 jours : donnez-leur une raison de revenir." },
-  { id: "lapsed", label: "Perdus de vue", hint: "Pas venus depuis 60 jours ou plus." },
-];
+// Groupes de clients (mêmes définitions que lib/dashboard/segments.ts) ; libellés : segments.<id>.
+export const SEGMENTS: readonly Segment[] = ["all", "new", "loyal", "near_reward", "reward_ready", "at_risk", "lapsed"];
+
+export function segmentLabel(segment: Segment, t: Translator<"dashboard">): string {
+  return t(`segments.${segment}.label`);
+}
+
+export function segmentHint(segment: Segment, t: Translator<"dashboard">): string {
+  return t(`segments.${segment}.hint`);
+}
 
 export type AutomationsResponse = { settings: Automations; plan: Plan; locked: AutomationKind[] };
 export type { AutomationKind, Automations };
@@ -154,44 +148,16 @@ export type DashboardAlert = {
 export type AlertsResponse = { days: number; alerts: DashboardAlert[] };
 
 // Texte d'une alerte : ce qui s'est passé, puis quoi faire.
-export function alertText(alert: DashboardAlert): { title: string; advice: string } {
-  const device = alert.device?.label ? `La tablette « ${alert.device.label} »` : "Une tablette";
-  switch (alert.kind) {
-    case "card_volume":
-      return {
-        title: `Carte de ${alert.customer?.firstName ?? "un client"} : ${alert.count} opérations en 24 h`,
-        advice: "Vérifiez l'historique de ce client : une carte créditée en boucle est souvent une erreur ou un abus.",
-      };
-    case "staff_volume":
-      return {
-        title: `${alert.staff?.name ?? "Un employé"} a donné ${alert.count} tampons en 7 jours`,
-        advice: `Plus de 3 fois la moyenne des autres employés (${alert.average ?? 0}). Regardez à qui ils ont été donnés.`,
-      };
-    case "voids":
-      return { title: `${alert.staff?.name ?? "Un employé"} a annulé ${alert.count} opérations en 7 jours`, advice: "Des annulations répétées méritent une explication." };
-    case "pin_locks":
-      return {
-        title: `${device} a été bloquée ${alert.count === 1 ? "une fois" : `${alert.count} fois`} (PIN faux)`,
-        advice: "Cinq PIN faux bloquent la tablette 15 minutes. Si ce n'est pas un oubli, changez les PIN de l'équipe.",
-      };
-    case "revoked_device":
-      return { title: `${device}, révoquée, essaie encore de se connecter`, advice: "Elle ne peut plus rien faire. Si elle a été volée, gardez-la révoquée." };
-    case "high_amount":
-      return {
-        title: `Passage de ${(alert.amount ?? 0).toLocaleString("fr-FR")} € sur la carte de ${alert.customer?.firstName ?? "un client"}`,
-        advice: "Montant inhabituel : vérifiez qu'il ne s'agit pas d'une faute de frappe.",
-      };
-    case "checkin_rejects":
-      return {
-        title: `${alert.count} demandes par QR du comptoir refusées en 24 h`,
-        advice: "Un QR photographié et partagé ? Il change toutes les 30 secondes : refusez les demandes de clients absents.",
-      };
-    case "otp_spike":
-      return {
-        title: `${alert.count} codes SMS envoyés en 24 h`,
-        advice: `D'habitude : ${alert.average ?? 0} par jour. Beaucoup de demandes d'un coup peuvent être un abus.`,
-      };
+export function alertText(alert: DashboardAlert, t: Translator<"dashboard">): { title: string; advice: string } {
+  const customer = alert.customer?.firstName ?? t("alerts.someCustomer");
+  const staff = alert.staff?.name ?? t("alerts.someStaff");
+  const label = alert.device?.label ?? null;
+  const vars = { count: alert.count, customer, staff, label: label ?? "", average: alert.average ?? 0, amount: alert.amount ?? 0 };
+  const kind = alert.kind;
+  if (kind === "pin_locks" || kind === "revoked_device") {
+    return { title: t(label ? `alerts.kinds.${kind}.titleNamed` : `alerts.kinds.${kind}.title`, vars), advice: t(`alerts.kinds.${kind}.advice`, vars) };
   }
+  return { title: t(`alerts.kinds.${kind}.title`, vars), advice: t(`alerts.kinds.${kind}.advice`, vars) };
 }
 
 export type CampaignSummary = {
@@ -231,90 +197,79 @@ export type HistoryItem = {
 export type HistoryPage = { items: HistoryItem[]; nextCursor: string | null };
 
 // Anniversaire rangé sans l'année (en 2000) : on n'affiche que le jour et le mois.
-export function formatBirthday(date: string | null): string {
+export function formatBirthday(date: string | null, locale: Locale): string {
   if (!date) return "—";
   const [, month, day] = date.split("-").map(Number);
   if (!month || !day) return "—";
-  return new Intl.DateTimeFormat("fr-FR", { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2000, month - 1, day)));
+  return new Intl.DateTimeFormat(INTL_LOCALES[locale], { day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2000, month - 1, day)));
 }
 
-export const ROLE_LABELS: Record<StaffRole, string> = { owner: "Patron", manager: "Manager", staff: "Employé" };
+export function roleLabel(role: StaffRole, t: Translator<"common">): string {
+  return t(`labels.roles.${role}`);
+}
 
 // Tarifs de SPEC §10 (HT). Le contenu de chaque offre reste à définir par FidéliPass.
-export const PLANS: { id: Plan; name: string; month: number; year: number; pitch: string }[] = [
-  { id: "essential", name: "Essentiel", month: 29, year: 288, pitch: "La carte de fidélité digitale, simplement." },
-  { id: "pro", name: "Pro", month: 49, year: 468, pitch: "Pour faire revenir vos clients, automatiquement." },
+export const PLANS: { id: Plan; month: number; year: number }[] = [
+  { id: "essential", month: 29, year: 288 },
+  { id: "pro", month: 49, year: 468 },
 ];
 
+export function planName(plan: string, t: Translator<"common">): string {
+  return t.dynamic(`labels.plans.${plan}`) ?? plan;
+}
+
+export function planPitch(plan: Plan, t: Translator<"common">): string {
+  return t(`offers.pitch.${plan}`);
+}
+
 // Contenu des offres (dossier initial §4), même découpage que lib/billing/plans.ts.
-export const PLAN_FEATURES: { label: string; essential: boolean | string; pro: boolean | string }[] = [
-  { label: "Carte Apple Wallet, Google Wallet et web", essential: true, pro: true },
-  { label: "Comptoir : scan, recherche par téléphone, PIN par employé", essential: true, pro: true },
-  { label: "Affiche QR d'inscription, éditeur de carte", essential: true, pro: true },
-  { label: "Règles bonus (double tampon)", essential: true, pro: true },
-  { label: "Messages de bienvenue et de récompense", essential: true, pro: true },
-  { label: "Statistiques et historique", essential: true, pro: true },
-  { label: "Employés", essential: "3", pro: "Illimités" },
-  { label: "Groupes de clients (fidèles, à risque…)", essential: false, pro: true },
-  { label: "Campagnes (2 par semaine)", essential: false, pro: true },
-  { label: "Automatisations : presque là, anniversaire, relance", essential: false, pro: true },
-  { label: "Alertes de sécurité", essential: false, pro: true },
-  { label: "QR code du comptoir : le client scanne, l'employé valide", essential: false, pro: true },
+// Libellés : offers.features.<id> ; « unlimited » : offers.unlimited.
+export const PLAN_FEATURES: { id: string; essential: boolean | number | "unlimited"; pro: boolean | number | "unlimited" }[] = [
+  { id: "wallet", essential: true, pro: true },
+  { id: "counter", essential: true, pro: true },
+  { id: "poster", essential: true, pro: true },
+  { id: "bonus", essential: true, pro: true },
+  { id: "messages", essential: true, pro: true },
+  { id: "stats", essential: true, pro: true },
+  { id: "staff", essential: 3, pro: "unlimited" },
+  { id: "segments", essential: false, pro: true },
+  { id: "campaigns", essential: false, pro: true },
+  { id: "automations", essential: false, pro: true },
+  { id: "alerts", essential: false, pro: true },
+  { id: "checkin", essential: false, pro: true },
 ];
+
+export function planFeatureLabel(id: string, t: Translator<"common">): string {
+  return t.dynamic(`offers.features.${id}`) ?? id;
+}
 
 // Ce que chaque offre apporte, en phrases courtes (page d'accueil et page Abonnement). Même
 // découpage que lib/billing/plans.ts ; le tableau PLAN_FEATURES détaille la comparaison.
-export const PLAN_HIGHLIGHTS: Record<Plan, { intro: string; items: string[] }> = {
-  essential: {
-    intro: "Compris :",
-    items: [
-      "Clients et cartes illimités",
-      "Carte Apple Wallet, Google Wallet ou web, sans application",
-      "Comptoir sur tablette ou téléphone, un PIN par employé, même sans internet",
-      "Éditeur de carte et affiche QR à imprimer",
-      "Double tampon certains jours ou à certaines heures",
-      "Messages de bienvenue et de récompense",
-      "Statistiques, historique et rapport chaque lundi",
-      "Jusqu'à 3 employés",
-    ],
-  },
-  pro: {
-    intro: "Tout Essentiel, plus :",
-    items: [
-      "Campagnes : 2 messages par semaine sur la carte de vos clients",
-      "Automatisations : « presque là », anniversaire, relance des absents",
-      "Groupes de clients : fidèles, à risque, proches d'une récompense…",
-      "Alertes de sécurité : tampons en boucle, employé atypique, tablette bloquée",
-      "QR code du comptoir qui change toutes les 30 s : le client scanne, l'employé valide",
-      "Employés illimités",
-    ],
-  },
+export const PLAN_HIGHLIGHTS: Record<Plan, readonly string[]> = {
+  essential: ["customers", "wallet", "counter", "editor", "bonus", "messages", "stats", "staff"],
+  pro: ["campaigns", "automations", "segments", "alerts", "checkin", "staff"],
 };
+
+export function planHighlights(plan: Plan, t: Translator<"common">): { intro: string; items: string[] } {
+  return {
+    intro: t(`offers.highlights.${plan}.intro`),
+    items: PLAN_HIGHLIGHTS[plan].map((id) => t.dynamic(`offers.highlights.${plan}.items.${id}`, { count: 3 }) ?? id),
+  };
+}
 
 // Économie de l'abonnement annuel par rapport à 12 mois au tarif mensuel (en euros HT).
 export function yearlySaving(plan: { month: number; year: number }): number {
   return plan.month * 12 - plan.year;
 }
 
-export function planName(plan: Plan): string {
-  return PLANS.find((p) => p.id === plan)?.name ?? plan;
-}
-
 export function hasFeature(account: Pick<Account, "features">, feature: Feature): boolean {
   return account.features.includes(feature);
 }
 
-export function subscriptionLabel(subscription: Account["subscription"]): string {
-  if (!subscription) return "Pas encore d'abonnement";
-  const plan = PLANS.find((p) => p.id === subscription.plan)?.name ?? subscription.plan;
-  const labels: Record<SubscriptionStatus, string> = {
-    trialing: "essai gratuit",
-    active: "actif",
-    past_due: "paiement en échec",
-    paused: "en pause",
-    canceled: "résilié",
-  };
-  return `${plan} · ${labels[subscription.status]}`;
+export function subscriptionLabel(subscription: Account["subscription"], t: Translator<"common">): string {
+  if (!subscription) return t("labels.noSubscription");
+  const status: SubscriptionStatus = subscription.status;
+  return t("labels.planStatus", { plan: planName(subscription.plan, t), status: t(`labels.subscriptionStatus.${status}`) });
 }
 
 // SPEC §10 : paused/canceled → tableau de bord en lecture seule (comptoir et cartes toujours actifs).
@@ -325,16 +280,14 @@ export function isReadOnly(subscription: Account["subscription"]): boolean {
 // ---------------------------------------------------------------------
 // Dates (affichage en heure de Paris)
 // ---------------------------------------------------------------------
-const PARIS = "Europe/Paris";
-
-export function formatDate(iso: string | null): string {
+export function formatDate(iso: string | null, locale: Locale): string {
   if (!iso) return "—";
-  return new Intl.DateTimeFormat("fr-FR", { dateStyle: "medium", timeZone: PARIS }).format(new Date(iso));
+  return formatLocaleDate(locale, iso, { dateStyle: "medium" });
 }
 
-export function formatDateTime(iso: string | null): string {
+export function formatDateTime(iso: string | null, locale: Locale): string {
   if (!iso) return "—";
-  return new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeStyle: "short", timeZone: PARIS }).format(new Date(iso));
+  return formatLocaleDateTime(locale, iso, { dateStyle: "short", timeStyle: "short" });
 }
 
 export function daysSince(iso: string | null, now: number): number | null {
@@ -342,16 +295,16 @@ export function daysSince(iso: string | null, now: number): number | null {
   return Math.max(0, Math.floor((now - new Date(iso).getTime()) / 86_400_000));
 }
 
-export function lastVisitLabel(iso: string | null, now: number): string {
+export function lastVisitLabel(iso: string | null, now: number, t: Translator<"common">): string {
   const days = daysSince(iso, now);
-  if (days === null) return "Jamais venu";
-  if (days === 0) return "Aujourd'hui";
-  if (days === 1) return "Hier";
-  return `Il y a ${days} jours`;
+  if (days === null) return t("labels.neverVisited");
+  if (days === 0) return t("labels.today");
+  if (days === 1) return t("labels.yesterday");
+  return t("labels.daysAgo", { count: days });
 }
 
-export function percent(rate: number | null): string {
-  return rate === null ? "—" : `${Math.round(rate * 100)} %`;
+export function percent(rate: number | null, locale: Locale): string {
+  return rate === null ? "—" : formatNumber(locale, Math.round(rate * 100) / 100, { style: "percent" });
 }
 
 // Période de l'accueil : jusqu'à la fin de la minute en cours (le tampon donné à l'instant est

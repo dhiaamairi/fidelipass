@@ -1,7 +1,7 @@
 // Équipe, boutiques et appareils (SPEC §6.4), réservés au propriétaire.
 import { randomInt } from "node:crypto";
 import { and, asc, eq, ne, sql } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { normalizePairingCode, revokeDevice } from "@/lib/auth/device";
 import { hashPin, sha256Hex, verifyPin } from "@/lib/auth/hashing";
 import { merchantPlanWithinTx, STAFF_LIMIT } from "@/lib/billing/plans";
@@ -38,7 +38,7 @@ async function lockStaffWrites(tx: Tx): Promise<void> {
 async function assertStoreExists(tx: Tx, storeId: string | null | undefined): Promise<void> {
   if (!storeId) return;
   const [store] = await tx.select({ id: stores.id }).from(stores).where(eq(stores.id, storeId));
-  if (!store) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "storeId", message: "Boutique inconnue" }] });
+  if (!store) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "storeId", message: validationKey("unknownStore") }] });
 }
 
 // Offre Essentiel : 3 employés actifs au plus (dossier initial §4). Appelée sous lockStaffWrites,
@@ -82,13 +82,13 @@ export async function updateStaff(
   return withMerchant(merchantId, async (tx) => {
     await lockStaffWrites(tx);
     const [current] = await tx.select({ active: staff.active }).from(staff).where(eq(staff.id, input.id));
-    if (!current) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: "Employé inconnu" }] });
+    if (!current) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: validationKey("unknownStaff") }] });
     await assertStoreExists(tx, input.storeId);
     const becomesActive = input.active ?? current.active;
     // Réactivation : l'ancien PIN n'est connu que haché (argon2 salé), impossible de vérifier qu'un
     // collègue ne l'a pas repris entre-temps. Un nouveau PIN est donc exigé.
     if (becomesActive && !current.active && !input.pin) {
-      throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "pin", message: "Nouveau PIN obligatoire pour réactiver" }] });
+      throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "pin", message: validationKey("pinRequiredToReactivate") }] });
     }
     if (becomesActive && !current.active) await assertStaffLimit(tx);
     if (becomesActive && input.pin) await assertPinAvailable(tx, input.pin, input.id);
@@ -144,7 +144,7 @@ export function updateStore(merchantId: string, input: StoreInput & { id: string
   return withMerchant(merchantId, async (tx) => {
     const { id, ...fields } = input;
     const [store] = await tx.update(stores).set(fields).where(eq(stores.id, id)).returning(storeColumns);
-    if (!store) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: "Boutique inconnue" }] });
+    if (!store) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: validationKey("unknownStore") }] });
     return store;
   });
 }
@@ -172,7 +172,7 @@ export function listDevices(merchantId: string) {
 export async function updateDevice(merchantId: string, input: { id: string; label?: string; revoked?: true }, userId: string) {
   return withMerchant(merchantId, async (tx) => {
     const [device] = await tx.select({ id: devices.id }).from(devices).where(eq(devices.id, input.id));
-    if (!device) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: "Appareil inconnu" }] });
+    if (!device) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: validationKey("unknownDevice") }] });
     if (input.label !== undefined) await tx.update(devices).set({ label: input.label }).where(eq(devices.id, input.id));
     if (input.revoked) await revokeDevice(tx, input.id, `owner:${userId}`);
     return { ok: true };

@@ -9,10 +9,12 @@ import { cards, customers, merchants, programs } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { appleWalletConfigured } from "@/lib/wallet/apple";
 import { googleWalletConfigured } from "@/lib/wallet/google-http";
+import { translator } from "@/lib/i18n/catalog";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { describeBonusRule, parseBonusRules } from "./bonus";
 import { progress, rewardAvailable } from "./engine";
 
-export async function getPublicMerchant(slug: string) {
+export async function getPublicMerchant(slug: string, locale: Locale = DEFAULT_LOCALE) {
   const found = await findMerchantBySlug(slug);
   if (!found) throw new ApiError(404, "MERCHANT_NOT_FOUND");
   return withMerchant(found.merchantId, async (tx) => {
@@ -50,14 +52,14 @@ export async function getPublicMerchant(slug: string) {
         design,
         bannerUrl: urls.bannerUrl,
         backdropUrl: urls.backdropUrl,
-        bonuses: parseBonusRules(bonusRules).map((rule) => describeBonusRule(rule, type)),
+        bonuses: parseBonusRules(bonusRules).map((rule) => describeBonusRule(rule, type, translator(locale, "common"))),
       },
     };
   });
 }
 
 // Seule la carte du client du cookie est visible ; toute autre carte est « introuvable ».
-export async function getCustomerCard(session: CustomerSession, cardId: string) {
+export async function getCustomerCard(session: CustomerSession, cardId: string, locale: Locale = DEFAULT_LOCALE) {
   return withMerchant(session.merchantId, async (tx) => {
     const [row] = await tx
       .select({
@@ -95,7 +97,7 @@ export async function getCustomerCard(session: CustomerSession, cardId: string) 
         design,
         bannerUrl: urls.bannerUrl,
         backdropUrl: urls.backdropUrl,
-        bonuses: parseBonusRules(row.bonusRules).map((rule) => describeBonusRule(rule, row.type)),
+        bonuses: parseBonusRules(row.bonusRules).map((rule) => describeBonusRule(rule, row.type, translator(locale, "common"))),
       },
       balance: row.balance,
       goal: row.goal,

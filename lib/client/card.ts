@@ -1,5 +1,6 @@
 // Types renvoyés par l'API publique, et calculs d'affichage de la carte (sans réseau, testables).
 
+import type { Translator } from "@/lib/i18n/translator";
 import type { CardDesign } from "@/lib/card-design/schema";
 
 export type PublicMerchant = {
@@ -53,11 +54,14 @@ export function progressPercent(balance: number, goal: number): number {
   return Math.max(0, Math.min(100, Math.round((balance / goal) * 100)));
 }
 
-export function remainingLabel(card: { balance: number; goal: number; type: "stamps" | "points"; rewardLabel: string }): string {
-  if (card.balance >= card.goal) return `${card.rewardLabel} : c'est le moment d'en profiter !`;
+export function remainingLabel(
+  card: { balance: number; goal: number; type: "stamps" | "points"; rewardLabel: string },
+  t: Translator<"common">,
+): string {
+  if (card.balance >= card.goal) return t("labels.rewardNow", { reward: card.rewardLabel });
   const left = card.goal - Math.max(0, card.balance);
-  const unit = card.type === "stamps" ? (left > 1 ? "tampons" : "tampon") : left > 1 ? "points" : "point";
-  return `Plus que ${left} ${unit} avant : ${card.rewardLabel}`;
+  const unit = t(card.type === "stamps" ? "card.units.stamps" : "card.units.points", { count: left });
+  return t("labels.remaining", { count: left, unit, reward: card.rewardLabel });
 }
 
 export type Platform = "ios" | "android" | "other";

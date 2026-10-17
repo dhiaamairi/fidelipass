@@ -30,7 +30,7 @@ CREATE TABLE merchants (
   owner_user_id       uuid NOT NULL,                     -- auth.users (Supabase)
   owner_email         text NOT NULL,                     -- copié de la session à la création (rapports, emails Stripe)
   country             char(2) NOT NULL DEFAULT 'FR',
-  locale              text NOT NULL DEFAULT 'fr',
+  locale              text NOT NULL DEFAULT 'fr',        -- langue du patron (emails, Stripe) : fr, en, it, de, nl
   timezone            text NOT NULL DEFAULT 'Europe/Paris',
   logo_url            text,                              -- URL HTTPS publique (exigée par Google)
   stripe_customer_id  text UNIQUE,
@@ -114,6 +114,7 @@ CREATE TABLE customers (
   consent_marketing_at  timestamptz,                     -- NULL = pas de consentement
   last_visit_at         timestamptz,
   deleted_at            timestamptz,                     -- anonymisé
+  locale                text NOT NULL DEFAULT 'fr',      -- langue de l'inscription (Wallet, notifications, SMS)
   created_at            timestamptz NOT NULL DEFAULT now(),
   UNIQUE (merchant_id, phone_e164)
 );

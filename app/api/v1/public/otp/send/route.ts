@@ -10,8 +10,8 @@ const schema = z.object({ slug: slugSchema, phone: phoneInputSchema });
 // Même réponse que le numéro soit client ou non (seuls les clients reçoivent un SMS).
 export const POST = publicHandler(
   schema,
-  async (_ctx, input) => {
-    await sendRecoveryCode(input.slug, input.phone);
+  async (ctx, input) => {
+    await sendRecoveryCode(input.slug, input.phone, ctx.locale);
     after(dispatchOutboxSoon);
     return { status: "sent" };
   },

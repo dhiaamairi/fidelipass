@@ -1,0 +1,371 @@
+{
+  "nav": {
+    "how": "So funktioniert's",
+    "templates": "Kartenvorlagen",
+    "counter": "Kasse",
+    "pricing": "Preise",
+    "questions": "Fragen",
+    "sections": "Abschnitte der Seite",
+    "menu": "Menü",
+    "login": "Anmelden",
+    "try": "30 Tage testen",
+    "merchantArea": "Händlerbereich"
+  },
+  "footer": {
+    "tagline1": "Jeder Besuch",
+    "tagline2": "zählt.",
+    "tryLabel": "FidéliPass 30 Tage testen",
+    "description": "Die Treuekarte im Handy Ihrer Kunden, ohne App-Installation.",
+    "colPage": "Diese Seite",
+    "colAccess": "Zugang",
+    "colInfo": "Informationen",
+    "openCounter": "Kasse öffnen",
+    "privacy": "Datenschutz",
+    "siteLinks": "Links der Website",
+    "copyright": "© FidéliPass · Treuekarten, gehostet in Europa",
+    "madeFor": "Gemacht für Geschäfte im Viertel."
+  },
+  "hero": {
+    "titleBefore": "Die einfachste Treuekarte für",
+    "titleAfter": "",
+    "trades": "Barbiere|Cafés|Bäckereien|Imbisse|Nagelstudios|Floristen|Pizzerien|Gemüsehändler",
+    "tradesLabel": "Geschäfte im Viertel",
+    "subtitle": "In 30 Sekunden zu Apple Wallet oder Google Wallet hinzugefügt, ohne App. Sie sehen, wer wiederkommt, und erinnern die, die nicht mehr kommen.",
+    "openCounter": "Kasse öffnen",
+    "perk1": "30 Tage Test",
+    "perk2": "Ohne Kreditkarte",
+    "perk3": "Gehostet in Europa"
+  },
+  "problem": {
+    "titleBefore": "unsere Mission",
+    "titleAfter": "Ihre Kunden zurückholen",
+    "text": "Papierkarten gehen verloren, und ein erster Besuch ist schnell vergessen. FidéliPass macht aus diesem ersten Besuch eine Gewohnheit."
+  },
+  "stats": {
+    "s1": {
+      "value": "0 Apps",
+      "title": "für Ihre Kunden zu installieren",
+      "text": "Die Karte wird zu Apple Wallet oder Google Wallet hinzugefügt oder bleibt auf einer einfachen Webseite."
+    },
+    "s2": {
+      "value": "30 s",
+      "title": "um die Karte zu erstellen",
+      "text": "Vorname und Telefon, und die Karte ist fertig: mit einem Willkommensstempel, wenn Sie möchten."
+    },
+    "s3": {
+      "value": "5- bis 25×",
+      "title": "teurer, einen Kunden zu gewinnen als ihn zu halten",
+      "text": "Je nach Studie und Branche (Harvard Business Review, 2014). Zurückholen kostet weniger."
+    },
+    "s4": {
+      "value": "30 Tage",
+      "title": "ohne Besuch, und die Erinnerung geht von selbst raus",
+      "text": "Abwesende Kunden, die Ihre Angebote akzeptiert haben, erhalten eine Nachricht auf ihrer Karte."
+    },
+    "s5": {
+      "value": "1 PIN",
+      "title": "pro Mitarbeiter",
+      "text": "Jeder Stempel trägt den Namen dessen, der ihn vergeben hat, und ungewöhnliche Aktivität wird Ihnen gemeldet."
+    },
+    "s6": {
+      "value": "100 %",
+      "title": "gehostet in Europa",
+      "text": "Ihre Kunden werden nie mit einem anderen Geschäft geteilt. Jeder kann seine Daten löschen."
+    }
+  },
+  "how": {
+    "eyebrow": "So funktioniert's",
+    "title": "drei Handgriffe, und keine Papierkarte mehr",
+    "text": "Nichts zu installieren für Ihre Kunden, keine spezielle Ausstattung für Sie.",
+    "step": "Schritt {n}",
+    "s1Title": "Der Kunde scannt",
+    "s1Text": "Den QR-Code neben der Kasse. Vorname, Telefon: Seine Karte ist fertig, im Wallet oder auf einer Webseite.",
+    "s2Title": "Der Mitarbeiter stempelt",
+    "s2Text": "Über das Tablet oder Handy des Geschäfts, mit seiner PIN. Der Stempel erscheint sofort auf der Karte.",
+    "s3Title": "Sie erinnern",
+    "s3Text": "Kunden, die seit 30 Tagen nicht da waren, werden für Sie erkannt, und jeden Montag kommt ein Bericht per E-Mail.",
+    "posterKicker": "Treuekarte",
+    "posterQr": "Beispiel-QR-Code",
+    "posterScan": "Scannen – das ist Ihre Karte!",
+    "stampAdded": "Stempel hinzugefügt · 4 / 10",
+    "daysWithout": "{days} Tage ohne Besuch",
+    "reminderSent": "Erinnerung gesendet"
+  },
+  "templates": {
+    "eyebrow": "Kartenvorlagen",
+    "title": "eine Karte für jedes Geschäft",
+    "text": "{count} sofort einsetzbare Vorlagen, alle anpassbar: Logo, Farben, Stempelform, Foto und Texte.",
+    "carousel": "Beispiele für Treuekarten",
+    "carouselRole": "Karussell",
+    "prev": "Vorherige Vorlage",
+    "next": "Nächste Vorlage"
+  },
+  "showcase": {
+    "barbier": {
+      "title": "Barbier",
+      "text": "Ein Schnitt, ein Stempel. Der Gratis-Schnitt kommt beim zehnten Besuch.",
+      "merchant": "Barbier am Markt",
+      "firstName": "Jonas",
+      "reward": "Gratis-Haarschnitt"
+    },
+    "cafe": {
+      "title": "Café",
+      "text": "Ein Kaffee, ein Stempel. Der Kunde sieht auf einen Blick, wo er steht.",
+      "merchant": "Café am Platz",
+      "firstName": "Lena",
+      "reward": "Ein Gratis-Kaffee"
+    },
+    "pizzeria": {
+      "title": "Pizzeria",
+      "text": "Das Foto Ihres Ofens als Banner, die Gratis-Pizza als Prämie.",
+      "merchant": "Pizzeria Bella",
+      "firstName": "Lukas",
+      "reward": "Eine Gratis-Pizza"
+    },
+    "onglerie": {
+      "title": "Nagelstudio",
+      "text": "Illustrierte Stempel in Ihrem Stil, eine Gratis-Modellage am Ende.",
+      "merchant": "Nails & Co",
+      "firstName": "Mia",
+      "reward": "Eine Gratis-Modellage"
+    },
+    "boulangerie": {
+      "title": "Bäckerei",
+      "text": "Für die Stammkunden am Morgen: das Gratis-Gebäck, ohne Karte, die man vergessen kann.",
+      "merchant": "Bäckerei am Park",
+      "firstName": "Sarah",
+      "reward": "Ein Gratis-Gebäck"
+    },
+    "sushi": {
+      "title": "Sushi",
+      "text": "Platten zum Mitnehmen oder vor Ort: ein Stempel pro Bestellung.",
+      "merchant": "Sushi Maki",
+      "firstName": "Nora",
+      "reward": "Eine Gratis-Platte"
+    },
+    "fleuriste": {
+      "title": "Florist",
+      "text": "Eine sanfte Karte in den Farben des Ladens, für Strauß-Stammkunden.",
+      "merchant": "Blumenatelier",
+      "firstName": "Hannah",
+      "reward": "Ein Gratis-Strauß"
+    },
+    "primeur": {
+      "title": "Gemüsehändler, mit Punkten",
+      "text": "Punkte je nach Einkaufsbetrag, die Prämie bei Erreichen der Schwelle.",
+      "merchant": "Der Gemüsehändler",
+      "firstName": "Adam",
+      "reward": "5 € geschenkt"
+    }
+  },
+  "messages": {
+    "badge": "Automatische Nachrichten",
+    "titleBefore": "Nachrichten, die Ihre Kunden",
+    "titleHighlight": "zurückbringen",
+    "titleAfter": "",
+    "text": "Sie kommen im richtigen Moment auf der Karte des Kunden an, ohne dass Sie etwas tun müssen: Willkommen, „fast geschafft“, Prämie, Geburtstag, Erinnerung an Abwesende und Ihre Kampagnen.",
+    "pill1": "automatisch",
+    "pill2": "auf der Karte",
+    "welcomeTitle": "Willkommen",
+    "welcomeText": "Gleich bei der Anmeldung erinnert eine Nachricht an die Prämie und die Anzahl der Stempel.",
+    "rewardTitle": "Prämie",
+    "rewardText": "Beim letzten Stempel erscheint die Prämie auf der Karte des Kunden.",
+    "winbackTitle": "Erinnerung an Abwesende",
+    "winbackText": "Nach 30, 45, 60 oder 90 Tagen ohne Besuch: einmal pro Abwesenheit, ohne dass Sie daran denken müssen.",
+    "now": "jetzt",
+    "reportTitle": "Jeden Montag Ihr Bericht",
+    "reportText": "Eine E-Mail fasst Ihre Woche zusammen: Besuche, neue Kunden, vergebene Prämien und zurückgekehrte erinnerte Kunden.",
+    "reportFrom": "Von: FidéliPass · Montag 8 Uhr",
+    "reportVisits": "Besuche",
+    "reportVisitsHint": "+12 % gegenüber der Vorwoche",
+    "reportNew": "Neue Kunden",
+    "reportRewards": "Vergebene Prämien",
+    "reportReturned": "Zurückgekehrte erinnerte Kunden",
+    "reportToRemind": "Zu erinnern",
+    "reportToRemindHint": "seit 30 Tagen nicht da",
+    "pill3": "Ihre eigenen Texte",
+    "nearRewardTitle": "Fast geschafft",
+    "nearRewardText": "Wenn nur noch ein Stempel fehlt: genau das Richtige, um bald wiederzukommen.",
+    "birthdayTitle": "Geburtstag",
+    "birthdayText": "Am Tag selbst um 9 Uhr, einmal im Jahr, an Kunden, die Ihren Angeboten zugestimmt haben.",
+    "campaignTitle": "Ihre Kampagnen",
+    "campaignText": "Eine Nachricht an Ihre Stammkunden, Ihre Abwesenden oder alle, höchstens zweimal pro Woche.",
+    "campaignHeader": "Doppelte Stempel am Wochenende",
+    "campaignBody": "{firstname}, am Samstag und Sonntag zählt jeder Besuch doppelt ({progress}).",
+    "customTitle": "Jede Nachricht lässt sich anpassen",
+    "customText": "An oder aus, Titel, Text: Sie schreiben so, wie Sie mit Ihren Kunden sprechen. Vorname, Stand und Prämie werden für jeden Kunden automatisch eingesetzt.",
+    "customExample": "{firstname}, nur noch {remaining} bis: {reward}!",
+    "customBecomes": "wird auf der Karte von {name} zu"
+  },
+  "counter": {
+    "chipDevice": "Tablet oder Handy",
+    "chipPin": "Eine PIN pro Mitarbeiter",
+    "chipUndo": "Rückgängig mit einem Tipp",
+    "chipNoDouble": "Keine doppelten Stempel",
+    "eyebrow": "Kasse",
+    "title": "stempeln ohne zusätzliche Geräte",
+    "text": "Das Tablet oder Handy des Geschäfts genügt. Man scannt den QR-Code der Karte, der Mitarbeiter tippt seine PIN, und der Stempel erscheint sofort beim Kunden. Ein USB-Handscanner funktioniert auch.",
+    "open": "Kasse öffnen",
+    "phoneLabel": "Kasse",
+    "phoneStaff": "Demo-Mitarbeiter",
+    "phoneSwitch": "Wechseln",
+    "phoneCustomer": "Sofia",
+    "phoneProgress": "3 / 10 Stempel",
+    "phoneAdded": "Stempel hinzugefügt · 3 / 10",
+    "phoneUndo": "Rückgängig",
+    "phoneAddStamp": "+ 1 Stempel",
+    "chipOffline": "Funktioniert auch ohne Internet",
+    "qrTitle": "Oder der Kunde scannt selbst",
+    "qrText": "Das Tablet zeigt einen QR-Code, der alle 30 Sekunden wechselt. Der Kunde scannt ihn mit seiner Karte, die Anfrage erscheint an der Kasse und der Mitarbeiter bestätigt sie mit einem Tipp.",
+    "offlineText": "Netzausfall? Die Stempel bleiben auf dem Tablet und werden automatisch gesendet, sobald das Internet zurück ist, ohne je doppelt zu zählen."
+  },
+  "dashboard": {
+    "tileVisits": "Besuche",
+    "tileNew": "Neue Kunden",
+    "tileRewards": "Prämien",
+    "tileReturn": "Wiederkehrrate",
+    "over30": "in 30 Tagen",
+    "given": "vergeben",
+    "returned": "zurückgekehrte Kunden",
+    "returnValue": "64 %",
+    "f1Title": "Ihr Programm, Ihre Regeln",
+    "f1Text": "Stempel oder Punkte, Prämie, Willkommensstempel: jederzeit änderbar, ohne laufende Karten zu beeinträchtigen.",
+    "f2Title": "Doppelte Stempel zu ruhigen Zeiten",
+    "f2Text": "Am Dienstag oder von 14 bis 17 Uhr: Jeder Besuch zählt doppelt oder dreifach, nach der Uhrzeit Ihres Geschäfts.",
+    "f3Title": "Ihre Kunden gehören Ihnen",
+    "f3Text": "Suche nach Vorname oder Telefon, Verlauf jeder Karte, Kunden, die seit 30, 60 oder 90 Tagen fehlen, CSV-Export.",
+    "eyebrow": "Für den Inhaber",
+    "title": "alles wird über Ihr Dashboard gesteuert",
+    "text": "Am Computer oder Handy: wer wiederkommt, wer nicht mehr kommt, Ihr Programm nach Ihren Regeln und was an der Kasse passiert.",
+    "activity": "Aktivität",
+    "activityText": "Was bei {merchant} los ist.",
+    "range7": "7 Tage",
+    "range30": "30 Tage",
+    "range90": "90 Tage",
+    "f4Title": "Fertige Kundengruppen",
+    "f4Text": "Neu, treu, kurz vor einer Prämie, gefährdet, verloren: Sie sehen, wer sie sind, und schreiben ihnen mit einer Kampagne.",
+    "f5Title": "Sicherheitswarnungen",
+    "f5Text": "Stempel am laufenden Band auf einer Karte, auffälliger Mitarbeiter, wiederholt falsche PINs, wiederholte Stornierungen, entferntes Tablet: Alles wird gemeldet.",
+    "f6Title": "Ein Team, PIN-Codes",
+    "f6Text": "Jeder Stempel ist von dem Mitarbeiter signiert, der ihn vergeben hat. Bis zu 3 Mitarbeiter mit Essenziell, unbegrenzt mit Pro."
+  },
+  "pricing": {
+    "included1": "30 Tage Test, ohne Kreditkarte",
+    "included2": "Monatlich, ohne Bindung",
+    "included3": "Karte oder SEPA-Lastschrift",
+    "eyebrow": "Preise",
+    "title": "einfache Preise",
+    "text": "Ein Abo pro Geschäft, keine Ausstattung zu kaufen. Unbegrenzt viele Kunden in beiden Tarifen.",
+    "price": "{price} €",
+    "perMonth": "zzgl. MwSt. / Monat",
+    "yearly": "oder {year} € zzgl. MwSt. pro Jahr, also {month} € pro Monat",
+    "note": "Ein Zahlungsausfall legt nie die Kasse oder die Karten Ihrer Kunden lahm.",
+    "recommended": "Empfohlen",
+    "yearlySaving": "Jährlich: {amount} € gespart",
+    "tryPro": "Pro 30 Tage testen"
+  },
+  "questions": {
+    "title": "Häufige Fragen",
+    "text": "Alles, was Sie vor dem Start wissen müssen.",
+    "helpTitle": "Brauchen Sie Hilfe beim Start Ihres Programms?",
+    "helpText": "Vorlagen für Ihre Branche, ein QR-Plakat zum Ausdrucken und Ihre Kasse in wenigen Minuten bereit.",
+    "q1": "Müssen meine Kunden eine App installieren?",
+    "a1": "Nein. Sie scannen den QR-Code an der Kasse, geben Vorname und Telefon an, und die Karte wird zu Apple Wallet oder Google Wallet hinzugefügt oder bleibt auf einer Webseite.",
+    "q2": "Welche Ausstattung brauche ich an der Kasse?",
+    "a2": "Ein Tablet oder Handy mit Browser. Die Kamera liest den QR-Code der Karte; ein USB-Handscanner funktioniert auch. Jeder Mitarbeiter hat seine eigene PIN.",
+    "q3": "Und wenn ein Kunde das Handy wechselt?",
+    "a3": "Er findet seine Karte auf der Seite Ihres Geschäfts über „Ich habe schon eine Karte“ wieder: Er erhält einen Code per SMS. Seine Stempel bleiben erhalten.",
+    "q4": "Kann ich meine Karte und meine Regeln später ändern?",
+    "a4": "Ja, jederzeit: Vorlage, Farben, Prämie, Anzahl der Stempel. Bereits laufende Karten behalten ihr bisheriges Ziel.",
+    "q5": "Was passiert, wenn eine Zahlung fehlschlägt?",
+    "a5": "Die Kasse und die Karten Ihrer Kunden funktionieren weiter. Nur das Dashboard ist schreibgeschützt, bis die Zahlung aktualisiert ist.",
+    "q6": "Sind die Daten meiner Kunden geschützt?",
+    "a6": "Sie werden in Europa gehostet und nie mit einem anderen Geschäft geteilt. Jeder Kunde kann seine Daten über seine Karte löschen; nach 3 Jahren ohne Besuch werden sie automatisch gelöscht.",
+    "q7": "Und wenn an der Kasse das Internet ausfällt?",
+    "a7": "Das Tablet stempelt weiter: Die Stempel werden darauf gespeichert (höchstens 50) und automatisch gesendet, sobald das Netz zurück ist, ohne je doppelt zu zählen. Prämien warten dagegen, bis das Internet wieder da ist.",
+    "q8": "Was ist der Unterschied zwischen Essenziell und Pro?",
+    "a8": "Essenziell umfasst die Karte, die Kasse, den doppelten Stempel, Willkommens- und Prämiennachrichten, Statistiken und den Montagsbericht, mit bis zu 3 Mitarbeitern. Pro bietet zusätzlich Kampagnen, automatische Nachrichten (fast geschafft, Geburtstag, Erinnerung an Abwesende), Kundengruppen, Sicherheitswarnungen, den QR-Code an der Kasse und unbegrenzt viele Mitarbeiter."
+  },
+  "final": {
+    "trialValue": "30 Tage",
+    "trialLabel": "kostenloser Test",
+    "appValue": "0 Apps",
+    "appLabel": "für Ihre Kunden zu installieren",
+    "templatesLabel": "Kartenvorlagen",
+    "title": "Bereit, die Papierkarten wegzuräumen?",
+    "cta": "Kostenlosen Test starten",
+    "note": "Erstellen Sie Ihr Konto mit Ihrer E-Mail: kein Passwort, keine Kreditkarte für den Test."
+  },
+  "privacy": {
+    "meta": "Datenschutz",
+    "title": "Ihre Daten",
+    "subtitle": "Was Ihre Treuekarte über Sie speichert und wie Sie es löschen.",
+    "b1Title": "Wer verantwortlich ist",
+    "b1Text": "Ihre Treuekarte wird von dem Geschäft angeboten, bei dem Sie sich angemeldet haben; es ist für die Verarbeitung Ihrer Daten verantwortlich. FidéliPass hostet die Karte in seinem Auftrag in Europa.",
+    "b2Title": "Was gespeichert wird",
+    "b2Text": "Ihr Vorname, Ihre Telefonnummer (um Ihre Karte wiederzufinden) und der Verlauf Ihrer Besuche. Diese Daten werden nie mit einem anderen Geschäft geteilt.",
+    "b3Title": "Angebote",
+    "b3Text": "Sie erhalten Angebote auf Ihrer Karte nur, wenn Sie bei der Anmeldung zugestimmt haben.",
+    "b4Title": "Ihre Daten löschen",
+    "b4Text": "Jederzeit über Ihre Karte mit „Meine Daten löschen“. Nach 3 Jahren ohne Besuch werden sie automatisch gelöscht.",
+    "b5Title": "Ihre Sprache",
+    "b5Text": "Wenn Sie über die Auswahl eine Sprache wählen, wird diese Wahl ein Jahr lang in einem Präferenz-Cookie (fp_locale) gespeichert, nur auf Ihrem Gerät.",
+    "provisional": "Vorläufige Seite: Die vollständige Datenschutzerklärung (Kontaktdaten des Verantwortlichen, Fristen, Rechte, Auftragsverarbeiter) muss vor dem Start mit einem Juristen verfasst werden."
+  },
+  "marquee": {
+    "text": "Barbiere, Cafés, Bäckereien, Nagelstudios, Werkstätten… {count} Kartenvorlagen in Ihren Farben."
+  },
+  "moreCards": {
+    "glacier": {
+      "merchant": "Eiscafé Gelato",
+      "firstName": "Emma",
+      "reward": "Ein Gratis-Eis"
+    },
+    "spa": {
+      "merchant": "Spa Gelassenheit",
+      "firstName": "Julia",
+      "reward": "Eine Gratis-Massage"
+    },
+    "bubble-tea": {
+      "merchant": "Bubble Time",
+      "firstName": "Lina",
+      "reward": "Ein Gratis-Bubble-Tea"
+    },
+    "librairie": {
+      "merchant": "Buchhandlung der Künste",
+      "firstName": "Paul",
+      "reward": "10 € geschenkt"
+    },
+    "garage": {
+      "merchant": "Werkstatt am Kreisel",
+      "firstName": "Markus",
+      "reward": "Ein Gratis-Ölwechsel"
+    },
+    "cupcakes": {
+      "merchant": "Sweet Cupcakes",
+      "firstName": "Clara",
+      "reward": "Ein Gratis-Cupcake"
+    },
+    "coiffure": {
+      "merchant": "Salon Eleganz",
+      "firstName": "Sophie",
+      "reward": "Ein Gratis-Föhnen"
+    },
+    "pressing": {
+      "merchant": "Reinigung im Zentrum",
+      "firstName": "Thomas",
+      "reward": "Ein Gratis-Hemd"
+    }
+  },
+  "journey": {
+    "eyebrow": "Live",
+    "title": "scrollen Sie: die Karte füllt sich",
+    "welcomeTitle": "Der Kunde meldet sich in 30 Sekunden an",
+    "welcomeText": "Er scannt den QR-Code an der Kasse: Seine Karte kommt aufs Handy, mit einer Willkommensnachricht.",
+    "stampsTitle": "Bei jedem Besuch ein Stempel",
+    "stampsText": "Der Mitarbeiter scannt die Karte und tippt seine PIN: Der Stempel erscheint sofort beim Kunden.",
+    "rewardTitle": "Der letzte Stempel schaltet die Prämie frei",
+    "rewardText": "Der Kunde wird auf seiner Karte benachrichtigt. Er muss sie nur noch abholen."
+  },
+  "proBadge": "Pro-Tarif"
+}

@@ -1,5 +1,7 @@
 // Comptoir côté navigateur : jetons de l'appareil et de l'employé, appels authentifiés,
 // et petites règles d'affichage (sans réseau, testables).
+import { formatDateTime } from "@/lib/i18n/format";
+import type { Translator } from "@/lib/i18n/translator";
 import { api } from "./api";
 
 export type StaffRole = "owner" | "manager" | "staff";
@@ -133,16 +135,20 @@ export function canVoid(
   return op.staffId === staff.id && now - new Date(op.createdAt).getTime() < VOID_WINDOW_MS;
 }
 
-export function operationLabel(op: { type: "earn" | "redeem" | "adjust"; delta: number }, programType: "stamps" | "points"): string {
-  if (op.type === "redeem") return "Récompense utilisée";
-  const unit = programType === "stamps" ? (Math.abs(op.delta) > 1 ? "tampons" : "tampon") : Math.abs(op.delta) > 1 ? "points" : "point";
-  const sign = op.delta >= 0 ? "+" : "−";
-  return `${op.type === "adjust" ? "Correction " : ""}${sign}${Math.abs(op.delta)} ${unit}`;
+export function operationLabel(
+  op: { type: "earn" | "redeem" | "adjust"; delta: number },
+  programType: "stamps" | "points",
+  t: Translator<"common">,
+): string {
+  if (op.type === "redeem") return t("labels.opRedeem");
+  const count = Math.abs(op.delta);
+  const unit = t(programType === "stamps" ? "card.units.stamps" : "card.units.points", { count });
+  return t(op.type === "adjust" ? "labels.opAdjust" : "labels.opEarn", { sign: op.delta >= 0 ? "+" : "−", count, unit });
 }
 
-export function timeLabel(iso: string, now = Date.now()): string {
+export function timeLabel(iso: string, t: Translator<"common">, now = Date.now()): string {
   const minutes = Math.floor((now - new Date(iso).getTime()) / 60_000);
-  if (minutes < 1) return "à l'instant";
-  if (minutes < 60) return `il y a ${minutes} min`;
-  return new Intl.DateTimeFormat("fr-FR", { dateStyle: "short", timeStyle: "short", timeZone: "Europe/Paris" }).format(new Date(iso));
+  if (minutes < 1) return t("labels.justNow");
+  if (minutes < 60) return t("labels.minutesAgo", { n: minutes });
+  return formatDateTime(t.locale, iso, { dateStyle: "short", timeStyle: "short" });
 }

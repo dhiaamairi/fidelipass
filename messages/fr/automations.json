@@ -1,0 +1,22 @@
+{
+  "welcome": {
+    "header": "Bienvenue chez {merchant}",
+    "body": "Votre carte de fidélité est prête : {reward} au bout de {target}."
+  },
+  "near_reward": {
+    "header": "Presque là !",
+    "body": "Plus que {remaining} avant : {reward}."
+  },
+  "reward": {
+    "header": "Récompense disponible",
+    "body": "{reward} : montrez votre carte au comptoir."
+  },
+  "birthday": {
+    "header": "Joyeux anniversaire !",
+    "body": "Toute l'équipe de {merchant} vous souhaite une très belle journée. Passez nous voir !"
+  },
+  "winback": {
+    "header": "Vous nous manquez !",
+    "body": "Revenez chez {merchant} : votre carte vous attend ({progress})."
+  }
+}

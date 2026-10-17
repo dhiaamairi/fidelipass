@@ -1,5 +1,6 @@
 // Bibliothèque de design des cartes : schéma, modèles, géométrie des tampons, rendu SVG.
 import { existsSync } from "node:fs";
+import { translator } from "@/lib/i18n/catalog";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { backdropPhoto, bannerBackground, designAssetUrls, gradientCss, walletStripBackground } from "@/lib/card-design/banner";
@@ -103,6 +104,8 @@ describe("cardDesignSchema (envoi par le patron)", () => {
   });
 });
 
+const common = translator("fr", "common");
+
 describe("textes de la carte", () => {
   it("champ libre : le texte du patron, le même pour tous les clients", () => {
     const texts = cardTexts(design({ fields: [{ kind: "custom", label: "Offre", value: "-10 % le mardi" }, { kind: "custom", label: "", value: "" }, NO_FIELD, NO_FIELD] }), {
@@ -111,7 +114,7 @@ describe("textes de la carte", () => {
       goal: 10,
       rewardLabel: "Café offert",
       firstName: "Lina",
-    });
+    }, common);
     expect(texts.fields).toEqual([
       { key: "field1", kind: "custom", label: "OFFRE", value: "-10 % le mardi" },
       { key: "field2", kind: "custom", label: "INFO", value: "—" },
@@ -410,6 +413,7 @@ describe("police, photo de fond et disposition", () => {
         ],
       }),
       { type: "stamps", balance: 3, goal: 10, rewardLabel: "Coupe offerte", firstName: "Lina" },
+      common,
     );
     expect(texts.fields.map((f) => [f.key, f.label, f.value])).toEqual([
       ["field1", "PRÉNOM", "Lina"],

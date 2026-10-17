@@ -11,11 +11,23 @@ import { assertDashboardWritable } from "@/lib/billing/subscription";
 import { findMerchantByOwnerUserId } from "@/lib/db/admin";
 import { withMerchant } from "@/lib/db/tenant";
 import { assertRateLimit, rateLimitKeys } from "@/lib/fraud/rateLimit";
-import { ApiError, invalidInput, toErrorResponse } from "./errors";
+import type { Locale } from "@/lib/i18n/config";
+import { requestLocale } from "@/lib/i18n/request";
+import { ApiError, invalidInput, toErrorResponse, validationKey } from "./errors";
 import { clientIp } from "./request";
 import { errorCodeOf, instrumented } from "./request-log";
 
 z.config(z.locales.fr());
+
+// Messages de Zod dans la langue de la requête (les messages propres aux schémas passent par
+// validationKey et sont traduits par toErrorResponse).
+const ZOD_ERRORS: Record<Locale, z.core.$ZodErrorMap> = {
+  fr: z.locales.fr().localeError,
+  en: z.locales.en().localeError,
+  it: z.locales.it().localeError,
+  de: z.locales.de().localeError,
+  nl: z.locales.nl().localeError,
+};
 
 type HandlerRouteContext = { params: Promise<Record<string, string | string[] | undefined>> };
 export type RouteHandler = (request: Request, context: HandlerRouteContext) => Promise<Response>;
@@ -42,18 +54,18 @@ async function readInput(request: Request, context: HandlerRouteContext): Promis
       try {
         body = JSON.parse(text);
       } catch {
-        throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "", message: "Corps JSON invalide" }] });
+        throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "", message: validationKey("jsonBody") }] });
       }
     }
   }
   if (typeof body !== "object" || body === null || Array.isArray(body)) {
-    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "", message: "Objet JSON attendu" }] });
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "", message: validationKey("jsonObject") }] });
   }
   return { ...query, ...body, ...(await context.params) };
 }
 
-function parseInput<S extends ZodType>(schema: S, raw: unknown): z.output<S> {
-  const result = schema.safeParse(raw);
+function parseInput<S extends ZodType>(schema: S, raw: unknown, locale: Locale): z.output<S> {
+  const result = schema.safeParse(raw, { error: ZOD_ERRORS[locale] });
   if (!result.success) throw invalidInput(result.error);
   return result.data;
 }
@@ -70,6 +82,7 @@ export type CounterCtx = {
   staff: StaffIdentity | null;
   idempotencyKey: string | null;
   ip: string;
+  locale: Locale; // langue de l'interface (cookie fp_locale, sinon navigateur)
 };
 export type StaffCounterCtx = CounterCtx & { staff: StaffIdentity };
 
@@ -96,6 +109,7 @@ export function counterHandler<S extends ZodType>(
 ): RouteHandler {
   const requireStaff = options.requireStaff !== false;
   return instrumented(async (request, context, meta) => {
+    const locale = requestLocale(request);
     try {
       // 1. Appareil (jeton haché, recherche hors RLS) : inconnu ou révoqué → 401.
       const device = await authenticateDevice(request.headers.get("authorization"));
@@ -123,7 +137,7 @@ export function counterHandler<S extends ZodType>(
       }
 
       // 6. Validation Zod.
-      const input = parseInput(schema, await readInput(request, context));
+      const input = parseInput(schema, await readInput(request, context), locale);
 
       // 7. Service métier. Si requireStaff est faux, la surcharge publique type `staff` comme nullable.
       const ctx: CounterCtx = {
@@ -133,13 +147,14 @@ export function counterHandler<S extends ZodType>(
         staff,
         idempotencyKey,
         ip: clientIp(request),
+        locale,
       };
       return toResponse(await fn(ctx as StaffCounterCtx, input));
     } catch (error) {
       // 8. Format d'erreur unique ; toute erreur inattendue → 500 INTERNAL_ERROR.
       unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
       meta.errorCode = errorCodeOf(error);
-      return toErrorResponse(error);
+      return toErrorResponse(error, locale);
     }
   });
 }
@@ -149,6 +164,7 @@ export function counterHandler<S extends ZodType>(
 // ---------------------------------------------------------------------
 export type PublicCtx = {
   ip: string;
+  locale: Locale;
   // Session du cookie fp_customer signé (null si absent, altéré ou expiré).
   customer: CustomerSession | null;
 };
@@ -174,6 +190,7 @@ export function publicHandler<S extends ZodType>(
   options: PublicOptions & { requireCustomer?: boolean } = {},
 ): RouteHandler {
   return instrumented(async (request, context, meta) => {
+    const locale = requestLocale(request);
     try {
       const ip = clientIp(request);
       if (options.rateLimit) {
@@ -186,13 +203,13 @@ export function publicHandler<S extends ZodType>(
         meta.merchantId = customer.merchantId;
       }
       if (options.requireCustomer && !customer) throw new ApiError(401, "UNAUTHENTICATED");
-      const input = parseInput(schema, await readInput(request, context));
+      const input = parseInput(schema, await readInput(request, context), locale);
       // Sans requireCustomer, la surcharge publique type `customer` comme nullable.
-      return toResponse(await fn({ ip, customer } as CustomerCtx, input));
+      return toResponse(await fn({ ip, locale, customer } as CustomerCtx, input));
     } catch (error) {
       unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
       meta.errorCode = errorCodeOf(error);
-      return toErrorResponse(error);
+      return toErrorResponse(error, locale);
     }
   });
 }
@@ -205,6 +222,7 @@ export type DashboardCtx = {
   userId: string;
   role: Role;
   ip: string;
+  locale: Locale;
   // En-tête Idempotency-Key s'il est fourni (UUID), sinon une clé neuve : le tableau de bord ne l'exige pas.
   idempotencyKey: string;
 };
@@ -230,6 +248,7 @@ export function dashboardHandler<S extends ZodType>(
   },
 ): RouteHandler {
   return instrumented(async (request, context, meta) => {
+    const locale = requestLocale(request);
     let setCookies: string[] = [];
     try {
       // Session Supabase → utilisateur → commerce (recherche hors RLS) → tout le reste dans withMerchant.
@@ -247,19 +266,20 @@ export function dashboardHandler<S extends ZodType>(
         await assertDashboardWritable(merchant.merchantId);
       }
       const key = idempotencyKeySchema.safeParse(request.headers.get("idempotency-key"));
-      const input = parseInput(schema, await readInput(request, context));
+      const input = parseInput(schema, await readInput(request, context), locale);
       const ctx: DashboardCtx = {
         merchantId: merchant.merchantId,
         userId: session.user.id,
         role,
         ip: clientIp(request),
+        locale,
         idempotencyKey: key.success ? key.data.toLowerCase() : randomUUID(),
       };
       return withCookies(toResponse(await fn(ctx, input)), setCookies);
     } catch (error) {
       unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
       meta.errorCode = errorCodeOf(error);
-      return withCookies(toErrorResponse(error), setCookies);
+      return withCookies(toErrorResponse(error, locale), setCookies);
     }
   });
 }
@@ -267,21 +287,22 @@ export function dashboardHandler<S extends ZodType>(
 // Création du compte commerçant : session Supabase obligatoire, mais pas encore de commerce.
 export function accountHandler<S extends ZodType>(
   schema: S,
-  fn: (user: OwnerUser, input: z.output<S>) => Promise<unknown>,
+  fn: (user: OwnerUser, input: z.output<S>, locale: Locale) => Promise<unknown>,
 ): RouteHandler {
   return instrumented(async (request, context, meta) => {
+    const locale = requestLocale(request);
     let setCookies: string[] = [];
     try {
       const session = await resolveOwnerSession(request);
       setCookies = session.setCookies;
       if (!session.user) throw new ApiError(401, "UNAUTHENTICATED");
       meta.actor = `owner:${session.user.id}`;
-      const input = parseInput(schema, await readInput(request, context));
-      return withCookies(toResponse(await fn(session.user, input)), setCookies);
+      const input = parseInput(schema, await readInput(request, context), locale);
+      return withCookies(toResponse(await fn(session.user, input, locale)), setCookies);
     } catch (error) {
       unstable_rethrow(error);
       meta.errorCode = errorCodeOf(error);
-      return withCookies(toErrorResponse(error), setCookies);
+      return withCookies(toErrorResponse(error, locale), setCookies);
     }
   });
 }

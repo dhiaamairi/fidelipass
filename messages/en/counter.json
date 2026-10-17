@@ -1,0 +1,152 @@
+{
+  "meta": {
+    "title": "Counter"
+  },
+  "brand": "FidéliPass · Counter",
+  "activate": {
+    "title": "Activate this device",
+    "body": "In your dashboard, open \"Devices\" and create a pairing code, then enter it here.",
+    "code": "Pairing code",
+    "deviceName": "Device name",
+    "deviceNameHint": "Optional, for example \"Till\" or \"Back tablet\".",
+    "submit": "Activate"
+  },
+  "camera": {
+    "unavailable": "Camera unavailable: allow access to the camera, or find the customer by phone number."
+  },
+  "pin": {
+    "title": "Enter your code",
+    "typed": "{n} of 4 digits entered",
+    "delete": "Delete",
+    "refused": "{message}. {attempts}.",
+    "attemptsLeft": {
+      "one": "{count} attempt left",
+      "other": "{count} attempts left"
+    },
+    "lastAttempt": "Last attempt before lock"
+  },
+  "stage": {
+    "label": "Counter",
+    "switch": "Switch",
+    "switchStaff": "Switch employee",
+    "notACard": "This QR code is not a loyalty card.",
+    "hintCameraOff": "Barcode scanner, or search by phone",
+    "hint": "Hold the card's QR code in front of the camera",
+    "byPhone": "By phone",
+    "newCustomer": "New customer",
+    "sheets": {
+      "phone": "Find a customer",
+      "enroll": "New customer",
+      "card": "Customer card",
+      "qr": "Customer QR code"
+    },
+    "qrButton": "Customer QR",
+    "hintOffline": "Offline: scan the card (camera or barcode scanner), the stamp will be sent when the network is back",
+    "hintOfflineCameraOff": "Offline: scan the card (barcode scanner), the stamp will be sent when the network is back",
+    "statusSending": "Sending",
+    "statusOffline": "Offline",
+    "pending": {
+      "one": "{count} operation waiting",
+      "other": "{count} operations waiting"
+    },
+    "scanOnly": "card scan only"
+  },
+  "card": {
+    "unknown": "Unknown or deactivated card.",
+    "stampAdded": {
+      "one": "Stamp added",
+      "other": "{count} stamps added"
+    },
+    "pointsAdded": "+{count} {unit}",
+    "flash": "{added} · {balance} / {goal}",
+    "unlocked": "Reward unlocked!",
+    "rewardGiven": "Reward given: {reward}",
+    "voided": "Operation cancelled · {balance} / {goal}",
+    "fallbackTitle": "Card",
+    "backToScan": "Back to scanning",
+    "loading": "Loading the card",
+    "rewardAvailable": "Reward available: {reward}",
+    "notNow": "Not now",
+    "confirmRedeem": "Confirm handover",
+    "useReward": "Use the reward",
+    "undo": "Undo",
+    "amount": "Purchase amount (€)",
+    "amountPlaceholder": "12.50",
+    "addPoints": "Add the points",
+    "addStamp": {
+      "one": "+ {count} stamp",
+      "other": "+ {count} stamps"
+    },
+    "recent": "Latest operations",
+    "voidedTag": "cancelled",
+    "voidConfirm": "Cancel this operation?",
+    "no": "No",
+    "yes": "Yes",
+    "offlineNeverOpened": "Offline, and this card has never been opened on this tablet: try again when the network is back.",
+    "queueFull": "{max} operations already waiting: reconnect the tablet before continuing.",
+    "storageUnavailable": "Tablet storage unavailable: operation not kept.",
+    "queuedStamp": "Offline: stamp kept on the tablet, sent as soon as the network is back.",
+    "queuedPoints": "Offline: points kept on the tablet, sent as soon as the network is back.",
+    "queuedRemoved": "Waiting operation removed.",
+    "staleTag": "not up to date (offline)",
+    "staleNotice": "Offline: balance from the last visit. The reward cannot be given without a network.",
+    "staleNoticeQueued": {
+      "one": "Offline: balance from the last visit, plus {count} operation waiting to be sent. The reward cannot be given without a network.",
+      "other": "Offline: balance from the last visit, plus {count} operations waiting to be sent. The reward cannot be given without a network."
+    }
+  },
+  "enroll": {
+    "title": "New customer",
+    "subtitle": "Sign-up at the counter.",
+    "firstName": "First name",
+    "phone": "Phone",
+    "consent": "The customer agrees to receive the business's offers on their card (ask them).",
+    "submit": "Create the card",
+    "existing": "{name} already had a card: here it is.",
+    "created": "Card created for {name}. To get it on their phone: scan the business's poster, then \"I already have a card\"."
+  },
+  "search": {
+    "title": "Find a customer",
+    "subtitle": "For a customer who came without their phone.",
+    "phone": "Customer's phone number",
+    "enroll": "Sign up",
+    "notFound": "No customer with this number.",
+    "submit": "Search"
+  },
+  "offline": {
+    "sent": {
+      "one": "{count} offline operation sent",
+      "other": "{count} offline operations sent"
+    },
+    "rejected": {
+      "one": "{count} rejected by the rules (delay or daily limit)",
+      "other": "{count} rejected by the rules (delay or daily limit)"
+    },
+    "expired": {
+      "one": "{count} lost: the employee's session expired",
+      "other": "{count} lost: the employee's session expired"
+    }
+  },
+  "qr": {
+    "title": "Customer QR code",
+    "proOnly": "The customer QR code is included in the Pro plan. The owner can choose it in the dashboard, under Subscription.",
+    "offline": "Offline: the customer QR code needs the network. Stamps by scanning the card are still possible.",
+    "label": "QR code to scan to request a stamp",
+    "scan": "Scan with your phone's camera",
+    "help": "Your stamp request appears here; the employee approves it. The code changes every 30 seconds ({seconds} s left)."
+  },
+  "requests": {
+    "label": "Stamp requests",
+    "count": {
+      "one": "{count} stamp request",
+      "other": "{count} stamp requests"
+    },
+    "stampAdded": "Stamp added for {name} · {balance} / {goal}",
+    "pointsAdded": "Points added for {name} · {balance} / {goal}",
+    "rejected": "Request from {name} rejected",
+    "reject": "Reject",
+    "confirm": "Approve",
+    "amountPlaceholder": "Amount (€)",
+    "amountLabel": "Purchase amount for {name}"
+  }
+}

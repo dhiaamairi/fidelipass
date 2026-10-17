@@ -12,7 +12,7 @@ const schema = enrollmentSchema.extend({ slug: slugSchema, turnstileToken: z.str
 export const POST = publicHandler(
   schema,
   async (ctx, input) => {
-    const result = await publicEnroll(input, ctx.ip);
+    const result = await publicEnroll({ ...input, locale: ctx.locale }, ctx.ip);
     after(dispatchOutboxSoon);
     if (result.status === "otp_required") return json({ status: "otp_required" });
     return withCustomerCookie(result.session, { cardId: result.cardId, status: "created" }, 201);

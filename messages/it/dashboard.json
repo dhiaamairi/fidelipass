@@ -1,0 +1,645 @@
+{
+  "defaults": {
+    "rewardLabel": "Premio in omaggio",
+    "programName": "Carta fedeltà"
+  },
+  "meta": {
+    "title": "Dashboard",
+    "login": "Accesso",
+    "billing": "Abbonamento",
+    "poster": "Poster QR",
+    "devices": "Dispositivi e negozi",
+    "customers": "Clienti",
+    "team": "Team",
+    "program": "Programma fedeltà",
+    "customer": "Scheda cliente",
+    "alerts": "Avvisi",
+    "automations": "Automazioni",
+    "campaigns": "Campagne",
+    "history": "Cronologia",
+    "settings": "Impostazioni"
+  },
+  "nav": {
+    "activity": "Andamento",
+    "customers": "Clienti",
+    "program": "Programma",
+    "team": "Team",
+    "devices": "Dispositivi",
+    "billing": "Abbonamento",
+    "label": "Navigazione della dashboard",
+    "campaigns": "Campagne",
+    "automations": "Automazioni",
+    "history": "Cronologia",
+    "alerts": "Avvisi",
+    "settings": "Impostazioni"
+  },
+  "shell": {
+    "redirecting": "Reindirizzamento all'accesso…",
+    "unavailable": "Dashboard non disponibile",
+    "readOnlyPaused": "Abbonamento in pausa: la dashboard è in sola lettura. La cassa e le carte dei tuoi clienti continuano a funzionare.",
+    "readOnlyCanceled": "Abbonamento disdetto: la dashboard è in sola lettura. La cassa e le carte dei tuoi clienti continuano a funzionare.",
+    "reactivate": "Riattiva",
+    "paymentFailed": "L'ultimo pagamento non è andato a buon fine.",
+    "updatePayment": "Aggiorna il metodo di pagamento",
+    "signOut": "Esci",
+    "myPage": "La mia pagina di iscrizione",
+    "poster": "Poster QR da stampare"
+  },
+  "login": {
+    "title": "Area esercenti",
+    "subtitle": "Nessuna password: ricevi un link di accesso via email.",
+    "tooMany": "Troppe richieste: attendi un minuto prima di chiedere un nuovo link.",
+    "sendFailed": "Invio non riuscito. Controlla l'indirizzo e riprova.",
+    "linkExpired": "Questo link di accesso è scaduto o è già stato usato. Chiedine uno nuovo.",
+    "notConfigured": "Accesso non disponibile: Supabase non è configurato ({url} e {key}).",
+    "checkInbox": "Controlla la tua casella email",
+    "sentTo": "Un link di accesso è appena stato inviato a <b>{email}</b>. Aprilo su questo dispositivo, in questo browser.",
+    "otherAddress": "Usa un altro indirizzo",
+    "email": "Indirizzo email",
+    "submit": "Ricevi il mio link di accesso",
+    "newHere": "Nuovo su FidéliPass? Lo stesso link crea il tuo account, con 30 giorni di prova gratuita."
+  },
+  "create": {
+    "welcome": "Benvenuto su FidéliPass",
+    "title": "Crea la tua carta fedeltà",
+    "subtitle": "Bastano due minuti. Tutto resta modificabile in seguito.",
+    "nameMin": "Minimo 2 caratteri",
+    "slugChars": "Lettere minuscole, cifre e trattini",
+    "merchantName": "Nome dell'attività",
+    "merchantNamePlaceholder": "Barbiere del Centro",
+    "slug": "Indirizzo della tua pagina",
+    "slugHint": "I tuoi clienti si iscrivono su {url}. Lascia vuoto per crearlo dal nome.",
+    "slugExample": "nome-attivita",
+    "slugPlaceholder": "barbiere-del-centro",
+    "address": "Indirizzo del negozio",
+    "optional": "Facoltativo.",
+    "reward": "Premio",
+    "rewardPlaceholder": "Un taglio in omaggio",
+    "stamps": "Timbri",
+    "submit": "Crea la mia attività"
+  },
+  "overview": {
+    "periods": {
+      "7": "7 giorni",
+      "30": "30 giorni",
+      "90": "90 giorni"
+    },
+    "period": "Periodo",
+    "title": "Andamento",
+    "subtitle": "Cosa succede da {merchant}.",
+    "visits": "Visite",
+    "overDays": "in {days} giorni",
+    "newCustomers": "Nuovi clienti",
+    "total": "{count} in totale",
+    "rewards": "Premi consegnati",
+    "returnRate": "Tasso di ritorno",
+    "returnRateHint": "clienti tornati, 30 giorni",
+    "atRisk": "Clienti da ricontattare",
+    "seeAll": "Vedi tutti",
+    "atRiskHint": "Non tornati da più di 30 giorni.",
+    "nobodyAtRisk": "Nessuno per ora: i tuoi clienti tornano.",
+    "team": "Attività del team",
+    "teamHint": "Timbri assegnati in 7 giorni (esclusi i timbri di benvenuto).",
+    "noStaff": "Nessun dipendente attivo.",
+    "addStaff": "Aggiungi un dipendente",
+    "earns": {
+      "one": "{count} timbro",
+      "other": "{count} timbri"
+    },
+    "voids": {
+      "one": "{count} annullamento",
+      "other": "{count} annullamenti"
+    },
+    "unusual": "insolito",
+    "unusualAlert": "Attività insolita: più di 3 volte la media degli altri dipendenti. Controlla le ultime operazioni."
+  },
+  "billing": {
+    "monthly": "Mensile",
+    "yearly": "Annuale",
+    "title": "Abbonamento",
+    "subtitle": "La cassa e le carte dei tuoi clienti funzionano sempre, anche in caso di mancato pagamento.",
+    "thanks": "Grazie! Il tuo abbonamento è registrato; il suo stato si aggiornerà tra qualche secondo.",
+    "current": "Piano attuale",
+    "trialUntil": "Prova gratuita fino al {date}.",
+    "accessEnds": "Fine dell'accesso: {date}",
+    "nextPayment": "Prossima scadenza: {date}",
+    "manage": "Gestisci il mio abbonamento (pagamento, fatture, piano)",
+    "resubscribe": "Abbonati di nuovo",
+    "choose": "Scegli un piano",
+    "interval": "Fatturazione",
+    "price": "{price} €",
+    "perMonth": "IVA escl. / mese",
+    "perYear": "IVA escl. / anno",
+    "monthlyEquivalent": "Cioè {price} € IVA escl. al mese,",
+    "trialNoCard": "30 giorni di prova, senza carta di credito",
+    "pick": "Scegli",
+    "tryFree": "Prova gratis",
+    "paymentInfo": "Pagamento con carta o addebito SEPA, sulla pagina sicura di Stripe.",
+    "paymentInfoTrial": "Pagamento con carta o addebito SEPA dopo la prova, sulla pagina sicura di Stripe. Senza metodo di pagamento alla fine della prova, la dashboard passa in sola lettura (la cassa continua a funzionare).",
+    "yearlySaving": "{amount} € risparmiati all'anno",
+    "paymentsMissing": "Il pagamento online (Stripe) non è ancora collegato a questo server: per ora la scelta di un piano non può andare a buon fine.",
+    "allProOpen": "In attesa della tua scelta, tutte le funzioni del piano Pro sono aperte.",
+    "recommended": "Consigliato",
+    "included": "Incluso",
+    "notIncluded": "Non incluso",
+    "compareTitle": "Cosa comprende ogni piano",
+    "feature": "Funzione",
+    "yourPlan": "il tuo piano",
+    "currentPlanNote": "Piano in vigore: {plan}. La cassa e le carte dei tuoi clienti funzionano con entrambi i piani."
+  },
+  "poster": {
+    "title": "Poster QR",
+    "subtitle": "Da stampare e mettere vicino alla cassa.",
+    "print": "Stampa",
+    "kicker": "Carta fedeltà",
+    "offer": "{goal} {unit} = <b>{reward}</b>",
+    "qrLabel": "Codice QR di iscrizione alla carta fedeltà di {merchant}",
+    "scan": "Scansiona, è la tua carta!",
+    "noApp": "Nel tuo telefono, senza app",
+    "welcome": {
+      "one": "{count} {unit} in omaggio all'iscrizione",
+      "other": "{count} {unit} in omaggio all'iscrizione"
+    }
+  },
+  "actions": {
+    "save": "Salva",
+    "cancel": "Annulla",
+    "edit": "Modifica",
+    "rename": "Rinomina",
+    "delete": "Elimina",
+    "close": "Chiudi",
+    "back": "Indietro"
+  },
+  "devices": {
+    "title": "Dispositivi e negozi",
+    "subtitle": "I tablet o telefoni della cassa e i tuoi punti vendita.",
+    "pairTitle": "Aggiungi un tablet o un telefono",
+    "pairInstructions": "Sul dispositivo della cassa apri <b>{url}</b> e inserisci:",
+    "validFor": "Valido ancora {min} min {sec} s, una sola volta.",
+    "done": "Fatto",
+    "store": "Negozio",
+    "codeExpired": "Codice scaduto: creane un altro",
+    "createCode": "Crea un codice di abbinamento",
+    "active": "Dispositivi attivi",
+    "none": "Nessun dispositivo per ora.",
+    "revokedList": "Dispositivi disattivati ({count})",
+    "unnamed": "Senza nome",
+    "revokedOn": "{name} · disattivato il {date}",
+    "unnamedDevice": "Dispositivo senza nome",
+    "lastActivity": "Ultima attività: {when}",
+    "never": "mai",
+    "revoke": "Disattiva",
+    "revokeConfirm": "Disattivare questo dispositivo? Non potrà più aggiungere timbri (smarrimento, furto, partenza di un dipendente).",
+    "stores": "Negozi",
+    "addStore": "Aggiungi un negozio",
+    "noAddress": "Indirizzo non indicato",
+    "name": "Nome",
+    "address": "Indirizzo"
+  },
+  "customers": {
+    "tabs": {
+      "all": "Tutti i clienti",
+      "at-risk": "Da ricontattare"
+    },
+    "view": "Vista",
+    "title": "Clienti",
+    "export": "Esporta (CSV)",
+    "searchPlaceholder": "Nome o numero di telefono",
+    "searchLabel": "Cerca un cliente",
+    "clearSearch": "Cancella la ricerca",
+    "noMatch": "Nessun cliente corrisponde a questa ricerca.",
+    "empty": "Ancora nessun cliente. Esponi il tuo codice QR alla cassa per le prime iscrizioni.",
+    "phone": "Telefono",
+    "balance": "Saldo",
+    "lastVisit": "Ultima visita",
+    "more": "Mostra altri",
+    "days": {
+      "30": "30 giorni",
+      "60": "60 giorni",
+      "90": "90 giorni"
+    },
+    "awayFor": "Non tornati da più di",
+    "absence": "Assenza",
+    "noneAway": "Nessun cliente assente da {days} giorni.",
+    "winbackInfo": "Promemoria automatico: ogni giorno alle 10, un messaggio arriva sulla carta dei clienti assenti che hanno accettato le offerte (una volta per assenza). Intervallo e testo in <link>Automazioni</link>.",
+    "customer": "Cliente",
+    "offers": "Offerte",
+    "yes": "Sì",
+    "no": "No",
+    "csv": {
+      "filename": "clienti.csv",
+      "separator": ";",
+      "columns": {
+        "firstName": "Nome",
+        "phone": "Telefono",
+        "balance": "Saldo",
+        "goal": "Obiettivo",
+        "lastVisit": "Ultima visita",
+        "createdAt": "Iscritto il",
+        "consent": "Consenso marketing"
+      }
+    },
+    "emptySegment": "Nessun cliente in questo gruppo per ora.",
+    "segmentLabel": "Gruppo di clienti",
+    "segmentsPro": "Gruppi di clienti (fedeli, a rischio, vicini a un premio…) con il <link>piano Pro</link>"
+  },
+  "customer": {
+    "methods": {
+      "scan": "scansione",
+      "phone": "telefono",
+      "scanner_usb": "lettore di codici",
+      "counter_qr": "QR della cassa",
+      "nfc": "NFC",
+      "enroll": "benvenuto",
+      "dashboard": "dashboard"
+    },
+    "notFound": "Cliente non trovato o eliminato.",
+    "since": "Cliente dal {date}",
+    "phone": "Telefono",
+    "lastVisit": "Ultima visita",
+    "offers": "Offerte sulla carta",
+    "offersAccepted": "Accettate il {date}",
+    "offersRefused": "Rifiutate",
+    "birthday": "Compleanno",
+    "history": "Cronologia",
+    "noHistory": "Nessuna operazione.",
+    "opRedeem": "Premio utilizzato",
+    "opAdjust": "Correzione",
+    "opEarn": "Visita",
+    "reason": "«{reason}»",
+    "voided": "annullata",
+    "back": "Clienti",
+    "deltaIssue": "Numero intero diverso da zero (negativo per togliere)",
+    "reasonIssue": "Minimo 5 caratteri",
+    "adjustDone": "Correzione di {delta} salvata.",
+    "adjustTitle": "Correggi il saldo",
+    "delta": "Timbri o punti da aggiungere",
+    "deltaHint": "Negativo per togliere, per esempio -1.",
+    "reasonLabel": "Motivo",
+    "reasonPlaceholder": "Carta cartacea ritirata, dimenticanza alla cassa…",
+    "adjustSubmit": "Salva la correzione",
+    "eraseTitle": "Dati personali",
+    "eraseBody": "Su richiesta del cliente: il suo nome e il suo numero vengono cancellati e la sua carta disattivata. Le statistiche restano corrette.",
+    "eraseConfirm": "Eliminare definitivamente i dati di {name}?",
+    "erase": "Elimina i dati del cliente"
+  },
+  "team": {
+    "roleHints": {
+      "staff": "Aggiunge timbri, annulla i propri errori entro 5 minuti.",
+      "manager": "Può anche annullare qualsiasi operazione.",
+      "owner": "Il tuo PIN personale, per servire alla cassa."
+    },
+    "title": "Team",
+    "subtitle": "Ogni dipendente ha il suo PIN di 4 cifre: le sue operazioni alla cassa sono firmate con il suo nome.",
+    "empty": "Nessun dipendente per ora.",
+    "deletedStore": "Negozio eliminato",
+    "allStores": "Tutti i negozi",
+    "inactive": "Disattivato",
+    "name": "Nome",
+    "newPin": "Nuovo PIN",
+    "keepPin": "Lascia vuoto per mantenere quello attuale.",
+    "pinRequired": "Obbligatorio per riattivare.",
+    "deactivate": "Disattiva",
+    "reactivate": "Riattiva con questo PIN",
+    "addTitle": "Aggiungi un dipendente",
+    "namePlaceholder": "Lina",
+    "pin": "PIN (4 cifre)",
+    "pinHint": "Comunicalo al dipendente a voce.",
+    "added": "{name} può ora accedere alla cassa con il suo PIN.",
+    "add": "Aggiungi",
+    "role": "Ruolo",
+    "store": "Negozio",
+    "limitTitle": "{count} dipendenti attivi: il limite del piano Essenziale",
+    "limitText": "Disattiva un dipendente per aggiungerne un altro, oppure passa al piano Pro: dipendenti illimitati.",
+    "limitInfo": "Piano Essenziale: al massimo {max} dipendenti attivi ({count} oggi)."
+  },
+  "segments": {
+    "all": {
+      "label": "Tutti",
+      "hint": "Tutti i tuoi clienti."
+    },
+    "new": {
+      "label": "Nuovi",
+      "hint": "Iscritti da meno di 30 giorni."
+    },
+    "loyal": {
+      "label": "Fedeli",
+      "hint": "Venuti almeno 3 giorni diversi negli ultimi 90 giorni."
+    },
+    "near_reward": {
+      "label": "Quasi un premio",
+      "hint": "Mancano pochi timbri: una piccola spinta."
+    },
+    "reward_ready": {
+      "label": "Premio da ritirare",
+      "hint": "Il loro premio li aspetta: ricordaglielo."
+    },
+    "at_risk": {
+      "label": "A rischio",
+      "hint": "Non vengono da 30 giorni: dagli un motivo per tornare."
+    },
+    "lapsed": {
+      "label": "Persi di vista",
+      "hint": "Non vengono da 60 giorni o più."
+    }
+  },
+  "alerts": {
+    "someCustomer": "un cliente",
+    "someStaff": "Un dipendente",
+    "kinds": {
+      "card_volume": {
+        "title": "Carta di {customer}: {count} operazioni in 24 h",
+        "advice": "Controlla la cronologia di questo cliente: una carta accreditata a ripetizione è spesso un errore o un abuso."
+      },
+      "staff_volume": {
+        "title": "{staff} ha dato {count} timbri in 7 giorni",
+        "advice": "Più di 3 volte la media degli altri dipendenti ({average}). Guarda a chi sono stati dati."
+      },
+      "voids": {
+        "title": "{staff} ha annullato {count} operazioni in 7 giorni",
+        "advice": "Annullamenti ripetuti meritano una spiegazione."
+      },
+      "pin_locks": {
+        "title": {
+          "one": "Un tablet è stato bloccato una volta (PIN errato)",
+          "other": "Un tablet è stato bloccato {count} volte (PIN errato)"
+        },
+        "titleNamed": {
+          "one": "Il tablet «{label}» è stato bloccato una volta (PIN errato)",
+          "other": "Il tablet «{label}» è stato bloccato {count} volte (PIN errato)"
+        },
+        "advice": "Cinque PIN errati bloccano il tablet per 15 minuti. Se non è una dimenticanza, cambia i PIN del team."
+      },
+      "revoked_device": {
+        "title": "Un tablet revocato cerca ancora di connettersi",
+        "titleNamed": "Il tablet «{label}», revocato, cerca ancora di connettersi",
+        "advice": "Non può più fare nulla. Se è stato rubato, lascialo revocato."
+      },
+      "high_amount": {
+        "title": "Passaggio di {amount} € sulla carta di {customer}",
+        "advice": "Importo insolito: verifica che non si tratti di un errore di battitura."
+      },
+      "checkin_rejects": {
+        "title": "{count} richieste tramite QR della cassa rifiutate in 24 h",
+        "advice": "Un QR fotografato e condiviso? Cambia ogni 30 secondi: rifiuta le richieste di clienti assenti."
+      },
+      "otp_spike": {
+        "title": "{count} codici SMS inviati in 24 h",
+        "advice": "Di solito: {average} al giorno. Molte richieste tutte insieme possono essere un abuso."
+      }
+    },
+    "title": "Avvisi",
+    "intro": "Ciò che è fuori dal comune negli ultimi 7 giorni: una carta accreditata a ripetizione, un dipendente che dà molti più timbri degli altri, un tablet bloccato… Niente viene bloccato: sei avvisato, decidi tu.",
+    "proTitle": "Avvisi di sicurezza: piano Pro",
+    "proText": "Individua gli abusi prima che costino: timbri dati a ripetizione, dipendente anomalo, PIN forzato, importi elevati.",
+    "none": "Niente di insolito negli ultimi 7 giorni.",
+    "seeCustomer": "Vedi il cliente",
+    "seeTeam": "Vedi il team",
+    "seeDevices": "Vedi i dispositivi"
+  },
+  "pro": {
+    "see": "Vedi il piano Pro"
+  },
+  "messages": {
+    "now": "ora",
+    "headerPlaceholder": "Titolo del tuo messaggio",
+    "bodyPlaceholder": "Il tuo messaggio appare qui.",
+    "insertLabel": "Inserisci un'informazione del cliente",
+    "insert": "Inserisci:",
+    "tokens": {
+      "firstName": "Nome",
+      "reward": "Premio",
+      "remaining": "Quanto manca",
+      "progress": "Saldo (4 / 10)",
+      "target": "Obiettivo",
+      "merchant": "Negozio"
+    }
+  },
+  "automations": {
+    "title": "Automazioni",
+    "intro": "Messaggi che partono da soli, al momento giusto, sulla carta dei tuoi clienti. Gratuiti, senza SMS. Spegni quelli che non vuoi e scrivi i tuoi.",
+    "proTitle": "«Quasi fatto», compleanno e promemoria: piano Pro",
+    "proText": "I messaggi di benvenuto e di premio sono compresi nel tuo piano. Gli altri tre fanno tornare i tuoi clienti senza che tu ci pensi.",
+    "kinds": {
+      "welcome": {
+        "title": "Benvenuto",
+        "when": "All'iscrizione, sulla carta del nuovo cliente."
+      },
+      "near_reward": {
+        "title": "Quasi fatto",
+        "when": "Quando manca un solo timbro al premio (programma a punti: 10% dell'obiettivo)."
+      },
+      "reward": {
+        "title": "Premio disponibile",
+        "when": "Alla visita che sblocca il premio."
+      },
+      "birthday": {
+        "title": "Compleanno",
+        "when": "Il giorno del compleanno del cliente, alle 9, una volta all'anno."
+      },
+      "winback": {
+        "title": "Promemoria per gli assenti",
+        "when": "Ogni giorno alle 10, ai clienti che non vengono dall'intervallo scelto, una volta per assenza."
+      }
+    },
+    "marketingBadge": "Clienti che accettano le tue offerte",
+    "on": "Attivo",
+    "off": "Spento",
+    "onHint": "Il messaggio parte automaticamente.",
+    "offHint": "Nessun messaggio viene inviato.",
+    "absentFor": "Assenti da",
+    "days": {
+      "one": "{count} giorno",
+      "other": "{count} giorni"
+    },
+    "header": "Titolo",
+    "body": "Messaggio",
+    "saved": "Salvato.",
+    "save": "Salva",
+    "original": "Testo originale",
+    "preview": "Anteprima",
+    "previewHint": "Esempio con {name}; ogni cliente vede il proprio nome e il proprio saldo.",
+    "schedulerMissing": "Non parte ancora: le attività pianificate non sono collegate a questo server (Impostazioni, Servizi della piattaforma).",
+    "walletMissing": "Apple e Google Wallet non sono ancora collegati: il messaggio appare sulla carta web del cliente, senza notifica."
+  },
+  "campaigns": {
+    "title": "Campagne",
+    "intro": "Un messaggio sulla carta dei tuoi clienti: appare sulla schermata di blocco dell'iPhone e come notifica su Android. Gratuito, senza SMS. Al massimo due campagne a settimana, per non stancare mai i tuoi clienti.",
+    "proTitle": "Campagne: piano Pro",
+    "proText": "Un messaggio ai tuoi clienti fedeli, a chi non veniva da tempo o a tutti: ideale per una novità o una giornata di calma.",
+    "segmentNames": {
+      "all": "Tutti i clienti",
+      "new": "Nuovi clienti",
+      "loyal": "Clienti fedeli",
+      "near_reward": "Vicini a un premio",
+      "reward_ready": "Premio da ritirare",
+      "at_risk": "Clienti a rischio",
+      "lapsed": "Clienti persi di vista",
+      "birthday": "Compleanni del giorno"
+    },
+    "absentFor": {
+      "one": "Assenti da {count} giorno",
+      "other": "Assenti da {count} giorni"
+    },
+    "kinds": {
+      "broadcast": "Campagna",
+      "winback": "Promemoria automatico",
+      "birthday": "Compleanno"
+    },
+    "ideas": {
+      "double": {
+        "label": "Timbro doppio",
+        "header": "Timbro doppio questo weekend",
+        "body": "{firstname}, sabato e domenica ogni visita vale doppio sulla tua carta ({progress})."
+      },
+      "news": {
+        "label": "Novità",
+        "header": "Novità da noi",
+        "body": "Vieni a scoprire la nostra novità questa settimana: ti aspettiamo!"
+      },
+      "reward": {
+        "label": "Promemoria premio",
+        "header": "Il tuo premio ti aspetta",
+        "body": "Ancora {remaining} e avrai: {reward}. Ti aspettiamo!"
+      },
+      "closed": {
+        "label": "Chiusura",
+        "header": "Chiusura straordinaria",
+        "body": "Lunedì saremo chiusi. Grazie per la tua fedeltà, a prestissimo!"
+      }
+    },
+    "exampleReward": "il tuo premio",
+    "who": "A chi?",
+    "consentOnly": "Vengono contati solo i clienti che hanno accettato di ricevere le tue offerte.",
+    "yourMessage": "Il tuo messaggio",
+    "ideasLabel": "Idee di messaggi",
+    "header": "Titolo",
+    "headerPlaceholder": "Timbro doppio questo weekend",
+    "body": "Messaggio",
+    "bodyHint": "Il nome, il saldo… vengono compilati per ogni cliente.",
+    "bodyPlaceholder": "Sabato e domenica ogni visita vale doppio.",
+    "sent": {
+      "one": "Campagna inviata a {count} cliente. Le carte ricevono il messaggio nei prossimi minuti.",
+      "other": "Campagna inviata a {count} clienti. Le carte ricevono il messaggio nei prossimi minuti."
+    },
+    "confirm": {
+      "one": "Inviare ora a {count} cliente? Un messaggio inviato non può essere ritirato.",
+      "other": "Inviare ora a {count} clienti? Un messaggio inviato non può essere ritirato."
+    },
+    "confirmYes": "Sì, invia",
+    "sendTo": {
+      "one": "Invia a {count} cliente",
+      "other": "Invia a {count} clienti"
+    },
+    "cancel": "Annulla",
+    "left": {
+      "one": "Ancora {count} campagna possibile questa settimana.",
+      "other": "Ancora {count} campagne possibili questa settimana."
+    },
+    "quotaReached": "Due campagne già inviate: la prossima è possibile il {date}.",
+    "previewLabel": "Anteprima",
+    "previewTitle": "Anteprima sulla schermata di blocco",
+    "walletMissing": "Apple e Google Wallet non sono ancora collegati a questo server: il messaggio appare sulla carta web dei tuoi clienti, senza notifica.",
+    "walletNote": "Su iPhone il messaggio resta anche sul retro della carta («Novità»). Su Android, Google limita il numero di notifiche per carta e per giorno: gli invii in eccesso partono il giorno dopo.",
+    "empty": "Nessun messaggio inviato per ora. Anche i promemoria automatici e i compleanni appariranno qui.",
+    "historyTitle": "Messaggi inviati",
+    "recipients": {
+      "one": "{count} destinatario",
+      "other": "{count} destinatari"
+    },
+    "returned": {
+      "one": "{count} tornato in {days} giorni",
+      "other": "{count} tornati in {days} giorni"
+    }
+  },
+  "history": {
+    "title": "Cronologia",
+    "intro": "Tutte le operazioni della cassa e della dashboard, annullamenti compresi. Nulla viene mai cancellato.",
+    "operations": "Operazioni",
+    "types": {
+      "all": "Tutte le operazioni",
+      "earn": "Timbri e punti",
+      "redeem": "Premi",
+      "adjust": "Correzioni"
+    },
+    "staff": "Dipendente",
+    "allStaff": "Tutto il team",
+    "store": "Punto vendita",
+    "allStores": "Tutti i punti vendita",
+    "empty": "Nessuna operazione per questi filtri.",
+    "redeem": "Premio utilizzato",
+    "adjust": "Correzione {delta}",
+    "welcome": "Benvenuto {delta}",
+    "earnAmount": "{delta} ({amount})",
+    "voided": "Annullata",
+    "deletedCustomer": "Cliente eliminato",
+    "more": "Vedi altro",
+    "methods": {
+      "scan": "Scansione della carta",
+      "phone": "Ricerca per telefono",
+      "counter_qr": "QR della cassa",
+      "nfc": "Espositore NFC",
+      "scanner_usb": "Lettore di codici",
+      "dashboard": "Dashboard",
+      "enroll": "Iscrizione"
+    }
+  },
+  "settings": {
+    "title": "Impostazioni",
+    "intro": "Le informazioni della tua attività e i tuoi dati.",
+    "myBusiness": "La mia attività",
+    "name": "Nome dell'attività",
+    "nameHint": "Mostrato in alto sulle carte dei tuoi clienti. Una modifica aggiorna le carte già installate.",
+    "email": "Email del titolare",
+    "emailHint": "Riceve il report del lunedì e i messaggi sull'abbonamento. Il tuo accesso mantiene l'email del tuo account.",
+    "saved": "Salvato. Le carte installate si aggiornano entro pochi minuti.",
+    "save": "Salva",
+    "signupTitle": "La mia pagina di iscrizione",
+    "signupText": "L'indirizzo stampato sulla tua locandina QR. Non cambia quando rinomini l'attività.",
+    "poster": "Locandina QR da stampare",
+    "stores": "Punti vendita e indirizzi",
+    "dataTitle": "Dati dei tuoi clienti",
+    "dataExport": "<link>Esporta i tuoi clienti</link> (CSV) dalla pagina Clienti; ogni esportazione viene annotata nel registro.",
+    "dataErase": "Un cliente che chiede la cancellazione dei suoi dati si elimina dalla sua scheda: viene reso anonimo, le tue statistiche restano corrette.",
+    "dataPurge": "I clienti senza visite da 3 anni vengono resi anonimi automaticamente.",
+    "privacy": "Informativa sulla privacy",
+    "servicesTitle": "Servizi della piattaforma",
+    "servicesAll": "Tutti i servizi sono collegati: tutte le funzioni del tuo piano funzionano.",
+    "servicesSome": "Alcune funzioni hanno bisogno di un servizio esterno. Finché non è collegato, non partono (il resto funziona).",
+    "toConnectWith": "Da collegare: {provider}",
+    "connected": "Collegato",
+    "notConnected": "Da collegare",
+    "integrations": {
+      "apple_wallet": {
+        "name": "Apple Wallet",
+        "enables": "Carta nell'iPhone, notifiche sulla schermata di blocco",
+        "provider": "Account Apple Developer (certificato della carta)"
+      },
+      "google_wallet": {
+        "name": "Google Wallet",
+        "enables": "Carta in Android, notifiche",
+        "provider": "Account Google Wallet (emittente) e account di servizio Google Cloud"
+      },
+      "scheduler": {
+        "name": "Attività pianificate",
+        "enables": "Compleanno, promemoria per gli assenti, report del lunedì, controllo dei saldi",
+        "provider": "Inngest (piano gratuito), collegato al sito"
+      },
+      "email": {
+        "name": "Email",
+        "enables": "Report del lunedì, messaggi sull'abbonamento",
+        "provider": "Brevo (chiave API)"
+      },
+      "sms": {
+        "name": "SMS",
+        "enables": "Codice per ritrovare la propria carta («Ho già una carta»)",
+        "provider": "Brevo (chiave API SMS e crediti)"
+      },
+      "payments": {
+        "name": "Pagamento online",
+        "enables": "Prova di 30 giorni, abbonamento mensile o annuale, fatture",
+        "provider": "Stripe (chiavi, prezzi dei due piani, webhook)"
+      }
+    }
+  }
+}

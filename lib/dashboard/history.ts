@@ -1,7 +1,7 @@
 // Historique de toutes les opérations du commerce (dossier initial §12, « transactions?store=&staff= ») :
 // le journal tel quel, annulations comprises, filtrable par boutique, employé et type.
 import { sql, type SQL } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { withMerchant } from "@/lib/db/tenant";
 
 export const HISTORY_TYPES = ["earn", "redeem", "adjust"] as const;
@@ -21,7 +21,7 @@ function encodeCursor(createdAt: Date, id: string): string {
 function decodeCursor(cursor: string): { createdAt: string; id: string } {
   const [createdAt, id] = Buffer.from(cursor, "base64url").toString("utf8").split("|");
   if (!createdAt || !id || Number.isNaN(Date.parse(createdAt)) || !/^[0-9a-f-]{36}$/.test(id)) {
-    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "cursor", message: "Curseur invalide" }] });
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "cursor", message: validationKey("cursor") }] });
   }
   return { createdAt, id };
 }

@@ -50,6 +50,13 @@
       "when": 1791994408697,
       "tag": "0006_checkin_qr",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1792174081917,
+      "tag": "0007_customer_locale",
+      "breakpoints": true
     }
   ]
 }

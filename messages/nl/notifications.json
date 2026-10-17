@@ -1,0 +1,39 @@
+{
+  "sms": {
+    "otp": "{merchant}: je code is {code}. 10 minuten geldig. Deel hem met niemand."
+  },
+  "wallet": {
+    "redeemHeader": "Beloning gebruikt",
+    "redeemBody": "Bedankt! Je kaart begint aan een nieuwe ronde."
+  },
+  "pass": {
+    "description": "Klantenkaart {merchant}",
+    "balanceChanged": "Je kaart: %@",
+    "rules": "Regels",
+    "news": "Nieuws",
+    "address": "Adres",
+    "defaultRules": "{reward} na {goal} {unit}. Toon je kaart aan de kassa.",
+    "nearby": "Je bent in de buurt van {merchant}!",
+    "goal": "Doel",
+    "progress": "{shown} {unit} van {goal}"
+  },
+  "email": {
+    "payment_failed": {
+      "subject": "{merchant}: de betaling van je FidéliPass-abonnement is mislukt",
+      "text": "Hallo,\n\nDe laatste betaling van je FidéliPass-abonnement kon niet worden uitgevoerd. Je kassa en de kaarten van je klanten blijven gewoon werken.\n\nOm te voorkomen dat je dashboard alleen-lezen wordt, werk je je betaalmethode bij via het tabblad Abonnement.\n\nHet FidéliPass-team"
+    },
+    "trial_will_end": {
+      "subject": "{merchant}: je FidéliPass-proefperiode eindigt op {trialEnd}",
+      "text": "Hallo,\n\nJe gratis FidéliPass-proefperiode eindigt op {trialEnd}. Voeg via het tabblad Abonnement van je dashboard een betaalmethode toe om zonder onderbreking verder te gaan.\n\nZonder betaalmethode wordt je abonnement gepauzeerd: de kassa en de kaarten van je klanten blijven werken, maar het dashboard wordt alleen-lezen.\n\nHet FidéliPass-team"
+    },
+    "weekly_report": {
+      "subject": "{merchant}: je FidéliPass-week ({visits} bezoeken)",
+      "text": "Hallo,\n\nHier is je week van {weekStart} tot {weekEnd}:\n\n- Bezoeken: {visits} ({trend} ten opzichte van de vorige week, {visitsPrevious} bezoeken)\n- Nieuwe klanten: {newCustomers}\n- Gegeven beloningen: {rewards}\n- Klanten teruggekomen na een herinnering: {winbackReturned}\n- Klanten om te herinneren (30 dagen niet geweest): {atRisk}\n\nBekijk de details in je dashboard.\n\nHet FidéliPass-team"
+    }
+  },
+  "trend": {
+    "stable": "stabiel",
+    "up": "stijgend",
+    "percent": "{sign}{value}%"
+  }
+}

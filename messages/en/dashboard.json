@@ -1,0 +1,645 @@
+{
+  "defaults": {
+    "rewardLabel": "Free reward",
+    "programName": "Loyalty card"
+  },
+  "meta": {
+    "title": "Dashboard",
+    "login": "Sign in",
+    "billing": "Subscription",
+    "poster": "QR poster",
+    "devices": "Devices and shops",
+    "customers": "Customers",
+    "team": "Team",
+    "program": "Loyalty programme",
+    "customer": "Customer record",
+    "alerts": "Alerts",
+    "automations": "Automations",
+    "campaigns": "Campaigns",
+    "history": "History",
+    "settings": "Settings"
+  },
+  "nav": {
+    "activity": "Activity",
+    "customers": "Customers",
+    "program": "Programme",
+    "team": "Team",
+    "devices": "Devices",
+    "billing": "Subscription",
+    "label": "Dashboard navigation",
+    "campaigns": "Campaigns",
+    "automations": "Automations",
+    "history": "History",
+    "alerts": "Alerts",
+    "settings": "Settings"
+  },
+  "shell": {
+    "redirecting": "Redirecting to sign-in…",
+    "unavailable": "Dashboard unavailable",
+    "readOnlyPaused": "Subscription paused: the dashboard is read-only. The counter and your customers' cards keep working.",
+    "readOnlyCanceled": "Subscription cancelled: the dashboard is read-only. The counter and your customers' cards keep working.",
+    "reactivate": "Reactivate",
+    "paymentFailed": "The latest payment failed.",
+    "updatePayment": "Update the payment method",
+    "signOut": "Sign out",
+    "myPage": "My sign-up page",
+    "poster": "QR poster to print"
+  },
+  "login": {
+    "title": "Business area",
+    "subtitle": "No password: get a sign-in link by email.",
+    "tooMany": "Too many requests: wait a minute before asking for a new link.",
+    "sendFailed": "Could not send. Check the address and try again.",
+    "linkExpired": "This sign-in link has expired or was already used. Ask for a new one.",
+    "notConfigured": "Sign-in unavailable: Supabase is not configured ({url} and {key}).",
+    "checkInbox": "Check your inbox",
+    "sentTo": "A sign-in link has just been sent to <b>{email}</b>. Open it on this device, in this browser.",
+    "otherAddress": "Use another address",
+    "email": "Email address",
+    "submit": "Get my sign-in link",
+    "newHere": "New to FidéliPass? The same link creates your account, with a 30-day free trial."
+  },
+  "create": {
+    "welcome": "Welcome to FidéliPass",
+    "title": "Create your loyalty card",
+    "subtitle": "Two minutes are enough. Everything can be changed later.",
+    "nameMin": "2 characters minimum",
+    "slugChars": "Lowercase letters, digits and hyphens",
+    "merchantName": "Business name",
+    "merchantNamePlaceholder": "Downtown Barber",
+    "slug": "Address of your page",
+    "slugHint": "Your customers sign up on {url}. Leave empty to create it from the name.",
+    "slugExample": "business-name",
+    "slugPlaceholder": "downtown-barber",
+    "address": "Shop address",
+    "optional": "Optional.",
+    "reward": "Reward",
+    "rewardPlaceholder": "A free haircut",
+    "stamps": "Stamps",
+    "submit": "Create my business"
+  },
+  "overview": {
+    "periods": {
+      "7": "7 days",
+      "30": "30 days",
+      "90": "90 days"
+    },
+    "period": "Period",
+    "title": "Activity",
+    "subtitle": "What is happening at {merchant}.",
+    "visits": "Visits",
+    "overDays": "over {days} days",
+    "newCustomers": "New customers",
+    "total": "{count} in total",
+    "rewards": "Rewards given",
+    "returnRate": "Return rate",
+    "returnRateHint": "customers who came back, 30 days",
+    "atRisk": "Customers to remind",
+    "seeAll": "See all",
+    "atRiskHint": "Have not come back for more than 30 days.",
+    "nobodyAtRisk": "Nobody for now: your customers keep coming back.",
+    "team": "Team activity",
+    "teamHint": "Stamps given over 7 days (excluding welcome stamps).",
+    "noStaff": "No active employee.",
+    "addStaff": "Add an employee",
+    "earns": {
+      "one": "{count} stamp",
+      "other": "{count} stamps"
+    },
+    "voids": {
+      "one": "{count} cancellation",
+      "other": "{count} cancellations"
+    },
+    "unusual": "unusual",
+    "unusualAlert": "Unusual activity: more than 3 times the other employees' average. Check the latest operations."
+  },
+  "billing": {
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "title": "Subscription",
+    "subtitle": "The counter and your customers' cards always keep working, even if a payment fails.",
+    "thanks": "Thank you! Your subscription is recorded; its status will update in a few seconds.",
+    "current": "Current plan",
+    "trialUntil": "Free trial until {date}.",
+    "accessEnds": "Access ends: {date}",
+    "nextPayment": "Next payment: {date}",
+    "manage": "Manage my subscription (payment, invoices, plan)",
+    "resubscribe": "Subscribe again",
+    "choose": "Choose a plan",
+    "interval": "Billing",
+    "price": "€{price}",
+    "perMonth": "excl. VAT / month",
+    "perYear": "excl. VAT / year",
+    "monthlyEquivalent": "That is €{price} excl. VAT per month,",
+    "trialNoCard": "30-day trial, no bank card needed",
+    "pick": "Choose",
+    "tryFree": "Try for free",
+    "paymentInfo": "Payment by card or SEPA direct debit, on Stripe's secure page.",
+    "paymentInfoTrial": "Payment by card or SEPA direct debit after the trial, on Stripe's secure page. Without a payment method at the end of the trial, the dashboard becomes read-only (the counter keeps working).",
+    "yearlySaving": "€{amount} saved per year",
+    "paymentsMissing": "Online payment (Stripe) is not connected on this server yet: choosing a plan cannot go through for now.",
+    "allProOpen": "Until you choose, all Pro plan features are open.",
+    "recommended": "Recommended",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "compareTitle": "What each plan includes",
+    "feature": "Feature",
+    "yourPlan": "your plan",
+    "currentPlanNote": "Current plan: {plan}. The counter and your customers' cards work with both plans."
+  },
+  "poster": {
+    "title": "QR poster",
+    "subtitle": "To print and place near the till.",
+    "print": "Print",
+    "kicker": "Loyalty card",
+    "offer": "{goal} {unit} = <b>{reward}</b>",
+    "qrLabel": "Sign-up QR code for the {merchant} loyalty card",
+    "scan": "Scan it, it's your card!",
+    "noApp": "In your phone, with no app",
+    "welcome": {
+      "one": "{count} {unit} free when you sign up",
+      "other": "{count} {unit} free when you sign up"
+    }
+  },
+  "actions": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "edit": "Edit",
+    "rename": "Rename",
+    "delete": "Delete",
+    "close": "Close",
+    "back": "Back"
+  },
+  "devices": {
+    "title": "Devices and shops",
+    "subtitle": "The counter tablets or phones, and your points of sale.",
+    "pairTitle": "Add a tablet or phone",
+    "pairInstructions": "On the counter device, open <b>{url}</b> then enter:",
+    "validFor": "Still valid for {min} min {sec} s, single use.",
+    "done": "Done",
+    "store": "Shop",
+    "codeExpired": "Code expired: create another one",
+    "createCode": "Create a pairing code",
+    "active": "Active devices",
+    "none": "No devices yet.",
+    "revokedList": "Deactivated devices ({count})",
+    "unnamed": "Unnamed",
+    "revokedOn": "{name} · deactivated on {date}",
+    "unnamedDevice": "Unnamed device",
+    "lastActivity": "Last activity: {when}",
+    "never": "never",
+    "revoke": "Deactivate",
+    "revokeConfirm": "Deactivate this device? It will no longer be able to add stamps (loss, theft, employee leaving).",
+    "stores": "Shops",
+    "addStore": "Add a shop",
+    "noAddress": "No address given",
+    "name": "Name",
+    "address": "Address"
+  },
+  "customers": {
+    "tabs": {
+      "all": "All customers",
+      "at-risk": "To remind"
+    },
+    "view": "View",
+    "title": "Customers",
+    "export": "Export (CSV)",
+    "searchPlaceholder": "First name or phone number",
+    "searchLabel": "Search for a customer",
+    "clearSearch": "Clear the search",
+    "noMatch": "No customer matches this search.",
+    "empty": "No customers yet. Display your QR code at the counter for the first sign-ups.",
+    "phone": "Phone",
+    "balance": "Balance",
+    "lastVisit": "Last visit",
+    "more": "Show more",
+    "days": {
+      "30": "30 days",
+      "60": "60 days",
+      "90": "90 days"
+    },
+    "awayFor": "Have not come back for more than",
+    "absence": "Absence",
+    "noneAway": "No customer away for {days} days.",
+    "winbackInfo": "Automatic reminder: every day at 10 am, a message is sent to the card of absent customers who accepted offers (once per absence). Delay and text in <link>Automations</link>.",
+    "customer": "Customer",
+    "offers": "Offers",
+    "yes": "Yes",
+    "no": "No",
+    "csv": {
+      "filename": "customers.csv",
+      "separator": ",",
+      "columns": {
+        "firstName": "First name",
+        "phone": "Phone",
+        "balance": "Balance",
+        "goal": "Goal",
+        "lastVisit": "Last visit",
+        "createdAt": "Signed up on",
+        "consent": "Marketing consent"
+      }
+    },
+    "emptySegment": "No customers in this group yet.",
+    "segmentLabel": "Customer group",
+    "segmentsPro": "Customer groups (loyal, at risk, close to a reward…) with the <link>Pro plan</link>"
+  },
+  "customer": {
+    "methods": {
+      "scan": "scan",
+      "phone": "phone",
+      "scanner_usb": "barcode scanner",
+      "counter_qr": "counter QR",
+      "nfc": "NFC",
+      "enroll": "welcome",
+      "dashboard": "dashboard"
+    },
+    "notFound": "Customer not found or deleted.",
+    "since": "Customer since {date}",
+    "phone": "Phone",
+    "lastVisit": "Last visit",
+    "offers": "Offers on the card",
+    "offersAccepted": "Accepted on {date}",
+    "offersRefused": "Declined",
+    "birthday": "Birthday",
+    "history": "History",
+    "noHistory": "No operations.",
+    "opRedeem": "Reward used",
+    "opAdjust": "Correction",
+    "opEarn": "Visit",
+    "reason": "\"{reason}\"",
+    "voided": "cancelled",
+    "back": "Customers",
+    "deltaIssue": "Non-zero whole number (negative to remove)",
+    "reasonIssue": "5 characters minimum",
+    "adjustDone": "Correction of {delta} saved.",
+    "adjustTitle": "Correct the balance",
+    "delta": "Stamps or points to add",
+    "deltaHint": "Negative to remove, for example -1.",
+    "reasonLabel": "Reason",
+    "reasonPlaceholder": "Paper card taken back, forgotten at the counter…",
+    "adjustSubmit": "Save the correction",
+    "eraseTitle": "Personal data",
+    "eraseBody": "At the customer's request: their first name and number are erased and their card deactivated. Statistics stay accurate.",
+    "eraseConfirm": "Permanently delete {name}'s data?",
+    "erase": "Delete the customer's data"
+  },
+  "team": {
+    "roleHints": {
+      "staff": "Adds stamps, cancels their own mistakes within 5 minutes.",
+      "manager": "Can also cancel any operation.",
+      "owner": "Your own PIN, to serve at the counter."
+    },
+    "title": "Team",
+    "subtitle": "Each employee has a 4-digit PIN: their counter operations are signed with their name.",
+    "empty": "No employees yet.",
+    "deletedStore": "Deleted shop",
+    "allStores": "All shops",
+    "inactive": "Deactivated",
+    "name": "Name",
+    "newPin": "New PIN",
+    "keepPin": "Leave empty to keep the current one.",
+    "pinRequired": "Required to reactivate.",
+    "deactivate": "Deactivate",
+    "reactivate": "Reactivate with this PIN",
+    "addTitle": "Add an employee",
+    "namePlaceholder": "Lina",
+    "pin": "PIN (4 digits)",
+    "pinHint": "Tell it to the employee in person.",
+    "added": "{name} can now sign in at the counter with their PIN.",
+    "add": "Add",
+    "role": "Role",
+    "store": "Shop",
+    "limitTitle": "{count} active employees: the Essential plan's limit",
+    "limitText": "Deactivate an employee to add another one, or switch to the Pro plan: unlimited employees.",
+    "limitInfo": "Essential plan: {max} active employees at most ({count} today)."
+  },
+  "segments": {
+    "all": {
+      "label": "All",
+      "hint": "All your customers."
+    },
+    "new": {
+      "label": "New",
+      "hint": "Signed up less than 30 days ago."
+    },
+    "loyal": {
+      "label": "Loyal",
+      "hint": "Came on at least 3 different days in the last 90 days."
+    },
+    "near_reward": {
+      "label": "Almost a reward",
+      "hint": "Only a few stamps left: give them a little nudge."
+    },
+    "reward_ready": {
+      "label": "Reward to collect",
+      "hint": "Their reward is waiting: remind them."
+    },
+    "at_risk": {
+      "label": "At risk",
+      "hint": "Not seen for 30 days: give them a reason to come back."
+    },
+    "lapsed": {
+      "label": "Lapsed",
+      "hint": "Not seen for 60 days or more."
+    }
+  },
+  "alerts": {
+    "someCustomer": "a customer",
+    "someStaff": "An employee",
+    "kinds": {
+      "card_volume": {
+        "title": "Card of {customer}: {count} operations in 24 h",
+        "advice": "Check this customer's history: a card credited over and over is often a mistake or abuse."
+      },
+      "staff_volume": {
+        "title": "{staff} gave {count} stamps in 7 days",
+        "advice": "More than 3 times the other employees' average ({average}). Check who received them."
+      },
+      "voids": {
+        "title": "{staff} cancelled {count} operations in 7 days",
+        "advice": "Repeated cancellations deserve an explanation."
+      },
+      "pin_locks": {
+        "title": {
+          "one": "A tablet was locked once (wrong PIN)",
+          "other": "A tablet was locked {count} times (wrong PIN)"
+        },
+        "titleNamed": {
+          "one": "The tablet “{label}” was locked once (wrong PIN)",
+          "other": "The tablet “{label}” was locked {count} times (wrong PIN)"
+        },
+        "advice": "Five wrong PINs lock the tablet for 15 minutes. If nobody just forgot their PIN, change the team's PINs."
+      },
+      "revoked_device": {
+        "title": "A revoked tablet is still trying to connect",
+        "titleNamed": "The revoked tablet “{label}” is still trying to connect",
+        "advice": "It can no longer do anything. If it was stolen, keep it revoked."
+      },
+      "high_amount": {
+        "title": "Purchase of €{amount} on the card of {customer}",
+        "advice": "Unusual amount: check that it is not a typo."
+      },
+      "checkin_rejects": {
+        "title": "{count} counter QR requests rejected in 24 h",
+        "advice": "A QR code photographed and shared? It changes every 30 seconds: reject requests from customers who are not there."
+      },
+      "otp_spike": {
+        "title": "{count} SMS codes sent in 24 h",
+        "advice": "Usually: {average} a day. Many requests at once can be abuse."
+      }
+    },
+    "title": "Alerts",
+    "intro": "What has been out of the ordinary over the last 7 days: a card credited over and over, an employee giving far more stamps than the others, a locked tablet… Nothing is blocked: you are informed, you decide.",
+    "proTitle": "Security alerts: Pro plan",
+    "proText": "Spot abuse before it costs you: stamps given over and over, unusual employee, forced PIN, large amounts.",
+    "none": "Nothing unusual over the last 7 days.",
+    "seeCustomer": "See the customer",
+    "seeTeam": "See the team",
+    "seeDevices": "See the devices"
+  },
+  "pro": {
+    "see": "See the Pro plan"
+  },
+  "messages": {
+    "now": "now",
+    "headerPlaceholder": "Your message title",
+    "bodyPlaceholder": "Your message appears here.",
+    "insertLabel": "Insert a customer detail",
+    "insert": "Insert:",
+    "tokens": {
+      "firstName": "First name",
+      "reward": "Reward",
+      "remaining": "What's left",
+      "progress": "Balance (4 / 10)",
+      "target": "Goal",
+      "merchant": "Business"
+    }
+  },
+  "automations": {
+    "title": "Automations",
+    "intro": "Messages that go out on their own, at the right moment, on your customers' cards. Free, no SMS. Turn off the ones you don't want and write your own.",
+    "proTitle": "“Almost there”, birthday and win-back: Pro plan",
+    "proText": "Welcome and reward messages are included in your plan. The other three bring your customers back without you thinking about it.",
+    "kinds": {
+      "welcome": {
+        "title": "Welcome",
+        "when": "At sign-up, on the new customer's card."
+      },
+      "near_reward": {
+        "title": "Almost there",
+        "when": "When only one stamp is left before the reward (points programme: 10% of the goal)."
+      },
+      "reward": {
+        "title": "Reward available",
+        "when": "At the visit that unlocks the reward."
+      },
+      "birthday": {
+        "title": "Birthday",
+        "when": "On the customer's birthday, at 9 a.m., once a year."
+      },
+      "winback": {
+        "title": "Win back absent customers",
+        "when": "Every day at 10 a.m., to customers who have not come since the chosen delay, once per absence."
+      }
+    },
+    "marketingBadge": "Customers who accept your offers",
+    "on": "On",
+    "off": "Off",
+    "onHint": "The message goes out automatically.",
+    "offHint": "No message is sent.",
+    "absentFor": "Absent for",
+    "days": {
+      "one": "{count} day",
+      "other": "{count} days"
+    },
+    "header": "Title",
+    "body": "Message",
+    "saved": "Saved.",
+    "save": "Save",
+    "original": "Original text",
+    "preview": "Preview",
+    "previewHint": "Example with {name}; each customer sees their own first name and balance.",
+    "schedulerMissing": "Not sent yet: scheduled tasks are not connected on this server (Settings, Platform services).",
+    "walletMissing": "Apple and Google Wallet are not connected yet: the message shows on the customer's web card, without a notification."
+  },
+  "campaigns": {
+    "title": "Campaigns",
+    "intro": "A message on your customers' cards: it shows on the iPhone lock screen and as a notification on Android. Free, no SMS. Two campaigns a week at most, so your customers never get tired of them.",
+    "proTitle": "Campaigns: Pro plan",
+    "proText": "A message to your loyal customers, to those who have not come for a long time, or to everyone: ideal for something new or a quiet day.",
+    "segmentNames": {
+      "all": "All customers",
+      "new": "New customers",
+      "loyal": "Loyal customers",
+      "near_reward": "Close to a reward",
+      "reward_ready": "Reward to collect",
+      "at_risk": "Customers at risk",
+      "lapsed": "Lapsed customers",
+      "birthday": "Today's birthdays"
+    },
+    "absentFor": {
+      "one": "Absent for {count} day",
+      "other": "Absent for {count} days"
+    },
+    "kinds": {
+      "broadcast": "Campaign",
+      "winback": "Automatic reminder",
+      "birthday": "Birthday"
+    },
+    "ideas": {
+      "double": {
+        "label": "Double stamp",
+        "header": "Double stamps this weekend",
+        "body": "{firstname}, on Saturday and Sunday, every visit counts double on your card ({progress})."
+      },
+      "news": {
+        "label": "Something new",
+        "header": "New at our place",
+        "body": "Come and discover what's new this week: we're waiting for you!"
+      },
+      "reward": {
+        "label": "Reward reminder",
+        "header": "Your reward is waiting for you",
+        "body": "Only {remaining} to go before: {reward}. See you soon!"
+      },
+      "closed": {
+        "label": "Closure",
+        "header": "Exceptional closure",
+        "body": "We will be closed on Monday. Thank you for your loyalty, see you very soon!"
+      }
+    },
+    "exampleReward": "your reward",
+    "who": "To whom?",
+    "consentOnly": "Only customers who agreed to receive your offers are counted.",
+    "yourMessage": "Your message",
+    "ideasLabel": "Message ideas",
+    "header": "Title",
+    "headerPlaceholder": "Double stamps this weekend",
+    "body": "Message",
+    "bodyHint": "The first name, the balance… are filled in for each customer.",
+    "bodyPlaceholder": "On Saturday and Sunday, every visit counts double.",
+    "sent": {
+      "one": "Campaign sent to {count} customer. The cards receive the message in the next few minutes.",
+      "other": "Campaign sent to {count} customers. The cards receive the message in the next few minutes."
+    },
+    "confirm": {
+      "one": "Send now to {count} customer? A sent message cannot be withdrawn.",
+      "other": "Send now to {count} customers? A sent message cannot be withdrawn."
+    },
+    "confirmYes": "Yes, send",
+    "sendTo": {
+      "one": "Send to {count} customer",
+      "other": "Send to {count} customers"
+    },
+    "cancel": "Cancel",
+    "left": {
+      "one": "{count} more campaign possible this week.",
+      "other": "{count} more campaigns possible this week."
+    },
+    "quotaReached": "Two campaigns already sent: the next one is possible on {date}.",
+    "previewLabel": "Preview",
+    "previewTitle": "Preview on the lock screen",
+    "walletMissing": "Apple and Google Wallet are not connected on this server yet: the message shows on your customers' web card, without a notification.",
+    "walletNote": "On iPhone, the message also stays on the back of the card (“News”). On Android, Google limits the number of notifications per card per day: extra sends go out the next day.",
+    "empty": "No messages sent yet. Automatic reminders and birthdays will also appear here.",
+    "historyTitle": "Messages sent",
+    "recipients": {
+      "one": "{count} recipient",
+      "other": "{count} recipients"
+    },
+    "returned": {
+      "one": "{count} came back within {days} days",
+      "other": "{count} came back within {days} days"
+    }
+  },
+  "history": {
+    "title": "History",
+    "intro": "All counter and dashboard operations, cancellations included. Nothing is ever erased.",
+    "operations": "Operations",
+    "types": {
+      "all": "All operations",
+      "earn": "Stamps and points",
+      "redeem": "Rewards",
+      "adjust": "Corrections"
+    },
+    "staff": "Employee",
+    "allStaff": "The whole team",
+    "store": "Shop",
+    "allStores": "All shops",
+    "empty": "No operations for these filters.",
+    "redeem": "Reward used",
+    "adjust": "Correction {delta}",
+    "welcome": "Welcome {delta}",
+    "earnAmount": "{delta} ({amount})",
+    "voided": "Cancelled",
+    "deletedCustomer": "Deleted customer",
+    "more": "See more",
+    "methods": {
+      "scan": "Card scan",
+      "phone": "Phone search",
+      "counter_qr": "Counter QR",
+      "nfc": "NFC stand",
+      "scanner_usb": "Barcode scanner",
+      "dashboard": "Dashboard",
+      "enroll": "Sign-up"
+    }
+  },
+  "settings": {
+    "title": "Settings",
+    "intro": "Your business information and your data.",
+    "myBusiness": "My business",
+    "name": "Business name",
+    "nameHint": "Shown at the top of your customers' cards. A change updates the cards already installed.",
+    "email": "Owner's email",
+    "emailHint": "Receives the Monday report and subscription messages. Your login keeps your account's email.",
+    "saved": "Saved. Installed cards update within a few minutes.",
+    "save": "Save",
+    "signupTitle": "My sign-up page",
+    "signupText": "The address printed on your QR poster. It does not change when you rename the business.",
+    "poster": "Printable QR poster",
+    "stores": "Shops and addresses",
+    "dataTitle": "Your customers' data",
+    "dataExport": "<link>Export your customers</link> (CSV) from the Customers page; each export is recorded in the log.",
+    "dataErase": "A customer who asks for their data to be erased is deleted from their page: they are anonymised, your statistics stay accurate.",
+    "dataPurge": "Customers who have not visited for 3 years are anonymised automatically.",
+    "privacy": "Privacy policy",
+    "servicesTitle": "Platform services",
+    "servicesAll": "All services are connected: every feature of your plan works.",
+    "servicesSome": "Some features need an external service. Until it is connected, they do not run (everything else works).",
+    "toConnectWith": "To connect: {provider}",
+    "connected": "Connected",
+    "notConnected": "Not connected",
+    "integrations": {
+      "apple_wallet": {
+        "name": "Apple Wallet",
+        "enables": "Card in the iPhone, notifications on the lock screen",
+        "provider": "Apple Developer account (pass certificate)"
+      },
+      "google_wallet": {
+        "name": "Google Wallet",
+        "enables": "Card in Android, notifications",
+        "provider": "Google Wallet account (issuer) and Google Cloud service account"
+      },
+      "scheduler": {
+        "name": "Scheduled tasks",
+        "enables": "Birthday, win-back of absent customers, Monday report, balance check",
+        "provider": "Inngest (free plan), linked to the site"
+      },
+      "email": {
+        "name": "Emails",
+        "enables": "Monday report, subscription messages",
+        "provider": "Brevo (API key)"
+      },
+      "sms": {
+        "name": "SMS",
+        "enables": "Code to recover a card (“I already have a card”)",
+        "provider": "Brevo (SMS API key and credits)"
+      },
+      "payments": {
+        "name": "Online payment",
+        "enables": "30-day trial, monthly or yearly subscription, invoices",
+        "provider": "Stripe (keys, prices of both plans, webhook)"
+      }
+    }
+  }
+}
