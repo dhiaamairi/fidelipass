@@ -145,7 +145,7 @@ export async function HomeFooter() {
             <CtaLink href="/dashboard" onDark>
               {t("nav.try")}
             </CtaLink>
-            <LanguageSwitcher className="text-zinc-400 [&_select]:text-zinc-300" />
+            <LanguageSwitcher variant="dark" />
           </div>
           <nav aria-label={t("footer.siteLinks")} className="grid grid-cols-2 gap-8 sm:grid-cols-3">
             {footerLinks.map((column) => (

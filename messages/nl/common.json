@@ -42,7 +42,8 @@
     "hoursMinutes": "{h} u {m} min"
   },
   "language": {
-    "label": "Taal"
+    "label": "Taal",
+    "current": "Taal: {name}"
   },
   "meta": {
     "description": "De klantenkaart in de telefoon van je klanten, zonder app te installeren."

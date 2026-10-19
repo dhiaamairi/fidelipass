@@ -42,7 +42,8 @@
     "hoursMinutes": "{h} Std. {m} Min."
   },
   "language": {
-    "label": "Sprache"
+    "label": "Sprache",
+    "current": "Sprache: {name}"
   },
   "meta": {
     "description": "Die Treuekarte im Handy Ihrer Kunden, ohne App-Installation."

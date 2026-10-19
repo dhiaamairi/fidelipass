@@ -42,7 +42,8 @@
     "hoursMinutes": "{h} h {m} min"
   },
   "language": {
-    "label": "Lingua"
+    "label": "Lingua",
+    "current": "Lingua: {name}"
   },
   "meta": {
     "description": "La carta fedeltà nel telefono dei tuoi clienti, senza app da installare."

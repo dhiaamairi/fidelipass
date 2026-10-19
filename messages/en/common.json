@@ -42,7 +42,8 @@
     "hoursMinutes": "{h} h {m} min"
   },
   "language": {
-    "label": "Language"
+    "label": "Language",
+    "current": "Language: {name}"
   },
   "meta": {
     "description": "The loyalty card in your customers' phones, with no app to install."

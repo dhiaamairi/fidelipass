@@ -160,7 +160,7 @@ function Navigation({ merchantName, slug, footer }: { merchantName: string; slug
           <p className="truncate text-lg font-semibold">{merchantName}</p>
         </div>
         <div className="flex items-center gap-1 md:hidden">
-          <LanguageSwitcher onSelect={saveMerchantLocale} />
+          <LanguageSwitcher variant="compact" onSelect={saveMerchantLocale} />
           <button type="button" onClick={signOut} aria-label={t("shell.signOut")} className={`flex size-10 items-center justify-center rounded-full text-muted hover:bg-fill hover:text-ink ${PRESSABLE}`}>
             <ExitIcon className="size-5" />
           </button>
@@ -184,7 +184,7 @@ function Navigation({ merchantName, slug, footer }: { merchantName: string; slug
           <ExitIcon className="size-5" />
           {t("shell.signOut")}
         </button>
-        <LanguageSwitcher className="h-10 px-3" onSelect={saveMerchantLocale} />
+        <LanguageSwitcher variant="row" onSelect={saveMerchantLocale} />
         <p className="mt-3 px-3 text-xs text-muted">{footer}</p>
       </div>
     </aside>
