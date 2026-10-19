@@ -216,7 +216,7 @@
     "phoneAddStamp": "+ 1 Stempel",
     "chipOffline": "Funktioniert auch ohne Internet",
     "qrTitle": "Oder der Kunde scannt selbst",
-    "qrText": "Das Tablet zeigt einen QR-Code, der alle 30 Sekunden wechselt. Der Kunde scannt ihn mit seiner Karte, die Anfrage erscheint an der Kasse und der Mitarbeiter bestätigt sie mit einem Tipp.",
+    "qrText": "Das Tablet zeigt einen QR-Code, der alle 30 Sekunden wechselt. Der Kunde scannt ihn mit seiner Karte, die Anfrage erscheint an der Kasse und der Mitarbeiter bestätigt sie mit einem Tipp. Mit einem NFC-Aufkleber geht es noch einfacher: Der Kunde hält nur sein Telefon daran, ohne etwas zu scannen.",
     "offlineText": "Netzausfall? Die Stempel bleiben auf dem Tablet und werden automatisch gesendet, sobald das Internet zurück ist, ohne je doppelt zu zählen."
   },
   "dashboard": {

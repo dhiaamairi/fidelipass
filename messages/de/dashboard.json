@@ -194,7 +194,31 @@
     "addStore": "Filiale hinzufügen",
     "noAddress": "Keine Adresse angegeben",
     "name": "Name",
-    "address": "Adresse"
+    "address": "Adresse",
+    "nfcTitle": "NFC-Aufsteller",
+    "nfcIntro": "Ein NFC-Aufkleber auf der Theke: Der Kunde hält sein Telefon daran (iPhone oder Android, ohne App) und seine Stempelanfrage erscheint auf dem Tablet – wie beim Kunden-QR.",
+    "nfcCreate": "NFC-Aufsteller anlegen",
+    "nfcProTitle": "NFC-Aufsteller: Pro-Tarif",
+    "nfcProText": "Der Kunde hält sein Telefon an einen NFC-Aufkleber an der Kasse: Seine Stempelanfrage erscheint auf dem Tablet, das Personal bestätigt sie mit einem Tippen.",
+    "nfcWrite": "Aufkleber beschreiben",
+    "nfcWriteAgain": "Weiteren Aufkleber beschreiben",
+    "nfcWriting": "Halten Sie den NFC-Aufkleber an die Rückseite des Telefons und bewegen Sie ihn nicht…",
+    "nfcWritten": "Aufkleber bereit. Testen Sie ihn: Halten Sie ein Telefon daran, die Seite der Stempelanfrage öffnet sich.",
+    "nfcNoWebNfc": "Dieser Browser kann kein NFC beschreiben. Öffnen Sie diese Seite in Chrome auf einem Android-Telefon oder schreiben Sie diesen Link mit einer NFC-App (zum Beispiel NFC Tools auf dem iPhone).",
+    "nfcLink": "Link für den Aufkleber",
+    "nfcTagHint": "Leerer NFC-Aufkleber (NTAG213 oder größer). Der Link ändert sich nie: Ein beschädigter Aufkleber lässt sich identisch ersetzen.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "nfcUnnamed": "NFC-Aufsteller",
+    "rewrite": "Neu beschreiben",
+    "nfcRevokeConfirm": "Diesen Aufsteller deaktivieren? Sein Aufkleber funktioniert dann nicht mehr: Sie müssen einen neuen Aufsteller anlegen.",
+    "nfcErrors": {
+      "denied": "NFC-Zugriff blockiert: Erlauben Sie ihn in den Website-Einstellungen.",
+      "disabled": "NFC ist auf diesem Telefon ausgeschaltet: Schalten Sie es in den Einstellungen ein.",
+      "unsupported": "Dieses Telefon hat kein NFC: Nutzen Sie eine NFC-App auf einem anderen Telefon.",
+      "io": "Aufkleber zu früh entfernt: Halten Sie ihn erneut ruhig an das Telefon.",
+      "failed": "Schreiben nicht möglich: Der Aufkleber ist vielleicht gesperrt oder zu klein."
+    }
   },
   "customers": {
     "tabs": {
@@ -578,7 +602,7 @@
       "scan": "Kartenscan",
       "phone": "Suche per Telefon",
       "counter_qr": "Kassen-QR",
-      "nfc": "NFC-Aufsteller",
+      "nfc": "NFC (Karte oder Aufsteller)",
       "scanner_usb": "Handscanner",
       "dashboard": "Dashboard",
       "enroll": "Anmeldung"

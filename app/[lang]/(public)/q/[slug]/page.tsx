@@ -9,8 +9,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return { title: t("checkin.meta"), robots: { index: false } };
 }
 
-// QR du comptoir scanné avec l'appareil photo du téléphone : la demande de tampon part vers la
-// tablette, l'employé la valide. Sans carte chez ce commerce, la page propose l'inscription.
+// QR du comptoir scanné avec l'appareil photo du téléphone (`?t=`) ou présentoir NFC touché
+// (`?n=`) : la demande de tampon part vers la tablette, l'employé la valide. Sans carte chez ce
+// commerce, la page propose l'inscription.
 export default function CounterQrPage({ params, searchParams }: PageProps<"/[lang]/q/[slug]">) {
   return (
     <main className="mx-auto flex w-full max-w-md flex-1 flex-col px-4 py-6">
@@ -23,6 +24,7 @@ export default function CounterQrPage({ params, searchParams }: PageProps<"/[lan
 
 async function CheckinWithParams({ params, searchParams }: Pick<PageProps<"/[lang]/q/[slug]">, "params" | "searchParams">) {
   const { slug } = await params;
-  const { t } = await searchParams;
-  return <CheckinFlow slug={slug} token={typeof t === "string" ? t : ""} />;
+  const { t, n } = await searchParams;
+  const source = typeof n === "string" && n ? ({ method: "nfc", token: n } as const) : ({ method: "counter_qr", token: typeof t === "string" ? t : "" } as const);
+  return <CheckinFlow slug={slug} source={source} />;
 }

@@ -52,6 +52,18 @@
     "walletSoon": "Das Hinzufügen zum Wallet kommt bald. Behalten Sie diese Seite bis dahin: Sie ist Ihre Karte.",
     "addApple": "Zu Apple Wallet hinzufügen",
     "addGoogle": "Zu Google Wallet hinzufügen",
+    "nfcButton": "Besuch per NFC bestätigen",
+    "nfcScanning": "Halten Sie die Rückseite Ihres Telefons an den NFC-Aufsteller von {merchant}…",
+    "nfcNotStand": "Das ist nicht der NFC-Aufsteller von {merchant}: Nutzen Sie den an der Kasse.",
+    "nfcIphone": "An der Kasse von {merchant}: Halten Sie die Oberseite Ihres iPhones an den NFC-Aufsteller – Ihre Stempelanfrage öffnet sich von selbst.",
+    "nfcAndroid": "An der Kasse von {merchant}: Halten Sie die Rückseite Ihres Telefons an den NFC-Aufsteller (NFC eingeschaltet) – Ihre Stempelanfrage öffnet sich von selbst.",
+    "nfcErrors": {
+      "denied": "NFC-Zugriff blockiert: Erlauben Sie ihn in den Website-Einstellungen und versuchen Sie es erneut.",
+      "disabled": "NFC ist auf Ihrem Telefon ausgeschaltet: Schalten Sie es in den Einstellungen ein und versuchen Sie es erneut.",
+      "unsupported": "Ihr Telefon hat kein NFC: Scannen Sie den QR-Code an der Kasse.",
+      "io": "Telefon zu früh entfernt: Halten Sie es erneut an den Aufsteller.",
+      "failed": "NFC-Lesen nicht möglich: Scannen Sie den QR-Code an der Kasse."
+    },
     "erase": "Meine Daten löschen",
     "eraseConfirm": "Meine Daten löschen?",
     "eraseBody": "Ihr Vorname und Ihre Nummer werden gelöscht und Ihre Karte deaktiviert, auch in Ihrem Wallet. Ihre Stempel gehen verloren.",
@@ -69,6 +81,7 @@
     "noCardTitle": "Noch keine Karte bei {name}",
     "noCardAction": "Meine Karte erstellen oder wiederfinden",
     "noCardText": "Erstellen Sie Ihre Karte in 30 Sekunden (oder finden Sie sie wieder, falls Sie schon eine haben) und scannen Sie dann den QR-Code an der Kasse erneut.",
+    "noCardTextNfc": "Erstellen Sie Ihre Karte in 30 Sekunden (oder finden Sie sie wieder, falls Sie schon eine haben) und halten Sie Ihr Telefon dann erneut an den NFC-Aufsteller.",
     "impossible": "Anfrage nicht möglich",
     "seeCard": "Meine Karte ansehen",
     "unlocked": "Prämie freigeschaltet!",
@@ -78,6 +91,7 @@
     "rejected": "Anfrage abgelehnt",
     "expired": "Anfrage abgelaufen",
     "rejectedText": "Das Geschäft hat diese Anfrage nicht bestätigt. Wenden Sie sich bitte an die Kasse.",
-    "expiredText": "Niemand hat sie innerhalb von 5 Minuten bestätigt. Scannen Sie den QR-Code an der Kasse erneut."
+    "expiredText": "Niemand hat sie innerhalb von 5 Minuten bestätigt. Scannen Sie den QR-Code an der Kasse erneut.",
+    "expiredTextNfc": "Niemand hat sie innerhalb von 5 Minuten bestätigt. Halten Sie Ihr Telefon erneut an den NFC-Aufsteller."
   }
 }

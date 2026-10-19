@@ -52,6 +52,18 @@
     "walletSoon": "Adding to Wallet is coming soon. In the meantime, keep this page: it is your card.",
     "addApple": "Add to Apple Wallet",
     "addGoogle": "Add to Google Wallet",
+    "nfcButton": "Check in with NFC",
+    "nfcScanning": "Hold the back of your phone against {merchant}'s NFC stand…",
+    "nfcNotStand": "That isn't {merchant}'s NFC stand: use the one at the counter.",
+    "nfcIphone": "At {merchant}'s counter, hold the top of your iPhone near the NFC stand: your stamp request opens by itself.",
+    "nfcAndroid": "At {merchant}'s counter, hold the back of your phone near the NFC stand (with NFC on): your stamp request opens by itself.",
+    "nfcErrors": {
+      "denied": "NFC access blocked: allow it in the site settings, then try again.",
+      "disabled": "Your phone's NFC is off: turn it on in settings, then try again.",
+      "unsupported": "Your phone has no NFC: scan the counter QR code instead.",
+      "io": "Phone moved away too soon: hold it against the stand again.",
+      "failed": "Couldn't read NFC: scan the counter QR code instead."
+    },
     "erase": "Delete my data",
     "eraseConfirm": "Delete my data?",
     "eraseBody": "Your first name and number will be erased and your card deactivated, including in your Wallet. Your stamps will be lost.",
@@ -69,6 +81,7 @@
     "noCardTitle": "No card at {name} yet",
     "noCardAction": "Create my card or find it",
     "noCardText": "Create your card in 30 seconds (or find it if you already have one), then scan the counter QR code again.",
+    "noCardTextNfc": "Create your card in 30 seconds (or find it if you already have one), then tap your phone on the NFC stand again.",
     "impossible": "Request not possible",
     "seeCard": "See my card",
     "unlocked": "Reward unlocked!",
@@ -78,6 +91,7 @@
     "rejected": "Request rejected",
     "expired": "Request expired",
     "rejectedText": "The business did not approve this request. Please ask at the counter.",
-    "expiredText": "Nobody approved it within 5 minutes. Scan the counter QR code again."
+    "expiredText": "Nobody approved it within 5 minutes. Scan the counter QR code again.",
+    "expiredTextNfc": "Nobody approved it within 5 minutes. Tap your phone on the NFC stand again."
   }
 }

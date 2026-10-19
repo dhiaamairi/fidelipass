@@ -134,7 +134,7 @@
       "campaigns": "Campaigns (2 per week)",
       "automations": "Automations: almost there, birthday, win-back",
       "alerts": "Security alerts",
-      "checkin": "Counter QR code: the customer scans, the employee approves"
+      "checkin": "Counter QR code or NFC stand: the customer scans or taps, the employee approves"
     },
     "highlights": {
       "essential": {
@@ -157,7 +157,7 @@
           "automations": "Automations: “almost there”, birthday, win-back of absent customers",
           "segments": "Customer groups: loyal, at risk, close to a reward…",
           "alerts": "Security alerts: repeated stamps, unusual employee, locked tablet",
-          "checkin": "Counter QR code that changes every 30 s: the customer scans, the employee approves",
+          "checkin": "Counter QR code that changes every 30 s, or NFC stand: the customer scans or taps, the employee approves",
           "staff": "Unlimited employees"
         }
       }

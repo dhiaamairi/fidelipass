@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { TabletIcon } from "@/components/icons";
+import { NfcIcon, TabletIcon } from "@/components/icons";
 import { Alert, Button, Card, Field, Input, Select, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import { formatDateTime, lastVisitLabel, type Device, type Store } from "@/lib/client/dashboard";
@@ -9,6 +9,7 @@ import { useApiData } from "@/lib/client/use-api-data";
 import { useT } from "@/lib/i18n/client";
 import { useDashboard } from "../dashboard-context";
 import { useNow } from "../use-now";
+import { NfcStandSetup, NfcStandWriter } from "./nfc-stand";
 
 // « Aujourd'hui » → « aujourd'hui » au milieu d'une phrase (seule la première lettre change).
 const lowerFirst = (text: string) => text.charAt(0).toLocaleLowerCase() + text.slice(1);
@@ -35,6 +36,7 @@ export function DevicesView() {
       ) : (
         <>
           <PairDevice stores={stores.data} onPaired={devices.reload} />
+          <NfcStandSetup stores={stores.data} onCreated={devices.reload} />
           <DeviceList devices={devices.data} stores={stores.data} onChanged={devices.reload} />
           <StoreList stores={stores.data} onChanged={stores.reload} />
         </>
@@ -153,7 +155,8 @@ function DeviceRow({ device, stores, onChanged }: { device: Device; stores: Stor
   const { readOnly, onAuthError } = useDashboard();
   const now = useNow();
   const [label, setLabel] = useState(device.label ?? "");
-  const [mode, setMode] = useState<"view" | "rename" | "revoke">("view");
+  const [mode, setMode] = useState<"view" | "rename" | "revoke" | "write">("view");
+  const stand = device.kind === "nfc_stand";
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -176,17 +179,22 @@ function DeviceRow({ device, stores, onChanged }: { device: Device; stores: Stor
     <li className="flex flex-col gap-3 px-5 py-4">
       <div className="flex flex-wrap items-center gap-3">
         <span className="flex size-10 items-center justify-center rounded-xl bg-fill text-muted">
-          <TabletIcon className="size-5" />
+          {stand ? <NfcIcon className="size-5" /> : <TabletIcon className="size-5" />}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="truncate font-semibold">{device.label ?? t("devices.unnamedDevice")}</p>
+          <p className="truncate font-semibold">{device.label ?? t(stand ? "devices.nfcUnnamed" : "devices.unnamedDevice")}</p>
           <p className="text-sm text-muted">
             {stores.length > 1 && store ? `${store.name} · ` : ""}
             {t("devices.lastActivity", { when: device.lastSeenAt ? lowerFirst(lastVisitLabel(device.lastSeenAt, now, common)) : t("devices.never") })}
           </p>
         </div>
-        {mode === "view" && (
+        {(mode === "view" || mode === "write") && (
           <div className="flex gap-1">
+            {device.nfcPath && (
+              <Button variant="ghost" onClick={() => setMode(mode === "write" ? "view" : "write")}>
+                {t("devices.rewrite")}
+              </Button>
+            )}
             <Button variant="ghost" onClick={() => setMode("rename")} disabled={readOnly}>
               {t("actions.rename")}
             </Button>
@@ -213,10 +221,15 @@ function DeviceRow({ device, stores, onChanged }: { device: Device; stores: Stor
           </Button>
         </form>
       )}
+      {mode === "write" && device.nfcPath && (
+        <div className="animate-fade-up">
+          <NfcStandWriter path={device.nfcPath} />
+        </div>
+      )}
       {mode === "revoke" && (
         // Définitif : confirmation sur place, à côté de l'appareil concerné.
         <div className="flex animate-fade-up flex-wrap items-center gap-2 rounded-xl bg-danger-soft p-3">
-          <p className="flex-1 text-sm text-danger">{t("devices.revokeConfirm")}</p>
+          <p className="flex-1 text-sm text-danger">{t(stand ? "devices.nfcRevokeConfirm" : "devices.revokeConfirm")}</p>
           <Button variant="secondary" onClick={() => setMode("view")} disabled={loading}>
             {t("actions.cancel")}
           </Button>

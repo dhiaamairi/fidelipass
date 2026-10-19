@@ -5,7 +5,8 @@ import { ApiError, validationKey } from "@/lib/api/errors";
 import { normalizePairingCode, revokeDevice } from "@/lib/auth/device";
 import { hashPin, sha256Hex, verifyPin } from "@/lib/auth/hashing";
 import { merchantPlanWithinTx, STAFF_LIMIT } from "@/lib/billing/plans";
-import { auditLogs, devices, pairingCodes, staff, stores } from "@/lib/db/schema";
+import { nfcStandPath } from "@/lib/counter/nfc";
+import { auditLogs, devices, merchants, pairingCodes, staff, stores } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 
 type StaffRole = (typeof staff.$inferSelect)["role"];
@@ -152,9 +153,11 @@ export function updateStore(merchantId: string, input: StoreInput & { id: string
 // ---------------------------------------------------------------------
 // Appareils et codes d'appairage
 // ---------------------------------------------------------------------
+// Un présentoir NFC actif montre son lien : de quoi réécrire un autocollant abîmé ou en poser un second.
 export function listDevices(merchantId: string) {
-  return withMerchant(merchantId, (tx) =>
-    tx
+  return withMerchant(merchantId, async (tx) => {
+    const [merchant] = await tx.select({ slug: merchants.slug }).from(merchants);
+    const rows = await tx
       .select({
         id: devices.id,
         label: devices.label,
@@ -165,8 +168,12 @@ export function listDevices(merchantId: string) {
         createdAt: devices.createdAt,
       })
       .from(devices)
-      .orderBy(asc(devices.createdAt)),
-  );
+      .orderBy(asc(devices.createdAt));
+    return rows.map((row) => ({
+      ...row,
+      nfcPath: row.kind === "nfc_stand" && !row.revokedAt && merchant ? nfcStandPath(merchant.slug, row.id) : null,
+    }));
+  });
 }
 
 export async function updateDevice(merchantId: string, input: { id: string; label?: string; revoked?: true }, userId: string) {

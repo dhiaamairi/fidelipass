@@ -216,7 +216,7 @@
     "phoneAddStamp": "+ 1 stamp",
     "chipOffline": "Works even offline",
     "qrTitle": "Or the customer does the scanning",
-    "qrText": "The tablet shows a QR code that changes every 30 seconds. The customer scans it with their card, the request appears at the counter and the employee approves it with one tap.",
+    "qrText": "The tablet shows a QR code that changes every 30 seconds. The customer scans it with their card, the request appears at the counter and the employee approves it with one tap. With an NFC sticker it's even simpler: the customer just taps their phone, nothing to scan.",
     "offlineText": "Network outage? Stamps are kept on the tablet and go out on their own when the internet is back, never counted twice."
   },
   "dashboard": {

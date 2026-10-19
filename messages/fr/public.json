@@ -52,6 +52,18 @@
     "walletSoon": "L'ajout au Wallet arrive bientôt. En attendant, gardez cette page : c'est votre carte.",
     "addApple": "Ajouter à Apple Wallet",
     "addGoogle": "Ajouter à Google Wallet",
+    "nfcButton": "Valider mon passage en NFC",
+    "nfcScanning": "Approchez le dos de votre téléphone du présentoir NFC de {merchant}…",
+    "nfcNotStand": "Ce n'est pas le présentoir de {merchant} : approchez celui du comptoir.",
+    "nfcIphone": "Au comptoir de {merchant}, approchez le haut de votre iPhone du présentoir NFC : votre demande de tampon s'ouvre toute seule.",
+    "nfcAndroid": "Au comptoir de {merchant}, approchez le dos de votre téléphone du présentoir NFC (NFC activé) : votre demande de tampon s'ouvre toute seule.",
+    "nfcErrors": {
+      "denied": "Accès au NFC refusé : autorisez-le dans les réglages du site, puis réessayez.",
+      "disabled": "Le NFC de votre téléphone est coupé : activez-le dans les réglages, puis réessayez.",
+      "unsupported": "Votre téléphone n'a pas de NFC : scannez le QR code du comptoir.",
+      "io": "Téléphone éloigné trop tôt : approchez-le à nouveau du présentoir.",
+      "failed": "Lecture NFC impossible : scannez le QR code du comptoir."
+    },
     "erase": "Supprimer mes données",
     "eraseConfirm": "Supprimer mes données ?",
     "eraseBody": "Votre prénom et votre numéro seront effacés et votre carte désactivée, y compris dans votre Wallet. Vos tampons seront perdus.",
@@ -69,6 +81,7 @@
     "noCardTitle": "Pas encore de carte chez {name}",
     "noCardAction": "Créer ma carte ou la retrouver",
     "noCardText": "Créez votre carte en 30 secondes (ou retrouvez-la si vous en avez déjà une), puis scannez à nouveau le QR code du comptoir.",
+    "noCardTextNfc": "Créez votre carte en 30 secondes (ou retrouvez-la si vous en avez déjà une), puis approchez à nouveau votre téléphone du présentoir NFC.",
     "impossible": "Demande impossible",
     "seeCard": "Voir ma carte",
     "unlocked": "Récompense débloquée !",
@@ -78,6 +91,7 @@
     "rejected": "Demande refusée",
     "expired": "Demande expirée",
     "rejectedText": "Le commerce n'a pas validé cette demande. Adressez-vous au comptoir.",
-    "expiredText": "Personne ne l'a validée dans les 5 minutes. Scannez à nouveau le QR code du comptoir."
+    "expiredText": "Personne ne l'a validée dans les 5 minutes. Scannez à nouveau le QR code du comptoir.",
+    "expiredTextNfc": "Personne ne l'a validée dans les 5 minutes. Approchez à nouveau votre téléphone du présentoir NFC."
   }
 }

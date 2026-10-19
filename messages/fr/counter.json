@@ -148,5 +148,35 @@
     "confirm": "Valider",
     "amountPlaceholder": "Montant (€)",
     "amountLabel": "Montant du passage de {name}"
+  },
+  "nfc": {
+    "pill": {
+      "off": "NFC",
+      "starting": "NFC…",
+      "on": "NFC prêt",
+      "denied": "NFC refusé",
+      "disabled": "NFC coupé"
+    },
+    "hint": "Présentez le QR code de la carte devant la caméra ou approchez la carte NFC du dos de la tablette",
+    "hintCameraOff": "Carte NFC, douchette, ou recherche par téléphone",
+    "deniedHelp": "Accès au NFC refusé : autorisez-le dans les réglages du site (cadenas de la barre d'adresse), puis touchez « NFC ».",
+    "disabledHelp": "Le NFC de la tablette est coupé : activez-le dans les réglages d'Android, puis touchez « NFC ».",
+    "blank": "Étiquette NFC vierge ou illisible : approchez-la à nouveau, sans bouger.",
+    "stand": "C'est le présentoir des clients : approchez plutôt la carte NFC du client.",
+    "notACard": "Cette étiquette NFC n'est pas une carte de fidélité.",
+    "write": "Associer une carte NFC",
+    "writeHint": "Carte ou porte-clés NFC vierge : le client l'approche ensuite de la tablette, à la place du QR code.",
+    "writing": "Approchez la carte NFC du dos de la tablette et ne bougez plus…",
+    "written": "Carte NFC prête : {name} peut l'approcher de la tablette à chaque passage.",
+    "writeAnother": "Écrire une autre carte NFC",
+    "cancel": "Annuler",
+    "retry": "Réessayer",
+    "errors": {
+      "denied": "Accès au NFC refusé : autorisez-le dans les réglages du site.",
+      "disabled": "Le NFC de la tablette est coupé : activez-le dans les réglages d'Android.",
+      "unsupported": "Cette tablette n'a pas de NFC.",
+      "io": "Carte retirée trop tôt : approchez-la à nouveau et ne bougez plus.",
+      "failed": "Écriture impossible : l'étiquette est peut-être verrouillée ou trop petite."
+    }
   }
 }

@@ -148,5 +148,35 @@
     "confirm": "Goedkeuren",
     "amountPlaceholder": "Bedrag (€)",
     "amountLabel": "Aankoopbedrag van {name}"
+  },
+  "nfc": {
+    "pill": {
+      "off": "NFC",
+      "starting": "NFC…",
+      "on": "NFC klaar",
+      "denied": "NFC geblokkeerd",
+      "disabled": "NFC uit"
+    },
+    "hint": "Houd de QR-code van de kaart voor de camera of de NFC-kaart tegen de achterkant van de tablet",
+    "hintCameraOff": "NFC-kaart, handscanner of zoeken op telefoon",
+    "deniedHelp": "NFC-toegang geblokkeerd: sta het toe in de site-instellingen (slotje in de adresbalk) en tik dan op „NFC”.",
+    "disabledHelp": "NFC staat uit op de tablet: zet het aan in de Android-instellingen en tik dan op „NFC”.",
+    "blank": "Lege of onleesbare NFC-tag: houd hem opnieuw stil tegen de tablet.",
+    "stand": "Dit is de NFC-standaard voor klanten: houd liever de NFC-kaart van de klant tegen de tablet.",
+    "notACard": "Deze NFC-tag is geen klantenkaart.",
+    "write": "NFC-kaart koppelen",
+    "writeHint": "Lege NFC-kaart of sleutelhanger: de klant houdt hem daarna tegen de tablet in plaats van de QR-code te tonen.",
+    "writing": "Houd de NFC-kaart tegen de achterkant van de tablet en beweeg niet…",
+    "written": "NFC-kaart klaar: {name} kan hem bij elk bezoek tegen de tablet houden.",
+    "writeAnother": "Nog een NFC-kaart schrijven",
+    "cancel": "Annuleren",
+    "retry": "Opnieuw proberen",
+    "errors": {
+      "denied": "NFC-toegang geblokkeerd: sta het toe in de site-instellingen.",
+      "disabled": "NFC staat uit op de tablet: zet het aan in de Android-instellingen.",
+      "unsupported": "Deze tablet heeft geen NFC.",
+      "io": "Kaart te vroeg weggehaald: houd hem opnieuw stil tegen de tablet.",
+      "failed": "Schrijven mislukt: de tag is misschien vergrendeld of te klein."
+    }
   }
 }

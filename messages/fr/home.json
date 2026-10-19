@@ -216,7 +216,7 @@
     "phoneAddStamp": "+ 1 tampon",
     "chipOffline": "Marche même sans internet",
     "qrTitle": "Ou bien c'est le client qui scanne",
-    "qrText": "La tablette affiche un QR code qui change toutes les 30 secondes. Le client le scanne avec sa carte, la demande apparaît au comptoir et l'employé la valide d'un geste.",
+    "qrText": "La tablette affiche un QR code qui change toutes les 30 secondes. Le client le scanne avec sa carte, la demande apparaît au comptoir et l'employé la valide d'un geste. Avec un autocollant NFC, c'est encore plus simple : le client y approche son téléphone, sans rien scanner.",
     "offlineText": "Coupure de réseau ? Les tampons sont gardés sur la tablette et partent tout seuls au retour d'internet, sans jamais compter deux fois."
   },
   "dashboard": {

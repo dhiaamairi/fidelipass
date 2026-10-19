@@ -189,6 +189,15 @@ export function TabletIcon(props: IconProps) {
   );
 }
 
+// Ondes « sans contact » : NFC (présentoir, carte ou porte-clés).
+export function NfcIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M7 8.5a5 5 0 0 1 0 7M10.5 6a9 9 0 0 1 0 12M14 3.5a12.5 12.5 0 0 1 0 17" />
+    </Icon>
+  );
+}
+
 export function CreditCardIcon(props: IconProps) {
   return (
     <Icon {...props}>

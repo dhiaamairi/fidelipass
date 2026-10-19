@@ -96,10 +96,12 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | INVALID_PIN | 401 | PIN faux (renvoie `attemptsLeft`) |
 | DEVICE_LOCKED | 423 | 5 PIN faux, bloqué 15 min (renvoie `retryAfter`) |
 | SUBSCRIPTION_INACTIVE | 402 | Écriture dashboard avec abonnement inactif |
-| PLAN_UPGRADE_REQUIRED | 403 | Fonction réservée à l'offre Pro (campagnes, groupes, automatisations marketing, alertes) |
+| PLAN_UPGRADE_REQUIRED | 403 | Fonction réservée à l'offre Pro (campagnes, groupes, automatisations marketing, alertes, QR du comptoir, présentoir NFC) |
 | PLAN_LIMIT_REACHED | 403 | Limite de l'offre atteinte (Essentiel : 3 employés actifs) |
 | QR_INVALID | 400 | QR du comptoir faux ou trop ancien (créneau de 30 s, le précédent toléré) |
 | QR_ALREADY_USED | 409 | Ce QR (ce créneau) a déjà servi à cette carte |
+| NFC_TAG_INVALID | 400 | Lien de présentoir NFC faux, ou présentoir désactivé par le patron |
+| CHECKIN_TOO_SOON | 409 | Présentoir touché à nouveau dans les mêmes 30 s, alors que la demande précédente est déjà traitée |
 | REQUEST_NOT_FOUND | 404 | Demande de tampon inconnue, d'un autre client ou d'une autre boutique |
 | REQUEST_NOT_PENDING | 409 | Demande déjà validée ou refusée (autre clé d'idempotence) |
 | REQUEST_EXPIRED | 409 | Demande non traitée dans les 5 minutes |
@@ -253,13 +255,13 @@ Précisions d'implémentation (étape 5) :
 | DELETE | `/api/v1/counter/staff-session` | oui | déconnexion |
 | GET | `/api/v1/counter/cards/{cardToken}` | oui | fiche : prénom, solde, objectif, récompense disponible, type de programme (points → le comptoir demande le montant), 5 dernières opérations |
 | POST | `/api/v1/counter/customers/search` | oui | `{ phone }` : recherche exacte par téléphone (E.164) ; renvoie prénom + `cardToken`. En POST (sans clé d'idempotence) : un numéro dans l'URL finirait dans les journaux de requêtes |
-| POST | `/api/v1/counter/transactions` | oui | `earn` |
+| POST | `/api/v1/counter/transactions` | oui | `earn` ; `method` : `scan` (défaut), `phone`, `scanner_usb`, `nfc` (carte NFC lue par la tablette) |
 | POST | `/api/v1/counter/transactions/{id}/void` | oui | annulation |
 | POST | `/api/v1/counter/redemptions` | oui | `redeem` |
 | POST | `/api/v1/counter/enrollments` | oui | inscription par l'employé (prénom + téléphone, consentement demandé oralement → false par défaut) |
 | GET | `/api/v1/counter/checkin-qr` | oui | QR à afficher pour les clients (offre Pro) : `{ path: "/q/{slug}?t=…", merchantName, expiresAt }` |
 | GET | `/api/v1/counter/requests` | oui | demandes de tampon en attente de la boutique de l'appareil (20 au plus, non expirées) |
-| POST | `/api/v1/counter/requests/{id}/confirm` | oui | `{ amount? }` : validation = `earn` méthode `counter_qr`, dans la même transaction que la demande |
+| POST | `/api/v1/counter/requests/{id}/confirm` | oui | `{ amount? }` : validation = `earn` avec la méthode de la demande (`counter_qr` ou `nfc`), dans la même transaction que la demande |
 | POST | `/api/v1/counter/requests/{id}/reject` | oui | refus (rejouable) |
 | POST | `/api/v1/counter/sync` | oui | `{ operations: [{ idempotencyKey, cardToken, amount?, method }] }` (1 à 50) : opérations faites hors ligne ; pas d'`Idempotency-Key` d'en-tête, chaque opération porte la sienne |
 
@@ -281,6 +283,29 @@ QR du comptoir et demandes de tampon (`lib/counter/qr.ts`, `lib/counter/checkin.
   visible (son + vibration à chaque nouvelle demande). Pas de Supabase Realtime : la tablette
   n'accède jamais directement à la base (CLAUDE.md règle 1) et le rôle `anon` n'a aucun droit.
 - Alerte du patron `checkin_rejects` : au moins 5 demandes refusées en 24 h.
+
+NFC depuis le navigateur (`lib/client/nfc.ts`, `lib/counter/nfc.ts`). Web NFC n'existe que dans
+Chrome sur Android ; un navigateur ne peut pas faire passer un téléphone pour une carte NFC (ni la
+carte web ni un Wallet ne se lisent donc en NFC). Deux usages, à base d'étiquettes NFC :
+- **Carte ou porte-clés NFC du client**, lu par la tablette : même contenu que le QR de sa carte
+  (enregistrement texte `fp:<qr_token>`), écrit depuis la fiche du client (« Associer une carte
+  NFC »), rien côté serveur. Lecture continue dès que l'accès NFC est accordé (sinon un geste sur la
+  pastille « NFC ») ; tampon méthode `nfc`, hors ligne compris. Toutes les offres.
+- **Présentoir NFC** (offre Pro, comme le QR du comptoir) : un autocollant au comptoir porte
+  `/q/{slug}?n=<jeton>`. Le client l'approche de son téléphone : l'iPhone (XS et suivants) et
+  Android ouvrent le lien sans application ; la carte web sous Chrome Android le lit aussi
+  (bouton « Valider mon passage en NFC »). La page envoie `POST /public/checkin { nfc }` : demande
+  de tampon méthode `nfc`, validée à la tablette comme une demande QR.
+- Le présentoir est un appareil `devices.kind = 'nfc_stand'` de la boutique (sans `token_hash` :
+  il ne s'authentifie jamais comme tablette), créé par le patron. Jeton fixe
+  `<id en base64url>.<signature>` (HMAC-SHA256, clé dérivée `nfc-stand`, 45 caractères pour tenir
+  sur un NTAG213), jamais stocké, recalculable pour réécrire un autocollant. Un autocollant ne peut
+  pas changer toutes les 30 s : c'est la validation par l'employé qui empêche un tampon à distance
+  avec un lien recopié ; désactiver le présentoir rend son lien inutile (`NFC_TAG_INVALID`). Créneau
+  de la demande = créneau de 30 s de l'heure du contact (même unicité `(card_id, qr_slot)` que le
+  QR). Chaque contact met à jour `last_seen_at` du présentoir.
+- Plus tard (dossier initial) : NTAG 424 DNA, dont le compteur signé à chaque contact remplacera le
+  jeton fixe (colonnes `nfc_uid`, `nfc_key_ref`, `nfc_last_counter`).
 
 Mode hors ligne (dossier initial §20, `lib/client/offline.ts`, `app/counter/use-offline-sync.ts`) :
 - Autorisé hors ligne : ajouter des tampons ou des points (50 opérations au plus en attente,
@@ -322,7 +347,7 @@ commerce) :
 | GET | `/api/v1/public/cards/{id}/apple` | `.pkpass` (cookie obligatoire) |
 | GET | `/api/v1/public/cards/{id}/google` | redirection vers `pay.google.com/gp/v/save/<jwt>` |
 | DELETE | `/api/v1/public/me` | anonymisation du client du cookie (voir §9) |
-| POST | `/api/v1/public/checkin` | `{ token }` (cookie obligatoire, 20/min par IP) : QR du comptoir scanné → demande de tampon en attente |
+| POST | `/api/v1/public/checkin` | `{ token }` (QR du comptoir scanné) ou `{ nfc }` (présentoir NFC touché), cookie obligatoire, 20/min par IP → demande de tampon en attente |
 | GET | `/api/v1/public/checkin/{id}` | suivi par le client : `pending`, `confirmed` (nouveau solde, tampons ajoutés), `rejected`, `expired` |
 
 ### 6.3 Web service Apple (imposé, chemins exacts)
@@ -360,6 +385,7 @@ Précisions d'implémentation (étape 6) :
 | GET/POST/PATCH | `/api/v1/dashboard/stores` | owner |
 | GET/PATCH | `/api/v1/dashboard/devices` (révocation) | owner |
 | POST | `/api/v1/dashboard/devices/pairing-codes` | owner |
+| POST | `/api/v1/dashboard/devices/nfc-stands` | owner : `{ storeId, label? }` → `{ id, path }` (présentoir NFC, offre Pro) ; la liste des appareils donne `nfcPath` pour chaque présentoir actif |
 | GET | `/api/v1/dashboard/staff-activity?days=7` | owner, manager (alerte : plus de 3 × la moyenne des **autres** employés actifs) |
 | GET/POST | `/api/v1/dashboard/campaigns` | owner, manager — GET : quota, taille des groupes, 30 dernières campagnes (clients revenus) ; POST `{ segment, header ≤ 40, body ≤ 160 }` (2/semaine max) |
 | GET | `/api/v1/dashboard/transactions?store=&staff=&type=&cursor=&limit=` | owner, manager — historique de toutes les opérations |
@@ -704,7 +730,8 @@ RETURNING count`). Le téléphone et l'IP n'apparaissent jamais en clair dans le
 
 ## 14. Hors périmètre du MVP (ne pas coder maintenant)
 
-Programme à points avancé, présentoir NFC (simple puis NTAG 424 DNA), segments RFM (les groupes
+Programme à points avancé, présentoir NFC sécurisé NTAG 424 DNA (le présentoir NFC simple et les
+cartes NFC lues par la tablette sont faits), segments RFM (les groupes
 simples, les règles bonus par jour et heure, le QR du comptoir et le mode hors ligne sont faits), multi-boutiques avancé et rôle manager complet,
 intégrations caisse, WhatsApp, assistant de suggestions, langues autres que le français.
 Le schéma les prévoit déjà (tables `checkin_requests`, colonnes `nfc_*`, `feature_flags`).

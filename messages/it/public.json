@@ -52,6 +52,18 @@
     "walletSoon": "L'aggiunta al Wallet arriverà presto. Nel frattempo conserva questa pagina: è la tua carta.",
     "addApple": "Aggiungi a Apple Wallet",
     "addGoogle": "Aggiungi a Google Wallet",
+    "nfcButton": "Registra la visita con NFC",
+    "nfcScanning": "Avvicina il retro del telefono all'espositore NFC di {merchant}…",
+    "nfcNotStand": "Non è l'espositore di {merchant}: avvicina quello alla cassa.",
+    "nfcIphone": "Alla cassa di {merchant}, avvicina la parte alta dell'iPhone all'espositore NFC: la richiesta di timbro si apre da sola.",
+    "nfcAndroid": "Alla cassa di {merchant}, avvicina il retro del telefono all'espositore NFC (NFC attivo): la richiesta di timbro si apre da sola.",
+    "nfcErrors": {
+      "denied": "Accesso NFC negato: consentilo nelle impostazioni del sito, poi riprova.",
+      "disabled": "L'NFC del telefono è spento: attivalo nelle impostazioni, poi riprova.",
+      "unsupported": "Il tuo telefono non ha l'NFC: scansiona il QR code della cassa.",
+      "io": "Telefono allontanato troppo presto: riavvicinalo all'espositore.",
+      "failed": "Lettura NFC impossibile: scansiona il QR code della cassa."
+    },
     "erase": "Elimina i miei dati",
     "eraseConfirm": "Eliminare i miei dati?",
     "eraseBody": "Il tuo nome e il tuo numero verranno cancellati e la tua carta disattivata, anche nel tuo Wallet. I tuoi timbri andranno persi.",
@@ -69,6 +81,7 @@
     "noCardTitle": "Ancora nessuna carta da {name}",
     "noCardAction": "Crea la mia carta o ritrovala",
     "noCardText": "Crea la tua carta in 30 secondi (o ritrovala se ne hai già una), poi scansiona di nuovo il QR code della cassa.",
+    "noCardTextNfc": "Crea la tua carta in 30 secondi (o ritrovala se ne hai già una), poi riavvicina il telefono all'espositore NFC.",
     "impossible": "Richiesta impossibile",
     "seeCard": "Vedi la mia carta",
     "unlocked": "Premio sbloccato!",
@@ -78,6 +91,7 @@
     "rejected": "Richiesta rifiutata",
     "expired": "Richiesta scaduta",
     "rejectedText": "L'attività non ha confermato questa richiesta. Rivolgiti alla cassa.",
-    "expiredText": "Nessuno l'ha confermata entro 5 minuti. Scansiona di nuovo il QR code della cassa."
+    "expiredText": "Nessuno l'ha confermata entro 5 minuti. Scansiona di nuovo il QR code della cassa.",
+    "expiredTextNfc": "Nessuno l'ha confermata entro 5 minuti. Riavvicina il telefono all'espositore NFC."
   }
 }

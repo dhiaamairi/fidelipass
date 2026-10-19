@@ -9,6 +9,7 @@ import { api, ApiClientError, errorText } from "@/lib/client/api";
 import { detectPlatform, remainingLabel, walletOrder, type CustomerCard, type Platform, type WalletKind } from "@/lib/client/card";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useT } from "@/lib/i18n/client";
+import { NfcCheckin } from "./nfc-checkin";
 
 type State =
   | { name: "loading" }
@@ -129,6 +130,8 @@ export function CardView({ cardId }: { cardId: string }) {
           ))}
         </ul>
       )}
+
+      {card.nfcStand && <NfcCheckin merchantName={card.merchant.name} platform={platform} />}
 
       <WalletButtons cardId={card.cardId} kinds={walletOrder(platform, card.wallets)} />
 

@@ -6,7 +6,7 @@ import { api } from "./api";
 
 export type StaffRole = "owner" | "manager" | "staff";
 export type StaffSession = { sessionToken: string; expiresAt: string; staff: { id: string; name: string; role: StaffRole } };
-export type CounterMethod = "scan" | "phone" | "scanner_usb";
+export type CounterMethod = "scan" | "phone" | "scanner_usb" | "nfc";
 
 export type CounterCardSheet = {
   cardToken: string;

@@ -1,11 +1,12 @@
 // Lectures publiques : page d'inscription d'un commerce, carte web du client (cookie obligatoire).
-import { and, asc, eq } from "drizzle-orm";
+import { and, asc, eq, isNull } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
 import type { CustomerSession } from "@/lib/auth/customer";
 import { designAssetUrls } from "@/lib/card-design/banner";
 import { parseCardDesign } from "@/lib/card-design/schema";
+import { merchantPlanWithinTx, planHas } from "@/lib/billing/plans";
 import { findMerchantBySlug } from "@/lib/db/admin";
-import { cards, customers, merchants, programs } from "@/lib/db/schema";
+import { cards, customers, devices, merchants, programs } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { appleWalletConfigured } from "@/lib/wallet/apple";
 import { googleWalletConfigured } from "@/lib/wallet/google-http";
@@ -86,6 +87,13 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
     if (!row) throw new ApiError(404, "CARD_NOT_FOUND");
     const design = parseCardDesign(row.design);
     const urls = designAssetUrls(design, row.merchantSlug);
+    // Présentoir NFC actif (offre Pro) : la carte web propose d'y valider son passage.
+    const [stand] = await tx
+      .select({ id: devices.id })
+      .from(devices)
+      .where(and(eq(devices.kind, "nfc_stand"), isNull(devices.revokedAt)))
+      .limit(1);
+    const nfcStand = stand !== undefined && planHas(await merchantPlanWithinTx(tx), "counter_qr");
     return {
       cardId: row.cardId,
       firstName: row.firstName,
@@ -107,6 +115,7 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
       lastMessage: row.lastMessage,
       // Boutons d'ajout proposés seulement si le Wallet correspondant est configuré.
       wallets: { apple: appleWalletConfigured(), google: googleWalletConfigured() },
+      nfcStand,
     };
   });
 }

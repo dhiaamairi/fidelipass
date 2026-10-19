@@ -1,11 +1,12 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { PersonPlusIcon, PhoneIcon, QrCodeIcon } from "@/components/icons";
+import { NfcIcon, PersonPlusIcon, PhoneIcon, QrCodeIcon } from "@/components/icons";
 import { Sheet } from "@/components/sheet";
 import { PRESSABLE } from "@/components/ui";
 import { parseCardCode, type CounterMethod, type StaffSession } from "@/lib/client/counter";
 import { haptic } from "@/lib/client/haptics";
+import { nfcWriteInProgress, standPathFromTag } from "@/lib/client/nfc";
 import { useT } from "@/lib/i18n/client";
 import { CameraScanner } from "./camera-scanner";
 import { CardPanel } from "./card-panel";
@@ -14,6 +15,7 @@ import { EnrollPanel } from "./enroll-panel";
 import { PhoneSearchPanel } from "./phone-search-panel";
 import { RequestsTray } from "./requests-tray";
 import { useCheckinRequests } from "./use-checkin-requests";
+import { useNfcReader, type NfcReaderState } from "./use-nfc-reader";
 import { useOfflineSync } from "./use-offline-sync";
 
 type SheetContent =
@@ -24,9 +26,9 @@ type SheetContent =
 
 const TOAST_MS = 4000;
 
-// Écran du comptoir : la caméra occupe tout l'écran, prête à lire une carte. Chaque tâche (carte
-// du client, recherche, inscription) monte dans une feuille au-dessus ; on la referme d'un geste
-// vers le bas et la caméra reprend.
+// Écran du comptoir : la caméra occupe tout l'écran, prête à lire une carte (QR, douchette, ou carte
+// NFC approchée de la tablette). Chaque tâche (carte du client, recherche, inscription) monte dans
+// une feuille au-dessus ; on la referme d'un geste vers le bas et la caméra reprend.
 export function CounterStage({
   session,
   onAuthError,
@@ -64,7 +66,7 @@ export function CounterStage({
   const lastClosed = useRef<{ token: string; at: number } | null>(null);
   const lastInvalid = useRef<{ data: string; at: number } | null>(null);
 
-  function openCard(raw: string, method: "scan" | "scanner_usb") {
+  function openCard(raw: string, method: "scan" | "scanner_usb" | "nfc") {
     const now = Date.now();
     const cardToken = parseCardCode(raw);
     if (!cardToken) {
@@ -105,6 +107,18 @@ export function CounterStage({
     return () => window.removeEventListener("keydown", listener);
   }, []);
 
+  // Carte ou porte-clés NFC : comme la douchette, une nouvelle carte remplace celle affichée ;
+  // ignorée pendant une recherche, une inscription, ou l'écriture d'une carte NFC.
+  const nfc = useNfcReader((texts) => {
+    if (nfcWriteInProgress() || (sheet && sheet.kind !== "card")) return;
+    const code = texts.find((text) => parseCardCode(text) !== null);
+    if (code) return openCard(code, "nfc");
+    haptic("error");
+    setScanError(t(texts.length === 0 ? "nfc.blank" : standPathFromTag(texts) ? "nfc.stand" : "nfc.notACard"));
+  });
+  const nfcHelp = nfc.state === "denied" ? t("nfc.deniedHelp") : nfc.state === "disabled" ? t("nfc.disabledHelp") : null;
+  const nfcOn = nfc.state === "on";
+
   return (
     <div className="fixed inset-0 overflow-hidden bg-black text-white">
       <CameraScanner paused={sheet !== null} onDecode={(data) => sheet === null && openCard(data, "scan")} onUnavailable={() => setCameraOff(true)} />
@@ -114,10 +128,13 @@ export function CounterStage({
           <p className="text-xs font-semibold tracking-wide text-white/60 uppercase">{t("stage.label")}</p>
           <p className="truncate font-semibold">{session.staff.name}</p>
         </div>
-        <button type="button" onClick={onSignOut} className={`h-9 shrink-0 rounded-full bg-white/15 px-4 text-sm font-semibold hover:bg-white/25 ${PRESSABLE}`}>
-          <span className="sm:hidden">{t("stage.switch")}</span>
-          <span className="hidden sm:inline">{t("stage.switchStaff")}</span>
-        </button>
+        <div className="flex shrink-0 items-center gap-2">
+          {nfc.state !== "unsupported" && <NfcPill state={nfc.state} onStart={nfc.start} />}
+          <button type="button" onClick={onSignOut} className={`h-9 shrink-0 rounded-full bg-white/15 px-4 text-sm font-semibold hover:bg-white/25 ${PRESSABLE}`}>
+            <span className="sm:hidden">{t("stage.switch")}</span>
+            <span className="hidden sm:inline">{t("stage.switchStaff")}</span>
+          </button>
+        </div>
       </header>
 
       <div className="absolute inset-x-0 top-[calc(max(0.75rem,env(safe-area-inset-top))+3.75rem)] z-10 mx-auto flex max-h-[50dvh] max-w-md flex-col gap-2 overflow-y-auto px-4">
@@ -137,13 +154,14 @@ export function CounterStage({
       </div>
 
       <footer className="material-dark absolute inset-x-0 bottom-0 px-4 pt-3 pb-[max(1rem,env(safe-area-inset-bottom))]">
-        <p key={scanError ?? "hint"} aria-live="polite" className={`mb-3 animate-fade-in text-center text-sm ${scanError ? "font-semibold text-warning" : "text-white/75"}`}>
+        <p key={scanError ?? nfcHelp ?? "hint"} aria-live="polite" className={`mb-3 animate-fade-in text-center text-sm ${scanError || nfcHelp ? "font-semibold text-warning" : "text-white/75"}`}>
           {scanError ??
+            nfcHelp ??
             (!offline.online
               ? t(cameraOff ? "stage.hintOfflineCameraOff" : "stage.hintOffline")
               : cameraOff
-                ? t("stage.hintCameraOff")
-                : t("stage.hint"))}
+                ? t(nfcOn ? "nfc.hintCameraOff" : "stage.hintCameraOff")
+                : t(nfcOn ? "nfc.hint" : "stage.hint"))}
         </p>
         <div className="mx-auto grid max-w-md grid-cols-3 gap-3">
           <button
@@ -209,5 +227,24 @@ export function CounterStage({
         </Sheet>
       )}
     </div>
+  );
+}
+
+// État du lecteur NFC dans l'en-tête : prêt, ou un bouton pour l'activer (le navigateur demande
+// l'accès au premier geste).
+function NfcPill({ state, onStart }: { state: Exclude<NfcReaderState, "unsupported">; onStart: () => void }) {
+  const t = useT("counter");
+  const ready = state === "on";
+  return (
+    <button
+      type="button"
+      onClick={onStart}
+      disabled={ready || state === "starting"}
+      aria-live="polite"
+      className={`flex h-9 items-center gap-1.5 rounded-full px-3 text-sm font-semibold ${ready ? "bg-success/25 text-white" : state === "off" || state === "starting" ? "bg-white/15 hover:bg-white/25" : "bg-warning text-black"} ${PRESSABLE}`}
+    >
+      <NfcIcon className="size-4" />
+      {t(`nfc.pill.${state}`)}
+    </button>
   );
 }

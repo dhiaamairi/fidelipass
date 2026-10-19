@@ -194,7 +194,31 @@
     "addStore": "Ajouter une boutique",
     "noAddress": "Adresse non renseignée",
     "name": "Nom",
-    "address": "Adresse"
+    "address": "Adresse",
+    "nfcTitle": "Présentoir NFC",
+    "nfcIntro": "Un autocollant NFC posé sur le comptoir : le client y approche son téléphone (iPhone ou Android, sans application) et sa demande de tampon arrive sur la tablette, comme avec le QR client.",
+    "nfcCreate": "Créer un présentoir NFC",
+    "nfcProTitle": "Présentoir NFC : offre Pro",
+    "nfcProText": "Le client approche son téléphone d'un autocollant NFC au comptoir : sa demande de tampon arrive sur la tablette, l'employé la valide d'un geste.",
+    "nfcWrite": "Écrire sur l'autocollant",
+    "nfcWriteAgain": "Écrire un autre autocollant",
+    "nfcWriting": "Approchez l'autocollant NFC du dos du téléphone et ne bougez plus…",
+    "nfcWritten": "Autocollant prêt. Testez-le : approchez un téléphone, la page de demande de tampon s'ouvre.",
+    "nfcNoWebNfc": "Ce navigateur ne sait pas écrire en NFC. Ouvrez cette page dans Chrome sur un téléphone Android, ou écrivez ce lien avec une application NFC (par exemple NFC Tools sur iPhone).",
+    "nfcLink": "Lien à écrire sur l'autocollant",
+    "nfcTagHint": "Autocollant NFC vierge (NTAG213 ou plus grand). Le lien ne change pas : un autocollant abîmé se remplace à l'identique.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "nfcUnnamed": "Présentoir NFC",
+    "rewrite": "Réécrire",
+    "nfcRevokeConfirm": "Désactiver ce présentoir ? Son autocollant ne servira plus : il faudra créer un nouveau présentoir.",
+    "nfcErrors": {
+      "denied": "Accès au NFC refusé : autorisez-le dans les réglages du site.",
+      "disabled": "Le NFC de ce téléphone est coupé : activez-le dans les réglages.",
+      "unsupported": "Ce téléphone n'a pas de NFC : utilisez une application NFC sur un autre téléphone.",
+      "io": "Autocollant éloigné trop tôt : approchez-le à nouveau et ne bougez plus.",
+      "failed": "Écriture impossible : l'autocollant est peut-être verrouillé ou trop petit."
+    }
   },
   "customers": {
     "tabs": {
@@ -578,7 +602,7 @@
       "scan": "Scan de la carte",
       "phone": "Recherche par téléphone",
       "counter_qr": "QR du comptoir",
-      "nfc": "Présentoir NFC",
+      "nfc": "NFC (carte ou présentoir)",
       "scanner_usb": "Douchette",
       "dashboard": "Tableau de bord",
       "enroll": "Inscription"

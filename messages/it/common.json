@@ -134,7 +134,7 @@
       "campaigns": "Campagne (2 a settimana)",
       "automations": "Automazioni: quasi fatto, compleanno, promemoria",
       "alerts": "Avvisi di sicurezza",
-      "checkin": "QR code della cassa: il cliente scansiona, il dipendente conferma"
+      "checkin": "QR code o espositore NFC della cassa: il cliente scansiona o avvicina il telefono, il dipendente conferma"
     },
     "highlights": {
       "essential": {
@@ -157,7 +157,7 @@
           "automations": "Automazioni: «quasi fatto», compleanno, promemoria per gli assenti",
           "segments": "Gruppi di clienti: fedeli, a rischio, vicini a un premio…",
           "alerts": "Avvisi di sicurezza: timbri a ripetizione, dipendente anomalo, tablet bloccato",
-          "checkin": "QR code della cassa che cambia ogni 30 s: il cliente scansiona, il dipendente conferma",
+          "checkin": "QR code della cassa che cambia ogni 30 s, o espositore NFC: il cliente scansiona o avvicina il telefono, il dipendente conferma",
           "staff": "Dipendenti illimitati"
         }
       }
