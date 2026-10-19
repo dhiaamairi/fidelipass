@@ -118,6 +118,19 @@ describe("identifiants et contenu", () => {
     expect(buildLoyaltyObject(card).loyaltyPoints.label).toBe("COUPES");
   });
 
+  it("Smart Tap (lecteur NFC) : absent par défaut ; activé, la classe l'autorise et la carte porte le contenu du QR", async () => {
+    const card = await loadCard();
+    expect(buildLoyaltyClass(card.program)).not.toHaveProperty("enableSmartTap");
+    expect(buildLoyaltyObject(card)).not.toHaveProperty("smartTapRedemptionValue");
+    vi.stubEnv("GOOGLE_SMART_TAP_ENABLED", "1");
+    expect(buildLoyaltyClass(card.program)).toMatchObject({ enableSmartTap: true, redemptionIssuers: [ISSUER] });
+    expect(buildLoyaltyObject(card)).toMatchObject({ smartTapRedemptionValue: `fp:${f.cardToken}` });
+    // Carte créée avant l'activation : la valeur arrive avec la mise à jour suivante.
+    await markCreated();
+    await dispatchAfter(() => earn(f.actor(), { cardToken: f.cardToken, method: "scan" }));
+    expect(google.requests[0]?.body).toMatchObject({ smartTapRedemptionValue: `fp:${f.cardToken}`, loyaltyPoints: { balance: { int: 2 } } });
+  });
+
   it("classe : logo par défaut en HTTPS faute de logo du commerce, relecture demandée", async () => {
     const card = await loadCard();
     expect(buildLoyaltyClass(card.program)).toMatchObject({

@@ -144,6 +144,13 @@ function logoUri(program: GoogleProgramData): string {
 
 const text = (value: string, language: Locale) => ({ defaultValue: { language, value } });
 
+// Lecture NFC au comptoir (Google Smart Tap) : un lecteur compatible, branché en USB comme une
+// douchette, reçoit la valeur de la carte. Seulement quand Google a activé Smart Tap pour le compte
+// émetteur (identifiant de collecteur, clé du lecteur déposée dans la console Google Wallet).
+export function googleSmartTapEnabled(): boolean {
+  return process.env.GOOGLE_SMART_TAP_ENABLED === "1";
+}
+
 export function buildLoyaltyClass(program: GoogleProgramData) {
   return {
     id: googleClassId(program.programId),
@@ -153,6 +160,8 @@ export function buildLoyaltyClass(program: GoogleProgramData) {
     hexBackgroundColor: program.design.colors.background,
     countryCode: program.merchant.country,
     reviewStatus: "UNDER_REVIEW",
+    // Le lecteur lit les cartes émises par la plateforme elle-même (un seul compte émetteur).
+    ...(googleSmartTapEnabled() ? { enableSmartTap: true, redemptionIssuers: [requireEnv("GOOGLE_WALLET_ISSUER_ID")] } : {}),
   };
 }
 
@@ -174,6 +183,8 @@ export function buildLoyaltyObject(card: GoogleCardData) {
     loyaltyPoints: { label: texts.header.label, balance: { int: card.balance } },
     secondaryLoyaltyPoints: { label: t("pass.goal").toLocaleUpperCase(card.locale), balance: { int: card.goal } },
     barcode: { type: "QR_CODE", value: `fp:${card.qrToken}` },
+    // Même contenu que le QR : le comptoir reçoit la carte du lecteur NFC comme d'une douchette.
+    ...(googleSmartTapEnabled() ? { smartTapRedemptionValue: `fp:${card.qrToken}` } : {}),
     heroImage: {
       sourceUri: { uri: googleHeroUrl(program.merchant.slug, program.design, state) },
       contentDescription: text(t("pass.progress", { shown, unit: unitLabel(program.type, shown, card.locale), goal: card.goal }), card.locale),
@@ -220,13 +231,14 @@ export async function createLoyaltyObject(http: GoogleWalletHttp, card: GoogleCa
 }
 
 // Solde complet (jamais « +1 ») avec la bannière et les champs qui en dépendent ; objet absent
-// chez Google (404) : recréé avec l'état courant.
+// chez Google (404) : recréé avec l'état courant. La valeur Smart Tap suit aussi : une carte créée
+// avant l'activation la reçoit à sa prochaine mise à jour.
 export async function updateLoyaltyObject(http: GoogleWalletHttp, card: GoogleCardData): Promise<void> {
-  const { id, state, loyaltyPoints, secondaryLoyaltyPoints, heroImage, textModulesData } = buildLoyaltyObject(card);
+  const { id, state, loyaltyPoints, secondaryLoyaltyPoints, heroImage, textModulesData, smartTapRedemptionValue } = buildLoyaltyObject(card);
   const response = await http({
     method: "PATCH",
     path: `/loyaltyObject/${id}`,
-    body: { state, loyaltyPoints, secondaryLoyaltyPoints, heroImage, textModulesData },
+    body: { state, loyaltyPoints, secondaryLoyaltyPoints, heroImage, textModulesData, ...(smartTapRedemptionValue ? { smartTapRedemptionValue } : {}) },
   });
   if (response.status === 404) return createLoyaltyObject(http, card);
   if (!ok(response)) fail("mise à jour de carte", response);

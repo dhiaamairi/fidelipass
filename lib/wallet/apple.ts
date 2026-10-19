@@ -48,6 +48,15 @@ export function appleWalletConfigured(): boolean {
   );
 }
 
+// Lecture NFC au comptoir (protocole Apple VAS) : un lecteur compatible, branché en USB comme une
+// douchette, tape le message de la carte. Il faut un certificat de carte avec le droit NFC (accordé
+// par Apple sur demande) et la clé publique du lecteur (X.509 SubjectPublicKeyInfo, ECDH P-256, en
+// base64). Sans eux, aucune carte ne porte de NFC : l'iPhone refuserait une carte NFC mal signée.
+export function appleNfcPublicKey(): string | null {
+  const key = process.env.APPLE_NFC_PUBLIC_KEY?.replace(/\s/g, "");
+  return key ? key : null;
+}
+
 // Les PEM des variables d'environnement arrivent souvent sur une ligne, avec des « \n » littéraux.
 function pem(name: string): string {
   return requireEnv(name).replace(/\\n/g, "\n");
@@ -175,6 +184,9 @@ export async function buildApplePass(data: ApplePassData): Promise<Buffer> {
   // Règles bonus du programme (« Double tampon le mardi »), sous les règles.
   if (data.program.bonuses?.length) pass.backFields.splice(1, 0, { key: "bonus", label: "Bonus", value: data.program.bonuses.join("\n") });
   pass.setBarcodes({ message: `fp:${data.qrToken}`, format: "PKBarcodeFormatQR", messageEncoding: "iso-8859-1" });
+  // Même contenu que le QR : le comptoir reçoit la carte du lecteur NFC comme d'une douchette.
+  const nfcKey = appleNfcPublicKey();
+  if (nfcKey && !data.expired) pass.setNFC({ message: `fp:${data.qrToken}`, encryptionPublicKey: nfcKey });
   const locations = data.stores.flatMap((s) =>
     s.lat !== null && s.lng !== null
       ? [{ latitude: s.lat, longitude: s.lng, relevantText: t("pass.nearby", { merchant: data.merchant.name }) }]
