@@ -996,6 +996,82 @@
       "car-wash": {
         "label": "Car wash",
         "keywords": "car wash station"
+      },
+      "mustache": {
+        "label": "Moustache",
+        "keywords": "barber beard retro"
+      },
+      "beard": {
+        "label": "Beard",
+        "keywords": "barber beard trim"
+      },
+      "barber-pole": {
+        "label": "Barber pole",
+        "keywords": "barber hairdresser salon"
+      },
+      "hair-clipper": {
+        "label": "Clippers",
+        "keywords": "barber cut fade"
+      },
+      "shaving-brush": {
+        "label": "Shaving brush",
+        "keywords": "barber shave foam"
+      },
+      "eyelash": {
+        "label": "Lashes",
+        "keywords": "lash extensions eyes make-up"
+      },
+      "mirror": {
+        "label": "Mirror",
+        "keywords": "salon hairdressing make-up"
+      },
+      "perfume": {
+        "label": "Perfume",
+        "keywords": "perfumery bottle scent"
+      },
+      "takeaway-cup": {
+        "label": "Takeaway cup",
+        "keywords": "coffee to go coffee shop"
+      },
+      "moka-pot": {
+        "label": "Moka pot",
+        "keywords": "coffee moka espresso"
+      },
+      "espresso-machine": {
+        "label": "Espresso machine",
+        "keywords": "coffee bar barista"
+      },
+      "bread": {
+        "label": "Country loaf",
+        "keywords": "bakery sourdough bread"
+      },
+      "muffin": {
+        "label": "Muffin",
+        "keywords": "pastry snack brunch"
+      },
+      "pretzel": {
+        "label": "Pretzel",
+        "keywords": "bakery alsace snack"
+      },
+      "wrap": {
+        "label": "Wrap",
+        "keywords": "snack tortilla burrito"
+      },
+      "soda-can": {
+        "label": "Can",
+        "keywords": "soda cold drink snack"
+      },
+      "smoothie": {
+        "label": "Smoothie",
+        "keywords": "juice bar milkshake fruit"
+      },
+      "bouquet": {
+        "label": "Bouquet",
+        "keywords": "florist flowers gift"
+      },
+      "potted-plant": {
+        "label": "Potted plant",
+        "keywords": "florist garden centre decor"
       }
     },
     "art": {
@@ -1198,6 +1274,66 @@
       "coeur": {
         "label": "Heart",
         "keywords": "love loyalty"
+      },
+      "moustache": {
+        "label": "Moustache",
+        "keywords": "barber beard retro"
+      },
+      "blaireau": {
+        "label": "Shaving brush",
+        "keywords": "barber shave foam"
+      },
+      "tondeuse": {
+        "label": "Clippers",
+        "keywords": "barber cut fade"
+      },
+      "enseigne": {
+        "label": "Barber pole",
+        "keywords": "barber hairdresser salon"
+      },
+      "gobelet": {
+        "label": "Takeaway coffee",
+        "keywords": "coffee shop cup"
+      },
+      "grains": {
+        "label": "Coffee beans",
+        "keywords": "roaster coffee"
+      },
+      "sandwich": {
+        "label": "Panini",
+        "keywords": "snack sandwich toastie"
+      },
+      "wrap": {
+        "label": "Wrap",
+        "keywords": "snack tortilla chicken"
+      },
+      "nuggets": {
+        "label": "Nuggets",
+        "keywords": "chicken snack fast food"
+      },
+      "canette": {
+        "label": "Can",
+        "keywords": "soda drink snack"
+      },
+      "smoothie": {
+        "label": "Smoothie",
+        "keywords": "juice bar milkshake fruit"
+      },
+      "pain": {
+        "label": "Country bread",
+        "keywords": "bakery loaf"
+      },
+      "bouquet": {
+        "label": "Bouquet",
+        "keywords": "florist flowers"
+      },
+      "plante": {
+        "label": "Plant",
+        "keywords": "florist garden centre decor"
+      },
+      "parfum": {
+        "label": "Perfume",
+        "keywords": "perfumery beauty scent"
       }
     },
     "library": {
@@ -1263,7 +1399,20 @@
       "cloud": "Cloud",
       "bubble": "Bubble",
       "ticket": "Ticket",
-      "postage": "Postage stamp"
+      "postage": "Postage stamp",
+      "cup": "Cup",
+      "bean": "Coffee bean",
+      "scissors": "Scissors",
+      "mustache": "Moustache",
+      "cone": "Cone",
+      "pizza": "Pizza slice",
+      "crown": "Crown",
+      "paw": "Paw",
+      "tag": "Tag",
+      "capsule": "Capsule",
+      "house": "House",
+      "daisy": "Daisy",
+      "gear": "Gear"
     },
     "styles": {
       "sober": "Sober and professional",
@@ -1281,7 +1430,8 @@
       "luxe": "Black and gold",
       "vif": "Bright colour",
       "chaleureux": "Handmade",
-      "nature": "Nature"
+      "nature": "Nature",
+      "decor": "Decoration"
     },
     "palettes": {
       "nuit": "Midnight blue",
@@ -1319,7 +1469,18 @@
       "confetti": "Confetti",
       "stars": "Stars",
       "hearts": "Hearts",
-      "crosses": "Crosses"
+      "crosses": "Crosses",
+      "chevrons": "Chevrons",
+      "triangles": "Triangles",
+      "rings": "Rings",
+      "diamonds": "Diamonds",
+      "scales": "Scales",
+      "sunburst": "Sunburst",
+      "halftone": "Halftone",
+      "beans": "Coffee beans",
+      "leaves": "Leaves",
+      "sparkles": "Sparkles",
+      "tartan": "Tartan"
     },
     "templateGroups": {
       "pro": "Professional and sober",
@@ -1587,6 +1748,110 @@
       "aquarelle": {
         "name": "Watercolour",
         "sector": "Soft, artistic"
+      },
+      "pizza-vichy": {
+        "name": "Checked tablecloth",
+        "sector": "Pizzeria, trattoria"
+      },
+      "snack-pop": {
+        "name": "Snack pop",
+        "sector": "Burgers, fries"
+      },
+      "wrap-street": {
+        "name": "Street wrap",
+        "sector": "Wraps, sandwiches"
+      },
+      "agrumes": {
+        "name": "Citrus",
+        "sector": "Juices, healthy"
+      },
+      "fournil": {
+        "name": "Bakehouse",
+        "sector": "Artisan bakery"
+      },
+      "cornet": {
+        "name": "Cone",
+        "sector": "Ice cream, desserts"
+      },
+      "bonbons": {
+        "name": "Sweets",
+        "sector": "Confectionery, snacks"
+      },
+      "torrefacteur": {
+        "name": "Roaster",
+        "sector": "Specialty coffee"
+      },
+      "tasse": {
+        "name": "Steaming cup",
+        "sector": "Coffee shop"
+      },
+      "smoothie-bar": {
+        "name": "Smoothie bar",
+        "sector": "Juices, smoothies"
+      },
+      "a-emporter": {
+        "name": "To go",
+        "sector": "Takeaway coffee"
+      },
+      "gentleman": {
+        "name": "Gentleman",
+        "sector": "Barber, beard"
+      },
+      "ciseaux": {
+        "name": "Scissors",
+        "sector": "Barber, hairdressing"
+      },
+      "barber-shop": {
+        "name": "Barber shop",
+        "sector": "American barber"
+      },
+      "parfumerie": {
+        "name": "Perfumery",
+        "sector": "Perfumes, cosmetics"
+      },
+      "marguerite": {
+        "name": "Daisy",
+        "sector": "Florist, garden centre"
+      },
+      "patte": {
+        "name": "Little paw",
+        "sector": "Pet shop, grooming"
+      },
+      "etiquette": {
+        "name": "Price tag",
+        "sector": "Boutique, ready-to-wear"
+      },
+      "engrenage": {
+        "name": "Gear",
+        "sector": "Garage, repairs"
+      },
+      "gelule": {
+        "name": "Capsule",
+        "sector": "Pharmacy, health products"
+      },
+      "maison": {
+        "name": "House",
+        "sector": "Real estate, concierge"
+      },
+      "royal": {
+        "name": "Royal",
+        "sector": "VIP, premium"
+      },
+      "pop-art": {
+        "name": "Pop art",
+        "sector": "Colourful, fun"
+      },
+      "confettis": {
+        "name": "Confetti",
+        "sector": "Parties, birthdays"
+      },
+      "jungle": {
+        "name": "Jungle",
+        "sector": "Summer, nature"
+      },
+      "rayons": {
+        "name": "Sunrays",
+        "sector": "Retro, sunshine"
       }
     },
     "sectors": {
@@ -1908,6 +2173,29 @@
           }
         }
       }
+    },
+    "decors": {
+      "cafe": "Coffee beans",
+      "barbier": "Barber tools",
+      "snack": "Snack",
+      "boulangerie": "Bakery",
+      "douceurs": "Sweets",
+      "agrumes": "Citrus",
+      "fleurs": "Flowers",
+      "feuillage": "Tropical leaves",
+      "fete": "Party",
+      "photo-sushi": "Sushi platter",
+      "photo-epicerie": "Groceries",
+      "photo-burger": "Burger and fries",
+      "photo-pizza": "Pizza",
+      "photo-cafe": "Coffee and croissants",
+      "photo-boulangerie": "Breads",
+      "photo-patisserie": "Pastries",
+      "photo-barbier": "Barber",
+      "photo-beaute": "Cosmetics",
+      "photo-fleurs": "Bouquets",
+      "photo-streetfood": "Street food",
+      "photo-jus": "Fresh juices"
     }
   },
   "program": {
@@ -2005,7 +2293,7 @@
     "shapeBadge": "Reward badge shape",
     "iconStamps": "Stamp icon",
     "iconBadge": "Badge icon",
-    "iconHint": "Over 200 line icons by theme, 50 colour illustrations, or your logo.",
+    "iconHint": "Over 230 line icons by theme, 65 colour illustrations, or your logo.",
     "noIcon": "No icon (shape only)",
     "weight": "Icon line thickness",
     "colorsStamp": "Stamp colours",
@@ -2137,6 +2425,17 @@
       "order": {
         "stamps-first": "Stamps, then fields",
         "fields-first": "Fields, then stamps"
+      },
+      "frame": {
+        "none": "None",
+        "thin": "Thin",
+        "double": "Double",
+        "dashed": "Dashed"
+      },
+      "finish": {
+        "flat": "Matte",
+        "gloss": "Glossy",
+        "grain": "Paper grain"
       }
     },
     "webCard": "Web card",
@@ -2145,7 +2444,40 @@
     "logoSize": "Logo size",
     "qrSize": "QR code size",
     "corners": "Card corners",
-    "blockOrder": "Block order"
+    "blockOrder": "Block order",
+    "silhouetteHint": "Object shape: it reads better without an icon inside.",
+    "removeIcon": "Remove the icon",
+    "effectTitle": "Stamp effect",
+    "effectHint": "Applied to filled slots, on the web card as in Apple Wallet and Google Wallet.",
+    "gradientStyle": "Gradient type",
+    "center": "Centre",
+    "edges": "Edges",
+    "middle": "Middle",
+    "threeColors": "Three-colour gradient",
+    "threeColorsHint": "Adds a colour in the middle of the gradient.",
+    "decorTitle": "Cut-out decoration",
+    "decorHint": "Images without a background placed on the banner, behind the stamps: product photos or illustrations. Same result on the web card, Apple Wallet and Google Wallet.",
+    "decorKind": "Type of decoration",
+    "decors": "Decorations",
+    "noDecor": "No decoration",
+    "decorOpacity": "Decoration strength",
+    "frame": "Border",
+    "finish": "Finish",
+    "effects": {
+      "none": "None",
+      "ring": "Seal",
+      "shadow": "Shadow",
+      "badge": "Badge",
+      "sticker": "Sticker"
+    },
+    "gradientStyles": {
+      "linear": "Linear",
+      "radial": "Radial"
+    },
+    "decorGroups": {
+      "photo": "Cut-out photos",
+      "illustration": "Illustrations"
+    }
   },
   "pickers": {
     "lowContrast": "Hard to read on {against} (contrast {ratio}:1).",

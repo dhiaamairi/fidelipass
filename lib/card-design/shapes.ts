@@ -24,9 +24,23 @@ export type ShapeId =
   | "cloud"
   | "bubble"
   | "ticket"
-  | "postage";
+  | "postage"
+  | "cup"
+  | "bean"
+  | "scissors"
+  | "mustache"
+  | "cone"
+  | "pizza"
+  | "crown"
+  | "paw"
+  | "tag"
+  | "capsule"
+  | "house"
+  | "daisy"
+  | "gear";
 
-type Shape = { label: string; path: string; icon: { cx: number; cy: number; size: number } };
+// `silhouette` : forme d'objet (tasse, ciseaux…), plus parlante sans icône ; l'éditeur le signale.
+type Shape = { label: string; path: string; icon: { cx: number; cy: number; size: number }; silhouette?: boolean };
 
 const round = (n: number) => Math.round(n * 100) / 100;
 
@@ -71,6 +85,50 @@ function scallop(bumps: number, radius: number, bump: number): string {
   };
   const arcs = Array.from({ length: bumps }, (_, i) => `A${bump} ${bump} 0 0 1 ${point(i + 1)}`);
   return `M${point(0)}${arcs.join("")}Z`;
+}
+
+// Marguerite : pétales ronds (arcs de plus d'un demi-cercle) entre des points répartis sur un cercle.
+function petals(count: number, radius: number, petal: number): string {
+  const point = (i: number) => {
+    const angle = ((-90 - 180 / count + (360 / count) * i) * Math.PI) / 180;
+    return `${round(50 + radius * Math.cos(angle))} ${round(50 + radius * Math.sin(angle))}`;
+  };
+  const arcs = Array.from({ length: count }, (_, i) => `A${petal} ${petal} 0 1 1 ${point(i + 1)}`);
+  return `M${point(0)}${arcs.join("")}Z`;
+}
+
+// Engrenage : dents à sommet plat, reliées par des arcs du cercle de base.
+function gear(teeth: number, outer: number, inner: number): string {
+  const at = (radius: number, deg: number) => {
+    const angle = ((deg - 90) * Math.PI) / 180;
+    return `${round(50 + radius * Math.cos(angle))} ${round(50 + radius * Math.sin(angle))}`;
+  };
+  const step = 360 / teeth;
+  const parts = Array.from({ length: teeth }, (_, i) => {
+    const a = step * i;
+    return `${i === 0 ? "M" : "A"}${i === 0 ? "" : `${inner} ${inner} 0 0 1 `}${at(inner, a - step * 0.3)}L${at(outer, a - step * 0.17)}L${at(outer, a + step * 0.17)}L${at(inner, a + step * 0.3)}`;
+  });
+  return `${parts.join("")}A${inner} ${inner} 0 0 1 ${at(inner, -step * 0.3)}Z`;
+}
+
+// Ellipse (éventuellement tournée) en deux arcs ; `clockwise` règle le sens du tracé : les parties
+// d'une forme tracées dans le même sens s'additionnent, en sens contraire elles se creusent.
+function ellipse(cx: number, cy: number, rx: number, ry: number, deg = 0, clockwise = true): string {
+  const angle = (deg * Math.PI) / 180;
+  const dx = rx * Math.cos(angle);
+  const dy = rx * Math.sin(angle);
+  const sweep = clockwise ? 1 : 0;
+  const a = `${round(cx - dx)} ${round(cy - dy)}`;
+  const b = `${round(cx + dx)} ${round(cy + dy)}`;
+  return `M${a}A${rx} ${ry} ${deg} 1 ${sweep} ${b}A${rx} ${ry} ${deg} 1 ${sweep} ${a}Z`;
+}
+
+// Ciseaux ouverts : deux anneaux (creusés) et deux lames qui se croisent au pivot.
+function scissors(): string {
+  const ring = (cx: number) => `${ellipse(cx, 78, 15, 15)}${ellipse(cx, 78, 8, 8, 0, false)}`;
+  const left = "M31.8 64.4L84 9Q89 5 88.5 10Q70 42 40.2 71.6Z";
+  const right = "M68.2 64.4L59.8 71.6Q30 42 11.5 10Q11 5 16 9Z"; // symétrique, tracé dans le même sens
+  return `${left}${right}${ring(27)}${ring(73)}`;
 }
 
 const CENTER = { cx: 50, cy: 50, size: 52 };
@@ -123,6 +181,54 @@ export const STAMP_SHAPES: Record<ShapeId, Shape> = {
     icon: { cx: 50, cy: 50, size: 40 },
   },
   postage: { label: "Timbre", path: postage(6, 4, 3.4), icon: { cx: 50, cy: 50, size: 48 } },
+  // Silhouettes de métier : la case prend la forme de l'objet.
+  cup: {
+    label: "Tasse",
+    path: "M12 24H76V32C88 30 97 38 97 50C97 63 86 71 72 71C67 84 57 92 44 92C30 92 19 83 16 70ZM76 41C76 50 75 56 73 62C82 61 87 56 87 50C87 44 82 40 76 41Z",
+    icon: { cx: 44, cy: 54, size: 38 },
+    silhouette: true,
+  },
+  bean: {
+    label: "Grain de café",
+    path: `${ellipse(50, 50, 45, 33, -35, false)}M24 70C36 56 44 64 50 50C56 36 64 44 76 30C67.6 48.8 59.6 40.8 53.6 54.8C47.6 68.8 39.6 60.8 24 70Z`,
+    icon: { cx: 50, cy: 50, size: 30 },
+    silhouette: true,
+  },
+  scissors: { label: "Ciseaux", path: scissors(), icon: { cx: 50, cy: 53, size: 14 }, silhouette: true },
+  mustache: {
+    label: "Moustache",
+    path: "M50 36C58 24 72 24 80 32C86 38 92 36 96 22C99 44 88 62 72 62C62 62 55 58 50 66C45 58 38 62 28 62C12 62 1 44 4 22C8 36 14 38 20 32C28 24 42 24 50 36Z",
+    icon: { cx: 50, cy: 48, size: 16 },
+    silhouette: true,
+  },
+  cone: {
+    label: "Cornet",
+    path: "M18 46A32 32 0 1 1 82 46C85 52 80 56 74 53L52.5 93Q50 97 47.5 93L26 53C20 56 15 52 18 46Z",
+    icon: { cx: 50, cy: 33, size: 34 },
+    silhouette: true,
+  },
+  pizza: { label: "Part de pizza", path: "M6 20Q50 2 94 20L56 91Q50 99 44 91Z", icon: { cx: 50, cy: 38, size: 32 }, silhouette: true },
+  crown: { label: "Couronne", path: "M8 28L30 50L50 12L70 50L92 28L85 82Q84 88 78 88H22Q16 88 15 82Z", icon: { cx: 50, cy: 66, size: 30 }, silhouette: true },
+  paw: {
+    label: "Patte",
+    path: `M50 46C64 46 80 62 80 76C80 88 70 93 60 90C55 89 53 87 50 87C47 87 45 89 40 90C30 93 20 88 20 76C20 62 36 46 50 46Z${ellipse(17, 45, 12, 9, 70)}${ellipse(37, 20, 13, 10, 80)}${ellipse(63, 20, 13, 10, 100)}${ellipse(83, 45, 12, 9, 110)}`,
+    icon: { cx: 50, cy: 70, size: 28 },
+    silhouette: true,
+  },
+  tag: {
+    label: "Étiquette",
+    path: `M30 18H90A6 6 0 0 1 96 24V76A6 6 0 0 1 90 82H30L4 50Z${ellipse(22, 50, 6, 6, 0, false)}`,
+    icon: { cx: 61, cy: 50, size: 40 },
+  },
+  capsule: {
+    label: "Gélule",
+    path: "M50 83.94L83.94 50A24 24 0 0 0 50 16.06L16.06 50A24 24 0 0 0 50 83.94ZM35.5 33.38L66.62 64.5L64.5 66.62L33.38 35.5Z",
+    icon: { cx: 61, cy: 39, size: 24 },
+    silhouette: true,
+  },
+  house: { label: "Maison", path: "M50 5L95 45H84V93H16V45H5Z", icon: { cx: 50, cy: 66, size: 36 } },
+  daisy: { label: "Marguerite", path: petals(6, 26, 15), icon: { cx: 50, cy: 50, size: 40 } },
+  gear: { label: "Engrenage", path: gear(10, 49, 39), icon: { cx: 50, cy: 50, size: 44 } },
 };
 
 export const SHAPE_IDS = Object.keys(STAMP_SHAPES) as [ShapeId, ...ShapeId[]];

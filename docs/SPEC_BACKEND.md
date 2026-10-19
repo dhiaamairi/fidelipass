@@ -572,8 +572,11 @@ attend le lendemain.
   `webServiceURL`, `authenticationToken = card.apple_auth_token`, `serialNumber = card.apple_serial`.
 - Design : couleurs de fond, de texte et de libellés du design ; bandeau `strip.png` (375 × 123 pt,
   @2x et @3x, le @3x omis au-delà de 300 Ko) dessiné côté serveur par `next/og`
-  (`lib/card-design/png.ts`) : fond (couleur, dégradé, photo recadrée et son voile) et tampons, même
-  géométrie que la carte web (`lib/card-design/render.ts`). Logo envoyé dans l'éditeur
+  (`lib/card-design/png.ts`) : fond (couleur, dégradé linéaire ou radial à deux ou trois couleurs,
+  motif, photo recadrée et son voile), décor détouré éventuel (`design.decor` : PNG transparent de
+  `public/card-library/decors`, photos de produits ou illustrations, avec son opacité) et tampons
+  (forme, icône, effet), même géométrie que la carte web (`lib/card-design/render.ts`). Le liseré
+  et la finition (`layout.frame`, `layout.finish`) ne concernent que la carte web. Logo envoyé dans l'éditeur
   (`logo.png`, 160 × 50 pt, @2x et @3x), sinon logo HTTPS du commerce ; `logoText` = nom du
   commerce, sauf si un logo est envoyé avec « afficher le nom » désactivé. Les images de
   `public/card-library` sont embarquées dans les fonctions concernées (`outputFileTracingIncludes`).

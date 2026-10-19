@@ -996,6 +996,82 @@
       "car-wash": {
         "label": "Autolavaggio",
         "keywords": "lavaggio auto stazione"
+      },
+      "mustache": {
+        "label": "Baffi",
+        "keywords": "barbiere barba rétro"
+      },
+      "beard": {
+        "label": "Barba",
+        "keywords": "barbiere regolazione barba"
+      },
+      "barber-pole": {
+        "label": "Insegna da barbiere",
+        "keywords": "barbiere parrucchiere salone"
+      },
+      "hair-clipper": {
+        "label": "Tosatrice",
+        "keywords": "barbiere taglio sfumatura"
+      },
+      "shaving-brush": {
+        "label": "Pennello da barba",
+        "keywords": "barbiere rasatura schiuma"
+      },
+      "eyelash": {
+        "label": "Ciglia",
+        "keywords": "extension ciglia sguardo trucco"
+      },
+      "mirror": {
+        "label": "Specchio",
+        "keywords": "salone parrucchiere trucco"
+      },
+      "perfume": {
+        "label": "Profumo",
+        "keywords": "profumeria flacone fragranza"
+      },
+      "takeaway-cup": {
+        "label": "Bicchiere da asporto",
+        "keywords": "caffè da asporto coffee shop"
+      },
+      "moka-pot": {
+        "label": "Moka",
+        "keywords": "caffè moka espresso"
+      },
+      "espresso-machine": {
+        "label": "Macchina espresso",
+        "keywords": "caffè bar barista"
+      },
+      "bread": {
+        "label": "Pagnotta",
+        "keywords": "panetteria pane casereccio"
+      },
+      "muffin": {
+        "label": "Muffin",
+        "keywords": "pasticceria merenda brunch"
+      },
+      "pretzel": {
+        "label": "Brezel",
+        "keywords": "panetteria alsazia snack"
+      },
+      "wrap": {
+        "label": "Wrap",
+        "keywords": "snack tortilla burrito"
+      },
+      "soda-can": {
+        "label": "Lattina",
+        "keywords": "bibita fresca snack"
+      },
+      "smoothie": {
+        "label": "Smoothie",
+        "keywords": "bar dei succhi frullato frutta"
+      },
+      "bouquet": {
+        "label": "Bouquet",
+        "keywords": "fiorista fiori regalo"
+      },
+      "potted-plant": {
+        "label": "Pianta in vaso",
+        "keywords": "fiorista vivaio arredo"
       }
     },
     "art": {
@@ -1198,6 +1274,66 @@
       "coeur": {
         "label": "Cuore",
         "keywords": "amore fedeltà"
+      },
+      "moustache": {
+        "label": "Baffi",
+        "keywords": "barbiere barba rétro"
+      },
+      "blaireau": {
+        "label": "Pennello da barba",
+        "keywords": "barbiere rasatura schiuma"
+      },
+      "tondeuse": {
+        "label": "Tosatrice",
+        "keywords": "barbiere taglio sfumatura"
+      },
+      "enseigne": {
+        "label": "Insegna da barbiere",
+        "keywords": "barbiere parrucchiere salone"
+      },
+      "gobelet": {
+        "label": "Caffè da asporto",
+        "keywords": "coffee shop bicchiere"
+      },
+      "grains": {
+        "label": "Chicchi di caffè",
+        "keywords": "torrefazione caffè"
+      },
+      "sandwich": {
+        "label": "Panino",
+        "keywords": "snack sandwich toast"
+      },
+      "wrap": {
+        "label": "Wrap",
+        "keywords": "snack tortilla pollo"
+      },
+      "nuggets": {
+        "label": "Nuggets",
+        "keywords": "pollo snack fast food"
+      },
+      "canette": {
+        "label": "Lattina",
+        "keywords": "bibita bevanda snack"
+      },
+      "smoothie": {
+        "label": "Smoothie",
+        "keywords": "bar dei succhi frullato frutta"
+      },
+      "pain": {
+        "label": "Pane casereccio",
+        "keywords": "panetteria pagnotta"
+      },
+      "bouquet": {
+        "label": "Bouquet",
+        "keywords": "fiorista fiori"
+      },
+      "plante": {
+        "label": "Pianta",
+        "keywords": "fiorista vivaio arredo"
+      },
+      "parfum": {
+        "label": "Profumo",
+        "keywords": "profumeria bellezza fragranza"
       }
     },
     "library": {
@@ -1263,7 +1399,20 @@
       "cloud": "Nuvola",
       "bubble": "Bolla",
       "ticket": "Biglietto",
-      "postage": "Francobollo"
+      "postage": "Francobollo",
+      "cup": "Tazza",
+      "bean": "Chicco di caffè",
+      "scissors": "Forbici",
+      "mustache": "Baffi",
+      "cone": "Cono",
+      "pizza": "Fetta di pizza",
+      "crown": "Corona",
+      "paw": "Zampa",
+      "tag": "Etichetta",
+      "capsule": "Capsula",
+      "house": "Casa",
+      "daisy": "Margherita",
+      "gear": "Ingranaggio"
     },
     "styles": {
       "sober": "Sobrio e professionale",
@@ -1281,7 +1430,8 @@
       "luxe": "Nero e oro",
       "vif": "Colore vivace",
       "chaleureux": "Fatto a mano",
-      "nature": "Natura"
+      "nature": "Natura",
+      "decor": "Decorazione"
     },
     "palettes": {
       "nuit": "Blu notte",
@@ -1319,7 +1469,18 @@
       "confetti": "Coriandoli",
       "stars": "Stelle",
       "hearts": "Cuori",
-      "crosses": "Croci"
+      "crosses": "Croci",
+      "chevrons": "Chevron",
+      "triangles": "Triangoli",
+      "rings": "Anelli",
+      "diamonds": "Rombi",
+      "scales": "Squame",
+      "sunburst": "Raggi",
+      "halftone": "Retino",
+      "beans": "Chicchi di caffè",
+      "leaves": "Foglie",
+      "sparkles": "Scintille",
+      "tartan": "Scozzese"
     },
     "templateGroups": {
       "pro": "Professionale e sobrio",
@@ -1587,6 +1748,110 @@
       "aquarelle": {
         "name": "Acquerello",
         "sector": "Delicato, artistico"
+      },
+      "pizza-vichy": {
+        "name": "Tovaglia a quadri",
+        "sector": "Pizzeria, trattoria"
+      },
+      "snack-pop": {
+        "name": "Snack pop",
+        "sector": "Burger, patatine"
+      },
+      "wrap-street": {
+        "name": "Street wrap",
+        "sector": "Wrap, panini"
+      },
+      "agrumes": {
+        "name": "Agrumi",
+        "sector": "Succhi, healthy"
+      },
+      "fournil": {
+        "name": "Forno",
+        "sector": "Panetteria artigianale"
+      },
+      "cornet": {
+        "name": "Cono",
+        "sector": "Gelateria, dessert"
+      },
+      "bonbons": {
+        "name": "Caramelle",
+        "sector": "Dolciumi, merenda"
+      },
+      "torrefacteur": {
+        "name": "Torrefazione",
+        "sector": "Caffè specialty"
+      },
+      "tasse": {
+        "name": "Tazza fumante",
+        "sector": "Coffee shop"
+      },
+      "smoothie-bar": {
+        "name": "Smoothie bar",
+        "sector": "Succhi, smoothie"
+      },
+      "a-emporter": {
+        "name": "Da asporto",
+        "sector": "Caffè da asporto"
+      },
+      "gentleman": {
+        "name": "Gentleman",
+        "sector": "Barbiere, barba"
+      },
+      "ciseaux": {
+        "name": "Forbici",
+        "sector": "Barbiere, parrucchiere"
+      },
+      "barber-shop": {
+        "name": "Barber shop",
+        "sector": "Barbiere americano"
+      },
+      "parfumerie": {
+        "name": "Profumeria",
+        "sector": "Profumi, cosmetici"
+      },
+      "marguerite": {
+        "name": "Margherita",
+        "sector": "Fiorista, vivaio"
+      },
+      "patte": {
+        "name": "Zampetta",
+        "sector": "Negozio animali, toelettatura"
+      },
+      "etiquette": {
+        "name": "Etichetta",
+        "sector": "Boutique, prêt-à-porter"
+      },
+      "engrenage": {
+        "name": "Ingranaggio",
+        "sector": "Officina, riparazioni"
+      },
+      "gelule": {
+        "name": "Capsula",
+        "sector": "Farmacia, parafarmacia"
+      },
+      "maison": {
+        "name": "Casa",
+        "sector": "Immobiliare, portineria"
+      },
+      "royal": {
+        "name": "Reale",
+        "sector": "VIP, premium"
+      },
+      "pop-art": {
+        "name": "Pop art",
+        "sector": "Colorato, divertente"
+      },
+      "confettis": {
+        "name": "Coriandoli",
+        "sector": "Feste, compleanni"
+      },
+      "jungle": {
+        "name": "Giungla",
+        "sector": "Estate, natura"
+      },
+      "rayons": {
+        "name": "Raggi",
+        "sector": "Rétro, sole"
       }
     },
     "sectors": {
@@ -1908,6 +2173,29 @@
           }
         }
       }
+    },
+    "decors": {
+      "cafe": "Chicchi di caffè",
+      "barbier": "Attrezzi da barbiere",
+      "snack": "Snack",
+      "boulangerie": "Panetteria",
+      "douceurs": "Dolcetti",
+      "agrumes": "Agrumi",
+      "fleurs": "Fiori",
+      "feuillage": "Fogliame tropicale",
+      "fete": "Festa",
+      "photo-sushi": "Vassoio di sushi",
+      "photo-epicerie": "Drogheria",
+      "photo-burger": "Burger e patatine",
+      "photo-pizza": "Pizza",
+      "photo-cafe": "Caffè e cornetti",
+      "photo-boulangerie": "Pani",
+      "photo-patisserie": "Pasticcini",
+      "photo-barbier": "Barbiere",
+      "photo-beaute": "Cosmetici",
+      "photo-fleurs": "Mazzi di fiori",
+      "photo-streetfood": "Street food",
+      "photo-jus": "Succhi freschi"
     }
   },
   "program": {
@@ -2005,7 +2293,7 @@
     "shapeBadge": "Forma del badge del premio",
     "iconStamps": "Icona dei timbri",
     "iconBadge": "Icona del badge",
-    "iconHint": "Oltre 200 icone al tratto per tema, 50 illustrazioni a colori, oppure il tuo logo.",
+    "iconHint": "Oltre 230 icone al tratto per tema, 65 illustrazioni a colori, oppure il tuo logo.",
     "noIcon": "Senza icona (solo forma)",
     "weight": "Spessore del tratto delle icone",
     "colorsStamp": "Colori del timbro",
@@ -2137,6 +2425,17 @@
       "order": {
         "stamps-first": "Timbri, poi campi",
         "fields-first": "Campi, poi timbri"
+      },
+      "frame": {
+        "none": "Nessuno",
+        "thin": "Sottile",
+        "double": "Doppio",
+        "dashed": "Tratteggiato"
+      },
+      "finish": {
+        "flat": "Opaca",
+        "gloss": "Lucida",
+        "grain": "Grana carta"
       }
     },
     "webCard": "Carta web",
@@ -2145,7 +2444,40 @@
     "logoSize": "Dimensione del logo",
     "qrSize": "Dimensione del QR code",
     "corners": "Angoli della carta",
-    "blockOrder": "Ordine dei blocchi"
+    "blockOrder": "Ordine dei blocchi",
+    "silhouetteHint": "Forma di oggetto: si legge meglio senza icona all'interno.",
+    "removeIcon": "Togli l'icona",
+    "effectTitle": "Effetto dei timbri",
+    "effectHint": "Applicato alle caselle piene, sulla carta web come in Apple Wallet e Google Wallet.",
+    "gradientStyle": "Tipo di sfumatura",
+    "center": "Centro",
+    "edges": "Bordi",
+    "middle": "Intermedio",
+    "threeColors": "Sfumatura a tre colori",
+    "threeColorsHint": "Aggiunge un colore al centro della sfumatura.",
+    "decorTitle": "Decorazione scontornata",
+    "decorHint": "Immagini senza sfondo posate sulla fascia, dietro i timbri: foto di prodotti o illustrazioni. Stessa resa sulla carta web, Apple Wallet e Google Wallet.",
+    "decorKind": "Tipo di decorazione",
+    "decors": "Decorazioni",
+    "noDecor": "Nessuna decorazione",
+    "decorOpacity": "Intensità della decorazione",
+    "frame": "Bordino",
+    "finish": "Finitura",
+    "effects": {
+      "none": "Nessuno",
+      "ring": "Sigillo",
+      "shadow": "Ombra",
+      "badge": "Bollino",
+      "sticker": "Adesivo"
+    },
+    "gradientStyles": {
+      "linear": "Lineare",
+      "radial": "Radiale"
+    },
+    "decorGroups": {
+      "photo": "Foto scontornate",
+      "illustration": "Illustrazioni"
+    }
   },
   "pickers": {
     "lowContrast": "Poco leggibile su {against} (contrasto {ratio}:1).",

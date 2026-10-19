@@ -7,7 +7,7 @@
 // pour la carte web : Apple et Google imposent leur mise en page.
 import { useState } from "react";
 import { renderSVG } from "uqr";
-import { backdropPhoto, gradientCss, walletStripBackground } from "@/lib/card-design/banner";
+import { backdropPhoto, gradientCss, stripDecor, walletStripBackground } from "@/lib/card-design/banner";
 import { stampArtPath } from "@/lib/card-design/library";
 import { patternTree } from "@/lib/card-design/patterns";
 import { stripTree, usesStampGrid, type CardState } from "@/lib/card-design/render";
@@ -36,6 +36,34 @@ const LOGO: Record<CardLayout["logoSize"], { img: string; letter: string }> = {
   large: { img: "h-14 max-w-52", letter: "size-12 text-xl" },
 };
 const QR_WIDTH: Record<CardLayout["qrSize"], string> = { small: "w-36", medium: "w-48", large: "w-60" };
+// Liseré intérieur, à 6 px du bord : ses coins suivent ceux de la carte.
+const INNER_CORNERS: Record<CardLayout["corners"], string> = { square: "rounded-[3px]", rounded: "rounded-[16px]", round: "rounded-[28px]" };
+// Grain de papier : bruit SVG dessiné par le navigateur, sans image à télécharger.
+const GRAIN =
+  "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E\")";
+
+// Liseré (couleur des libellés) et finition de la carte web : décor par-dessus le fond, sans
+// toucher au contenu.
+function CardFinish({ layout, color }: { layout: CardLayout; color: string }) {
+  return (
+    <>
+      {layout.finish === "gloss" && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-[5]" style={{ backgroundImage: "linear-gradient(135deg, rgb(255 255 255 / 0.3) 0%, rgb(255 255 255 / 0.08) 38%, rgb(255 255 255 / 0) 55%)" }} />
+      )}
+      {layout.finish === "grain" && <div aria-hidden className="pointer-events-none absolute inset-0 -z-[5] opacity-[0.16] mix-blend-overlay" style={{ backgroundImage: GRAIN }} />}
+      {(layout.frame === "thin" || layout.frame === "double") && (
+        <div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-[inherit]" style={{ boxShadow: `inset 0 0 0 2px ${color}` }} />
+      )}
+      {(layout.frame === "double" || layout.frame === "dashed") && (
+        <div
+          aria-hidden
+          className={`pointer-events-none absolute inset-[6px] z-10 ${INNER_CORNERS[layout.corners]} ${layout.frame === "dashed" ? "border-2 border-dashed" : "border"}`}
+          style={{ borderColor: color }}
+        />
+      )}
+    </>
+  );
+}
 
 export function LoyaltyCard(props: Props) {
   const { design, state } = props;
@@ -98,6 +126,7 @@ export function LoyaltyCard(props: Props) {
         </>
       )}
       <div aria-hidden className="pointer-events-none absolute inset-0 z-10 rounded-[inherit] ring-1 ring-black/5 ring-inset" />
+      <CardFinish layout={layout} color={colors.label} />
 
       <div className={`flex gap-3 px-4 pt-4 pb-3 ${centered ? "flex-col items-center text-center" : "items-center justify-between"}`}>
         {brand}
@@ -148,6 +177,7 @@ export function CardStrip({
   const photoUrl = (id: string) => (design.backdrop.kind === "image" && id === design.backdrop.mediaId ? backdropUrl : bannerUrl) ?? "";
   const background = transparent ? null : walletStripBackground(design, photoUrl);
   const image = background?.image || null;
+  const decor = stripDecor(design); // posé aussi sur la photo de fond de la carte web
   const tree = stripTree(design, state, { art: stampArtPath, logo: logoUrl });
   const [shown, setShown] = useState({ balance: state.balance, from: state.balance });
   if (shown.balance !== state.balance) setShown({ balance: state.balance, from: shown.balance });
@@ -170,6 +200,11 @@ export function CardStrip({
         <img src={image} alt="" className="absolute inset-0 size-full object-cover" />
       )}
       {background && background.dim > 0 && image && <div aria-hidden className="absolute inset-0" style={{ backgroundColor: `rgb(0 0 0 / ${background.dim})` }} />}
+      {decor && (
+        // Décor détouré de la bibliothèque (PNG statique) : pas d'optimisation Next.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={decor.image} alt="" className="absolute inset-0 size-full object-cover" style={{ opacity: decor.opacity }} />
+      )}
       <SvgTree
         node={tree}
         fresh={fresh}

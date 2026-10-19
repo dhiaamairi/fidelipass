@@ -53,6 +53,21 @@ export const STAMP_ART = {
   couronne: { label: "Couronne", keywords: "vip roi récompense" },
   diamant: { label: "Diamant", keywords: "bijouterie luxe" },
   coeur: { label: "Cœur", keywords: "amour fidélité" },
+  moustache: { label: "Moustache", keywords: "barbier barbe rétro" },
+  blaireau: { label: "Blaireau", keywords: "barbier rasage mousse" },
+  tondeuse: { label: "Tondeuse", keywords: "barbier coupe dégradé" },
+  enseigne: { label: "Enseigne de barbier", keywords: "barbier coiffeur salon" },
+  gobelet: { label: "Café à emporter", keywords: "coffee shop gobelet" },
+  grains: { label: "Grains de café", keywords: "torréfacteur café" },
+  sandwich: { label: "Panini", keywords: "snack sandwich croque" },
+  wrap: { label: "Wrap", keywords: "snack tortilla poulet" },
+  nuggets: { label: "Nuggets", keywords: "poulet snack fast-food" },
+  canette: { label: "Canette", keywords: "soda boisson snack" },
+  smoothie: { label: "Smoothie", keywords: "bar à jus milkshake fruit" },
+  pain: { label: "Pain de campagne", keywords: "boulangerie miche" },
+  bouquet: { label: "Bouquet", keywords: "fleuriste fleurs" },
+  plante: { label: "Plante", keywords: "fleuriste jardinerie déco" },
+  parfum: { label: "Parfum", keywords: "parfumerie beauté senteur" },
 } as const;
 
 export type StampArtId = keyof typeof STAMP_ART;
@@ -115,4 +130,38 @@ export const BANNER_LIBRARY_IDS = Object.keys(BANNER_LIBRARY) as [BannerLibraryI
 
 export function bannerLibraryPath(id: BannerLibraryId): string {
   return `/card-library/banners/${id}.jpg`;
+}
+
+// Décors du bandeau : images détourées (PNG transparent, 1125 × 369), posées sur la couleur, le
+// dégradé, le motif ou la photo du bandeau, derrière les tampons. `group` : illustrations semées
+// sur tout le bandeau, ou photos de produits posées sur son bord bas (comme une vitrine).
+export const BANNER_DECORS = {
+  cafe: { label: "Grains de café", group: "illustration" },
+  barbier: { label: "Outils de barbier", group: "illustration" },
+  snack: { label: "Snack", group: "illustration" },
+  boulangerie: { label: "Boulangerie", group: "illustration" },
+  douceurs: { label: "Douceurs", group: "illustration" },
+  agrumes: { label: "Agrumes", group: "illustration" },
+  fleurs: { label: "Fleurs", group: "illustration" },
+  feuillage: { label: "Feuillage tropical", group: "illustration" },
+  fete: { label: "Fête", group: "illustration" },
+  "photo-sushi": { label: "Plateau de sushis", group: "photo" },
+  "photo-epicerie": { label: "Épicerie", group: "photo" },
+  "photo-burger": { label: "Burger et frites", group: "photo" },
+  "photo-pizza": { label: "Pizza", group: "photo" },
+  "photo-cafe": { label: "Café et viennoiseries", group: "photo" },
+  "photo-boulangerie": { label: "Pains", group: "photo" },
+  "photo-patisserie": { label: "Pâtisseries", group: "photo" },
+  "photo-barbier": { label: "Barbier", group: "photo" },
+  "photo-beaute": { label: "Cosmétiques", group: "photo" },
+  "photo-fleurs": { label: "Bouquets", group: "photo" },
+  "photo-streetfood": { label: "Street food", group: "photo" },
+  "photo-jus": { label: "Jus frais", group: "photo" },
+} as const satisfies Record<string, { label: string; group: "illustration" | "photo" }>;
+
+export type BannerDecorId = keyof typeof BANNER_DECORS;
+export const BANNER_DECOR_IDS = Object.keys(BANNER_DECORS) as [BannerDecorId, ...BannerDecorId[]];
+
+export function bannerDecorPath(id: BannerDecorId): string {
+  return `/card-library/decors/${id}.png`;
 }

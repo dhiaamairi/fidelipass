@@ -10,7 +10,7 @@ import { Input } from "@/components/ui";
 import { ICON_CATEGORIES, STAMP_ICONS, type IconCategory, type StampIconId } from "@/lib/card-design/icons";
 import { isArt, stampArtPath, type StampArtId, type StampArtValue } from "@/lib/card-design/library";
 import { ICON_STROKE, stampNode, type RenderAssets } from "@/lib/card-design/render";
-import type { CardDesign } from "@/lib/card-design/schema";
+import { STAMP_EFFECTS, type CardDesign } from "@/lib/card-design/schema";
 import { SHAPE_IDS, type ShapeId } from "@/lib/card-design/shapes";
 import { artLabel, iconCategoryLabel, iconLabel, shapeLabel } from "@/lib/card-design/labels";
 import { contrastRatio, searchArt, searchIcons } from "@/lib/client/card-editor";
@@ -135,6 +135,44 @@ export function ShapePicker({
               <StampSwatch design={{ ...design, stamp: { ...design.stamp, shape } }} assets={assets} className="size-10" label="" />
             </span>
             <span className="line-clamp-2 w-full text-center text-xs leading-tight font-medium text-ink">{shapeLabel(shape, t)}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
+// Effet des cases remplies, chaque choix montré sur un tampon de la carte.
+export function EffectPicker({
+  design,
+  assets,
+  onChange,
+  disabled,
+}: {
+  design: CardDesign;
+  assets: RenderAssets;
+  onChange: (effect: CardDesign["stamp"]["effect"]) => void;
+  disabled: boolean;
+}) {
+  const t = useT("editor");
+  return (
+    <div role="radiogroup" aria-label={t("design.effectTitle")} className="grid grid-cols-3 gap-2 sm:grid-cols-5">
+      {STAMP_EFFECTS.map((effect) => {
+        const selected = design.stamp.effect === effect;
+        return (
+          <button
+            key={effect}
+            type="button"
+            role="radio"
+            aria-checked={selected}
+            disabled={disabled}
+            onClick={() => onChange(effect)}
+            className={`flex flex-col items-center gap-1 p-2 ${TILE} ${selected ? `bg-brand-soft ${SELECTED}` : "bg-fill hover:bg-fill-strong"}`}
+          >
+            <span className="flex size-14 items-center justify-center rounded-lg" style={{ backgroundColor: design.colors.background }}>
+              <StampSwatch design={{ ...design, stamp: { ...design.stamp, effect } }} assets={assets} className="size-11" label="" />
+            </span>
+            <span className="w-full truncate text-center text-xs font-medium text-ink">{t(`design.effects.${effect}`)}</span>
           </button>
         );
       })}

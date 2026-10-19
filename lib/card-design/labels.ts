@@ -4,7 +4,7 @@
 // le fichier français leur est identique.
 import type { Translator } from "@/lib/i18n/translator";
 import { ICON_CATEGORIES, STAMP_ICONS, type IconCategory, type StampIconId } from "./icons";
-import { BANNER_LIBRARY, STAMP_ART, type BannerLibraryId, type StampArtId } from "./library";
+import { BANNER_DECORS, BANNER_LIBRARY, STAMP_ART, type BannerDecorId, type BannerLibraryId, type StampArtId } from "./library";
 import { PALETTES } from "./palettes";
 import { PATTERNS, type PatternId } from "./patterns";
 import type { Sector, Specialty } from "./sectors";
@@ -21,6 +21,7 @@ export const iconCategoryLabel = (id: IconCategory, t: T) =>
 export const artLabel = (id: StampArtId, t: T) => t.dynamic(`data.art.${id}.label`) ?? STAMP_ART[id].label;
 export const artKeywords = (id: StampArtId, t: T) => t.dynamic(`data.art.${id}.keywords`) ?? STAMP_ART[id].keywords;
 export const libraryLabel = (id: BannerLibraryId, t: T) => t.dynamic(`data.library.${id}`) ?? BANNER_LIBRARY[id].label;
+export const decorLabel = (id: BannerDecorId, t: T) => t.dynamic(`data.decors.${id}`) ?? BANNER_DECORS[id].label;
 export const shapeLabel = (id: ShapeId, t: T) => t.dynamic(`data.shapes.${id}`) ?? STAMP_SHAPES[id].label;
 export const brandStyleLabel = (id: BrandStyle, t: T) => t.dynamic(`data.styles.${id}`) ?? BRAND_STYLE_LABELS[id];
 export const themeName = (theme: ProTheme, t: T) => t.dynamic(`data.themes.${theme.id}`) ?? theme.name;

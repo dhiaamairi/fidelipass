@@ -996,6 +996,82 @@
       "car-wash": {
         "label": "Autowäsche",
         "keywords": "Autowaschanlage Station"
+      },
+      "mustache": {
+        "label": "Schnurrbart",
+        "keywords": "Barbier Bart retro"
+      },
+      "beard": {
+        "label": "Bart",
+        "keywords": "Barbier Bartpflege"
+      },
+      "barber-pole": {
+        "label": "Barbierstange",
+        "keywords": "Barbier Friseur Salon"
+      },
+      "hair-clipper": {
+        "label": "Haarschneider",
+        "keywords": "Barbier Schnitt Fade"
+      },
+      "shaving-brush": {
+        "label": "Rasierpinsel",
+        "keywords": "Barbier Rasur Schaum"
+      },
+      "eyelash": {
+        "label": "Wimpern",
+        "keywords": "Wimpernverlängerung Blick Make-up"
+      },
+      "mirror": {
+        "label": "Spiegel",
+        "keywords": "Salon Friseur Make-up"
+      },
+      "perfume": {
+        "label": "Parfüm",
+        "keywords": "Parfümerie Flakon Duft"
+      },
+      "takeaway-cup": {
+        "label": "Coffee-to-go-Becher",
+        "keywords": "Kaffee zum Mitnehmen Coffeeshop"
+      },
+      "moka-pot": {
+        "label": "Mokkakanne",
+        "keywords": "Kaffee Mokka Espresso"
+      },
+      "espresso-machine": {
+        "label": "Espressomaschine",
+        "keywords": "Kaffee Bar Barista"
+      },
+      "bread": {
+        "label": "Bauernbrot",
+        "keywords": "Bäckerei Landbrot"
+      },
+      "muffin": {
+        "label": "Muffin",
+        "keywords": "Konditorei Snack Brunch"
+      },
+      "pretzel": {
+        "label": "Brezel",
+        "keywords": "Bäckerei Elsass Snack"
+      },
+      "wrap": {
+        "label": "Wrap",
+        "keywords": "Snack Tortilla Burrito"
+      },
+      "soda-can": {
+        "label": "Dose",
+        "keywords": "Limonade Kaltgetränk Snack"
+      },
+      "smoothie": {
+        "label": "Smoothie",
+        "keywords": "Saftbar Milchshake Obst"
+      },
+      "bouquet": {
+        "label": "Blumenstrauß",
+        "keywords": "Florist Blumen Geschenk"
+      },
+      "potted-plant": {
+        "label": "Topfpflanze",
+        "keywords": "Florist Gartencenter Deko"
       }
     },
     "art": {
@@ -1198,6 +1274,66 @@
       "coeur": {
         "label": "Herz",
         "keywords": "Liebe Treue"
+      },
+      "moustache": {
+        "label": "Schnurrbart",
+        "keywords": "Barbier Bart retro"
+      },
+      "blaireau": {
+        "label": "Rasierpinsel",
+        "keywords": "Barbier Rasur Schaum"
+      },
+      "tondeuse": {
+        "label": "Haarschneider",
+        "keywords": "Barbier Schnitt Fade"
+      },
+      "enseigne": {
+        "label": "Barbierstange",
+        "keywords": "Barbier Friseur Salon"
+      },
+      "gobelet": {
+        "label": "Kaffee zum Mitnehmen",
+        "keywords": "Coffeeshop Becher"
+      },
+      "grains": {
+        "label": "Kaffeebohnen",
+        "keywords": "Rösterei Kaffee"
+      },
+      "sandwich": {
+        "label": "Panini",
+        "keywords": "Snack Sandwich Toast"
+      },
+      "wrap": {
+        "label": "Wrap",
+        "keywords": "Snack Tortilla Hähnchen"
+      },
+      "nuggets": {
+        "label": "Nuggets",
+        "keywords": "Hähnchen Snack Fast Food"
+      },
+      "canette": {
+        "label": "Dose",
+        "keywords": "Limonade Getränk Snack"
+      },
+      "smoothie": {
+        "label": "Smoothie",
+        "keywords": "Saftbar Milchshake Obst"
+      },
+      "pain": {
+        "label": "Bauernbrot",
+        "keywords": "Bäckerei Laib"
+      },
+      "bouquet": {
+        "label": "Blumenstrauß",
+        "keywords": "Florist Blumen"
+      },
+      "plante": {
+        "label": "Pflanze",
+        "keywords": "Florist Gartencenter Deko"
+      },
+      "parfum": {
+        "label": "Parfüm",
+        "keywords": "Parfümerie Schönheit Duft"
       }
     },
     "library": {
@@ -1263,7 +1399,20 @@
       "cloud": "Wolke",
       "bubble": "Blase",
       "ticket": "Ticket",
-      "postage": "Briefmarke"
+      "postage": "Briefmarke",
+      "cup": "Tasse",
+      "bean": "Kaffeebohne",
+      "scissors": "Schere",
+      "mustache": "Schnurrbart",
+      "cone": "Eistüte",
+      "pizza": "Pizzastück",
+      "crown": "Krone",
+      "paw": "Pfote",
+      "tag": "Etikett",
+      "capsule": "Kapsel",
+      "house": "Haus",
+      "daisy": "Gänseblümchen",
+      "gear": "Zahnrad"
     },
     "styles": {
       "sober": "Schlicht und professionell",
@@ -1281,7 +1430,8 @@
       "luxe": "Schwarz und Gold",
       "vif": "Kräftige Farbe",
       "chaleureux": "Handgemacht",
-      "nature": "Natur"
+      "nature": "Natur",
+      "decor": "Deko"
     },
     "palettes": {
       "nuit": "Nachtblau",
@@ -1319,7 +1469,18 @@
       "confetti": "Konfetti",
       "stars": "Sterne",
       "hearts": "Herzen",
-      "crosses": "Kreuze"
+      "crosses": "Kreuze",
+      "chevrons": "Chevrons",
+      "triangles": "Dreiecke",
+      "rings": "Ringe",
+      "diamonds": "Rauten",
+      "scales": "Schuppen",
+      "sunburst": "Strahlen",
+      "halftone": "Raster",
+      "beans": "Kaffeebohnen",
+      "leaves": "Blätter",
+      "sparkles": "Funken",
+      "tartan": "Schottenkaro"
     },
     "templateGroups": {
       "pro": "Professionell und schlicht",
@@ -1587,6 +1748,110 @@
       "aquarelle": {
         "name": "Aquarell",
         "sector": "Sanft, künstlerisch"
+      },
+      "pizza-vichy": {
+        "name": "Karierte Tischdecke",
+        "sector": "Pizzeria, Trattoria"
+      },
+      "snack-pop": {
+        "name": "Snack Pop",
+        "sector": "Burger, Pommes"
+      },
+      "wrap-street": {
+        "name": "Street Wrap",
+        "sector": "Wraps, Sandwiches"
+      },
+      "agrumes": {
+        "name": "Zitrus",
+        "sector": "Säfte, gesund"
+      },
+      "fournil": {
+        "name": "Backstube",
+        "sector": "Handwerksbäckerei"
+      },
+      "cornet": {
+        "name": "Eistüte",
+        "sector": "Eisdiele, Desserts"
+      },
+      "bonbons": {
+        "name": "Bonbons",
+        "sector": "Süßwaren, Snacks"
+      },
+      "torrefacteur": {
+        "name": "Rösterei",
+        "sector": "Spezialitätenkaffee"
+      },
+      "tasse": {
+        "name": "Dampfende Tasse",
+        "sector": "Coffeeshop"
+      },
+      "smoothie-bar": {
+        "name": "Smoothie-Bar",
+        "sector": "Säfte, Smoothies"
+      },
+      "a-emporter": {
+        "name": "To go",
+        "sector": "Kaffee zum Mitnehmen"
+      },
+      "gentleman": {
+        "name": "Gentleman",
+        "sector": "Barbier, Bart"
+      },
+      "ciseaux": {
+        "name": "Schere",
+        "sector": "Barbier, Friseur"
+      },
+      "barber-shop": {
+        "name": "Barbershop",
+        "sector": "Amerikanischer Barbier"
+      },
+      "parfumerie": {
+        "name": "Parfümerie",
+        "sector": "Parfums, Kosmetik"
+      },
+      "marguerite": {
+        "name": "Gänseblümchen",
+        "sector": "Florist, Gartencenter"
+      },
+      "patte": {
+        "name": "Kleine Pfote",
+        "sector": "Zoohandlung, Hundesalon"
+      },
+      "etiquette": {
+        "name": "Etikett",
+        "sector": "Boutique, Mode"
+      },
+      "engrenage": {
+        "name": "Zahnrad",
+        "sector": "Werkstatt, Reparatur"
+      },
+      "gelule": {
+        "name": "Kapsel",
+        "sector": "Apotheke, Drogerie"
+      },
+      "maison": {
+        "name": "Haus",
+        "sector": "Immobilien, Concierge"
+      },
+      "royal": {
+        "name": "Royal",
+        "sector": "VIP, Premium"
+      },
+      "pop-art": {
+        "name": "Pop-Art",
+        "sector": "Bunt, verspielt"
+      },
+      "confettis": {
+        "name": "Konfetti",
+        "sector": "Feiern, Geburtstage"
+      },
+      "jungle": {
+        "name": "Dschungel",
+        "sector": "Sommer, Natur"
+      },
+      "rayons": {
+        "name": "Sonnenstrahlen",
+        "sector": "Retro, Sonne"
       }
     },
     "sectors": {
@@ -1908,6 +2173,29 @@
           }
         }
       }
+    },
+    "decors": {
+      "cafe": "Kaffeebohnen",
+      "barbier": "Barbier-Werkzeug",
+      "snack": "Snack",
+      "boulangerie": "Bäckerei",
+      "douceurs": "Süßigkeiten",
+      "agrumes": "Zitrusfrüchte",
+      "fleurs": "Blumen",
+      "feuillage": "Tropische Blätter",
+      "fete": "Party",
+      "photo-sushi": "Sushiplatte",
+      "photo-epicerie": "Lebensmittel",
+      "photo-burger": "Burger und Pommes",
+      "photo-pizza": "Pizza",
+      "photo-cafe": "Kaffee und Croissants",
+      "photo-boulangerie": "Brote",
+      "photo-patisserie": "Gebäck",
+      "photo-barbier": "Barbier",
+      "photo-beaute": "Kosmetik",
+      "photo-fleurs": "Blumensträuße",
+      "photo-streetfood": "Streetfood",
+      "photo-jus": "Frische Säfte"
     }
   },
   "program": {
@@ -2005,7 +2293,7 @@
     "shapeBadge": "Form des Prämienabzeichens",
     "iconStamps": "Symbol der Stempel",
     "iconBadge": "Symbol des Abzeichens",
-    "iconHint": "Über 200 Liniensymbole nach Thema, 50 farbige Illustrationen oder Ihr Logo.",
+    "iconHint": "Über 230 Liniensymbole nach Thema, 65 farbige Illustrationen oder Ihr Logo.",
     "noIcon": "Ohne Symbol (nur Form)",
     "weight": "Linienstärke der Symbole",
     "colorsStamp": "Farben des Stempels",
@@ -2137,6 +2425,17 @@
       "order": {
         "stamps-first": "Stempel, dann Felder",
         "fields-first": "Felder, dann Stempel"
+      },
+      "frame": {
+        "none": "Keiner",
+        "thin": "Fein",
+        "double": "Doppelt",
+        "dashed": "Gestrichelt"
+      },
+      "finish": {
+        "flat": "Matt",
+        "gloss": "Glänzend",
+        "grain": "Papierstruktur"
       }
     },
     "webCard": "Webkarte",
@@ -2145,7 +2444,40 @@
     "logoSize": "Logogröße",
     "qrSize": "Größe des QR-Codes",
     "corners": "Ecken der Karte",
-    "blockOrder": "Reihenfolge der Blöcke"
+    "blockOrder": "Reihenfolge der Blöcke",
+    "silhouetteHint": "Objektform: ohne Symbol darin besser lesbar.",
+    "removeIcon": "Symbol entfernen",
+    "effectTitle": "Stempeleffekt",
+    "effectHint": "Für gefüllte Felder, auf der Webkarte wie in Apple Wallet und Google Wallet.",
+    "gradientStyle": "Verlaufsart",
+    "center": "Mitte",
+    "edges": "Ränder",
+    "middle": "Mittelfarbe",
+    "threeColors": "Dreifarbiger Verlauf",
+    "threeColorsHint": "Fügt eine Farbe in der Mitte des Verlaufs hinzu.",
+    "decorTitle": "Freigestellte Deko",
+    "decorHint": "Bilder ohne Hintergrund auf dem Banner, hinter den Stempeln: Produktfotos oder Illustrationen. Gleiche Darstellung auf der Webkarte, in Apple Wallet und Google Wallet.",
+    "decorKind": "Art der Deko",
+    "decors": "Dekos",
+    "noDecor": "Keine Deko",
+    "decorOpacity": "Deckkraft der Deko",
+    "frame": "Rahmen",
+    "finish": "Oberfläche",
+    "effects": {
+      "none": "Keiner",
+      "ring": "Siegel",
+      "shadow": "Schatten",
+      "badge": "Plakette",
+      "sticker": "Aufkleber"
+    },
+    "gradientStyles": {
+      "linear": "Linear",
+      "radial": "Radial"
+    },
+    "decorGroups": {
+      "photo": "Freigestellte Fotos",
+      "illustration": "Illustrationen"
+    }
   },
   "pickers": {
     "lowContrast": "Schlecht lesbar auf {against} (Kontrast {ratio}:1).",
