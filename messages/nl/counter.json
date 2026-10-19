@@ -38,9 +38,9 @@
       "phone": "Een klant terugvinden",
       "enroll": "Nieuwe klant",
       "card": "Kaart van de klant",
-      "qr": "Klant-QR-code"
+      "qr": "Klant-QR-code en NFC"
     },
-    "qrButton": "Klant-QR",
+    "qrButton": "QR / NFC",
     "hintOffline": "Offline: scan de kaart (camera of handscanner), de stempel gaat weg zodra het netwerk terug is",
     "hintOfflineCameraOff": "Offline: scan de kaart (handscanner), de stempel gaat weg zodra het netwerk terug is",
     "statusSending": "Bezig met verzenden",
@@ -128,7 +128,7 @@
     }
   },
   "qr": {
-    "title": "Klant-QR-code",
+    "title": "Klant-QR-code en NFC",
     "proOnly": "De klant-QR-code zit in het Pro-abonnement. De eigenaar kan het kiezen in het dashboard, onder Abonnement.",
     "offline": "Offline: de klant-QR-code heeft het netwerk nodig. Stempels door de kaart te scannen blijven mogelijk.",
     "label": "QR-code om te scannen om een stempel aan te vragen",
@@ -177,6 +177,26 @@
       "unsupported": "Deze tablet heeft geen NFC.",
       "io": "Kaart te vroeg weggehaald: houd hem opnieuw stil tegen de tablet.",
       "failed": "Schrijven mislukt: de tag is misschien vergrendeld of te klein."
+    }
+  },
+  "nfcStand": {
+    "title": "NFC-standaard",
+    "text": "Klanten kunnen ook hun telefoon tegen de NFC-sticker aan de kassa houden (iPhone of Android, zonder app): hun verzoek komt hier binnen, net als met de QR-code.",
+    "create": "De NFC-standaard aanmaken",
+    "write": "Sticker beschrijven",
+    "writeAgain": "Nog een sticker beschrijven",
+    "writing": "Houd de NFC-sticker tegen de achterkant van de tablet en beweeg niet…",
+    "written": "Sticker klaar: plak hem op de toonbank en test hem met een telefoon.",
+    "noWebNfc": "Deze tablet kan geen NFC schrijven (daarvoor is Chrome op Android nodig): schrijf deze link op de sticker met een NFC-app, bijvoorbeeld NFC Tools.",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "tagHint": "Lege NFC-sticker (NTAG213 of groter). De link verandert nooit: een beschadigde sticker schrijf je identiek opnieuw.",
+    "errors": {
+      "denied": "NFC-toegang geblokkeerd: sta het toe in de site-instellingen.",
+      "disabled": "NFC staat uit op de tablet: zet het aan in de Android-instellingen.",
+      "unsupported": "Deze tablet heeft geen NFC: schrijf de link met een NFC-app op een telefoon.",
+      "io": "Sticker te vroeg weggehaald: houd hem opnieuw stil tegen de tablet.",
+      "failed": "Schrijven mislukt: de sticker is misschien vergrendeld of te klein."
     }
   }
 }

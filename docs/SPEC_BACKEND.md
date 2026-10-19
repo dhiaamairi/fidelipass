@@ -260,6 +260,8 @@ Précisions d'implémentation (étape 5) :
 | POST | `/api/v1/counter/redemptions` | oui | `redeem` |
 | POST | `/api/v1/counter/enrollments` | oui | inscription par l'employé (prénom + téléphone, consentement demandé oralement → false par défaut) |
 | GET | `/api/v1/counter/checkin-qr` | oui | QR à afficher pour les clients (offre Pro) : `{ path: "/q/{slug}?t=…", merchantName, expiresAt }` |
+| GET | `/api/v1/counter/nfc-stand` | oui | présentoir NFC actif de la boutique de l'appareil (offre Pro) : `{ path: "/q/{slug}?n=…" }` ou `{ path: null }` |
+| POST | `/api/v1/counter/nfc-stand` | oui | crée le présentoir de la boutique s'il n'existe pas (rejouable, verrou de la boutique : un seul à la fois) → `{ path }` |
 | GET | `/api/v1/counter/requests` | oui | demandes de tampon en attente de la boutique de l'appareil (20 au plus, non expirées) |
 | POST | `/api/v1/counter/requests/{id}/confirm` | oui | `{ amount? }` : validation = `earn` avec la méthode de la demande (`counter_qr` ou `nfc`), dans la même transaction que la demande |
 | POST | `/api/v1/counter/requests/{id}/reject` | oui | refus (rejouable) |
@@ -297,7 +299,10 @@ carte web ni un Wallet ne se lisent donc en NFC). Deux usages, à base d'étique
   (bouton « Valider mon passage en NFC »). La page envoie `POST /public/checkin { nfc }` : demande
   de tampon méthode `nfc`, validée à la tablette comme une demande QR.
 - Le présentoir est un appareil `devices.kind = 'nfc_stand'` de la boutique (sans `token_hash` :
-  il ne s'authentifie jamais comme tablette), créé par le patron. Jeton fixe
+  il ne s'authentifie jamais comme tablette), un actif par boutique. Il se crée et s'écrit dans la
+  **même fenêtre que le QR client** (bouton « QR / NFC » de la tablette) : un seul endroit pour tout
+  ce que le client fait avec son téléphone. Le tableau de bord ne fait que le lister, le renommer ou
+  le désactiver ; désactivé, la tablette propose d'en écrire un nouveau. Jeton fixe
   `<id en base64url>.<signature>` (HMAC-SHA256, clé dérivée `nfc-stand`, 45 caractères pour tenir
   sur un NTAG213), jamais stocké, recalculable pour réécrire un autocollant. Un autocollant ne peut
   pas changer toutes les 30 s : c'est la validation par l'employé qui empêche un tampon à distance
@@ -385,7 +390,6 @@ Précisions d'implémentation (étape 6) :
 | GET/POST/PATCH | `/api/v1/dashboard/stores` | owner |
 | GET/PATCH | `/api/v1/dashboard/devices` (révocation) | owner |
 | POST | `/api/v1/dashboard/devices/pairing-codes` | owner |
-| POST | `/api/v1/dashboard/devices/nfc-stands` | owner : `{ storeId, label? }` → `{ id, path }` (présentoir NFC, offre Pro) ; la liste des appareils donne `nfcPath` pour chaque présentoir actif |
 | GET | `/api/v1/dashboard/staff-activity?days=7` | owner, manager (alerte : plus de 3 × la moyenne des **autres** employés actifs) |
 | GET/POST | `/api/v1/dashboard/campaigns` | owner, manager — GET : quota, taille des groupes, 30 dernières campagnes (clients revenus) ; POST `{ segment, header ≤ 40, body ≤ 160 }` (2/semaine max) |
 | GET | `/api/v1/dashboard/transactions?store=&staff=&type=&cursor=&limit=` | owner, manager — historique de toutes les opérations |

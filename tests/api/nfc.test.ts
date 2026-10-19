@@ -1,5 +1,6 @@
-// NFC depuis le navigateur : présentoir NFC (autocollant au comptoir, jeton fixe signé, demande de
-// tampon validée à la tablette), carte NFC lue par la tablette (méthode « nfc »). Base réelle.
+// NFC depuis le navigateur : présentoir NFC (autocollant au comptoir, jeton fixe signé, créé et écrit
+// depuis la fenêtre QR / NFC de la tablette, demande de tampon validée à la tablette), carte NFC lue
+// par la tablette (méthode « nfc »). Base réelle.
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
 import { beforeEach, describe, expect, it, vi } from "vitest";
@@ -7,8 +8,8 @@ import { POST as confirmRoute } from "@/app/api/v1/counter/requests/[id]/confirm
 import { GET as listRequests } from "@/app/api/v1/counter/requests/route";
 import { POST as login } from "@/app/api/v1/counter/staff-session/route";
 import { POST as syncRoute } from "@/app/api/v1/counter/sync/route";
+import { GET as getStandRoute, POST as ensureStandRoute } from "@/app/api/v1/counter/nfc-stand/route";
 import { POST as earnRoute } from "@/app/api/v1/counter/transactions/route";
-import { POST as createStandRoute } from "@/app/api/v1/dashboard/devices/nfc-stands/route";
 import { GET as listDevicesRoute, PATCH as patchDevice } from "@/app/api/v1/dashboard/devices/route";
 import { GET as getCard } from "@/app/api/v1/public/cards/[id]/route";
 import { GET as checkinStatusRoute } from "@/app/api/v1/public/checkin/[id]/route";
@@ -50,12 +51,22 @@ beforeEach(async () => {
   cookie = `fp_customer=${await signCustomerToken({ customerId: f.customerId, merchantId: f.merchantId })}`;
 });
 
-async function createStand(storeId = f.storeId): Promise<{ id: string; token: string }> {
-  const res = await call(createStandRoute, { method: "POST", body: { storeId } });
+const standRequest = (handler: typeof getStandRoute, method = "GET", staffSession: string | undefined = session, deviceToken = f.deviceToken) =>
+  call(handler, { method, headers: counterHeaders(deviceToken, { session: staffSession, idempotencyKey: method === "GET" ? false : undefined }) });
+
+// Présentoir créé par la tablette de la boutique principale (fenêtre QR / NFC).
+async function createStand(): Promise<{ id: string; token: string }> {
+  const res = await standRequest(ensureStandRoute, "POST");
   expect(res.status).toBe(201);
   const path = String(res.body.path);
   expect(path).toMatch(new RegExp(`^/q/${f.slug}\\?n=`));
-  return { id: String(res.body.id), token: new URL(path, "http://localhost").searchParams.get("n") ?? "" };
+  const token = new URL(path, "http://localhost").searchParams.get("n") ?? "";
+  return { id: verifyNfcStandToken(token) ?? "", token };
+}
+
+async function insertStand(storeId: string): Promise<{ id: string; token: string }> {
+  const [row] = await superDb.insert(devices).values({ merchantId: f.merchantId, storeId, kind: "nfc_stand" }).returning({ id: devices.id });
+  return { id: row!.id, token: nfcStandToken(row!.id) };
 }
 
 const tap = (token: string, customerCookie = cookie) => call(checkinRoute, { method: "POST", headers: { cookie: customerCookie }, body: { nfc: token } });
@@ -76,29 +87,40 @@ describe("jeton du présentoir", () => {
   });
 });
 
-describe("présentoir NFC : création par le patron", () => {
-  it("appareil nfc_stand de la boutique, lien remontré dans la liste, désactivable ; journal d'audit", async () => {
+describe("présentoir NFC : depuis la fenêtre QR / NFC de la tablette", () => {
+  it("aucun : null ; créé par la tablette, rejouable, un seul par boutique ; listé et désactivable au tableau de bord", async () => {
+    expect((await standRequest(getStandRoute)).body).toEqual({ path: null });
     const stand = await createStand();
-    const [row] = await superDb.select().from(devices).where(eq(devices.id, stand.id));
-    expect(row).toMatchObject({ kind: "nfc_stand", storeId: f.storeId, tokenHash: null, merchantId: f.merchantId });
+    expect((await createStand()).token).toBe(stand.token); // rejoué : le même présentoir
+    expect((await standRequest(getStandRoute)).body).toEqual({ path: nfcStandPath(f.slug, stand.id) });
+    const rows = await superDb.select().from(devices).where(eq(devices.kind, "nfc_stand"));
+    expect(rows).toEqual([expect.objectContaining({ id: stand.id, storeId: f.storeId, tokenHash: null, merchantId: f.merchantId })]);
     const audit = await superDb.select().from(auditLogs).where(eq(auditLogs.action, "device.nfc_stand"));
-    expect(audit).toEqual([expect.objectContaining({ target: `device:${stand.id}` })]);
+    expect(audit).toEqual([expect.objectContaining({ actor: `staff:${f.staff.employee.id}`, target: `device:${stand.id}` })]);
 
-    const listed = (await call(listDevicesRoute)).body as unknown as { id: string; kind: string; nfcPath: string | null }[];
-    expect(listed.find((d) => d.id === stand.id)?.nfcPath).toBe(nfcStandPath(f.slug, stand.id));
-    expect(listed.find((d) => d.id === f.deviceId)?.nfcPath).toBeNull(); // une tablette n'a pas de lien
-
+    const listed = (await call(listDevicesRoute)).body as unknown as { id: string; kind: string }[];
+    expect(listed.find((d) => d.id === stand.id)?.kind).toBe("nfc_stand");
     expect((await call(patchDevice, { method: "PATCH", body: { id: stand.id, revoked: true } })).status).toBe(200);
-    const after = (await call(listDevicesRoute)).body as unknown as { id: string; nfcPath: string | null }[];
-    expect(after.find((d) => d.id === stand.id)?.nfcPath).toBeNull();
+    // Désactivé (autocollant perdu) : la tablette propose d'en écrire un nouveau, avec un autre lien.
+    expect((await standRequest(getStandRoute)).body).toEqual({ path: null });
+    expect((await createStand()).token).not.toBe(stand.token);
   });
 
-  it("boutique d'un autre commerce refusée ; offre Essentiel : réservé à l'offre Pro", async () => {
-    const other = await createLoyaltyFixture();
-    expect((await call(createStandRoute, { method: "POST", body: { storeId: other.storeId } })).body).toMatchObject({ error: { code: "INVALID_INPUT" } });
+  it("deux tablettes de la boutique en même temps : un seul présentoir", async () => {
+    const both = await Promise.all([standRequest(ensureStandRoute, "POST"), standRequest(ensureStandRoute, "POST")]);
+    expect(both.map((r) => r.status)).toEqual([201, 201]);
+    expect(both[0]?.body.path).toBe(both[1]?.body.path);
+    expect(await superDb.select().from(devices).where(eq(devices.kind, "nfc_stand"))).toHaveLength(1);
+  });
+
+  it("chaque tablette ne voit que le présentoir de sa boutique ; employé requis ; offre Essentiel refusée", async () => {
+    await insertStand(f.otherStoreId);
+    expect((await standRequest(getStandRoute)).body).toEqual({ path: null });
+    expect((await standRequest(ensureStandRoute, "POST", "")).body).toMatchObject({ error: { code: "STAFF_SESSION_EXPIRED" } });
     await superDb.insert(subscriptions).values({ merchantId: f.merchantId, plan: "essential", status: "active" });
-    expect((await call(createStandRoute, { method: "POST", body: { storeId: f.storeId } })).body).toMatchObject({ error: { code: "PLAN_UPGRADE_REQUIRED" } });
-    expect(await superDb.select().from(devices).where(eq(devices.kind, "nfc_stand"))).toHaveLength(0);
+    expect((await standRequest(getStandRoute)).body).toMatchObject({ error: { code: "PLAN_UPGRADE_REQUIRED" } });
+    expect((await standRequest(ensureStandRoute, "POST")).body).toMatchObject({ error: { code: "PLAN_UPGRADE_REQUIRED" } });
+    expect(await superDb.select().from(devices).where(eq(devices.storeId, f.storeId))).toEqual([expect.objectContaining({ kind: "counter" })]);
   });
 });
 
@@ -129,7 +151,7 @@ describe("présentoir NFC : demande de tampon du client", () => {
   });
 
   it("présentoir de l'autre boutique : la demande va à sa tablette, pas à celle-ci", async () => {
-    const stand = await createStand(f.otherStoreId);
+    const stand = await insertStand(f.otherStoreId);
     const requestId = String((await tap(stand.token)).body.requestId);
     const [request] = await superDb.select().from(checkinRequests).where(eq(checkinRequests.id, requestId));
     expect(request?.storeId).toBe(f.otherStoreId);

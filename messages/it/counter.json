@@ -38,9 +38,9 @@
       "phone": "Ritrova un cliente",
       "enroll": "Nuovo cliente",
       "card": "Carta del cliente",
-      "qr": "QR code cliente"
+      "qr": "QR code e NFC cliente"
     },
-    "qrButton": "QR cliente",
+    "qrButton": "QR / NFC",
     "hintOffline": "Offline: scansiona la carta (fotocamera o lettore), il timbro partirà al ritorno della rete",
     "hintOfflineCameraOff": "Offline: scansiona la carta (lettore), il timbro partirà al ritorno della rete",
     "statusSending": "Invio in corso",
@@ -128,7 +128,7 @@
     }
   },
   "qr": {
-    "title": "QR code cliente",
+    "title": "QR code e NFC cliente",
     "proOnly": "Il QR code cliente è incluso nel piano Pro. Il titolare può sceglierlo nella dashboard, sezione Abbonamento.",
     "offline": "Offline: il QR code cliente ha bisogno della rete. I timbri tramite scansione della carta restano possibili.",
     "label": "QR code da scansionare per chiedere un timbro",
@@ -177,6 +177,26 @@
       "unsupported": "Questo tablet non ha l'NFC.",
       "io": "Carta allontanata troppo presto: riavvicinala e non muoverla.",
       "failed": "Scrittura impossibile: il tag potrebbe essere bloccato o troppo piccolo."
+    }
+  },
+  "nfcStand": {
+    "title": "Espositore NFC",
+    "text": "I clienti possono anche avvicinare il telefono all'adesivo NFC della cassa (iPhone o Android, senza app): la loro richiesta arriva qui, come con il QR code.",
+    "create": "Crea l'espositore NFC",
+    "write": "Scrivi l'adesivo",
+    "writeAgain": "Scrivi un altro adesivo",
+    "writing": "Avvicina l'adesivo NFC al retro del tablet e non muoverlo…",
+    "written": "Adesivo pronto: attaccalo sul banco e provalo con un telefono.",
+    "noWebNfc": "Questo tablet non può scrivere in NFC (serve Chrome su Android): scrivi questo link sull'adesivo con un'app NFC, per esempio NFC Tools.",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "tagHint": "Adesivo NFC vuoto (NTAG213 o più grande). Il link non cambia: un adesivo rovinato si riscrive identico.",
+    "errors": {
+      "denied": "Accesso NFC negato: consentilo nelle impostazioni del sito.",
+      "disabled": "L'NFC del tablet è spento: attivalo nelle impostazioni di Android.",
+      "unsupported": "Questo tablet non ha l'NFC: scrivi il link con un'app NFC su un telefono.",
+      "io": "Adesivo allontanato troppo presto: riavvicinalo e non muoverlo.",
+      "failed": "Scrittura impossibile: l'adesivo potrebbe essere bloccato o troppo piccolo."
     }
   }
 }

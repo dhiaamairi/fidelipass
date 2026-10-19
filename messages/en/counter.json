@@ -38,9 +38,9 @@
       "phone": "Find a customer",
       "enroll": "New customer",
       "card": "Customer card",
-      "qr": "Customer QR code"
+      "qr": "Customer QR code and NFC"
     },
-    "qrButton": "Customer QR",
+    "qrButton": "QR / NFC",
     "hintOffline": "Offline: scan the card (camera or barcode scanner), the stamp will be sent when the network is back",
     "hintOfflineCameraOff": "Offline: scan the card (barcode scanner), the stamp will be sent when the network is back",
     "statusSending": "Sending",
@@ -128,7 +128,7 @@
     }
   },
   "qr": {
-    "title": "Customer QR code",
+    "title": "Customer QR code and NFC",
     "proOnly": "The customer QR code is included in the Pro plan. The owner can choose it in the dashboard, under Subscription.",
     "offline": "Offline: the customer QR code needs the network. Stamps by scanning the card are still possible.",
     "label": "QR code to scan to request a stamp",
@@ -177,6 +177,26 @@
       "unsupported": "This tablet has no NFC.",
       "io": "Card removed too soon: hold it against the tablet again and keep still.",
       "failed": "Couldn't write: the tag may be locked or too small."
+    }
+  },
+  "nfcStand": {
+    "title": "NFC stand",
+    "text": "Customers can also tap their phone on the NFC sticker at the counter (iPhone or Android, no app): their request arrives here, just like with the QR code.",
+    "create": "Create the NFC stand",
+    "write": "Write the sticker",
+    "writeAgain": "Write another sticker",
+    "writing": "Hold the NFC sticker against the back of the tablet and keep still…",
+    "written": "Sticker ready: put it on the counter and test it with a phone.",
+    "noWebNfc": "This tablet can't write NFC (Chrome on Android is needed): write this link on the sticker with an NFC app, for example NFC Tools.",
+    "copy": "Copy",
+    "copied": "Copied",
+    "tagHint": "Blank NFC sticker (NTAG213 or larger). The link never changes: a damaged sticker can be rewritten identically.",
+    "errors": {
+      "denied": "NFC access blocked: allow it in the site settings.",
+      "disabled": "The tablet's NFC is off: turn it on in Android settings.",
+      "unsupported": "This tablet has no NFC: write the link with an NFC app on a phone.",
+      "io": "Sticker moved away too soon: hold it against the tablet again and keep still.",
+      "failed": "Couldn't write: the sticker may be locked or too small."
     }
   }
 }

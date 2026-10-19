@@ -108,7 +108,6 @@ export type Device = {
   lastSeenAt: string | null;
   revokedAt: string | null;
   createdAt: string;
-  nfcPath: string | null; // présentoir NFC actif : chemin écrit sur l'autocollant
 };
 export type StaffActivity = {
   days: number;

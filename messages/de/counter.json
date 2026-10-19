@@ -38,9 +38,9 @@
       "phone": "Kunden finden",
       "enroll": "Neuer Kunde",
       "card": "Kundenkarte",
-      "qr": "Kunden-QR-Code"
+      "qr": "Kunden-QR-Code und NFC"
     },
-    "qrButton": "Kunden-QR",
+    "qrButton": "QR / NFC",
     "hintOffline": "Offline: Scannen Sie die Karte (Kamera oder Handscanner), der Stempel wird gesendet, sobald das Netz zurück ist",
     "hintOfflineCameraOff": "Offline: Scannen Sie die Karte (Handscanner), der Stempel wird gesendet, sobald das Netz zurück ist",
     "statusSending": "Wird gesendet",
@@ -128,7 +128,7 @@
     }
   },
   "qr": {
-    "title": "Kunden-QR-Code",
+    "title": "Kunden-QR-Code und NFC",
     "proOnly": "Der Kunden-QR-Code ist im Pro-Tarif enthalten. Der Inhaber kann ihn im Dashboard unter Abonnement wählen.",
     "offline": "Offline: Der Kunden-QR-Code braucht das Netz. Stempel per Kartenscan sind weiterhin möglich.",
     "label": "QR-Code zum Scannen, um einen Stempel anzufragen",
@@ -177,6 +177,26 @@
       "unsupported": "Dieses Tablet hat kein NFC.",
       "io": "Karte zu früh entfernt: Halten Sie sie erneut an das Tablet und bewegen Sie sie nicht.",
       "failed": "Schreiben nicht möglich: Der Tag ist vielleicht gesperrt oder zu klein."
+    }
+  },
+  "nfcStand": {
+    "title": "NFC-Aufsteller",
+    "text": "Kunden können ihr Telefon auch an den NFC-Aufkleber an der Kasse halten (iPhone oder Android, ohne App): ihre Anfrage erscheint hier, wie beim QR-Code.",
+    "create": "NFC-Aufsteller anlegen",
+    "write": "Aufkleber beschreiben",
+    "writeAgain": "Weiteren Aufkleber beschreiben",
+    "writing": "Halten Sie den NFC-Aufkleber an die Rückseite des Tablets und bewegen Sie ihn nicht…",
+    "written": "Aufkleber bereit: Kleben Sie ihn auf die Theke und testen Sie ihn mit einem Telefon.",
+    "noWebNfc": "Dieses Tablet kann kein NFC beschreiben (dafür braucht es Chrome auf Android): Schreiben Sie diesen Link mit einer NFC-App auf den Aufkleber, zum Beispiel NFC Tools.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "tagHint": "Leerer NFC-Aufkleber (NTAG213 oder größer). Der Link ändert sich nie: Ein beschädigter Aufkleber lässt sich identisch neu beschreiben.",
+    "errors": {
+      "denied": "NFC-Zugriff blockiert: Erlauben Sie ihn in den Website-Einstellungen.",
+      "disabled": "NFC ist auf dem Tablet ausgeschaltet: Schalten Sie es in den Android-Einstellungen ein.",
+      "unsupported": "Dieses Tablet hat kein NFC: Schreiben Sie den Link mit einer NFC-App auf einem Telefon.",
+      "io": "Aufkleber zu früh entfernt: Halten Sie ihn erneut ruhig an das Tablet.",
+      "failed": "Schreiben nicht möglich: Der Aufkleber ist vielleicht gesperrt oder zu klein."
     }
   }
 }
