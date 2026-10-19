@@ -1,31 +1,32 @@
-// Demandes de tampon par le QR du comptoir (dossier initial §5, « demande à confirmer ») : le
-// client scanne le QR affiché par la tablette, une demande `pending` apparaît au comptoir, l'employé
-// la valide (le tampon est créé comme un scan, mêmes règles) ou la refuse. Expire après 5 minutes.
+// Demandes de tampon par le QR du comptoir ou le présentoir NFC (dossier initial §5, « demande à
+// confirmer ») : le client scanne le QR affiché par la tablette ou approche son téléphone du
+// présentoir, une demande `pending` apparaît au comptoir, l'employé la valide (le tampon est créé
+// comme un scan, mêmes règles) ou la refuse. Expire après 5 minutes.
 // Le commerce vient toujours du cookie du client ou du jeton de l'appareil (CLAUDE.md règle 4).
 import { and, asc, desc, eq, gt, isNull, sql } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
 import type { CustomerSession } from "@/lib/auth/customer";
-import { merchantPlanWithinTx, planHas } from "@/lib/billing/plans";
+import { touchDevice } from "@/lib/auth/device";
 import { isUniqueViolation } from "@/lib/db/errors";
-import { cards, checkinRequests, customers, merchants, programs, stores, transactions } from "@/lib/db/schema";
+import { cards, checkinRequests, customers, devices, merchants, programs, stores, transactions } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { cardView, earn, earnWithinTx, type OperationResult, type TransactionActor } from "@/lib/loyalty/transactions";
-import { counterQr, verifyCounterQr } from "./qr";
+import { assertCheckinAllowed, verifyNfcStandToken } from "./nfc";
+import { counterQr, qrSlot, verifyCounterQr } from "./qr";
 
 const IDEMPOTENCY_CONSTRAINT = "transactions_merchant_id_idempotency_key_key";
 
 export type CheckinStatus = "pending" | "confirmed" | "rejected" | "expired";
 
-async function assertCounterQrAllowed(tx: Tx): Promise<void> {
-  if (!planHas(await merchantPlanWithinTx(tx), "counter_qr")) throw new ApiError(403, "PLAN_UPGRADE_REQUIRED");
-}
+// D'où vient la demande : QR du comptoir (jeton de 30 s) ou présentoir NFC (jeton fixe).
+export type CheckinSource = { method: "counter_qr"; token: string } | { method: "nfc"; token: string };
 
 // ---------------------------------------------------------------------
 // Tablette : QR à afficher
 // ---------------------------------------------------------------------
 export async function currentCounterQr(merchantId: string, storeId: string) {
   return withMerchant(merchantId, async (tx) => {
-    await assertCounterQrAllowed(tx);
+    await assertCheckinAllowed(tx);
     const [merchant] = await tx.select({ slug: merchants.slug, name: merchants.name }).from(merchants);
     if (!merchant) throw new ApiError(404, "MERCHANT_NOT_FOUND");
     const qr = counterQr(storeId);
@@ -41,15 +42,46 @@ function statusOf(row: { status: (typeof checkinRequests.$inferSelect)["status"]
   return row.status === "pending" && row.expired ? "expired" : row.status;
 }
 
-export async function createCheckin(session: CustomerSession, token: string): Promise<{ requestId: string; status: CheckinStatus }> {
-  const qr = verifyCounterQr(token);
-  if (!qr) throw new ApiError(400, "QR_INVALID");
-  return withMerchant(session.merchantId, async (tx) => {
-    await assertCounterQrAllowed(tx);
-    // QR authentique mais boutique invisible (RLS) : c'est celui d'un autre commerce, où ce client n'a
-    // pas de carte (son cookie vient d'ailleurs). La page lui propose de s'inscrire.
-    const [store] = await tx.select({ id: stores.id }).from(stores).where(eq(stores.id, qr.storeId));
+type VerifiedSource = { method: "counter_qr"; storeId: string; slot: number } | { method: "nfc"; deviceId: string };
+
+// Jeton faux ou trop ancien : refusé avant d'ouvrir une transaction.
+function verifySource(source: CheckinSource): VerifiedSource {
+  if (source.method === "counter_qr") {
+    const qr = verifyCounterQr(source.token);
+    if (!qr) throw new ApiError(400, "QR_INVALID");
+    return { method: "counter_qr", ...qr };
+  }
+  const deviceId = verifyNfcStandToken(source.token);
+  if (!deviceId) throw new ApiError(400, "NFC_TAG_INVALID");
+  return { method: "nfc", deviceId };
+}
+
+// Boutique et créneau de la demande. Une boutique ou un présentoir invisible sous la RLS vient d'un
+// autre commerce, où ce client n'a pas de carte (son cookie vient d'ailleurs) : la page lui propose
+// de s'inscrire. Le présentoir n'a pas de créneau à lui : celui de l'heure du passage (deux contacts
+// dans les mêmes 30 s donnent la même demande).
+async function storeAndSlot(tx: Tx, source: VerifiedSource): Promise<{ storeId: string; slot: number }> {
+  if (source.method === "counter_qr") {
+    const [store] = await tx.select({ id: stores.id }).from(stores).where(eq(stores.id, source.storeId));
     if (!store) throw new ApiError(404, "CARD_NOT_FOUND");
+    return source;
+  }
+  const [stand] = await tx
+    .select({ storeId: devices.storeId, kind: devices.kind, revokedAt: devices.revokedAt })
+    .from(devices)
+    .where(eq(devices.id, source.deviceId));
+  if (!stand) throw new ApiError(404, "CARD_NOT_FOUND");
+  // Présentoir désactivé par le patron (autocollant perdu, lien recopié) : il ne sert plus.
+  if (stand.kind !== "nfc_stand" || stand.revokedAt) throw new ApiError(400, "NFC_TAG_INVALID");
+  await touchDevice(tx, source.deviceId); // « dernière activité » du présentoir dans le tableau de bord
+  return { storeId: stand.storeId, slot: qrSlot() };
+}
+
+export async function createCheckin(session: CustomerSession, source: CheckinSource): Promise<{ requestId: string; status: CheckinStatus }> {
+  const verified = verifySource(source);
+  return withMerchant(session.merchantId, async (tx) => {
+    await assertCheckinAllowed(tx);
+    const qr = await storeAndSlot(tx, verified);
     const [card] = await tx
       .select({ id: cards.id })
       .from(cards)
@@ -76,18 +108,19 @@ export async function createCheckin(session: CustomerSession, token: string): Pr
 
     const inserted = await tx
       .insert(checkinRequests)
-      .values({ merchantId: session.merchantId, storeId: qr.storeId, cardId: card.id, method: "counter_qr", qrSlot: qr.slot })
+      .values({ merchantId: session.merchantId, storeId: qr.storeId, cardId: card.id, method: source.method, qrSlot: qr.slot })
       .onConflictDoNothing()
       .returning({ id: checkinRequests.id });
     if (inserted[0]) return { requestId: inserted[0].id, status: "pending" as const };
-    // Même QR déjà scanné par cette carte. Envoi en double (page rechargée, deux requêtes à la fois) :
-    // on renvoie la demande en attente. Déjà traitée : une seule demande par QR (dossier initial §16).
+    // Même QR (ou même créneau au présentoir) déjà utilisé par cette carte. Envoi en double (page
+    // rechargée, deux requêtes à la fois) : on renvoie la demande en attente. Déjà traitée : une
+    // seule demande par QR (dossier initial §16) ; au présentoir, réessayer au créneau suivant.
     const [same] = await tx
       .select({ id: checkinRequests.id, status: checkinRequests.status, expired: sql<boolean>`${checkinRequests.expiresAt} <= now()` })
       .from(checkinRequests)
       .where(and(eq(checkinRequests.cardId, card.id), eq(checkinRequests.qrSlot, qr.slot)));
     if (same && same.status === "pending" && !same.expired) return { requestId: same.id, status: "pending" as const };
-    throw new ApiError(409, "QR_ALREADY_USED");
+    throw new ApiError(409, source.method === "counter_qr" ? "QR_ALREADY_USED" : "CHECKIN_TOO_SOON");
   });
 }
 
@@ -153,7 +186,14 @@ type StaffActor = TransactionActor & { staff: { id: string; role: "owner" | "man
 
 async function lockRequest(tx: Tx, requestId: string, storeId: string | null) {
   const [request] = await tx
-    .select({ id: checkinRequests.id, cardId: checkinRequests.cardId, status: checkinRequests.status, storeId: checkinRequests.storeId, expired: sql<boolean>`${checkinRequests.expiresAt} <= now()` })
+    .select({
+      id: checkinRequests.id,
+      cardId: checkinRequests.cardId,
+      method: checkinRequests.method,
+      status: checkinRequests.status,
+      storeId: checkinRequests.storeId,
+      expired: sql<boolean>`${checkinRequests.expiresAt} <= now()`,
+    })
     .from(checkinRequests)
     .where(eq(checkinRequests.id, requestId))
     .for("update");
@@ -180,7 +220,8 @@ export async function confirmCheckin(actor: StaffActor, requestId: string, amoun
       if (request.expired) throw new ApiError(409, "REQUEST_EXPIRED");
       const [card] = await tx.select({ qrToken: cards.qrToken }).from(cards).where(eq(cards.id, request.cardId));
       if (!card) throw new ApiError(404, "CARD_NOT_FOUND");
-      const result = await earnWithinTx(tx, actor, { cardToken: card.qrToken, amount, method: "counter_qr" });
+      // Le tampon garde l'origine de la demande (QR du comptoir ou présentoir NFC) pour l'historique.
+      const result = await earnWithinTx(tx, actor, { cardToken: card.qrToken, amount, method: request.method });
       await tx
         .update(checkinRequests)
         .set({ status: "confirmed", resolvedBy: actor.staff.id, resolvedAt: sql`now()`, transactionId: result.transactionId })
@@ -214,7 +255,7 @@ export async function rejectCheckin(actor: { merchantId: string; storeId: string
 // retour du réseau. Chaque opération garde sa clé d'idempotence : jamais comptée deux fois, même si
 // la première tentative avait atteint le serveur. Le serveur revérifie tout (délai, plafond).
 // ---------------------------------------------------------------------
-export type OfflineOperation = { idempotencyKey: string; cardToken: string; amount?: number; method: "scan" | "phone" | "scanner_usb" };
+export type OfflineOperation = { idempotencyKey: string; cardToken: string; amount?: number; method: "scan" | "phone" | "scanner_usb" | "nfc" };
 export type SyncResult =
   | { idempotencyKey: string; status: "accepted" | "duplicate"; card: OperationResult["card"] }
   | { idempotencyKey: string; status: "rejected"; code: string };

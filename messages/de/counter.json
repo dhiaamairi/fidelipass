@@ -148,5 +148,35 @@
     "confirm": "Bestätigen",
     "amountPlaceholder": "Betrag (€)",
     "amountLabel": "Einkaufsbetrag von {name}"
+  },
+  "nfc": {
+    "pill": {
+      "off": "NFC",
+      "starting": "NFC…",
+      "on": "NFC bereit",
+      "denied": "NFC blockiert",
+      "disabled": "NFC aus"
+    },
+    "hint": "Halten Sie den QR-Code der Karte vor die Kamera oder die NFC-Karte an die Rückseite des Tablets",
+    "hintCameraOff": "NFC-Karte, Handscanner oder Suche über Telefon",
+    "deniedHelp": "NFC-Zugriff blockiert: Erlauben Sie ihn in den Website-Einstellungen (Schloss in der Adressleiste) und tippen Sie dann auf „NFC“.",
+    "disabledHelp": "NFC ist auf dem Tablet ausgeschaltet: Schalten Sie es in den Android-Einstellungen ein und tippen Sie dann auf „NFC“.",
+    "blank": "Leerer oder unlesbarer NFC-Tag: Halten Sie ihn erneut ruhig an das Tablet.",
+    "stand": "Das ist der NFC-Aufsteller für Kunden: Halten Sie stattdessen die NFC-Karte des Kunden an das Tablet.",
+    "notACard": "Dieser NFC-Tag ist keine Treuekarte.",
+    "write": "NFC-Karte verknüpfen",
+    "writeHint": "Leere NFC-Karte oder leerer Schlüsselanhänger: Der Kunde hält sie danach an das Tablet, statt den QR-Code zu zeigen.",
+    "writing": "Halten Sie die NFC-Karte an die Rückseite des Tablets und bewegen Sie sie nicht…",
+    "written": "NFC-Karte bereit: {name} kann sie bei jedem Besuch an das Tablet halten.",
+    "writeAnother": "Weitere NFC-Karte beschreiben",
+    "cancel": "Abbrechen",
+    "retry": "Erneut versuchen",
+    "errors": {
+      "denied": "NFC-Zugriff blockiert: Erlauben Sie ihn in den Website-Einstellungen.",
+      "disabled": "NFC ist auf dem Tablet ausgeschaltet: Schalten Sie es in den Android-Einstellungen ein.",
+      "unsupported": "Dieses Tablet hat kein NFC.",
+      "io": "Karte zu früh entfernt: Halten Sie sie erneut an das Tablet und bewegen Sie sie nicht.",
+      "failed": "Schreiben nicht möglich: Der Tag ist vielleicht gesperrt oder zu klein."
+    }
   }
 }

@@ -35,6 +35,8 @@
   "PLAN_LIMIT_REACHED": "Grenze Ihres Tarifs erreicht: Wechseln Sie zum Pro-Tarif, um weiterzugehen",
   "QR_INVALID": "QR-Code abgelaufen: Scannen Sie den aktuell an der Kasse angezeigten",
   "QR_ALREADY_USED": "Dieser QR-Code wurde bereits verwendet: Warten Sie auf den nächsten (er wechselt alle 30 Sekunden)",
+  "NFC_TAG_INVALID": "Dieser NFC-Aufsteller ist nicht mehr aktiv: Bitten Sie das Personal, Ihren Besuch zu erfassen",
+  "CHECKIN_TOO_SOON": "Besuch wurde vor wenigen Sekunden bereits erfasst: Versuchen Sie es gleich noch einmal",
   "REQUEST_NOT_FOUND": "Anfrage nicht gefunden",
   "REQUEST_NOT_PENDING": "Anfrage bereits bearbeitet",
   "REQUEST_EXPIRED": "Anfrage abgelaufen: Der Kunde muss den QR-Code erneut scannen"

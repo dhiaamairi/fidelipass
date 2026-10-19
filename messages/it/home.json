@@ -216,7 +216,7 @@
     "phoneAddStamp": "+ 1 timbro",
     "chipOffline": "Funziona anche senza internet",
     "qrTitle": "Oppure è il cliente a scansionare",
-    "qrText": "Il tablet mostra un QR code che cambia ogni 30 secondi. Il cliente lo scansiona con la sua carta, la richiesta compare alla cassa e il dipendente la conferma con un gesto.",
+    "qrText": "Il tablet mostra un QR code che cambia ogni 30 secondi. Il cliente lo scansiona con la sua carta, la richiesta compare alla cassa e il dipendente la conferma con un gesto. Con un adesivo NFC è ancora più semplice: il cliente ci avvicina il telefono, senza scansionare nulla.",
     "offlineText": "Rete assente? I timbri restano sul tablet e partono da soli al ritorno di internet, senza mai contare due volte."
   },
   "dashboard": {

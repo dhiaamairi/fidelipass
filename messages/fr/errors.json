@@ -35,6 +35,8 @@
   "PLAN_LIMIT_REACHED": "Limite de votre offre atteinte : passez à l'offre Pro pour aller plus loin",
   "QR_INVALID": "QR code expiré : scannez celui affiché en ce moment au comptoir",
   "QR_ALREADY_USED": "Ce QR code a déjà servi : attendez le suivant (il change toutes les 30 secondes)",
+  "NFC_TAG_INVALID": "Ce présentoir NFC n'est plus actif : demandez à l'employé de valider votre passage",
+  "CHECKIN_TOO_SOON": "Passage déjà enregistré il y a quelques secondes : réessayez dans un instant",
   "REQUEST_NOT_FOUND": "Demande introuvable",
   "REQUEST_NOT_PENDING": "Demande déjà traitée",
   "REQUEST_EXPIRED": "Demande expirée : le client doit scanner à nouveau le QR code"

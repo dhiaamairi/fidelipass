@@ -134,7 +134,7 @@
       "campaigns": "Kampagnen (2 pro Woche)",
       "automations": "Automatisierungen: fast geschafft, Geburtstag, Erinnerung",
       "alerts": "Sicherheitswarnungen",
-      "checkin": "QR-Code an der Kasse: Der Kunde scannt, der Mitarbeiter bestätigt"
+      "checkin": "QR-Code oder NFC-Aufsteller an der Kasse: Der Kunde scannt oder tippt, der Mitarbeiter bestätigt"
     },
     "highlights": {
       "essential": {
@@ -157,7 +157,7 @@
           "automations": "Automatisierungen: „fast geschafft“, Geburtstag, Erinnerung an Abwesende",
           "segments": "Kundengruppen: treu, gefährdet, kurz vor einer Prämie…",
           "alerts": "Sicherheitswarnungen: Stempel am laufenden Band, auffälliger Mitarbeiter, gesperrtes Tablet",
-          "checkin": "QR-Code an der Kasse, der alle 30 s wechselt: Der Kunde scannt, der Mitarbeiter bestätigt",
+          "checkin": "QR-Code an der Kasse, der alle 30 s wechselt, oder NFC-Aufsteller: Der Kunde scannt oder tippt, der Mitarbeiter bestätigt",
           "staff": "Unbegrenzt viele Mitarbeiter"
         }
       }

@@ -148,5 +148,35 @@
     "confirm": "Conferma",
     "amountPlaceholder": "Importo (€)",
     "amountLabel": "Importo dell'acquisto di {name}"
+  },
+  "nfc": {
+    "pill": {
+      "off": "NFC",
+      "starting": "NFC…",
+      "on": "NFC pronto",
+      "denied": "NFC negato",
+      "disabled": "NFC spento"
+    },
+    "hint": "Mostra il codice QR della carta davanti alla fotocamera o avvicina la carta NFC al retro del tablet",
+    "hintCameraOff": "Carta NFC, lettore di codici o ricerca per telefono",
+    "deniedHelp": "Accesso NFC negato: consentilo nelle impostazioni del sito (lucchetto nella barra degli indirizzi), poi tocca «NFC».",
+    "disabledHelp": "L'NFC del tablet è spento: attivalo nelle impostazioni di Android, poi tocca «NFC».",
+    "blank": "Tag NFC vuoto o illeggibile: riavvicinalo senza muoverlo.",
+    "stand": "Questo è l'espositore per i clienti: avvicina invece la carta NFC del cliente.",
+    "notACard": "Questo tag NFC non è una carta fedeltà.",
+    "write": "Associa una carta NFC",
+    "writeHint": "Carta o portachiavi NFC vuoto: il cliente lo avvicina poi al tablet, al posto del codice QR.",
+    "writing": "Avvicina la carta NFC al retro del tablet e non muoverla…",
+    "written": "Carta NFC pronta: {name} può avvicinarla al tablet a ogni visita.",
+    "writeAnother": "Scrivi un'altra carta NFC",
+    "cancel": "Annulla",
+    "retry": "Riprova",
+    "errors": {
+      "denied": "Accesso NFC negato: consentilo nelle impostazioni del sito.",
+      "disabled": "L'NFC del tablet è spento: attivalo nelle impostazioni di Android.",
+      "unsupported": "Questo tablet non ha l'NFC.",
+      "io": "Carta allontanata troppo presto: riavvicinala e non muoverla.",
+      "failed": "Scrittura impossibile: il tag potrebbe essere bloccato o troppo piccolo."
+    }
   }
 }

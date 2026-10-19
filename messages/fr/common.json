@@ -134,7 +134,7 @@
       "campaigns": "Campagnes (2 par semaine)",
       "automations": "Automatisations : presque là, anniversaire, relance",
       "alerts": "Alertes de sécurité",
-      "checkin": "QR code du comptoir : le client scanne, l'employé valide"
+      "checkin": "QR code ou présentoir NFC du comptoir : le client scanne ou touche, l'employé valide"
     },
     "highlights": {
       "essential": {
@@ -157,7 +157,7 @@
           "automations": "Automatisations : « presque là », anniversaire, relance des absents",
           "segments": "Groupes de clients : fidèles, à risque, proches d'une récompense…",
           "alerts": "Alertes de sécurité : tampons en boucle, employé atypique, tablette bloquée",
-          "checkin": "QR code du comptoir qui change toutes les 30 s : le client scanne, l'employé valide",
+          "checkin": "QR code du comptoir qui change toutes les 30 s, ou présentoir NFC : le client scanne ou touche, l'employé valide",
           "staff": "Employés illimités"
         }
       }

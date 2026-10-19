@@ -194,7 +194,31 @@
     "addStore": "Een winkel toevoegen",
     "noAddress": "Geen adres opgegeven",
     "name": "Naam",
-    "address": "Adres"
+    "address": "Adres",
+    "nfcTitle": "NFC-standaard",
+    "nfcIntro": "Een NFC-sticker op de toonbank: de klant houdt zijn telefoon ertegen (iPhone of Android, zonder app) en zijn stempelverzoek komt op de tablet binnen, net als met de klant-QR.",
+    "nfcCreate": "Een NFC-standaard aanmaken",
+    "nfcProTitle": "NFC-standaard: Pro-abonnement",
+    "nfcProText": "De klant houdt zijn telefoon tegen een NFC-sticker aan de kassa: zijn stempelverzoek komt op de tablet binnen en het personeel keurt het met één tik goed.",
+    "nfcWrite": "Sticker beschrijven",
+    "nfcWriteAgain": "Nog een sticker beschrijven",
+    "nfcWriting": "Houd de NFC-sticker tegen de achterkant van de telefoon en beweeg niet…",
+    "nfcWritten": "Sticker klaar. Test hem: houd een telefoon ertegen en de pagina voor het stempelverzoek opent.",
+    "nfcNoWebNfc": "Deze browser kan geen NFC schrijven. Open deze pagina in Chrome op een Android-telefoon, of schrijf deze link met een NFC-app (bijvoorbeeld NFC Tools op iPhone).",
+    "nfcLink": "Link om op de sticker te schrijven",
+    "nfcTagHint": "Lege NFC-sticker (NTAG213 of groter). De link verandert nooit: een beschadigde sticker vervang je door een identieke.",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "nfcUnnamed": "NFC-standaard",
+    "rewrite": "Opnieuw schrijven",
+    "nfcRevokeConfirm": "Deze standaard uitschakelen? Zijn sticker werkt dan niet meer: je moet een nieuwe standaard aanmaken.",
+    "nfcErrors": {
+      "denied": "NFC-toegang geblokkeerd: sta het toe in de site-instellingen.",
+      "disabled": "NFC staat uit op deze telefoon: zet het aan in de instellingen.",
+      "unsupported": "Deze telefoon heeft geen NFC: gebruik een NFC-app op een andere telefoon.",
+      "io": "Sticker te vroeg weggehaald: houd hem opnieuw stil tegen de telefoon.",
+      "failed": "Schrijven mislukt: de sticker is misschien vergrendeld of te klein."
+    }
   },
   "customers": {
     "tabs": {
@@ -578,7 +602,7 @@
       "scan": "Kaartscan",
       "phone": "Zoeken op telefoon",
       "counter_qr": "Kassa-QR",
-      "nfc": "NFC-standaard",
+      "nfc": "NFC (kaart of standaard)",
       "scanner_usb": "Handscanner",
       "dashboard": "Dashboard",
       "enroll": "Aanmelding"

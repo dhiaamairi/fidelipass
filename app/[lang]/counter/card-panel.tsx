@@ -20,6 +20,7 @@ import {
 import { haptic } from "@/lib/client/haptics";
 import { isNetworkError, OFFLINE_LIMIT, OfflineQueueFullError } from "@/lib/client/offline";
 import { useT } from "@/lib/i18n/client";
+import { NfcCardWriter } from "./nfc-card-writer";
 import { useIdempotencyKey } from "./use-idempotency-key";
 import { cardCache, type OfflineSync } from "./use-offline-sync";
 
@@ -383,6 +384,8 @@ export function CardPanel({
                 </ul>
               </section>
             )}
+
+            <NfcCardWriter cardToken={cardToken} firstName={card.firstName} />
           </div>
         )}
       </div>

@@ -35,6 +35,8 @@
   "PLAN_LIMIT_REACHED": "Limiet van je abonnement bereikt: stap over op Pro om verder te gaan",
   "QR_INVALID": "QR-code verlopen: scan de code die nu aan de kassa wordt getoond",
   "QR_ALREADY_USED": "Deze QR-code is al gebruikt: wacht op de volgende (hij verandert elke 30 seconden)",
+  "NFC_TAG_INVALID": "Deze NFC-standaard is niet meer actief: vraag het personeel je bezoek te registreren",
+  "CHECKIN_TOO_SOON": "Bezoek een paar seconden geleden al geregistreerd: probeer het zo opnieuw",
   "REQUEST_NOT_FOUND": "Verzoek niet gevonden",
   "REQUEST_NOT_PENDING": "Verzoek al behandeld",
   "REQUEST_EXPIRED": "Verzoek verlopen: de klant moet de QR-code opnieuw scannen"

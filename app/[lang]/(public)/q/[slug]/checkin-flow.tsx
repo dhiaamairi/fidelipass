@@ -25,8 +25,13 @@ type Phase =
 
 const POLL_MS = 2000;
 
-// Après le scan du QR du comptoir : la demande part, puis la page attend la réponse de l'employé.
-export function CheckinFlow({ slug, token }: { slug: string; token: string }) {
+export type CheckinSource = { method: "counter_qr" | "nfc"; token: string };
+
+// Après le scan du QR du comptoir ou le contact avec le présentoir NFC : la demande part, puis la
+// page attend la réponse de l'employé.
+export function CheckinFlow({ slug, source }: { slug: string; source: CheckinSource }) {
+  const { token } = source;
+  const nfc = source.method === "nfc";
   const t = useT("public");
   const common = useT("common");
   const [merchant, setMerchant] = useState<PublicMerchant | null>(null);
@@ -46,11 +51,11 @@ export function CheckinFlow({ slug, token }: { slug: string; token: string }) {
 
   useEffect(() => {
     if (!token) return;
-    api<{ requestId: string }>("/api/v1/public/checkin", { method: "POST", body: { token } }).then(
+    api<{ requestId: string }>("/api/v1/public/checkin", { method: "POST", body: nfc ? { nfc: token } : { token } }).then(
       (created) => setPhase({ name: "waiting", requestId: created.requestId }),
       onSendError,
     );
-  }, [token]);
+  }, [token, nfc]);
 
   const requestId = phase.name === "waiting" ? phase.requestId : null;
   useEffect(() => {
@@ -99,7 +104,7 @@ export function CheckinFlow({ slug, token }: { slug: string; token: string }) {
           </Link>
         }
       >
-        {t("checkin.noCardText")}
+        {t(nfc ? "checkin.noCardTextNfc" : "checkin.noCardText")}
       </EmptyState>
     );
   }
@@ -131,7 +136,7 @@ export function CheckinFlow({ slug, token }: { slug: string; token: string }) {
   }
   return (
     <EmptyState icon={<ExclamationTriangleIcon />} tone="danger" title={result.status === "rejected" ? t("checkin.rejected") : t("checkin.expired")} action={cardLink}>
-      {result.status === "rejected" ? t("checkin.rejectedText") : t("checkin.expiredText")}
+      {result.status === "rejected" ? t("checkin.rejectedText") : t(nfc ? "checkin.expiredTextNfc" : "checkin.expiredText")}
     </EmptyState>
   );
 }

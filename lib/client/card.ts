@@ -40,6 +40,7 @@ export type CustomerCard = {
   qrCode: string;
   lastMessage: string | null;
   wallets: { apple: boolean; google: boolean };
+  nfcStand: boolean; // le commerce a un présentoir NFC actif
 };
 
 // Cases de tampons à dessiner : au-delà de 20, une barre de progression est plus lisible.

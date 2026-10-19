@@ -35,6 +35,8 @@
   "PLAN_LIMIT_REACHED": "Your plan's limit is reached: switch to the Pro plan to go further",
   "QR_INVALID": "QR code expired: scan the one currently shown at the counter",
   "QR_ALREADY_USED": "This QR code has already been used: wait for the next one (it changes every 30 seconds)",
+  "NFC_TAG_INVALID": "This NFC stand is no longer active: ask the staff to record your visit",
+  "CHECKIN_TOO_SOON": "Visit already recorded a few seconds ago: try again in a moment",
   "REQUEST_NOT_FOUND": "Request not found",
   "REQUEST_NOT_PENDING": "Request already handled",
   "REQUEST_EXPIRED": "Request expired: the customer must scan the QR code again"

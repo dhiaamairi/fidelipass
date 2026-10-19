@@ -134,7 +134,7 @@
       "campaigns": "Campagnes (2 per week)",
       "automations": "Automatiseringen: bijna zover, verjaardag, herinnering",
       "alerts": "Beveiligingsmeldingen",
-      "checkin": "QR-code aan de kassa: de klant scant, de medewerker keurt goed"
+      "checkin": "QR-code of NFC-standaard aan de kassa: de klant scant of tikt, de medewerker keurt goed"
     },
     "highlights": {
       "essential": {
@@ -157,7 +157,7 @@
           "automations": "Automatiseringen: „bijna zover”, verjaardag, herinnering aan afwezigen",
           "segments": "Klantgroepen: trouw, risico, bijna een beloning…",
           "alerts": "Beveiligingsmeldingen: stempels aan de lopende band, afwijkende medewerker, geblokkeerde tablet",
-          "checkin": "QR-code aan de kassa die elke 30 s verandert: de klant scant, de medewerker keurt goed",
+          "checkin": "QR-code aan de kassa die elke 30 s verandert, of NFC-standaard: de klant scant of tikt, de medewerker keurt goed",
           "staff": "Onbeperkt medewerkers"
         }
       }

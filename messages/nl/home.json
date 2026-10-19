@@ -216,7 +216,7 @@
     "phoneAddStamp": "+ 1 stempel",
     "chipOffline": "Werkt ook zonder internet",
     "qrTitle": "Of de klant scant zelf",
-    "qrText": "De tablet toont een QR-code die elke 30 seconden verandert. De klant scant hem met zijn kaart, het verzoek verschijnt aan de kassa en de medewerker keurt het met één tik goed.",
+    "qrText": "De tablet toont een QR-code die elke 30 seconden verandert. De klant scant hem met zijn kaart, het verzoek verschijnt aan de kassa en de medewerker keurt het met één tik goed. Met een NFC-sticker is het nog eenvoudiger: de klant houdt gewoon zijn telefoon ertegen, zonder iets te scannen.",
     "offlineText": "Netwerk weg? De stempels blijven op de tablet en gaan vanzelf weg zodra het internet terug is, zonder ooit dubbel te tellen."
   },
   "dashboard": {

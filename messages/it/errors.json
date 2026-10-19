@@ -35,6 +35,8 @@
   "PLAN_LIMIT_REACHED": "Limite del tuo piano raggiunto: passa al piano Pro per andare oltre",
   "QR_INVALID": "QR code scaduto: scansiona quello mostrato ora alla cassa",
   "QR_ALREADY_USED": "Questo QR code è già stato usato: aspetta il prossimo (cambia ogni 30 secondi)",
+  "NFC_TAG_INVALID": "Questo espositore NFC non è più attivo: chiedi al personale di registrare la tua visita",
+  "CHECKIN_TOO_SOON": "Visita già registrata pochi secondi fa: riprova tra un attimo",
   "REQUEST_NOT_FOUND": "Richiesta non trovata",
   "REQUEST_NOT_PENDING": "Richiesta già gestita",
   "REQUEST_EXPIRED": "Richiesta scaduta: il cliente deve scansionare di nuovo il QR code"

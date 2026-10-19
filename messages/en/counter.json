@@ -148,5 +148,35 @@
     "confirm": "Approve",
     "amountPlaceholder": "Amount (€)",
     "amountLabel": "Purchase amount for {name}"
+  },
+  "nfc": {
+    "pill": {
+      "off": "NFC",
+      "starting": "NFC…",
+      "on": "NFC ready",
+      "denied": "NFC blocked",
+      "disabled": "NFC off"
+    },
+    "hint": "Hold the card's QR code in front of the camera or tap the NFC card on the back of the tablet",
+    "hintCameraOff": "NFC card, barcode scanner, or search by phone",
+    "deniedHelp": "NFC access blocked: allow it in the site settings (padlock in the address bar), then tap “NFC”.",
+    "disabledHelp": "The tablet's NFC is off: turn it on in Android settings, then tap “NFC”.",
+    "blank": "Blank or unreadable NFC tag: hold it against the tablet again, without moving.",
+    "stand": "That's the customers' NFC stand: tap the customer's NFC card instead.",
+    "notACard": "This NFC tag is not a loyalty card.",
+    "write": "Link an NFC card",
+    "writeHint": "Blank NFC card or key fob: the customer then taps it on the tablet instead of showing the QR code.",
+    "writing": "Hold the NFC card against the back of the tablet and keep still…",
+    "written": "NFC card ready: {name} can tap it on the tablet at every visit.",
+    "writeAnother": "Write another NFC card",
+    "cancel": "Cancel",
+    "retry": "Try again",
+    "errors": {
+      "denied": "NFC access blocked: allow it in the site settings.",
+      "disabled": "The tablet's NFC is off: turn it on in Android settings.",
+      "unsupported": "This tablet has no NFC.",
+      "io": "Card removed too soon: hold it against the tablet again and keep still.",
+      "failed": "Couldn't write: the tag may be locked or too small."
+    }
   }
 }

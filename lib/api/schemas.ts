@@ -8,8 +8,9 @@ export const cardTokenSchema = z
   .transform((value) => (value.startsWith("fp:") ? value.slice(3) : value))
   .pipe(z.string().regex(/^[A-Za-z0-9_-]{16,64}$/, validationKey("cardToken")));
 
-// Méthodes disponibles au comptoir dans le MVP (counter_qr et nfc : V2/V3).
-export const counterMethodSchema = z.enum(["scan", "phone", "scanner_usb"]).default("scan");
+// Méthodes du comptoir : appareil photo, téléphone, douchette, carte ou porte-clés NFC lu par la
+// tablette (Web NFC). counter_qr n'arrive que par la validation d'une demande de tampon.
+export const counterMethodSchema = z.enum(["scan", "phone", "scanner_usb", "nfc"]).default("scan");
 
 export const amountSchema = z
   .number()

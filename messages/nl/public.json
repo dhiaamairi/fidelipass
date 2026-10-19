@@ -52,6 +52,18 @@
     "walletSoon": "Toevoegen aan Wallet komt binnenkort. Bewaar deze pagina in de tussentijd: dit is je kaart.",
     "addApple": "Toevoegen aan Apple Wallet",
     "addGoogle": "Toevoegen aan Google Wallet",
+    "nfcButton": "Bezoek registreren met NFC",
+    "nfcScanning": "Houd de achterkant van je telefoon tegen de NFC-standaard van {merchant}…",
+    "nfcNotStand": "Dit is niet de NFC-standaard van {merchant}: gebruik die aan de kassa.",
+    "nfcIphone": "Houd aan de kassa van {merchant} de bovenkant van je iPhone bij de NFC-standaard: je stempelverzoek opent vanzelf.",
+    "nfcAndroid": "Houd aan de kassa van {merchant} de achterkant van je telefoon bij de NFC-standaard (NFC aan): je stempelverzoek opent vanzelf.",
+    "nfcErrors": {
+      "denied": "NFC-toegang geblokkeerd: sta het toe in de site-instellingen en probeer het opnieuw.",
+      "disabled": "NFC staat uit op je telefoon: zet het aan in de instellingen en probeer het opnieuw.",
+      "unsupported": "Je telefoon heeft geen NFC: scan de QR-code aan de kassa.",
+      "io": "Telefoon te vroeg weggehaald: houd hem opnieuw tegen de standaard.",
+      "failed": "NFC lezen mislukt: scan de QR-code aan de kassa."
+    },
     "erase": "Mijn gegevens verwijderen",
     "eraseConfirm": "Mijn gegevens verwijderen?",
     "eraseBody": "Je voornaam en nummer worden gewist en je kaart wordt gedeactiveerd, ook in je Wallet. Je stempels gaan verloren.",
@@ -69,6 +81,7 @@
     "noCardTitle": "Nog geen kaart bij {name}",
     "noCardAction": "Mijn kaart maken of terugvinden",
     "noCardText": "Maak je kaart in 30 seconden (of vind hem terug als je er al een hebt) en scan daarna de QR-code aan de kassa opnieuw.",
+    "noCardTextNfc": "Maak je kaart in 30 seconden (of vind hem terug als je er al een hebt) en houd je telefoon daarna opnieuw tegen de NFC-standaard.",
     "impossible": "Verzoek niet mogelijk",
     "seeCard": "Mijn kaart bekijken",
     "unlocked": "Beloning vrijgespeeld!",
@@ -78,6 +91,7 @@
     "rejected": "Verzoek geweigerd",
     "expired": "Verzoek verlopen",
     "rejectedText": "De zaak heeft dit verzoek niet goedgekeurd. Vraag het aan de kassa.",
-    "expiredText": "Niemand heeft het binnen 5 minuten goedgekeurd. Scan de QR-code aan de kassa opnieuw."
+    "expiredText": "Niemand heeft het binnen 5 minuten goedgekeurd. Scan de QR-code aan de kassa opnieuw.",
+    "expiredTextNfc": "Niemand heeft het binnen 5 minuten goedgekeurd. Houd je telefoon opnieuw tegen de NFC-standaard."
   }
 }
