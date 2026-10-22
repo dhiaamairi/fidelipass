@@ -91,6 +91,7 @@ export type Program = {
   goal: number;
   pointsPerUnit: string;
   welcomeStamps: number;
+  referralBonus: number; // parrainage, 0 = coupé
   cooldownMinutes: number;
   maxPerDay: number;
   rewardLabel: string;

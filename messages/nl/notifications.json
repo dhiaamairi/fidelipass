@@ -4,7 +4,9 @@
   },
   "wallet": {
     "redeemHeader": "Beloning gebruikt",
-    "redeemBody": "Bedankt! Je kaart begint aan een nieuwe ronde."
+    "redeemBody": "Bedankt! Je kaart begint aan een nieuwe ronde.",
+    "referralHeader": "Bedankt voor het doorverwijzen!",
+    "referralBody": "Je vriend is bij {merchant} geweest: je bonus staat op je kaart."
   },
   "pass": {
     "description": "Klantenkaart {merchant}",

@@ -60,6 +60,7 @@
     "pointsAdded": "+{count} {unit}",
     "flash": "{added} · {balance} / {goal}",
     "unlocked": "Prämie freigeschaltet!",
+    "referral": "davon {count} Empfehlungsbonus, auch für den Werber",
     "rewardGiven": "Prämie übergeben: {reward}",
     "voided": "Vorgang storniert · {balance} / {goal}",
     "fallbackTitle": "Karte",

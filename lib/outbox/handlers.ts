@@ -11,7 +11,7 @@ import { sendCardNotification } from "@/lib/notify/web-push";
 import { renderSms } from "@/lib/messaging/templates";
 import { pushAppleUpdate } from "@/lib/wallet/apple-updates";
 import { deliverCampaignBatch } from "@/lib/wallet/campaigns";
-import { storeCardMessage } from "@/lib/wallet/card-messages";
+import { storeCardMessage, storeReferralMessage } from "@/lib/wallet/card-messages";
 import { createGoogleCard, syncGoogleClass, updateGoogleCard, welcomeGoogleCard } from "@/lib/wallet/google-updates";
 import { PermanentOutboxError } from "./errors";
 import { outboxPayloadSchemas, type OutboxKind, type OutboxPayloads } from "./payloads";
@@ -58,7 +58,11 @@ const walletUpdate: OutboxHandler<"wallet.update"> = {
   schema: outboxPayloadSchemas["wallet.update"],
   run: async (payload, ctx) => {
     const message =
-      payload.reason === "reward" || payload.reason === "near_reward" ? await storeCardMessage(ctx.merchantId, payload.cardId, payload.reason) : null;
+      payload.reason === "reward" || payload.reason === "near_reward"
+        ? await storeCardMessage(ctx.merchantId, payload.cardId, payload.reason)
+        : payload.reason === "referral"
+          ? await storeReferralMessage(ctx.merchantId, payload.cardId)
+          : null;
     await pushAppleUpdate(ctx.merchantId, payload.cardId, { removeRegistrationsAfter: payload.reason === "expire" });
     await updateGoogleCard(ctx.merchantId, payload.cardId, payload.reason, ctx.eventId);
     if (message) {

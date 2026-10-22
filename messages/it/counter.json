@@ -60,6 +60,7 @@
     "pointsAdded": "+{count} {unit}",
     "flash": "{added} · {balance} / {goal}",
     "unlocked": "Premio sbloccato!",
+    "referral": "di cui {count} di passaparola, offerto anche a chi l'ha invitato",
     "rewardGiven": "Premio consegnato: {reward}",
     "voided": "Operazione annullata · {balance} / {goal}",
     "fallbackTitle": "Carta",

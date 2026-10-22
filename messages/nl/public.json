@@ -9,6 +9,7 @@
       "one": "{count} {unit} cadeau bij inschrijving",
       "other": "{count} {unit} cadeau bij inschrijving"
     },
+    "invited": "Uitgenodigd door een vriend: +{count} {unit} bij je eerste bezoek",
     "createTitle": "Mijn kaart aanmaken",
     "firstName": "Voornaam",
     "phone": "Telefoon",
@@ -97,6 +98,14 @@
       "save": "Opslaan",
       "saved": "Berichten gestuurd naar {address}",
       "remove": "Verwijderen"
+    },
+    "referral": {
+      "title": "Nodig een vriend uit",
+      "body": "+{count} {unit} voor jou en je vriend, bij zijn eerste bezoek.",
+      "share": "Mijn link delen",
+      "copied": "Link gekopieerd",
+      "shareText": "Kom ook naar {merchant}: je klantenkaart in 20 seconden, en een bonus bij je eerste bezoek!",
+      "copyPrompt": "Kopieer deze link:"
     }
   },
   "checkin": {

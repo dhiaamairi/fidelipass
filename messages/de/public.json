@@ -9,6 +9,7 @@
       "one": "{count} {unit} geschenkt bei der Anmeldung",
       "other": "{count} {unit} geschenkt bei der Anmeldung"
     },
+    "invited": "Von einem Freund eingeladen: +{count} {unit} bei Ihrem ersten Besuch",
     "createTitle": "Meine Karte erstellen",
     "firstName": "Vorname",
     "phone": "Telefon",
@@ -97,6 +98,14 @@
       "save": "Speichern",
       "saved": "Nachrichten an {address}",
       "remove": "Entfernen"
+    },
+    "referral": {
+      "title": "Freunde werben",
+      "body": "+{count} {unit} für Sie und Ihren Freund, bei seinem ersten Besuch.",
+      "share": "Meinen Link teilen",
+      "copied": "Link kopiert",
+      "shareText": "Komm zu {merchant}: deine Treuekarte in 20 Sekunden und ein Bonus beim ersten Besuch!",
+      "copyPrompt": "Kopieren Sie diesen Link:"
     }
   },
   "checkin": {

@@ -44,6 +44,7 @@ type Draft = {
   rewardLabel: string;
   goal: number;
   welcomeStamps: number;
+  referralBonus: number;
   cooldownMinutes: number;
   maxPerDay: number;
   pointsPerUnit: string;
@@ -58,6 +59,7 @@ function toDraft(program: Program): Draft {
     rewardLabel: program.rewardLabel,
     goal: program.goal,
     welcomeStamps: program.welcomeStamps,
+    referralBonus: program.referralBonus,
     cooldownMinutes: program.cooldownMinutes,
     maxPerDay: program.maxPerDay,
     pointsPerUnit: program.pointsPerUnit,
@@ -77,6 +79,7 @@ function draftIssues(draft: Draft, t: Translator<"editor">, common: Translator<"
   set("rewardLabel", text(draft.rewardLabel));
   set("goal", rangeError(draft.goal, 2, 1000, common));
   set("welcomeStamps", rangeError(draft.welcomeStamps, 0, 10, common));
+  set("referralBonus", rangeError(draft.referralBonus, 0, 100, common));
   set("cooldownMinutes", rangeError(draft.cooldownMinutes, 0, 1440, common));
   set("maxPerDay", rangeError(draft.maxPerDay, 1, 50, common));
   set("pointsPerUnit", /^\d{1,4}(\.\d{1,2})?$/.test(draft.pointsPerUnit) ? null : t("program.pointsFormat"));
@@ -213,6 +216,16 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
                 value={String(draft.welcomeStamps)}
                 onChange={(e) => set("welcomeStamps", number(e.target.value))}
                 invalid={Boolean(issue("welcomeStamps"))}
+                inputMode="numeric"
+                className="tabular-nums"
+                disabled={readOnly}
+              />
+            </Field>
+            <Field label={stamps ? t("program.referralStamps") : t("program.referralPoints")} hint={t("program.referralHint")} error={issue("referralBonus")}>
+              <Input
+                value={String(draft.referralBonus)}
+                onChange={(e) => set("referralBonus", number(e.target.value))}
+                invalid={Boolean(issue("referralBonus"))}
                 inputMode="numeric"
                 className="tabular-nums"
                 disabled={readOnly}

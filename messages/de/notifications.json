@@ -4,7 +4,9 @@
   },
   "wallet": {
     "redeemHeader": "Prämie eingelöst",
-    "redeemBody": "Danke! Ihre Karte startet eine neue Runde."
+    "redeemBody": "Danke! Ihre Karte startet eine neue Runde.",
+    "referralHeader": "Danke für die Empfehlung!",
+    "referralBody": "Ihr Freund war bei {merchant}: Ihr Bonus ist auf Ihrer Karte."
   },
   "pass": {
     "description": "Treuekarte {merchant}",

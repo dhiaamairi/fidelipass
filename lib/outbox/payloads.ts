@@ -7,7 +7,7 @@ import { LOCALES } from "@/lib/i18n/config";
 // événements : français.
 const locale = z.enum(LOCALES).optional();
 
-export const walletUpdateReasons = ["earn", "near_reward", "reward", "redeem", "void", "adjust", "expire", "design"] as const;
+export const walletUpdateReasons = ["earn", "near_reward", "reward", "redeem", "void", "adjust", "expire", "design", "referral"] as const;
 
 export const outboxPayloadSchemas = {
   "wallet.update": z.object({ cardId: z.uuid(), reason: z.enum(walletUpdateReasons) }),

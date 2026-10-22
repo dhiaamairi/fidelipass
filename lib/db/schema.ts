@@ -3,6 +3,7 @@
 // Ne jamais utiliser `drizzle-kit push` : il ignore cette migration et pourrait désactiver la RLS.
 import { sql } from "drizzle-orm";
 import {
+  type AnyPgColumn,
   bigint,
   bigserial,
   boolean,
@@ -39,6 +40,7 @@ export const txMethod = pgEnum("tx_method", [
   "scanner_usb",
   "dashboard",
   "enroll",
+  "referral", // bonus de parrainage (parrain et filleul), au premier passage du filleul
 ]);
 export const deviceKind = pgEnum("device_kind", ["counter", "nfc_stand"]);
 export const requestStatus = pgEnum("request_status", ["pending", "confirmed", "rejected", "expired"]);
@@ -151,11 +153,16 @@ export const programs = pgTable(
     design: jsonb("design").notNull().default({}),
     // Règles bonus (lib/loyalty/bonus.ts) : multiplicateur selon le jour et l'heure du commerce.
     bonusRules: jsonb("bonus_rules").notNull().default([]),
+    // Parrainage : tampons ou points offerts au parrain ET au filleul au premier passage du filleul (0 = coupé).
+    referralBonus: integer("referral_bonus").notNull().default(1),
     googleClassId: text("google_class_id").unique(),
     active: boolean("active").notNull().default(true),
     createdAt: createdAt(),
   },
-  (t) => [check("programs_goal_check", sql`${t.goal} > 0`)],
+  (t) => [
+    check("programs_goal_check", sql`${t.goal} > 0`),
+    check("programs_referral_bonus_check", sql`${t.referralBonus} BETWEEN 0 AND 100`),
+  ],
 );
 
 export const customers = pgTable(
@@ -176,6 +183,9 @@ export const customers = pgTable(
     // E-mail facultatif (messages de la carte, code de récupération gratuit) ; désinscription datée.
     email: text("email"),
     emailOptOutAt: timestamp("email_opt_out_at", { withTimezone: true }),
+    // Parrainage : carte du parrain (lien d'inscription) ; bonus donné une seule fois, daté.
+    referredByCardId: uuid("referred_by_card_id").references((): AnyPgColumn => cards.id, { onDelete: "set null" }),
+    referralRewardedAt: timestamp("referral_rewarded_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [unique("customers_merchant_id_phone_e164_key").on(t.merchantId, t.phoneE164)],
@@ -201,11 +211,16 @@ export const cards = pgTable(
     appleAuthToken: text("apple_auth_token"),
     googleObjectId: text("google_object_id").unique(),
     lastMessage: text("last_message"),
+    // Code du lien de parrainage (/{slug}?ref=…) : aléatoire, unique dans le commerce.
+    referralCode: text("referral_code"),
     status: text("status").notNull().default("active"),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
     createdAt: createdAt(),
   },
-  (t) => [unique("cards_program_id_customer_id_key").on(t.programId, t.customerId)],
+  (t) => [
+    unique("cards_program_id_customer_id_key").on(t.programId, t.customerId),
+    uniqueIndex("cards_merchant_referral_code_key").on(t.merchantId, t.referralCode),
+  ],
 );
 
 export const rewards = pgTable(

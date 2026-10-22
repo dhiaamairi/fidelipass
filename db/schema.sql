@@ -13,7 +13,7 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 CREATE TYPE program_type    AS ENUM ('stamps', 'points');
 CREATE TYPE staff_role      AS ENUM ('owner', 'manager', 'staff');
 CREATE TYPE tx_type         AS ENUM ('earn', 'redeem', 'adjust');
-CREATE TYPE tx_method       AS ENUM ('scan', 'phone', 'counter_qr', 'nfc', 'scanner_usb', 'dashboard', 'enroll');
+CREATE TYPE tx_method       AS ENUM ('scan', 'phone', 'counter_qr', 'nfc', 'scanner_usb', 'dashboard', 'enroll', 'referral');
 CREATE TYPE device_kind     AS ENUM ('counter', 'nfc_stand');
 CREATE TYPE request_status  AS ENUM ('pending', 'confirmed', 'rejected', 'expired');
 CREATE TYPE outbox_status   AS ENUM ('pending', 'done', 'failed');
@@ -100,6 +100,7 @@ CREATE TABLE programs (
   reward_label      text NOT NULL,                       -- « Coupe offerte »
   design            jsonb NOT NULL DEFAULT '{}',         -- design de la carte (lib/card-design/schema.ts)
   bonus_rules       jsonb NOT NULL DEFAULT '[]',         -- double tampon le mardi, etc. (lib/loyalty/bonus.ts)
+  referral_bonus    integer NOT NULL DEFAULT 1 CHECK (referral_bonus BETWEEN 0 AND 100), -- parrainage, 0 = coupé
   google_class_id   text UNIQUE,
   active            boolean NOT NULL DEFAULT true,
   created_at        timestamptz NOT NULL DEFAULT now()
@@ -117,6 +118,8 @@ CREATE TABLE customers (
   locale                text NOT NULL DEFAULT 'fr',      -- langue de l'inscription (Wallet, notifications, SMS)
   email                 text,                            -- facultatif : messages de la carte, code de récupération
   email_opt_out_at      timestamptz,                     -- « Ne plus recevoir d'e-mails » (le code reste envoyé)
+  referred_by_card_id   uuid,                            -- carte du parrain (FK ajoutée après cards)
+  referral_rewarded_at  timestamptz,                     -- bonus de parrainage donné (une seule fois)
   created_at            timestamptz NOT NULL DEFAULT now(),
   UNIQUE (merchant_id, phone_e164)
 );
@@ -133,11 +136,15 @@ CREATE TABLE cards (
   apple_auth_token  text,                                -- >= 16 caractères aléatoires
   google_object_id  text UNIQUE,
   last_message      text,
+  referral_code     text,                                -- lien de parrainage /{slug}?ref=…, 48 bits aléatoires
   status            text NOT NULL DEFAULT 'active',      -- active | expired
   updated_at        timestamptz NOT NULL DEFAULT now(),
   created_at        timestamptz NOT NULL DEFAULT now(),
   UNIQUE (program_id, customer_id)
 );
+CREATE UNIQUE INDEX cards_merchant_referral_code_key ON cards (merchant_id, referral_code);
+ALTER TABLE customers ADD CONSTRAINT customers_referred_by_card_id_fkey
+  FOREIGN KEY (referred_by_card_id) REFERENCES cards(id) ON DELETE SET NULL;
 
 CREATE TABLE rewards (
   id          uuid PRIMARY KEY DEFAULT gen_random_uuid(),

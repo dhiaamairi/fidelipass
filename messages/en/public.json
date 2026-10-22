@@ -9,6 +9,7 @@
       "one": "{count} {unit} free when you sign up",
       "other": "{count} {unit} free when you sign up"
     },
+    "invited": "Invited by a friend: +{count} {unit} at your first visit",
     "createTitle": "Create my card",
     "firstName": "First name",
     "phone": "Phone",
@@ -97,6 +98,14 @@
       "save": "Save",
       "saved": "Messages sent to {address}",
       "remove": "Remove"
+    },
+    "referral": {
+      "title": "Refer a friend",
+      "body": "+{count} {unit} for you and your friend, at their first visit.",
+      "share": "Share my link",
+      "copied": "Link copied",
+      "shareText": "Join me at {merchant}: your loyalty card in 20 seconds, and a bonus at your first visit!",
+      "copyPrompt": "Copy this link:"
     }
   },
   "checkin": {

@@ -4,7 +4,9 @@
   },
   "wallet": {
     "redeemHeader": "Récompense utilisée",
-    "redeemBody": "Merci ! Votre carte repart pour un tour."
+    "redeemBody": "Merci ! Votre carte repart pour un tour.",
+    "referralHeader": "Merci pour le parrainage !",
+    "referralBody": "Votre ami est passé chez {merchant} : votre bonus est sur votre carte."
   },
   "pass": {
     "description": "Carte de fidélité {merchant}",

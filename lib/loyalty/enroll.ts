@@ -24,6 +24,7 @@ export type EnrollInput = {
   consentMarketing: boolean;
   birthday?: { month: number; day: number };
   email?: string;
+  referralCode?: string;
   locale?: Locale;
 };
 
@@ -71,6 +72,15 @@ async function findCustomerByPhone(tx: Tx, phoneE164: string): Promise<{ id: str
   return customer ?? null;
 }
 
+// Carte active du parrain d'après le code de son lien (même commerce : RLS) ; inconnu → null.
+async function findSponsorCard(tx: Tx, referralCode: string): Promise<string | null> {
+  const [card] = await tx
+    .select({ id: cards.id })
+    .from(cards)
+    .where(and(eq(cards.referralCode, referralCode), eq(cards.status, "active")));
+  return card?.id ?? null;
+}
+
 async function createCard(tx: Tx, actor: EnrollActor, program: ActiveProgram, customerId: string) {
   const [card] = await tx
     .insert(cards)
@@ -82,6 +92,7 @@ async function createCard(tx: Tx, actor: EnrollActor, program: ActiveProgram, cu
       goal: program.goal, // objectif FIGÉ (CLAUDE.md règle 7)
       appleSerial: randomUUID(),
       appleAuthToken: randomBytes(24).toString("base64url"),
+      referralCode: randomBytes(6).toString("base64url"), // 48 bits, unique dans le commerce
     })
     .returning({ id: cards.id, qrToken: cards.qrToken, customerId: cards.customerId });
   if (!card) throw new Error("carte non créée");
@@ -95,7 +106,15 @@ async function createCustomerWithCard(
   tx: Tx,
   actor: EnrollActor,
   program: ActiveProgram,
-  input: { firstName: string; phoneE164: string; consentMarketing: boolean; birthday?: { month: number; day: number }; email?: string; locale?: Locale },
+  input: {
+    firstName: string;
+    phoneE164: string;
+    consentMarketing: boolean;
+    birthday?: { month: number; day: number };
+    email?: string;
+    referralCode?: string;
+    locale?: Locale;
+  },
 ) {
   const [customer] = await tx
     .insert(customers)
@@ -108,6 +127,7 @@ async function createCustomerWithCard(
       consentMarketingAt: input.consentMarketing ? sql`now()` : null,
       locale: input.locale ?? DEFAULT_LOCALE,
       email: input.email ?? null,
+      referredByCardId: input.referralCode ? await findSponsorCard(tx, input.referralCode) : null,
     })
     .returning({ id: customers.id });
   if (!customer) throw new Error("client non créé");

@@ -218,7 +218,7 @@ visites. Idempotence : la clé de l'annulation est enregistrée dans l'audit log
 ### 5.4 `adjust(ctx, { cardId, delta, reason })` (dashboard, owner/manager)
 `reason` obligatoire (min 5 caractères). Transaction `adjust`, audit log, outbox.
 
-### 5.5 `enroll(publicCtx, { slug, firstName, phone, consentMarketing, birthday?, email? })`
+### 5.5 `enroll(publicCtx, { slug, firstName, phone, consentMarketing, birthday?, email?, referralCode? })`
 1. Résoudre le commerce par slug (admin), puis `withMerchant`.
 2. Normaliser le téléphone (`libphonenumber-js`, pays par défaut du commerce) → E.164.
 3. Client existant (même téléphone) : **ne pas révéler** ; répondre comme une inscription mais
@@ -243,6 +243,25 @@ Précisions d'implémentation (étape 5) :
   (année bissextile, le 29 février est accepté) ; jour inexistant dans le mois → 400.
 - Limite connue : un navigateur ne garde qu'**un** cookie `fp_customer`, donc un seul commerce à
   la fois ; le code SMS permet de récupérer une carte d'un autre commerce.
+
+### 5.6 Parrainage (`earnWithinTx`, `voidTransaction`)
+- Chaque carte a un `referral_code` (48 bits aléatoires, unique dans le commerce) : lien
+  `/{slug}?ref={code}`, partagé depuis la carte web. À l'inscription, un code valide (carte active du
+  même commerce) remplit `customers.referred_by_card_id` ; un code inconnu est ignoré.
+- Au **premier passage** du filleul (premier `earn` hors `enroll`, comptoir, QR ou NFC, hors ligne
+  compris), dans la même transaction SQL : client verrouillé (`FOR UPDATE`) ; si `referred_by_card_id`
+  et pas encore `referral_rewarded_at`, et `programs.referral_bonus > 0` (défaut 1, 0 = coupé) :
+  `earn` méthode `referral` de `referral_bonus` sur la carte du filleul, puis sur celle du parrain
+  (verrouillée ensuite ; ignorée si elle n'est plus active), sans employé, `reason =
+  referral:<id du passage>`, clé `referral:<id du passage>:friend|sponsor` ; `referral_rewarded_at =
+  now()` ; audit `referral.reward` ; outbox `wallet.update` du parrain, raison `referral` (message
+  « Merci pour le parrainage », notification web, e-mail) ou `reward` si sa récompense se débloque.
+  La réponse du comptoir porte `referralBonus`.
+- Les bonus ne comptent ni pour le délai ni pour le plafond du jour, ni comme visite (statistiques,
+  alertes, « clients revenus », groupe « fidèles »).
+- Annuler le passage déclencheur annule ses bonus (`reason = referral:<id>`) et remet
+  `referral_rewarded_at` à NULL : le prochain vrai passage les redonne.
+- Pas de verrou circulaire : un parrain est toujours inscrit avant son filleul.
 
 ---
 
@@ -349,7 +368,7 @@ commerce) :
 | POST | `/api/v1/public/enroll` | inscription (CAPTCHA Turnstile vérifié côté serveur) |
 | POST | `/api/v1/public/otp/send` | `{ slug, phone, channel? }` : 3/h et 10/j par numéro, code 6 chiffres haché, 10 min ; `channel = auto` (défaut) : par e-mail si le client en a donné un (gratuit), sinon SMS ; `sms` : SMS demandé par le client ; même réponse dans tous les cas |
 | POST | `/api/v1/public/otp/verify` | `{ slug, phone, code }` : 5 essais, pose le cookie |
-| GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) ; `wallets: { apple, google }` indique les Wallets configurés ; `push: { publicKey } \| null` (notifications web, §8.3) |
+| GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) ; `wallets: { apple, google }` indique les Wallets configurés ; `push: { publicKey } \| null` (notifications web, §8.3) ; `referral: { bonus, slug, code } \| null` (lien de parrainage, §5.6) |
 | GET | `/api/v1/public/cards/{id}/manifest` | manifeste de la carte installable (cookie obligatoire, `<link rel="manifest" crossorigin="use-credentials">`) : nom et couleurs du commerce, logo, `start_url = /c/{id}#k=<jeton de reprise>`, `Cache-Control: private, no-store` |
 | POST | `/api/v1/public/cards/{id}/push` | `{ endpoint, keys: { p256dh, auth } }` (PushSubscription), cookie obligatoire, 30/min par IP ; `endpoint` https d'un service de notifications connu (§8.3) ; rejouable |
 | POST | `/api/v1/public/cards/{id}/push/unsubscribe` | `{ endpoint }`, cookie obligatoire : oublie l'abonnement de ce navigateur |
@@ -385,7 +404,7 @@ Précisions d'implémentation (étape 6) :
 | Méthode | Route | Permission |
 | --- | --- | --- |
 | GET | `/api/v1/dashboard/overview?from=&to=` | owner, manager |
-| GET/PATCH | `/api/v1/dashboard/program` | lecture owner/manager, écriture owner |
+| GET/PATCH | `/api/v1/dashboard/program` | lecture owner/manager, écriture owner ; `referralBonus` 0 à 100 (parrainage, 0 = coupé) |
 | POST | `/api/v1/dashboard/media` | owner — `{ kind: logo \| banner, data: base64 }` (image déjà cadrée et réduite par le navigateur) |
 | GET | `/api/v1/dashboard/customers?segment=&cursor=&limit=` | owner, manager — `segment` (offre Pro) : groupe de clients ; en première page, `counts` = taille de chaque groupe (null en Essentiel) |
 | POST | `/api/v1/dashboard/customers/search` | owner, manager — `{ search, cursor?, limit? }` (prénom ou téléphone) ; en POST pour que la recherche n'apparaisse jamais dans les journaux de requêtes ; lecture, donc permise abonnement inactif |
@@ -541,7 +560,7 @@ commercial). En local, `after()` suffit ; on peut aussi appeler la route à la m
 ### 7.3 Types d'événements (MVP)
 | kind | Payload | Handler |
 | --- | --- | --- |
-| `wallet.update` | `{ cardId, reason }` | `reason in (near_reward, reward)` : message automatique (si activé) écrit dans `cards.last_message` (« Actualité » Apple) ; Apple : signal APNs à chaque `wallet_registrations` de la carte ; Google : PATCH du solde ; si `reason in (near_reward, reward, redeem)` → `addMessage`, `TEXT_AND_NOTIFY` si quota OK ; enfin, si un message automatique a été écrit, notification web (§8.3) |
+| `wallet.update` | `{ cardId, reason }` | `reason = referral` : message « Merci pour le parrainage » (texte de la plateforme) écrit et envoyé comme un message automatique ; `reason in (near_reward, reward)` : message automatique (si activé) écrit dans `cards.last_message` (« Actualité » Apple) ; Apple : signal APNs à chaque `wallet_registrations` de la carte ; Google : PATCH du solde ; si `reason in (near_reward, reward, redeem)` → `addMessage`, `TEXT_AND_NOTIFY` si quota OK ; enfin, si un message automatique a été écrit, notification web (§8.3) |
 | `wallet.google.create` | `{ cardId }` | création de l'objet Google (idempotent : 409 = déjà créé) |
 | `wallet.google.class` | `{ programId }` | création/mise à jour de la classe Google |
 | `wallet.refresh` | `{ cardIds[] }` (1 à 100) | design, nom ou récompense changés : signal APNs à chaque iPhone abonné (il recharge la carte, avec le nouveau bandeau) et PATCH de chaque objet Google (raison `design`, sans message) |

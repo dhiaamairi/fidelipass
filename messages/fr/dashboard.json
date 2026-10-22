@@ -254,7 +254,8 @@
       "counter_qr": "QR du comptoir",
       "nfc": "NFC",
       "enroll": "bienvenue",
-      "dashboard": "tableau de bord"
+      "dashboard": "tableau de bord",
+      "referral": "parrainage"
     },
     "notFound": "Client introuvable ou supprimé.",
     "since": "Client depuis le {date}",
@@ -575,6 +576,7 @@
     "redeem": "Récompense utilisée",
     "adjust": "Correction {delta}",
     "welcome": "Bienvenue {delta}",
+    "referral": "Parrainage {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Annulée",
     "deletedCustomer": "Client supprimé",
@@ -586,7 +588,8 @@
       "nfc": "NFC (carte ou présentoir)",
       "scanner_usb": "Douchette",
       "dashboard": "Tableau de bord",
-      "enroll": "Inscription"
+      "enroll": "Inscription",
+      "referral": "Parrainage"
     }
   },
   "settings": {

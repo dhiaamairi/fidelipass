@@ -18,7 +18,7 @@ import {
   upsertLoyaltyClass,
 } from "./google";
 import { createGoogleWalletHttp, googleWalletConfigured, type GoogleWalletHttp } from "./google-http";
-import { renderCardMessage } from "./card-messages";
+import { renderCardMessage, renderReferralMessage } from "./card-messages";
 import { tryConsumeNotificationQuota } from "./quota";
 
 // Sans compte Google (en local, ou MVP lancé sans Wallet) : on saute. Le reste du handler (Apple,
@@ -67,6 +67,7 @@ export async function updateGoogleCard(
   await updateLoyaltyObject(http, card);
   const message = await withMerchant(merchantId, async (tx) => {
     if (reason === "reward" || reason === "near_reward") return renderCardMessage(tx, cardId, reason);
+    if (reason === "referral") return renderReferralMessage(tx, cardId);
     if (reason !== "redeem") return null;
     const vars = { reward: card.program.rewardLabel };
     return { header: renderMessage("redeemHeader", vars, card.locale), body: renderMessage("redeemBody", vars, card.locale) };

@@ -9,6 +9,7 @@
       "one": "{count} {unit} in omaggio all'iscrizione",
       "other": "{count} {unit} in omaggio all'iscrizione"
     },
+    "invited": "Invitato da un amico: +{count} {unit} alla tua prima visita",
     "createTitle": "Crea la mia carta",
     "firstName": "Nome",
     "phone": "Telefono",
@@ -97,6 +98,14 @@
       "save": "Salva",
       "saved": "Messaggi inviati a {address}",
       "remove": "Rimuovi"
+    },
+    "referral": {
+      "title": "Invita un amico",
+      "body": "+{count} {unit} per te e per il tuo amico, alla sua prima visita.",
+      "share": "Condividi il mio link",
+      "copied": "Link copiato",
+      "shareText": "Raggiungimi da {merchant}: la tua carta fedeltà in 20 secondi, e un bonus alla prima visita!",
+      "copyPrompt": "Copia questo link:"
     }
   },
   "checkin": {

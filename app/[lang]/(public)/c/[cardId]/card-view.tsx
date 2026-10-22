@@ -12,6 +12,7 @@ import { useT } from "@/lib/i18n/client";
 import { isStandalone, resumeTokenFromHash } from "@/lib/client/card-app";
 import { CardApp } from "./card-app";
 import { CardEmail } from "./card-email";
+import { CardReferral } from "./card-referral";
 import { NfcCheckin } from "./nfc-checkin";
 
 type State =
@@ -144,6 +145,8 @@ export function CardView({ cardId }: { cardId: string }) {
       <WalletButtons cardId={card.cardId} kinds={walletOrder(platform, card.wallets)} hideSoon={card.push !== null} />
 
       <CardApp cardId={card.cardId} merchantName={card.merchant.name} platform={platform} publicKey={card.push?.publicKey ?? null} />
+
+      {card.referral && <CardReferral referral={card.referral} merchantName={card.merchant.name} type={card.program.type} />}
 
       {card.emailEnabled && <CardEmail initial={card.email} />}
 

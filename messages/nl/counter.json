@@ -60,6 +60,7 @@
     "pointsAdded": "+{count} {unit}",
     "flash": "{added} · {balance} / {goal}",
     "unlocked": "Beloning vrijgespeeld!",
+    "referral": "waarvan {count} doorverwijzingsbonus, ook voor wie hem uitnodigde",
     "rewardGiven": "Beloning overhandigd: {reward}",
     "voided": "Handeling geannuleerd · {balance} / {goal}",
     "fallbackTitle": "Kaart",

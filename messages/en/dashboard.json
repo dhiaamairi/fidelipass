@@ -254,7 +254,8 @@
       "counter_qr": "counter QR",
       "nfc": "NFC",
       "enroll": "welcome",
-      "dashboard": "dashboard"
+      "dashboard": "dashboard",
+      "referral": "referral"
     },
     "notFound": "Customer not found or deleted.",
     "since": "Customer since {date}",
@@ -575,6 +576,7 @@
     "redeem": "Reward used",
     "adjust": "Correction {delta}",
     "welcome": "Welcome {delta}",
+    "referral": "Referral {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Cancelled",
     "deletedCustomer": "Deleted customer",
@@ -586,7 +588,8 @@
       "nfc": "NFC (card or stand)",
       "scanner_usb": "Barcode scanner",
       "dashboard": "Dashboard",
-      "enroll": "Sign-up"
+      "enroll": "Sign-up",
+      "referral": "Referral"
     }
   },
   "settings": {

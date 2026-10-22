@@ -45,4 +45,6 @@ export const enrollmentSchema = z.object({
   consentMarketing: z.boolean().default(false),
   birthday: birthdaySchema.optional(),
   email: customerEmailSchema.optional(),
+  // Code du lien de parrainage (/{slug}?ref=…) ; inconnu : ignoré, l'inscription se fait quand même.
+  referralCode: z.string().regex(/^[A-Za-z0-9_-]{6,16}$/).optional().catch(undefined),
 });

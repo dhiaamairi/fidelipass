@@ -254,7 +254,8 @@
       "counter_qr": "QR della cassa",
       "nfc": "NFC",
       "enroll": "benvenuto",
-      "dashboard": "dashboard"
+      "dashboard": "dashboard",
+      "referral": "passaparola"
     },
     "notFound": "Cliente non trovato o eliminato.",
     "since": "Cliente dal {date}",
@@ -575,6 +576,7 @@
     "redeem": "Premio utilizzato",
     "adjust": "Correzione {delta}",
     "welcome": "Benvenuto {delta}",
+    "referral": "Passaparola {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Annullata",
     "deletedCustomer": "Cliente eliminato",
@@ -586,7 +588,8 @@
       "nfc": "NFC (carta o espositore)",
       "scanner_usb": "Lettore di codici",
       "dashboard": "Dashboard",
-      "enroll": "Iscrizione"
+      "enroll": "Iscrizione",
+      "referral": "Passaparola"
     }
   },
   "settings": {

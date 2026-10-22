@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ExclamationTriangleIcon, GiftIcon, SignpostIcon, SparklesIcon } from "@/components/icons";
+import { ExclamationTriangleIcon, GiftIcon, PeopleIcon, SignpostIcon, SparklesIcon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LoyaltyCard } from "@/components/loyalty-card";
 import { Turnstile } from "@/components/turnstile";
@@ -21,6 +21,8 @@ export function EnrollFlow({ slug }: { slug: string }) {
   const t = useT("public");
   const common = useT("common");
   const router = useRouter();
+  // Lien de parrainage d'un client (/{slug}?ref=…) : transmis à l'inscription.
+  const referralCode = useSearchParams().get("ref")?.slice(0, 16) || undefined;
   const [merchant, setMerchant] = useState<PublicMerchant | null>(null);
   const [loadError, setLoadError] = useState<{ unknown: boolean; message: string } | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -96,6 +98,15 @@ export function EnrollFlow({ slug }: { slug: string }) {
             {t("enroll.welcomeGift", { count: program.welcomeStamps, unit })}
           </span>
         )}
+        {referralCode && program.referralBonus > 0 && (
+          <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">
+            <PeopleIcon className="size-4" />
+            {t("enroll.invited", {
+              count: program.referralBonus,
+              unit: common(program.type === "stamps" ? "card.units.stamps" : "card.units.points", { count: program.referralBonus }),
+            })}
+          </span>
+        )}
         {program.bonuses.map((bonus) => (
           <span key={bonus} className="inline-flex items-center gap-1.5 rounded-full bg-fill px-3 py-1 text-sm font-medium">
             <SparklesIcon className="size-4 text-brand" />
@@ -117,7 +128,7 @@ export function EnrollFlow({ slug }: { slug: string }) {
       {/* Chaque étape apparaît en douceur, au même endroit (pas de saut de page). */}
       <div key={step.name} className="animate-fade-up">
         {step.name === "form" && (
-          <EnrollForm slug={slug} onCreated={openCard} onKnownPhone={(phone) => setStep({ name: "code", phone, known: true })} onRecover={() => setStep({ name: "recover" })} />
+          <EnrollForm slug={slug} referralCode={referralCode} onCreated={openCard} onKnownPhone={(phone) => setStep({ name: "code", phone, known: true })} onRecover={() => setStep({ name: "recover" })} />
         )}
         {step.name === "recover" && <RecoverForm slug={slug} onSent={(phone) => setStep({ name: "code", phone, known: false })} onBack={() => setStep({ name: "form" })} />}
         {step.name === "code" && <CodeForm slug={slug} phone={step.phone} known={step.known} onVerified={openCard} onBack={() => setStep({ name: "form" })} />}
@@ -130,11 +141,13 @@ export function EnrollFlow({ slug }: { slug: string }) {
 
 function EnrollForm({
   slug,
+  referralCode,
   onCreated,
   onKnownPhone,
   onRecover,
 }: {
   slug: string;
+  referralCode: string | undefined;
   onCreated: (cardId: string) => void;
   onKnownPhone: (phone: string) => void;
   onRecover: () => void;
@@ -180,6 +193,7 @@ function EnrollForm({
           phone,
           consentMarketing: consent,
           ...(email.trim() ? { email: email.trim() } : {}),
+          ...(referralCode ? { referralCode } : {}),
           ...(birthday.day && birthday.month ? { birthday: { day: Number(birthday.day), month: Number(birthday.month) } } : {}),
           turnstileToken: turnstileToken ?? undefined,
         },

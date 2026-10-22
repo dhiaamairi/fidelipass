@@ -60,6 +60,7 @@
     "pointsAdded": "+{count} {unit}",
     "flash": "{added} · {balance} / {goal}",
     "unlocked": "Reward unlocked!",
+    "referral": "including {count} referral bonus, also given to the sponsor",
     "rewardGiven": "Reward given: {reward}",
     "voided": "Operation cancelled · {balance} / {goal}",
     "fallbackTitle": "Card",

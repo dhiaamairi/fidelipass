@@ -9,6 +9,7 @@
       "one": "{count} {unit} offert à l'inscription",
       "other": "{count} {unit} offerts à l'inscription"
     },
+    "invited": "Invité par un ami : +{count} {unit} à votre premier passage",
     "createTitle": "Créer ma carte",
     "firstName": "Prénom",
     "phone": "Téléphone",
@@ -97,6 +98,14 @@
       "save": "Enregistrer",
       "saved": "Messages envoyés à {address}",
       "remove": "Retirer"
+    },
+    "referral": {
+      "title": "Parrainez un ami",
+      "body": "+{count} {unit} pour vous et pour votre ami, à son premier passage.",
+      "share": "Partager mon lien",
+      "copied": "Lien copié",
+      "shareText": "Rejoins-moi chez {merchant} : ta carte de fidélité en 20 secondes, et un bonus à ton premier passage !",
+      "copyPrompt": "Copiez ce lien :"
     }
   },
   "checkin": {

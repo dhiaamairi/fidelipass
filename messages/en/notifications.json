@@ -4,7 +4,9 @@
   },
   "wallet": {
     "redeemHeader": "Reward used",
-    "redeemBody": "Thank you! Your card starts a new round."
+    "redeemBody": "Thank you! Your card starts a new round.",
+    "referralHeader": "Thanks for the referral!",
+    "referralBody": "Your friend visited {merchant}: your bonus is on your card."
   },
   "pass": {
     "description": "{merchant} loyalty card",

@@ -30,7 +30,8 @@ export type CounterCardSheet = {
 };
 
 export type CardView = { firstName: string; balance: number; goal: number; rewardAvailable: boolean; rewardLabel: string };
-export type OperationResult = { transactionId: string; card: CardView; replay: boolean };
+// `referralBonus` : premier passage d'un client parrainé (bonus pour lui et son parrain).
+export type OperationResult = { transactionId: string; card: CardView; replay: boolean; referralBonus?: number };
 export type CounterEnrollResult = { status: "created" | "existing"; cardId: string; cardToken: string; card: CardView };
 
 // Demande de tampon envoyée par un client qui a scanné le QR du comptoir.

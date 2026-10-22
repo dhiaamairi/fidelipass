@@ -182,10 +182,11 @@ export function CardPanel({
       const delta = result.card.balance - card.balance;
       const added = card.programType === "stamps" ? t("card.stampAdded", { count: delta }) : t("card.pointsAdded", { count: delta, unit: common("card.units.points", { count: delta }) });
       const unlocked = result.card.rewardAvailable && !card.rewardAvailable ? ` · ${t("card.unlocked")}` : "";
+      const referral = result.referralBonus ? ` · ${t("card.referral", { count: result.referralBonus })}` : "";
       // Vibration et tampon qui s'imprime au même instant (même cause, même moment).
       haptic("success");
       applyCard(result.card);
-      setFlash({ tone: "success", text: t("card.flash", { added, balance: result.card.balance, goal: result.card.goal }) + unlocked, undoId: result.transactionId });
+      setFlash({ tone: "success", text: t("card.flash", { added, balance: result.card.balance, goal: result.card.goal }) + unlocked + referral, undoId: result.transactionId });
       setAmount("");
       void reload();
     } catch (error) {

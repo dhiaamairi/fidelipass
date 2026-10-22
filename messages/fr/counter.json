@@ -60,6 +60,7 @@
     "pointsAdded": "+{count} {unit}",
     "flash": "{added} · {balance} / {goal}",
     "unlocked": "Récompense débloquée !",
+    "referral": "dont {count} de parrainage, offert aussi au parrain",
     "rewardGiven": "Récompense remise : {reward}",
     "voided": "Opération annulée · {balance} / {goal}",
     "fallbackTitle": "Carte",

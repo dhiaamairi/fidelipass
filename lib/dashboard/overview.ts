@@ -22,7 +22,7 @@ export async function getOverview(merchantId: string, period: { from: Date; to: 
         (SELECT count(*) FROM customers
           WHERE deleted_at IS NULL AND created_at >= ${from}::timestamptz AND created_at < ${to}::timestamptz)::int AS fresh,
         (SELECT count(*) FROM transactions
-          WHERE type = 'earn' AND method <> 'enroll' AND voided_at IS NULL
+          WHERE type = 'earn' AND method NOT IN ('enroll', 'referral') AND voided_at IS NULL
             AND created_at >= ${from}::timestamptz AND created_at < ${to}::timestamptz)::int AS visits,
         (SELECT count(*) FROM transactions
           WHERE type = 'redeem' AND voided_at IS NULL
@@ -32,7 +32,7 @@ export async function getOverview(merchantId: string, period: { from: Date; to: 
       FROM (
         SELECT t.card_id, COUNT(DISTINCT date_trunc('day', t.created_at AT TIME ZONE m.timezone)) AS days
         FROM transactions t JOIN merchants m ON m.id = t.merchant_id
-        WHERE t.type = 'earn' AND t.voided_at IS NULL
+        WHERE t.type = 'earn' AND t.method <> 'referral' AND t.voided_at IS NULL
           AND t.created_at >= ${to}::timestamptz - interval '30 days' AND t.created_at < ${to}::timestamptz
         GROUP BY t.card_id
       ) v`);

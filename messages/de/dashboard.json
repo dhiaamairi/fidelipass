@@ -254,7 +254,8 @@
       "counter_qr": "Kassen-QR",
       "nfc": "NFC",
       "enroll": "Willkommen",
-      "dashboard": "Dashboard"
+      "dashboard": "Dashboard",
+      "referral": "Empfehlung"
     },
     "notFound": "Kunde nicht gefunden oder gelöscht.",
     "since": "Kunde seit {date}",
@@ -575,6 +576,7 @@
     "redeem": "Prämie eingelöst",
     "adjust": "Korrektur {delta}",
     "welcome": "Willkommen {delta}",
+    "referral": "Empfehlung {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Storniert",
     "deletedCustomer": "Gelöschter Kunde",
@@ -586,7 +588,8 @@
       "nfc": "NFC (Karte oder Aufsteller)",
       "scanner_usb": "Handscanner",
       "dashboard": "Dashboard",
-      "enroll": "Anmeldung"
+      "enroll": "Anmeldung",
+      "referral": "Empfehlung"
     }
   },
   "settings": {

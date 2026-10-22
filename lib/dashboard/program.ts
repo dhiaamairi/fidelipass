@@ -16,6 +16,7 @@ const programColumns = {
   goal: programs.goal,
   pointsPerUnit: programs.pointsPerUnit,
   welcomeStamps: programs.welcomeStamps,
+  referralBonus: programs.referralBonus,
   cooldownMinutes: programs.cooldownMinutes,
   maxPerDay: programs.maxPerDay,
   rewardLabel: programs.rewardLabel,
@@ -52,6 +53,7 @@ export type ProgramChanges = Partial<{
   goal: number;
   pointsPerUnit: string;
   welcomeStamps: number;
+  referralBonus: number;
   cooldownMinutes: number;
   maxPerDay: number;
   rewardLabel: string;

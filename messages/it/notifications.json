@@ -4,7 +4,9 @@
   },
   "wallet": {
     "redeemHeader": "Premio utilizzato",
-    "redeemBody": "Grazie! La tua carta riparte da capo."
+    "redeemBody": "Grazie! La tua carta riparte da capo.",
+    "referralHeader": "Grazie per il passaparola!",
+    "referralBody": "Il tuo amico è passato da {merchant}: il tuo bonus è sulla tua carta."
   },
   "pass": {
     "description": "Carta fedeltà {merchant}",

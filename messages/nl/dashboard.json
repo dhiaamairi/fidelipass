@@ -254,7 +254,8 @@
       "counter_qr": "kassa-QR",
       "nfc": "NFC",
       "enroll": "welkom",
-      "dashboard": "dashboard"
+      "dashboard": "dashboard",
+      "referral": "doorverwijzing"
     },
     "notFound": "Klant niet gevonden of verwijderd.",
     "since": "Klant sinds {date}",
@@ -575,6 +576,7 @@
     "redeem": "Beloning gebruikt",
     "adjust": "Correctie {delta}",
     "welcome": "Welkom {delta}",
+    "referral": "Doorverwijzing {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Geannuleerd",
     "deletedCustomer": "Verwijderde klant",
@@ -586,7 +588,8 @@
       "nfc": "NFC (kaart of standaard)",
       "scanner_usb": "Handscanner",
       "dashboard": "Dashboard",
-      "enroll": "Aanmelding"
+      "enroll": "Aanmelding",
+      "referral": "Doorverwijzing"
     }
   },
   "settings": {
