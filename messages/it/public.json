@@ -81,7 +81,7 @@
     "noCardTitle": "Ancora nessuna carta da {name}",
     "noCardAction": "Crea la mia carta o ritrovala",
     "noCardText": "Crea la tua carta in 30 secondi (o ritrovala se ne hai già una), poi scansiona di nuovo il QR code della cassa.",
-    "noCardTextNfc": "Crea la tua carta in 30 secondi (o ritrovala se ne hai già una), poi riavvicina il telefono all'espositore NFC.",
+    "enrollNfc": "Nessuna carta su questo telefono: creala (o ritrovala) qui sotto. La tua richiesta di timbro partirà da sola subito dopo, senza riavvicinare l'adesivo.",
     "impossible": "Richiesta impossibile",
     "seeCard": "Vedi la mia carta",
     "unlocked": "Premio sbloccato!",

@@ -50,7 +50,7 @@
       "other": "{count} handelingen in de wachtrij"
     },
     "scanOnly": "alleen kaart scannen",
-    "phoneToSticker": "Telefoon? Houd hem tegen de NFC-sticker hieronder"
+    "phoneToSticker": "Inschrijven of bezoek registreren: houd je telefoon tegen de NFC-sticker hieronder"
   },
   "card": {
     "unknown": "Onbekende of gedeactiveerde kaart.",
@@ -182,7 +182,7 @@
   },
   "nfcStand": {
     "title": "NFC-standaard",
-    "text": "Klanten houden hun telefoon tegen de NFC-sticker (iPhone of Android, zonder app): hun verzoek komt hier binnen, net als met de QR-code. De tablet kan zelf geen telefoon lezen: plak de sticker op de houder, net onder het scherm.",
+    "text": "Klanten houden hun telefoon tegen de NFC-sticker (iPhone of Android, zonder app): een nieuwe klant maakt er zijn kaart aan, en elk stempelverzoek komt hier binnen, net als met de QR-code. De tablet kan zelf geen telefoon lezen: plak de sticker op de houder, net onder het scherm.",
     "create": "De NFC-standaard aanmaken",
     "write": "Sticker beschrijven",
     "writeAgain": "Nog een sticker beschrijven",

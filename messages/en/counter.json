@@ -50,7 +50,7 @@
       "other": "{count} operations waiting"
     },
     "scanOnly": "card scan only",
-    "phoneToSticker": "Phone? Tap it on the NFC sticker just below"
+    "phoneToSticker": "Sign up or check in: tap your phone on the NFC sticker just below"
   },
   "card": {
     "unknown": "Unknown or deactivated card.",
@@ -182,7 +182,7 @@
   },
   "nfcStand": {
     "title": "NFC stand",
-    "text": "Customers tap their phone on the NFC sticker (iPhone or Android, no app): their request arrives here, just like with the QR code. The tablet can't read a phone itself: put the sticker on its stand, just below the screen.",
+    "text": "Customers tap their phone on the NFC sticker (iPhone or Android, no app): a new customer creates their card there, and every stamp request arrives here, just like with the QR code. The tablet can't read a phone itself: put the sticker on its stand, just below the screen.",
     "create": "Create the NFC stand",
     "write": "Write the sticker",
     "writeAgain": "Write another sticker",

@@ -81,7 +81,7 @@
     "noCardTitle": "Noch keine Karte bei {name}",
     "noCardAction": "Meine Karte erstellen oder wiederfinden",
     "noCardText": "Erstellen Sie Ihre Karte in 30 Sekunden (oder finden Sie sie wieder, falls Sie schon eine haben) und scannen Sie dann den QR-Code an der Kasse erneut.",
-    "noCardTextNfc": "Erstellen Sie Ihre Karte in 30 Sekunden (oder finden Sie sie wieder, falls Sie schon eine haben) und halten Sie Ihr Telefon dann erneut an den NFC-Aufsteller.",
+    "enrollNfc": "Noch keine Karte auf diesem Telefon: Erstellen Sie sie unten (oder finden Sie sie wieder). Ihre Stempelanfrage wird direkt danach automatisch gesendet, ohne den Aufkleber erneut zu berühren.",
     "impossible": "Anfrage nicht möglich",
     "seeCard": "Meine Karte ansehen",
     "unlocked": "Prämie freigeschaltet!",

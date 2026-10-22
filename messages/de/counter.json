@@ -50,7 +50,7 @@
       "other": "{count} Vorgänge warten"
     },
     "scanOnly": "nur Kartenscan",
-    "phoneToSticker": "Telefon? Halten Sie es an den NFC-Aufkleber direkt darunter"
+    "phoneToSticker": "Anmelden oder Besuch erfassen: Halten Sie Ihr Telefon an den NFC-Aufkleber direkt darunter"
   },
   "card": {
     "unknown": "Unbekannte oder deaktivierte Karte.",
@@ -182,7 +182,7 @@
   },
   "nfcStand": {
     "title": "NFC-Aufsteller",
-    "text": "Kunden halten ihr Telefon an den NFC-Aufkleber (iPhone oder Android, ohne App): ihre Anfrage erscheint hier, wie beim QR-Code. Das Tablet kann ein Telefon nicht selbst lesen: Kleben Sie den Aufkleber auf seine Halterung, direkt unter den Bildschirm.",
+    "text": "Kunden halten ihr Telefon an den NFC-Aufkleber (iPhone oder Android, ohne App): Neue Kunden erstellen dort ihre Karte, und jede Stempelanfrage erscheint hier, wie beim QR-Code. Das Tablet kann ein Telefon nicht selbst lesen: Kleben Sie den Aufkleber auf seine Halterung, direkt unter den Bildschirm.",
     "create": "NFC-Aufsteller anlegen",
     "write": "Aufkleber beschreiben",
     "writeAgain": "Weiteren Aufkleber beschreiben",

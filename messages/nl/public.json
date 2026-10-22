@@ -81,7 +81,7 @@
     "noCardTitle": "Nog geen kaart bij {name}",
     "noCardAction": "Mijn kaart maken of terugvinden",
     "noCardText": "Maak je kaart in 30 seconden (of vind hem terug als je er al een hebt) en scan daarna de QR-code aan de kassa opnieuw.",
-    "noCardTextNfc": "Maak je kaart in 30 seconden (of vind hem terug als je er al een hebt) en houd je telefoon daarna opnieuw tegen de NFC-standaard.",
+    "enrollNfc": "Nog geen kaart op deze telefoon: maak hem hieronder aan (of vind hem terug). Je stempelverzoek gaat daarna vanzelf weg, zonder de sticker opnieuw aan te raken.",
     "impossible": "Verzoek niet mogelijk",
     "seeCard": "Mijn kaart bekijken",
     "unlocked": "Beloning vrijgespeeld!",

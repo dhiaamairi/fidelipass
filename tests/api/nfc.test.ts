@@ -14,10 +14,11 @@ import { GET as listDevicesRoute, PATCH as patchDevice } from "@/app/api/v1/dash
 import { GET as getCard } from "@/app/api/v1/public/cards/[id]/route";
 import { GET as checkinStatusRoute } from "@/app/api/v1/public/checkin/[id]/route";
 import { POST as checkinRoute } from "@/app/api/v1/public/checkin/route";
+import { POST as enrollRoute } from "@/app/api/v1/public/enroll/route";
 import { signCustomerToken } from "@/lib/auth/customer";
 import { nfcStandPath, nfcStandToken, verifyNfcStandToken } from "@/lib/counter/nfc";
 import { counterQr } from "@/lib/counter/qr";
-import { auditLogs, checkinRequests, devices, merchants, subscriptions, transactions } from "@/lib/db/schema";
+import { auditLogs, cards, checkinRequests, devices, merchants, subscriptions, transactions } from "@/lib/db/schema";
 import { superDb, setupTestDatabase } from "../helpers/db";
 import { call, counterHeaders } from "../helpers/http";
 import { createLoyaltyFixture, type LoyaltyFixture } from "../helpers/loyalty";
@@ -148,6 +149,30 @@ describe("présentoir NFC : demande de tampon du client", () => {
 
     // Nouveau contact dans les mêmes 30 s, demande déjà traitée : réessayer au créneau suivant.
     expect((await tap(stand.token)).body).toMatchObject({ error: { code: "CHECKIN_TOO_SOON" } });
+  });
+
+  it("sans carte : inscription sur la page du présentoir, puis la demande part sans nouveau contact", async () => {
+    const stand = await createStand();
+    expect((await tap(stand.token, "")).body).toMatchObject({ error: { code: "UNAUTHENTICATED" } }); // la page affiche l'inscription
+    const enrolled = await call(enrollRoute, {
+      method: "POST",
+      headers: { "x-forwarded-for": "198.51.100.30" },
+      body: { slug: f.slug, firstName: "Inès", phone: "06 98 76 54 32" },
+    });
+    expect(enrolled.body).toMatchObject({ status: "created" });
+    const cardId = String(enrolled.body.cardId);
+    const newCookie = (enrolled.headers.get("set-cookie") ?? "").split(";")[0] ?? "";
+
+    const created = await tap(stand.token, newCookie); // même jeton fixe : toujours valable après l'inscription
+    expect(created.status).toBe(201);
+    const requestId = String(created.body.requestId);
+    const [request] = await superDb.select().from(checkinRequests).where(eq(checkinRequests.id, requestId));
+    expect(request).toMatchObject({ method: "nfc", cardId, storeId: f.storeId, status: "pending" });
+    const list = await call(listRequests, { headers: counterHeaders(f.deviceToken, { session, idempotencyKey: false }) });
+    expect(list.body.requests).toEqual([expect.objectContaining({ id: requestId, firstName: "Inès" })]);
+
+    const [card] = await superDb.select({ balance: cards.balance }).from(cards).where(eq(cards.id, cardId));
+    expect((await confirm(requestId)).body).toMatchObject({ card: { balance: (card?.balance ?? 0) + 1 } });
   });
 
   it("présentoir de l'autre boutique : la demande va à sa tablette, pas à celle-ci", async () => {

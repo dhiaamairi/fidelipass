@@ -298,6 +298,11 @@ carte web ni un Wallet ne se lisent donc en NFC). Deux usages, à base d'étique
   Android ouvrent le lien sans application ; la carte web sous Chrome Android le lit aussi
   (bouton « Valider mon passage en NFC »). La page envoie `POST /public/checkin { nfc }` : demande
   de tampon méthode `nfc`, validée à la tablette comme une demande QR.
+- Un seul autocollant pour l'inscription et les tampons : sans carte sur ce téléphone (401 ou
+  `CARD_NOT_FOUND`), la page du présentoir affiche directement l'inscription (ou la carte retrouvée
+  par code SMS) ; dès que le cookie est posé, elle renvoie la demande avec le même jeton fixe, sans
+  nouveau contact. Le QR du comptoir, périmé au bout de 30 s, garde son parcours : inscription sur
+  `/{slug}`, puis nouveau scan.
 - Le présentoir est un appareil `devices.kind = 'nfc_stand'` de la boutique (sans `token_hash` :
   il ne s'authentifie jamais comme tablette), un actif par boutique. Il se crée et s'écrit dans la
   **même fenêtre que le QR client** (bouton « QR / NFC » de la tablette) : un seul endroit pour tout

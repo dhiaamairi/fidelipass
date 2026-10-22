@@ -81,7 +81,7 @@
     "noCardTitle": "Pas encore de carte chez {name}",
     "noCardAction": "Créer ma carte ou la retrouver",
     "noCardText": "Créez votre carte en 30 secondes (ou retrouvez-la si vous en avez déjà une), puis scannez à nouveau le QR code du comptoir.",
-    "noCardTextNfc": "Créez votre carte en 30 secondes (ou retrouvez-la si vous en avez déjà une), puis approchez à nouveau votre téléphone du présentoir NFC.",
+    "enrollNfc": "Pas encore de carte sur ce téléphone : créez-la (ou retrouvez-la) ci-dessous. Votre demande de tampon partira toute seule juste après, sans retoucher l'autocollant.",
     "impossible": "Demande impossible",
     "seeCard": "Voir ma carte",
     "unlocked": "Récompense débloquée !",

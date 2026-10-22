@@ -3,10 +3,11 @@
 import Link from "next/link";
 import { useEffect, useEffectEvent, useState } from "react";
 import { CheckCircleIcon, ExclamationTriangleIcon, GiftIcon, TicketIcon } from "@/components/icons";
-import { buttonClass, EmptyState, Spinner } from "@/components/ui";
+import { Alert, buttonClass, EmptyState, Spinner } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import type { PublicMerchant } from "@/lib/client/card";
 import { useT } from "@/lib/i18n/client";
+import { EnrollFlow } from "../../[slug]/enroll-flow";
 
 type Status = {
   status: "pending" | "confirmed" | "rejected" | "expired";
@@ -36,6 +37,8 @@ export function CheckinFlow({ slug, source }: { slug: string; source: CheckinSou
   const common = useT("common");
   const [merchant, setMerchant] = useState<PublicMerchant | null>(null);
   const [phase, setPhase] = useState<Phase>(token ? { name: "sending" } : { name: "error", message: t("checkin.incomplete") });
+  // Envoi de la demande : 0 au contact, puis 1 une fois la carte créée ou retrouvée sur cette page.
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     api<PublicMerchant>(`/api/v1/public/merchants/${encodeURIComponent(slug)}`)
@@ -45,7 +48,9 @@ export function CheckinFlow({ slug, source }: { slug: string; source: CheckinSou
 
   const onSendError = useEffectEvent((error: unknown) => {
     // Pas de carte chez ce commerce sur ce téléphone (pas de cookie, ou cookie d'un autre commerce).
-    if (error instanceof ApiClientError && (error.code === "UNAUTHENTICATED" || error.code === "CARD_NOT_FOUND")) setPhase({ name: "no-card" });
+    // Encore aucune carte juste après l'inscription (cookie refusé par le navigateur) : on s'arrête.
+    const noCard = error instanceof ApiClientError && (error.code === "UNAUTHENTICATED" || error.code === "CARD_NOT_FOUND");
+    if (noCard && attempt === 0) setPhase({ name: "no-card" });
     else setPhase({ name: "error", message: errorText(error) });
   });
 
@@ -55,7 +60,7 @@ export function CheckinFlow({ slug, source }: { slug: string; source: CheckinSou
       (created) => setPhase({ name: "waiting", requestId: created.requestId }),
       onSendError,
     );
-  }, [token, nfc]);
+  }, [token, nfc, attempt]);
 
   const requestId = phase.name === "waiting" ? phase.requestId : null;
   useEffect(() => {
@@ -93,6 +98,23 @@ export function CheckinFlow({ slug, source }: { slug: string; source: CheckinSou
       </div>
     );
   }
+  // Présentoir NFC sans carte : l'inscription (ou la carte retrouvée par SMS) se fait ici, puis la
+  // demande part toute seule (jeton fixe, toujours valable). Le QR du comptoir, lui, a expiré entre-
+  // temps (30 s) : inscription sur sa page, puis nouveau scan.
+  if (phase.name === "no-card" && nfc) {
+    return (
+      <div className="flex flex-col gap-4">
+        <Alert tone="info">{t("checkin.enrollNfc")}</Alert>
+        <EnrollFlow
+          slug={slug}
+          onCard={() => {
+            setPhase({ name: "sending" });
+            setAttempt(1);
+          }}
+        />
+      </div>
+    );
+  }
   if (phase.name === "no-card") {
     return (
       <EmptyState
@@ -104,7 +126,7 @@ export function CheckinFlow({ slug, source }: { slug: string; source: CheckinSou
           </Link>
         }
       >
-        {t(nfc ? "checkin.noCardTextNfc" : "checkin.noCardText")}
+        {t("checkin.noCardText")}
       </EmptyState>
     );
   }

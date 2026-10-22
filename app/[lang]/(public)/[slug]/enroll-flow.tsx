@@ -17,7 +17,9 @@ import type { Translator } from "@/lib/i18n/translator";
 
 type Step = { name: "form" } | { name: "recover" } | { name: "code"; phone: string; known: boolean };
 
-export function EnrollFlow({ slug }: { slug: string }) {
+// `onCard` : ce qui suit la carte créée ou retrouvée (par défaut, ouvrir la carte). Le présentoir
+// NFC s'en sert pour envoyer la demande de tampon dans la foulée.
+export function EnrollFlow({ slug, onCard }: { slug: string; onCard?: (cardId: string) => void }) {
   const t = useT("public");
   const common = useT("common");
   const router = useRouter();
@@ -33,7 +35,7 @@ export function EnrollFlow({ slug }: { slug: string }) {
       .catch((error: unknown) => setLoadError({ unknown: error instanceof ApiClientError && (error.status === 404 || error.status === 400), message: errorText(error) }));
   }, [slug, attempt]);
 
-  const openCard = useCallback((cardId: string) => router.push(`/c/${cardId}`), [router]);
+  const openCard = useCallback((cardId: string) => (onCard ? onCard(cardId) : router.push(`/c/${cardId}`)), [router, onCard]);
 
   if (loadError?.unknown) {
     return (

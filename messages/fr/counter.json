@@ -50,7 +50,7 @@
       "other": "{count} opérations en attente"
     },
     "scanOnly": "scan de la carte seulement",
-    "phoneToSticker": "Téléphone ? Posez-le sur l'autocollant NFC juste en dessous"
+    "phoneToSticker": "Inscription ou passage : posez votre téléphone sur l'autocollant NFC juste en dessous"
   },
   "card": {
     "unknown": "Carte inconnue ou désactivée.",
@@ -182,7 +182,7 @@
   },
   "nfcStand": {
     "title": "Présentoir NFC",
-    "text": "Les clients posent leur téléphone sur l'autocollant NFC (iPhone ou Android, sans application) : leur demande arrive ici, comme avec le QR code. La tablette ne peut pas lire un téléphone elle-même : collez l'autocollant sur son support, juste sous l'écran.",
+    "text": "Les clients posent leur téléphone sur l'autocollant NFC (iPhone ou Android, sans application) : un nouveau client y crée sa carte, et chaque demande de tampon arrive ici, comme avec le QR code. La tablette ne peut pas lire un téléphone elle-même : collez l'autocollant sur son support, juste sous l'écran.",
     "create": "Créer le présentoir NFC",
     "write": "Écrire l'autocollant",
     "writeAgain": "Écrire un autre autocollant",

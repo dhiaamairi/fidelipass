@@ -50,7 +50,7 @@
       "other": "{count} operazioni in attesa"
     },
     "scanOnly": "solo scansione della carta",
-    "phoneToSticker": "Telefono? Appoggialo sull'adesivo NFC qui sotto"
+    "phoneToSticker": "Iscrizione o visita: appoggia il telefono sull'adesivo NFC qui sotto"
   },
   "card": {
     "unknown": "Carta sconosciuta o disattivata.",
@@ -182,7 +182,7 @@
   },
   "nfcStand": {
     "title": "Espositore NFC",
-    "text": "I clienti appoggiano il telefono sull'adesivo NFC (iPhone o Android, senza app): la loro richiesta arriva qui, come con il QR code. Il tablet non può leggere un telefono da solo: attacca l'adesivo sul suo supporto, appena sotto lo schermo.",
+    "text": "I clienti appoggiano il telefono sull'adesivo NFC (iPhone o Android, senza app): un nuovo cliente ci crea la sua carta e ogni richiesta di timbro arriva qui, come con il QR code. Il tablet non può leggere un telefono da solo: attacca l'adesivo sul suo supporto, appena sotto lo schermo.",
     "create": "Crea l'espositore NFC",
     "write": "Scrivi l'adesivo",
     "writeAgain": "Scrivi un altro adesivo",

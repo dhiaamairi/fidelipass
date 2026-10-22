@@ -81,7 +81,7 @@
     "noCardTitle": "No card at {name} yet",
     "noCardAction": "Create my card or find it",
     "noCardText": "Create your card in 30 seconds (or find it if you already have one), then scan the counter QR code again.",
-    "noCardTextNfc": "Create your card in 30 seconds (or find it if you already have one), then tap your phone on the NFC stand again.",
+    "enrollNfc": "No card on this phone yet: create it (or find it) below. Your stamp request will be sent automatically right after, no need to tap the sticker again.",
     "impossible": "Request not possible",
     "seeCard": "See my card",
     "unlocked": "Reward unlocked!",
