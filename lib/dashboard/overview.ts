@@ -1,5 +1,5 @@
 // Indicateurs de l'accueil du tableau de bord (et du rapport du lundi, étape 9).
-// Visite = tampon/points non annulé, hors tampon de bienvenue.
+// Visite = tampon/points non annulé, hors tampon de bienvenue et bonus de parrainage.
 import { sql } from "drizzle-orm";
 import { withMerchant } from "@/lib/db/tenant";
 
@@ -10,6 +10,8 @@ export type Overview = {
   rewards: number;
   // Clients venus au moins 2 jours différents / clients venus au moins une fois, sur 30 jours.
   returnRate30d: number | null;
+  // Montants saisis au comptoir (euros) ; panier moyen null tant qu'aucun montant n'est saisi.
+  revenue: { total: number; visitsWithAmount: number; averageBasket: number | null };
 };
 
 export async function getOverview(merchantId: string, period: { from: Date; to: Date }): Promise<Overview> {
