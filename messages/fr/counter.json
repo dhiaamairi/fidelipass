@@ -49,7 +49,8 @@
       "one": "{count} opération en attente",
       "other": "{count} opérations en attente"
     },
-    "scanOnly": "scan de la carte seulement"
+    "scanOnly": "scan de la carte seulement",
+    "phoneToSticker": "Téléphone ? Posez-le sur l'autocollant NFC juste en dessous"
   },
   "card": {
     "unknown": "Carte inconnue ou désactivée.",
@@ -162,7 +163,7 @@
     "deniedHelp": "Accès au NFC refusé : autorisez-le dans les réglages du site (cadenas de la barre d'adresse), puis touchez « NFC ».",
     "disabledHelp": "Le NFC de la tablette est coupé : activez-le dans les réglages d'Android, puis touchez « NFC ».",
     "blank": "Étiquette NFC vierge ou illisible : approchez-la à nouveau, sans bouger.",
-    "stand": "C'est le présentoir des clients : approchez plutôt la carte NFC du client.",
+    "phoneToSticker": "Rien de lisible. Un téléphone se pose sur l'autocollant NFC sous l'écran, pas sur la tablette ; une carte NFC : approchez-la à nouveau, sans bouger.",
     "notACard": "Cette étiquette NFC n'est pas une carte de fidélité.",
     "write": "Associer une carte NFC",
     "writeHint": "Carte ou porte-clés NFC vierge : le client l'approche ensuite de la tablette, à la place du QR code.",
@@ -181,12 +182,12 @@
   },
   "nfcStand": {
     "title": "Présentoir NFC",
-    "text": "Les clients peuvent aussi approcher leur téléphone de l'autocollant NFC du comptoir (iPhone ou Android, sans application) : leur demande arrive ici, comme avec le QR code.",
+    "text": "Les clients posent leur téléphone sur l'autocollant NFC (iPhone ou Android, sans application) : leur demande arrive ici, comme avec le QR code. La tablette ne peut pas lire un téléphone elle-même : collez l'autocollant sur son support, juste sous l'écran.",
     "create": "Créer le présentoir NFC",
     "write": "Écrire l'autocollant",
     "writeAgain": "Écrire un autre autocollant",
     "writing": "Approchez l'autocollant NFC du dos de la tablette et ne bougez plus…",
-    "written": "Autocollant prêt : collez-le sur le comptoir et testez-le avec un téléphone.",
+    "written": "Autocollant prêt : collez-le sur le support, juste sous l'écran (pas au dos de la tablette, elle lirait mal les cartes NFC), puis testez-le avec un téléphone.",
     "noWebNfc": "Cette tablette ne sait pas écrire en NFC (il faut Chrome sur Android) : écrivez ce lien sur l'autocollant avec une application NFC, par exemple NFC Tools.",
     "copy": "Copier",
     "copied": "Copié",

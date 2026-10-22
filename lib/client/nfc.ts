@@ -5,6 +5,7 @@
 // Un navigateur ne peut pas faire passer le téléphone pour une carte NFC : la tablette ne lit donc
 // pas une carte web ni un Wallet, seulement une étiquette.
 // Types écrits ici (l'API manque à lib.dom de TypeScript) : seulement ce que l'application utilise.
+import { parseCardCode } from "./counter";
 
 export type NfcRecordInit = { recordType: "text" | "url"; data: string };
 type NfcRecord = { recordType: string; mediaType?: string; encoding?: string; data?: DataView };
@@ -113,16 +114,29 @@ export async function writeNfcTag(records: NfcRecordInit[], signal?: AbortSignal
 }
 
 // Lecture continue jusqu'à `signal.abort()`. Chaque étiquette approchée donne ses textes (vide si
-// l'étiquette est vierge ou illisible).
-export async function startNfcScan(onTag: (texts: string[]) => void, signal: AbortSignal): Promise<void> {
+// l'étiquette est vierge) ; null si rien n'est lisible en NFC (un téléphone, une carte bancaire,
+// une étiquette retirée trop tôt).
+export async function startNfcScan(onTag: (texts: string[] | null) => void, signal: AbortSignal): Promise<void> {
   const Reader = readerClass();
   if (!Reader) throw new DOMException("Web NFC indisponible", "NotSupportedError");
   const reader = new Reader();
   reader.onreading = (event) => onTag(event.message.records.map(recordText).filter((text): text is string => text !== null));
-  reader.onreadingerror = () => onTag([]);
+  reader.onreadingerror = () => onTag(null);
   signal.addEventListener("abort", () => {
     reader.onreading = null;
     reader.onreadingerror = null;
   });
   await reader.scan({ signal });
+}
+
+export type CounterTagAction = { kind: "card"; code: string } | { kind: "ignore" } | { kind: "error"; reason: "unreadable" | "blank" | "notACard" };
+
+// Ce que la tablette fait d'une étiquette lue. Son propre présentoir (l'autocollant collé sur le
+// support, tout près d'elle) est ignoré sans message : la tablette le croise sans arrêt.
+export function counterTagAction(texts: readonly string[] | null): CounterTagAction {
+  if (texts === null) return { kind: "error", reason: "unreadable" };
+  const code = texts.find((text) => parseCardCode(text) !== null);
+  if (code) return { kind: "card", code };
+  if (standPathFromTag(texts)) return { kind: "ignore" };
+  return { kind: "error", reason: texts.length === 0 ? "blank" : "notACard" };
 }

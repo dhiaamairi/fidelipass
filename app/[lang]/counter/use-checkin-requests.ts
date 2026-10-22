@@ -6,7 +6,7 @@ import { haptic } from "@/lib/client/haptics";
 import { isNetworkError } from "@/lib/client/offline";
 import type { OfflineSync } from "./use-offline-sync";
 
-const POLL_MS = 3000;
+const POLL_MS = 2000;
 
 // Petit carillon (Web Audio, sans fichier) quand un client vient de scanner le QR du comptoir.
 function chime() {
@@ -30,7 +30,7 @@ function chime() {
   }
 }
 
-// Demandes de tampon de la boutique, relues toutes les 3 s tant que l'écran est visible (aucun accès
+// Demandes de tampon de la boutique, relues toutes les 2 s tant que l'écran est visible (aucun accès
 // direct à la base depuis la tablette : CLAUDE.md règle 1). Une nouvelle demande sonne et vibre.
 export function useCheckinRequests(offline: OfflineSync, onAuthError: (error: unknown) => boolean) {
   const [requests, setRequests] = useState<CheckinRequest[]>([]);

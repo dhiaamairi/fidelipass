@@ -49,7 +49,8 @@
       "one": "{count} operation waiting",
       "other": "{count} operations waiting"
     },
-    "scanOnly": "card scan only"
+    "scanOnly": "card scan only",
+    "phoneToSticker": "Phone? Tap it on the NFC sticker just below"
   },
   "card": {
     "unknown": "Unknown or deactivated card.",
@@ -162,7 +163,7 @@
     "deniedHelp": "NFC access blocked: allow it in the site settings (padlock in the address bar), then tap “NFC”.",
     "disabledHelp": "The tablet's NFC is off: turn it on in Android settings, then tap “NFC”.",
     "blank": "Blank or unreadable NFC tag: hold it against the tablet again, without moving.",
-    "stand": "That's the customers' NFC stand: tap the customer's NFC card instead.",
+    "phoneToSticker": "Nothing readable. A phone goes on the NFC sticker below the screen, not on the tablet; an NFC card: hold it against the tablet again, without moving.",
     "notACard": "This NFC tag is not a loyalty card.",
     "write": "Link an NFC card",
     "writeHint": "Blank NFC card or key fob: the customer then taps it on the tablet instead of showing the QR code.",
@@ -181,12 +182,12 @@
   },
   "nfcStand": {
     "title": "NFC stand",
-    "text": "Customers can also tap their phone on the NFC sticker at the counter (iPhone or Android, no app): their request arrives here, just like with the QR code.",
+    "text": "Customers tap their phone on the NFC sticker (iPhone or Android, no app): their request arrives here, just like with the QR code. The tablet can't read a phone itself: put the sticker on its stand, just below the screen.",
     "create": "Create the NFC stand",
     "write": "Write the sticker",
     "writeAgain": "Write another sticker",
     "writing": "Hold the NFC sticker against the back of the tablet and keep still…",
-    "written": "Sticker ready: put it on the counter and test it with a phone.",
+    "written": "Sticker ready: put it on the stand, just below the screen (not on the back of the tablet, it would struggle to read NFC cards), then test it with a phone.",
     "noWebNfc": "This tablet can't write NFC (Chrome on Android is needed): write this link on the sticker with an NFC app, for example NFC Tools.",
     "copy": "Copy",
     "copied": "Copied",

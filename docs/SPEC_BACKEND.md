@@ -281,7 +281,7 @@ QR du comptoir et demandes de tampon (`lib/counter/qr.ts`, `lib/counter/checkin.
   bonus comme un scan), puis `status = confirmed`, `resolved_by`, `resolved_at`, `transaction_id`.
   Une erreur de règle (délai…) annule tout : la demande reste en attente. Une tablette ne voit et
   ne traite que les demandes de **sa** boutique.
-- Temps réel : la tablette relit `GET /counter/requests` toutes les 3 s tant que l'écran est
+- Temps réel : la tablette relit `GET /counter/requests` toutes les 2 s tant que l'écran est
   visible (son + vibration à chaque nouvelle demande). Pas de Supabase Realtime : la tablette
   n'accède jamais directement à la base (CLAUDE.md règle 1) et le rôle `anon` n'a aucun droit.
 - Alerte du patron `checkin_rejects` : au moins 5 demandes refusées en 24 h.
@@ -309,6 +309,11 @@ carte web ni un Wallet ne se lisent donc en NFC). Deux usages, à base d'étique
   avec un lien recopié ; désactiver le présentoir rend son lien inutile (`NFC_TAG_INVALID`). Créneau
   de la demande = créneau de 30 s de l'heure du contact (même unicité `(card_id, qr_slot)` que le
   QR). Chaque contact met à jour `last_seen_at` du présentoir.
+- La tablette ne lit pas un téléphone posé sur elle : l'autocollant se colle sur son **support,
+  juste sous l'écran** (pas au dos, où il gênerait la lecture des cartes NFC). Dès que la boutique
+  a un présentoir actif, l'écran du comptoir affiche en bas « Téléphone ? Posez-le sur l'autocollant
+  NFC juste en dessous ». La tablette ignore sans message son propre autocollant ; un téléphone ou
+  une carte bancaire posé sur elle (rien de lisible en NFC) fait afficher où aller.
 - Plus tard (dossier initial) : NTAG 424 DNA, dont le compteur signé à chaque contact remplacera le
   jeton fixe (colonnes `nfc_uid`, `nfc_key_ref`, `nfc_last_counter`).
 

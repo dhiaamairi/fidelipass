@@ -1,7 +1,18 @@
-// Web NFC côté navigateur : décodage des étiquettes, lien du présentoir, contenu écrit, erreurs.
-import { describe, expect, it } from "vitest";
+// Web NFC côté navigateur : décodage des étiquettes, lien du présentoir, contenu écrit, erreurs,
+// ce que la tablette fait de chaque étiquette lue.
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { parseCardCode } from "@/lib/client/counter";
-import { cardTagRecords, nfcErrorKind, nfcSupported, recordText, standPathFromTag, standTagRecords, writeNfcTag } from "@/lib/client/nfc";
+import {
+  cardTagRecords,
+  counterTagAction,
+  nfcErrorKind,
+  nfcSupported,
+  recordText,
+  standPathFromTag,
+  standTagRecords,
+  startNfcScan,
+  writeNfcTag,
+} from "@/lib/client/nfc";
 
 const TOKEN = "AbCdEfGhIjKlMnOpQrStUv";
 const STAND = "AAAAAAAAAAAAAAAAAAAAAA.BBBBBBBBBBBBBBBBBBBBBB";
@@ -61,5 +72,49 @@ describe("erreurs Web NFC", () => {
   it("sans Web NFC (iPhone, ordinateur, serveur) : rien n'est proposé, l'écriture refuse", async () => {
     expect(nfcSupported()).toBe(false);
     await expect(writeNfcTag(cardTagRecords(TOKEN))).rejects.toMatchObject({ name: "NotSupportedError" });
+  });
+});
+
+describe("lecture continue", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("textes de l'étiquette ; rien de lisible en NFC (téléphone, carte bancaire) : null", async () => {
+    type Handlers = { onreading: ((event: unknown) => void) | null; onreadingerror: (() => void) | null };
+    const readers: Handlers[] = [];
+    vi.stubGlobal("window", {
+      NDEFReader: class {
+        onreading = null;
+        onreadingerror = null;
+        constructor() {
+          readers.push(this);
+        }
+        async scan() {}
+      },
+    });
+    const seen: (string[] | null)[] = [];
+    const controller = new AbortController();
+    await startNfcScan((texts) => seen.push(texts), controller.signal);
+    const [reader] = readers;
+    reader?.onreading?.({ message: { records: [{ recordType: "text", encoding: "utf-8", data: view(`fp:${TOKEN}`) }] } });
+    reader?.onreadingerror?.();
+    expect(seen).toEqual([[`fp:${TOKEN}`], null]);
+    controller.abort();
+    expect(reader?.onreading).toBeNull();
+  });
+});
+
+describe("counterTagAction (tablette)", () => {
+  it("carte NFC d'un client : sa carte s'ouvre", () => {
+    expect(counterTagAction(["autre texte", `fp:${TOKEN}`])).toEqual({ kind: "card", code: `fp:${TOKEN}` });
+  });
+
+  it("son propre autocollant, collé sur le support tout près : ignoré sans message", () => {
+    expect(counterTagAction([`https://fidelipass.app/q/barbier-demo?n=${STAND}`])).toEqual({ kind: "ignore" });
+  });
+
+  it("téléphone posé sur la tablette (rien de lisible), étiquette vierge, étiquette étrangère", () => {
+    expect(counterTagAction(null)).toEqual({ kind: "error", reason: "unreadable" });
+    expect(counterTagAction([])).toEqual({ kind: "error", reason: "blank" });
+    expect(counterTagAction(["https://exemple.fr"])).toEqual({ kind: "error", reason: "notACard" });
   });
 });
