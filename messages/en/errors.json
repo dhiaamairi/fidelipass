@@ -27,6 +27,7 @@
   "OTP_EXPIRED": "Code expired, request a new one",
   "RATE_LIMITED": "Too many attempts, please wait",
   "WALLET_UNAVAILABLE": "Adding to Wallet is unavailable for now, your web card works",
+  "PUSH_UNAVAILABLE": "Notifications are unavailable for now, your card works",
   "BILLING_UNAVAILABLE": "Online payment is unavailable for now, try again later",
   "INTERNAL_ERROR": "Unexpected error, try again",
   "CAMPAIGN_QUOTA_REACHED": "Two campaigns already sent this week: your customers never receive more than two messages a week",

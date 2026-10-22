@@ -42,5 +42,6 @@
   "bonusTime": "Ongeldig tijdstip (HH:MM)",
   "bonusDays": "Kies minstens één dag",
   "bonusBothTimes": "Geef het begin en het einde op",
-  "bonusEndAfterStart": "Het einde moet na het begin komen"
+  "bonusEndAfterStart": "Het einde moet na het begin komen",
+  "pushEndpoint": "Meldingsadres geweigerd"
 }

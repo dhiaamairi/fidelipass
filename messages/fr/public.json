@@ -68,7 +68,23 @@
     "eraseConfirm": "Supprimer mes données ?",
     "eraseBody": "Votre prénom et votre numéro seront effacés et votre carte désactivée, y compris dans votre Wallet. Vos tampons seront perdus.",
     "cancel": "Annuler",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "app": {
+      "description": "Carte de fidélité {merchant}",
+      "notifyTitle": "Ne ratez pas votre récompense",
+      "notifyBody": "Activez les notifications : {merchant} vous prévient quand votre récompense est prête, et pour ses offres.",
+      "notifyButton": "Activer les notifications",
+      "notifyOn": "Notifications activées",
+      "notifyOff": "Couper",
+      "notifyDenied": "Notifications bloquées : autorisez-les pour ce site dans les réglages du navigateur.",
+      "installButton": "Ajouter à l'écran d'accueil",
+      "iosTitle": "Mettez votre carte sur l'écran d'accueil",
+      "iosBody": "Elle s'ouvre comme une application, sans rien télécharger, et vous pourrez recevoir les notifications.",
+      "iosShow": "Comment faire ?",
+      "iosStep1": "Touchez « Partager » dans la barre du navigateur.",
+      "iosStep2": "Choisissez « Sur l'écran d'accueil », puis « Ajouter ».",
+      "iosStep3": "Ouvrez la carte depuis l'écran d'accueil et activez les notifications."
+    }
   },
   "checkin": {
     "meta": "Demande de tampon",

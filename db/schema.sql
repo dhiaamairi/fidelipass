@@ -194,6 +194,17 @@ CREATE TABLE wallet_registrations (                      -- iPhone à prévenir 
   PRIMARY KEY (device_library_id, card_id)
 );
 
+CREATE TABLE push_subscriptions (                        -- notifications web de la carte (sans Wallet)
+  id           uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  merchant_id  uuid NOT NULL REFERENCES merchants(id) ON DELETE CASCADE,
+  card_id      uuid NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+  endpoint     text NOT NULL,                             -- PushSubscription.endpoint
+  p256dh       text NOT NULL,                             -- clé publique du navigateur
+  auth         text NOT NULL,                             -- secret d'authentification du navigateur
+  created_at   timestamptz NOT NULL DEFAULT now()
+);
+CREATE UNIQUE INDEX push_subscriptions_card_endpoint_key ON push_subscriptions (card_id, endpoint);
+
 CREATE TABLE notification_quota (                        -- 3 notifications Google / carte / 24 h
   card_id      uuid NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
   merchant_id  uuid NOT NULL REFERENCES merchants(id) ON DELETE CASCADE,
@@ -333,7 +344,7 @@ BEGIN
     'stores','staff','devices','staff_sessions','programs','customers','cards','rewards',
     'transactions','checkin_requests','wallet_registrations','notification_quota',
     'campaigns','campaign_deliveries','otp_codes','pairing_codes','feature_flags',
-    'outbox_events','audit_logs','subscriptions','media'
+    'outbox_events','audit_logs','subscriptions','media','push_subscriptions'
   ] LOOP
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', t);

@@ -40,6 +40,7 @@ export type CustomerCard = {
   qrCode: string;
   lastMessage: string | null;
   wallets: { apple: boolean; google: boolean };
+  push: { publicKey: string } | null; // notifications web branchées sur ce serveur
   nfcStand: boolean; // le commerce a un présentoir NFC actif
 };
 

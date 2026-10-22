@@ -9,6 +9,8 @@ import { api, ApiClientError, errorText } from "@/lib/client/api";
 import { detectPlatform, remainingLabel, walletOrder, type CustomerCard, type Platform, type WalletKind } from "@/lib/client/card";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { useT } from "@/lib/i18n/client";
+import { isStandalone, resumeTokenFromHash } from "@/lib/client/card-app";
+import { CardApp } from "./card-app";
 import { NfcCheckin } from "./nfc-checkin";
 
 type State =
@@ -28,7 +30,7 @@ export function CardView({ cardId }: { cardId: string }) {
   useEffect(() => {
     if (erasedHere) return;
     let active = true;
-    const refresh = () => void fetchCard(cardId).then((next) => active && setState((prev) => (prev.name === "erased" ? prev : next)));
+    const refresh = () => void loadCard(cardId).then((next) => active && setState((prev) => (prev.name === "erased" ? prev : next)));
     refresh();
     // Solde à jour quand le client revient sur la page (après un passage au comptoir) : le
     // nouveau tampon s'imprime alors sous ses yeux.
@@ -81,7 +83,7 @@ export function CardView({ cardId }: { cardId: string }) {
         tone="danger"
         title={t("card.unavailableTitle")}
         action={
-          <Button size="lg" className="rounded-full px-7" onClick={() => void fetchCard(cardId).then(setState)}>
+          <Button size="lg" className="rounded-full px-7" onClick={() => void loadCard(cardId).then(setState)}>
             {common("error.retry")}
           </Button>
         }
@@ -133,7 +135,14 @@ export function CardView({ cardId }: { cardId: string }) {
 
       {card.nfcStand && <NfcCheckin merchantName={card.merchant.name} platform={platform} />}
 
-      <WalletButtons cardId={card.cardId} kinds={walletOrder(platform, card.wallets)} />
+      {/* Carte installable sur l'écran d'accueil : manifeste lu avec le cookie (il porte le jeton de reprise). */}
+      <link rel="manifest" href={`/api/v1/public/cards/${card.cardId}/manifest`} crossOrigin="use-credentials" />
+      <meta name="apple-mobile-web-app-capable" content="yes" />
+      <meta name="apple-mobile-web-app-title" content={card.merchant.name} />
+
+      <WalletButtons cardId={card.cardId} kinds={walletOrder(platform, card.wallets)} hideSoon={card.push !== null} />
+
+      <CardApp cardId={card.cardId} merchantName={card.merchant.name} platform={platform} publicKey={card.push?.publicKey ?? null} />
 
       {card.lastMessage && (
         <Card>
@@ -156,6 +165,22 @@ export function CardView({ cardId }: { cardId: string }) {
 
 const noSubscribe = () => () => {};
 
+// Carte ouverte depuis l'écran d'accueil de l'iPhone : ses cookies sont séparés de Safari. Le jeton
+// de reprise placé après le « # » redonne le cookie, puis l'adresse redevient normale.
+async function loadCard(cardId: string): Promise<State> {
+  const first = await fetchCard(cardId);
+  if (first.name !== "error" || first.reason !== "signed-out") return first;
+  const token = resumeTokenFromHash(location.hash);
+  if (!token) return first;
+  try {
+    await api(`/api/v1/public/cards/${encodeURIComponent(cardId)}/resume`, { method: "POST", body: { token } });
+  } catch {
+    return first;
+  }
+  if (isStandalone()) history.replaceState(history.state, "", location.pathname);
+  return fetchCard(cardId);
+}
+
 async function fetchCard(cardId: string): Promise<State> {
   try {
     return { name: "ready", card: await api<CustomerCard>(`/api/v1/public/cards/${encodeURIComponent(cardId)}`) };
@@ -169,10 +194,11 @@ async function fetchCard(cardId: string): Promise<State> {
 // Le bouton du Wallet du téléphone passe en premier ; un Wallet non configuré n'est pas proposé.
 // (Avant la mise en ligne : remplacer par les badges officiels « Ajouter à Apple Wallet » /
 // « Ajouter à Google Wallet », obligatoires.)
-function WalletButtons({ cardId, kinds }: { cardId: string; kinds: WalletKind[] }) {
+// Sans Wallet mais avec les notifications web : la carte web suffit, pas de « bientôt ».
+function WalletButtons({ cardId, kinds, hideSoon }: { cardId: string; kinds: WalletKind[]; hideSoon: boolean }) {
   const t = useT("public");
   if (kinds.length === 0) {
-    return <p className="text-center text-sm text-muted">{t("card.walletSoon")}</p>;
+    return hideSoon ? null : <p className="text-center text-sm text-muted">{t("card.walletSoon")}</p>;
   }
   const styles: Record<WalletKind, string> = {
     apple: "bg-black text-white dark:ring-1 dark:ring-white/25",

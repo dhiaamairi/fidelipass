@@ -68,7 +68,23 @@
     "eraseConfirm": "Eliminare i miei dati?",
     "eraseBody": "Il tuo nome e il tuo numero verranno cancellati e la tua carta disattivata, anche nel tuo Wallet. I tuoi timbri andranno persi.",
     "cancel": "Annulla",
-    "delete": "Elimina"
+    "delete": "Elimina",
+    "app": {
+      "description": "Carta fedeltà {merchant}",
+      "notifyTitle": "Non perdere il tuo premio",
+      "notifyBody": "Attiva le notifiche: {merchant} ti avvisa quando il tuo premio è pronto, e per le sue offerte.",
+      "notifyButton": "Attiva le notifiche",
+      "notifyOn": "Notifiche attive",
+      "notifyOff": "Disattiva",
+      "notifyDenied": "Notifiche bloccate: consentile per questo sito nelle impostazioni del browser.",
+      "installButton": "Aggiungi alla schermata Home",
+      "iosTitle": "Metti la tua carta nella schermata Home",
+      "iosBody": "Si apre come un'app, senza scaricare nulla, e potrai ricevere le notifiche.",
+      "iosShow": "Come fare?",
+      "iosStep1": "Tocca «Condividi» nella barra del browser.",
+      "iosStep2": "Scegli «Aggiungi alla schermata Home», poi «Aggiungi».",
+      "iosStep3": "Apri la carta dalla schermata Home e attiva le notifiche."
+    }
   },
   "checkin": {
     "meta": "Richiesta di timbro",

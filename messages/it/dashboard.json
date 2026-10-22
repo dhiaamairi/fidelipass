@@ -622,6 +622,11 @@
         "enables": "Carta in Android, notifiche",
         "provider": "Account Google Wallet (emittente) e account di servizio Google Cloud"
       },
+      "web_push": {
+        "name": "Notifiche web",
+        "enables": "Notifiche della carta web senza Wallet (Android, e iPhone se la carta è nella schermata Home), gratuite",
+        "provider": "Chiavi VAPID (npm run push:keys)"
+      },
       "scheduler": {
         "name": "Attività pianificate",
         "enables": "Compleanno, promemoria per gli assenti, report del lunedì, controllo dei saldi",

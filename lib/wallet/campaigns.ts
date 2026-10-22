@@ -10,6 +10,7 @@ import { customizedKinds, defaultAutomations } from "@/lib/automations/settings"
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
 import { unitsIn } from "@/lib/messaging/templates";
 import { fillMessage, type MessageContext } from "@/lib/messaging/tokens";
+import { sendCardNotifications, type WebPushSend } from "@/lib/notify/web-push";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 import { pushAppleUpdate } from "./apple-updates";
 import { addMessage } from "./google";
@@ -31,11 +32,14 @@ function messageFor(campaign: StoredCampaign, card: Target, proposed: boolean, m
   return { header: fillMessage(campaign.header, card, units), body: fillMessage(campaign.body, card, units) };
 }
 
+// `walletOnly` : lot reporté au lendemain faute de quota Google ; la notification web et l'Apple
+// sont déjà partis la veille, seule la carte Google reçoit le message.
 export async function deliverCampaignBatch(
   merchantId: string,
   campaignId: string,
   cardIds: string[],
   http: GoogleWalletHttp = createGoogleWalletHttp(),
+  options: { walletOnly?: boolean; send?: WebPushSend } = {},
 ): Promise<{ sent: number; deferred: number }> {
   const prepared = await withMerchant(merchantId, async (tx) => {
     const [campaign] = await tx
@@ -80,7 +84,7 @@ export async function deliverCampaignBatch(
 
   const deferred: string[] = [];
   for (const card of prepared.targets) {
-    await pushAppleUpdate(merchantId, card.id);
+    if (!options.walletOnly) await pushAppleUpdate(merchantId, card.id);
     if (!googleWalletConfigured() || !card.googleObjectId) continue;
     const allowed = await withMerchant(merchantId, (tx) => tryConsumeNotificationQuota(tx, card.id));
     if (!allowed) {
@@ -95,7 +99,19 @@ export async function deliverCampaignBatch(
   }
   if (deferred.length > 0) {
     await withMerchant(merchantId, (tx) =>
-      enqueueOutbox(tx, "campaign.batch", { campaignId, cardIds: deferred }, { runAt: new Date(Date.now() + DAY_MS) }),
+      enqueueOutbox(tx, "campaign.batch", { campaignId, cardIds: deferred, walletOnly: true }, { runAt: new Date(Date.now() + DAY_MS) }),
+    );
+  }
+  // Notifications web en dernier (jamais d'exception) : un nouvel essai du lot après un échec
+  // Apple ou Google ne les renvoie pas.
+  if (!options.walletOnly) {
+    await sendCardNotifications(
+      merchantId,
+      prepared.targets.map((card) => ({
+        cardId: card.id,
+        notification: { ...messageFor(prepared.campaign, card, prepared.proposed, prepared.merchantLocale), tag: `campaign-${campaignId}` },
+      })),
+      options.send,
     );
   }
   return { sent: prepared.targets.length - deferred.length, deferred: deferred.length };

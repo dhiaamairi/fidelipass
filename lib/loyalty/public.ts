@@ -10,6 +10,7 @@ import { cards, customers, devices, merchants, programs } from "@/lib/db/schema"
 import { withMerchant } from "@/lib/db/tenant";
 import { appleWalletConfigured } from "@/lib/wallet/apple";
 import { googleWalletConfigured } from "@/lib/wallet/google-http";
+import { webPushPublicKey } from "@/lib/notify/web-push";
 import { translator } from "@/lib/i18n/catalog";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { describeBonusRule, parseBonusRules } from "./bonus";
@@ -94,6 +95,7 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
       .where(and(eq(devices.kind, "nfc_stand"), isNull(devices.revokedAt)))
       .limit(1);
     const nfcStand = stand !== undefined && planHas(await merchantPlanWithinTx(tx), "counter_qr");
+    const pushKey = webPushPublicKey();
     return {
       cardId: row.cardId,
       firstName: row.firstName,
@@ -115,6 +117,8 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
       lastMessage: row.lastMessage,
       // Boutons d'ajout proposés seulement si le Wallet correspondant est configuré.
       wallets: { apple: appleWalletConfigured(), google: googleWalletConfigured() },
+      // Notifications web (carte sans Wallet) : clé publique pour s'abonner, null si non branchées.
+      push: pushKey === null ? null : { publicKey: pushKey },
       nfcStand,
     };
   });

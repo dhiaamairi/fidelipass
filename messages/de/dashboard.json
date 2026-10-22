@@ -622,6 +622,11 @@
         "enables": "Karte in Android, Benachrichtigungen",
         "provider": "Google-Wallet-Konto (Aussteller) und Google-Cloud-Dienstkonto"
       },
+      "web_push": {
+        "name": "Web-Benachrichtigungen",
+        "enables": "Benachrichtigungen der Webkarte ohne Wallet (Android und iPhone, wenn die Karte auf dem Home-Bildschirm liegt), kostenlos",
+        "provider": "VAPID-Schlüssel (npm run push:keys)"
+      },
       "scheduler": {
         "name": "Geplante Aufgaben",
         "enables": "Geburtstag, Erinnerung an Abwesende, Montagsbericht, Kontrolle der Stände",

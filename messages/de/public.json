@@ -68,7 +68,23 @@
     "eraseConfirm": "Meine Daten löschen?",
     "eraseBody": "Ihr Vorname und Ihre Nummer werden gelöscht und Ihre Karte deaktiviert, auch in Ihrem Wallet. Ihre Stempel gehen verloren.",
     "cancel": "Abbrechen",
-    "delete": "Löschen"
+    "delete": "Löschen",
+    "app": {
+      "description": "Treuekarte {merchant}",
+      "notifyTitle": "Verpassen Sie Ihre Prämie nicht",
+      "notifyBody": "Aktivieren Sie Benachrichtigungen: {merchant} sagt Ihnen Bescheid, wenn Ihre Prämie bereit ist, und informiert Sie über Angebote.",
+      "notifyButton": "Benachrichtigungen aktivieren",
+      "notifyOn": "Benachrichtigungen aktiviert",
+      "notifyOff": "Ausschalten",
+      "notifyDenied": "Benachrichtigungen blockiert: Erlauben Sie sie für diese Website in den Browsereinstellungen.",
+      "installButton": "Zum Home-Bildschirm",
+      "iosTitle": "Legen Sie Ihre Karte auf den Home-Bildschirm",
+      "iosBody": "Sie öffnet sich wie eine App, ohne Download, und Sie können Benachrichtigungen erhalten.",
+      "iosShow": "Wie geht das?",
+      "iosStep1": "Tippen Sie in der Browserleiste auf „Teilen“.",
+      "iosStep2": "Wählen Sie „Zum Home-Bildschirm“ und dann „Hinzufügen“.",
+      "iosStep3": "Öffnen Sie die Karte vom Home-Bildschirm aus und aktivieren Sie Benachrichtigungen."
+    }
   },
   "checkin": {
     "meta": "Stempelanfrage",

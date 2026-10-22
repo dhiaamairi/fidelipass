@@ -2,7 +2,7 @@
 // personne non identifiable) ; le client et ses cartes ne sont plus reliables à une personne.
 import { and, eq, inArray, sql } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
-import { auditLogs, cards, customers, otpCodes, outboxEvents } from "@/lib/db/schema";
+import { auditLogs, cards, customers, otpCodes, outboxEvents, pushSubscriptions } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 
@@ -39,6 +39,8 @@ export async function eraseCustomer(merchantId: string, customerId: string, acto
       .where(eq(cards.customerId, customerId))
       .returning({ id: cards.id });
     for (const card of expired) await enqueueOutbox(tx, "wallet.update", { cardId: card.id, reason: "expire" });
+    // Notifications web : l'adresse d'abonnement identifie l'appareil, elle part tout de suite.
+    if (expired.length > 0) await tx.delete(pushSubscriptions).where(inArray(pushSubscriptions.cardId, expired.map((card) => card.id)));
 
     await tx.delete(otpCodes).where(eq(otpCodes.phoneE164, customer.phoneE164));
     // SMS pas encore partis pour ce numéro : inutile de les envoyer, et on efface le numéro.

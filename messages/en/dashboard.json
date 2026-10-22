@@ -622,6 +622,11 @@
         "enables": "Card in Android, notifications",
         "provider": "Google Wallet account (issuer) and Google Cloud service account"
       },
+      "web_push": {
+        "name": "Web notifications",
+        "enables": "Web card notifications without Wallet (Android, and iPhone when the card is on the home screen), free",
+        "provider": "VAPID keys (npm run push:keys)"
+      },
       "scheduler": {
         "name": "Scheduled tasks",
         "enables": "Birthday, win-back of absent customers, Monday report, balance check",

@@ -120,6 +120,7 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | OTP_INVALID / OTP_EXPIRED | 400 | Code SMS faux ou expiré |
 | RATE_LIMITED | 429 | Trop d'appels (renvoie `retryAfter`) |
 | WALLET_UNAVAILABLE | 503 | Ajout Apple ou Google Wallet demandé alors que ce Wallet n'est pas configuré |
+| PUSH_UNAVAILABLE | 503 | Abonnement aux notifications web alors que les clés VAPID ne sont pas configurées |
 | BILLING_UNAVAILABLE | 503 | Checkout ou portail Stripe demandé sans Stripe configuré (signalé à Sentry en production) |
 | MEDIA_NOT_FOUND | 404 | Image (logo, bannière) inconnue ou d'un autre commerce ; image Wallet d'un commerce sans programme actif ou sans logo |
 | INTERNAL_ERROR | 500 | Erreur inattendue |
@@ -348,7 +349,12 @@ commerce) :
 | POST | `/api/v1/public/enroll` | inscription (CAPTCHA Turnstile vérifié côté serveur) |
 | POST | `/api/v1/public/otp/send` | `{ slug, phone }` : 3/h et 10/j par numéro, code 6 chiffres haché, 10 min |
 | POST | `/api/v1/public/otp/verify` | `{ slug, phone, code }` : 5 essais, pose le cookie |
-| GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) ; `wallets: { apple, google }` indique les Wallets configurés |
+| GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) ; `wallets: { apple, google }` indique les Wallets configurés ; `push: { publicKey } \| null` (notifications web, §8.3) |
+| GET | `/api/v1/public/cards/{id}/manifest` | manifeste de la carte installable (cookie obligatoire, `<link rel="manifest" crossorigin="use-credentials">`) : nom et couleurs du commerce, logo, `start_url = /c/{id}#k=<jeton de reprise>`, `Cache-Control: private, no-store` |
+| POST | `/api/v1/public/cards/{id}/push` | `{ endpoint, keys: { p256dh, auth } }` (PushSubscription), cookie obligatoire, 30/min par IP ; `endpoint` https d'un service de notifications connu (§8.3) ; rejouable |
+| POST | `/api/v1/public/cards/{id}/push/unsubscribe` | `{ endpoint }`, cookie obligatoire : oublie l'abonnement de ce navigateur |
+| POST | `/api/v1/public/cards/{id}/resume-link` | cookie obligatoire → `{ token }` : jeton de reprise à placer après le `#` avant « Sur l'écran d'accueil » (iPhone) |
+| POST | `/api/v1/public/cards/{id}/resume` | `{ token }`, sans cookie, 20/min par IP : jeton valide pour cette carte, carte active, client non anonymisé → pose le cookie ; sinon 401 |
 | GET | `/api/v1/public/cards/{id}/apple` | `.pkpass` (cookie obligatoire) |
 | GET | `/api/v1/public/cards/{id}/google` | redirection vers `pay.google.com/gp/v/save/<jwt>` |
 | DELETE | `/api/v1/public/me` | anonymisation du client du cookie (voir §9) |
@@ -533,12 +539,12 @@ commercial). En local, `after()` suffit ; on peut aussi appeler la route à la m
 ### 7.3 Types d'événements (MVP)
 | kind | Payload | Handler |
 | --- | --- | --- |
-| `wallet.update` | `{ cardId, reason }` | `reason in (near_reward, reward)` : message automatique (si activé) écrit dans `cards.last_message` (« Actualité » Apple) ; Apple : signal APNs à chaque `wallet_registrations` de la carte ; Google : PATCH du solde ; si `reason in (near_reward, reward, redeem)` → `addMessage`, `TEXT_AND_NOTIFY` si quota OK |
+| `wallet.update` | `{ cardId, reason }` | `reason in (near_reward, reward)` : message automatique (si activé) écrit dans `cards.last_message` (« Actualité » Apple) ; Apple : signal APNs à chaque `wallet_registrations` de la carte ; Google : PATCH du solde ; si `reason in (near_reward, reward, redeem)` → `addMessage`, `TEXT_AND_NOTIFY` si quota OK ; enfin, si un message automatique a été écrit, notification web (§8.3) |
 | `wallet.google.create` | `{ cardId }` | création de l'objet Google (idempotent : 409 = déjà créé) |
 | `wallet.google.class` | `{ programId }` | création/mise à jour de la classe Google |
 | `wallet.refresh` | `{ cardIds[] }` (1 à 100) | design, nom ou récompense changés : signal APNs à chaque iPhone abonné (il recharge la carte, avec le nouveau bandeau) et PATCH de chaque objet Google (raison `design`, sans message) |
 | `message.welcome` | `{ cardId }` | message de bienvenue sur la carte (texte du patron ; coupé → rien) |
-| `campaign.batch` | `{ campaignId, cardIds[] }` | lot de 100 cartes ; `campaign_deliveries` ON CONFLICT DO NOTHING |
+| `campaign.batch` | `{ campaignId, cardIds[], walletOnly? }` | lot de 100 cartes ; `campaign_deliveries` ON CONFLICT DO NOTHING ; notifications web en dernier (§8.3) ; `walletOnly` : lot reporté faute de quota Google, seule la carte Google reçoit le message (Apple et notification web déjà partis) |
 | `sms.send` | `{ phone, template, vars }` | fournisseur SMS |
 | `email.send` | `{ to, template, vars }` | fournisseur email |
 
@@ -605,6 +611,29 @@ Précisions d'implémentation (étape 7) :
   portent l'identifiant `evt-<id de l'événement>` pour qu'un nouvel essai ne crée pas de doublon.
 - Sans compte Google configuré : événements sautés en local, échec définitif en production.
 
+### 8.3 Carte web installable et notifications web (`lib/notify/web-push.ts`, `lib/loyalty/card-app.ts`)
+Pour le MVP sans Wallet (aucun compte Apple Developer ni émetteur Google) : la carte web s'installe
+sur l'écran d'accueil et reçoit des notifications, gratuitement (protocole Web Push, clés VAPID).
+- Variables : `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (`mailto:`), générées une fois
+  par `npm run push:keys` ; ne plus les changer (les abonnements en dépendent). Sans elles : `push: null`,
+  aucun envoi, intégration « Notifications web » non branchée dans les réglages.
+- Table `push_subscriptions` (RLS) : `(card_id, endpoint)` unique, clés `p256dh` et `auth`.
+- Adresses acceptées : https sans port, sur `fcm.googleapis.com`, `web.push.apple.com`,
+  `*.push.services.mozilla.com`, `*.notify.windows.com` (le serveur n'appelle jamais une adresse
+  arbitraire fournie par le navigateur).
+- Envoi : `sendCardNotifications(merchantId, items)` lit les abonnements dans `withMerchant`, envoie
+  (10 en parallèle, TTL 24 h, `Topic` = genre du message) `{ title: nom du commerce, body: titre + texte
+  du message, tag, url: /c/{id} }` ; 404/410 → abonnement supprimé ; autre échec → `logError` sans
+  l'adresse. **Ne lève jamais d'exception** et passe **en dernier** dans les handlers (`wallet.update`
+  pour `near_reward`/`reward`, `campaign.batch` pour campagnes, anniversaire et relance) : un nouvel
+  essai après un échec Apple ou Google ne renvoie pas la notification. Un simple tampon ne notifie pas.
+- Service worker `public/card-sw.js` (portée `/c/`) : affiche la notification, ouvre la carte au toucher.
+- iPhone : notifications seulement pour une carte ouverte depuis l'écran d'accueil (iOS 16.4+), dont
+  les cookies sont séparés de Safari. Jeton de reprise (`lib/auth/card-link.ts`, JWT HS256, clé dérivée
+  `card-resume`, 1 an, `{ sub: customerId, mid, cid }`) placé après le `#` de l'adresse (jamais envoyé
+  au serveur ni journalisé) pendant que les étapes « Partager → Sur l'écran d'accueil » sont ouvertes,
+  et dans `start_url` du manifeste ; la carte l'échange contre le cookie (`POST …/resume`).
+
 ---
 
 ## 9. RGPD — anonymisation d'un client
@@ -616,6 +645,8 @@ Précisions d'implémentation (étape 7) :
 - Supprimer les `otp_codes` du client et ses SMS encore en attente dans l'outbox.
 - `wallet_registrations` : supprimés par le handler `wallet.update` (reason `expire`) **juste après**
   le signal APNs. Les supprimer dans la transaction empêcherait l'iPhone d'apprendre l'expiration.
+- `push_subscriptions` des cartes du client : supprimés dans la transaction (l'adresse d'abonnement
+  identifie l'appareil ; aucune notification n'est due pour une carte expirée).
 - `audit_logs` : `customer.erase`.
 - Les `transactions` restent (statistiques justes, personne non identifiable).
 Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.
@@ -700,6 +731,8 @@ RETURNING count`). Le téléphone et l'IP n'apparaissent jamais en clair dans le
 | `otp:phone:<h(e164)>` | 3 / heure et 10 / jour |
 | `otp:ip:<h(ip)>` | 20 / heure |
 | `wallet-image:ip:<h(ip)>` | 300 / minute (bannière et logo Google) |
+| `card-push:ip:<h(ip)>` | 30 / minute (abonnement et désabonnement aux notifications web) |
+| `card-resume:ip:<h(ip)>` | 30 / minute (jeton de reprise) ; 20 / minute pour l'échange contre le cookie |
 | PIN | 5 échecs → `devices.locked_until` +15 min |
 
 ---

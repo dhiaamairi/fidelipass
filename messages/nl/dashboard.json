@@ -622,6 +622,11 @@
         "enables": "Kaart in Android, meldingen",
         "provider": "Google Wallet-account (uitgever) en Google Cloud-serviceaccount"
       },
+      "web_push": {
+        "name": "Webmeldingen",
+        "enables": "Meldingen van de webkaart zonder Wallet (Android, en iPhone als de kaart op het beginscherm staat), gratis",
+        "provider": "VAPID-sleutels (npm run push:keys)"
+      },
       "scheduler": {
         "name": "Geplande taken",
         "enables": "Verjaardag, herinnering voor afwezigen, maandagrapport, controle van de saldi",

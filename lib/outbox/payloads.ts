@@ -16,7 +16,8 @@ export const outboxPayloadSchemas = {
   // Design du programme changé : cartes déjà installées à redessiner, par lots de 100.
   "wallet.refresh": z.object({ cardIds: z.array(z.uuid()).min(1).max(100) }),
   "message.welcome": z.object({ cardId: z.uuid() }),
-  "campaign.batch": z.object({ campaignId: z.uuid(), cardIds: z.array(z.uuid()).max(100) }),
+  // walletOnly : lot reporté faute de quota Google (la notification web est déjà partie).
+  "campaign.batch": z.object({ campaignId: z.uuid(), cardIds: z.array(z.uuid()).max(100), walletOnly: z.boolean().optional() }),
   // `sealed` : variables sensibles (code SMS) chiffrées, jamais en clair dans la base.
   "sms.send": z.object({
     phone: z.string(),

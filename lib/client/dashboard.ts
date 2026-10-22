@@ -32,7 +32,7 @@ export type Account = {
 
 // Services extérieurs, dans l'ordre d'affichage (sans importer lib/system/integrations, réservé au
 // serveur) ; ce que chacun rend possible et qui le fournit : dashboard.json, settings.integrations.
-export const INTEGRATIONS: Integration[] = ["apple_wallet", "google_wallet", "scheduler", "email", "sms", "payments"];
+export const INTEGRATIONS: Integration[] = ["apple_wallet", "google_wallet", "web_push", "scheduler", "email", "sms", "payments"];
 
 export function walletConfigured(account: Pick<Account, "integrations">): boolean {
   return account.integrations.apple_wallet || account.integrations.google_wallet;

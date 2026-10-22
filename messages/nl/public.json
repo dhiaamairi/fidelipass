@@ -68,7 +68,23 @@
     "eraseConfirm": "Mijn gegevens verwijderen?",
     "eraseBody": "Je voornaam en nummer worden gewist en je kaart wordt gedeactiveerd, ook in je Wallet. Je stempels gaan verloren.",
     "cancel": "Annuleren",
-    "delete": "Verwijderen"
+    "delete": "Verwijderen",
+    "app": {
+      "description": "Klantenkaart {merchant}",
+      "notifyTitle": "Mis je beloning niet",
+      "notifyBody": "Zet meldingen aan: {merchant} laat je weten wanneer je beloning klaarstaat, en over aanbiedingen.",
+      "notifyButton": "Meldingen aanzetten",
+      "notifyOn": "Meldingen staan aan",
+      "notifyOff": "Uitzetten",
+      "notifyDenied": "Meldingen zijn geblokkeerd: sta ze toe voor deze site in de instellingen van je browser.",
+      "installButton": "Zet op beginscherm",
+      "iosTitle": "Zet je kaart op je beginscherm",
+      "iosBody": "Hij opent als een app, zonder iets te downloaden, en je kunt meldingen ontvangen.",
+      "iosShow": "Hoe doe je dat?",
+      "iosStep1": "Tik op ‘Deel’ in de balk van de browser.",
+      "iosStep2": "Kies ‘Zet op beginscherm’ en daarna ‘Voeg toe’.",
+      "iosStep3": "Open de kaart vanaf je beginscherm en zet meldingen aan."
+    }
   },
   "checkin": {
     "meta": "Stempelverzoek",

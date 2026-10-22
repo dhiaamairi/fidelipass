@@ -6,6 +6,7 @@ import { merchants } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { renderEmail, sendEmail } from "@/lib/messaging/email";
 import { sendSms } from "@/lib/messaging/sms";
+import { sendCardNotification } from "@/lib/notify/web-push";
 import { renderSms } from "@/lib/messaging/templates";
 import { pushAppleUpdate } from "@/lib/wallet/apple-updates";
 import { deliverCampaignBatch } from "@/lib/wallet/campaigns";
@@ -47,12 +48,16 @@ const smsSend: OutboxHandler<"sms.send"> = {
 // Apple : signal APNs à chaque iPhone abonné (carte expirée → abonnements supprimés après le signal),
 // après avoir écrit le message automatique (« presque là », récompense) au dos de la carte.
 // Google : solde complet, et message (notifié selon le quota) : presque là, récompense débloquée ou utilisée.
+// Notification web (carte sans Wallet) en dernier : un nouvel essai après un échec Apple ou Google
+// ne la renvoie pas (sendCardNotification ne lève jamais d'exception).
 const walletUpdate: OutboxHandler<"wallet.update"> = {
   schema: outboxPayloadSchemas["wallet.update"],
   run: async (payload, ctx) => {
-    if (payload.reason === "reward" || payload.reason === "near_reward") await storeCardMessage(ctx.merchantId, payload.cardId, payload.reason);
+    const message =
+      payload.reason === "reward" || payload.reason === "near_reward" ? await storeCardMessage(ctx.merchantId, payload.cardId, payload.reason) : null;
     await pushAppleUpdate(ctx.merchantId, payload.cardId, { removeRegistrationsAfter: payload.reason === "expire" });
     await updateGoogleCard(ctx.merchantId, payload.cardId, payload.reason, ctx.eventId);
+    if (message) await sendCardNotification(ctx.merchantId, payload.cardId, { ...message, tag: payload.reason });
   },
 };
 
@@ -92,7 +97,7 @@ const googleClass: OutboxHandler<"wallet.google.class"> = {
 const campaignBatch: OutboxHandler<"campaign.batch"> = {
   schema: outboxPayloadSchemas["campaign.batch"],
   run: async (payload, ctx) => {
-    await deliverCampaignBatch(ctx.merchantId, payload.campaignId, payload.cardIds);
+    await deliverCampaignBatch(ctx.merchantId, payload.campaignId, payload.cardIds, undefined, { walletOnly: payload.walletOnly });
   },
 };
 

@@ -68,7 +68,23 @@
     "eraseConfirm": "Delete my data?",
     "eraseBody": "Your first name and number will be erased and your card deactivated, including in your Wallet. Your stamps will be lost.",
     "cancel": "Cancel",
-    "delete": "Delete"
+    "delete": "Delete",
+    "app": {
+      "description": "{merchant} loyalty card",
+      "notifyTitle": "Don't miss your reward",
+      "notifyBody": "Turn on notifications: {merchant} will let you know when your reward is ready, and about their offers.",
+      "notifyButton": "Turn on notifications",
+      "notifyOn": "Notifications are on",
+      "notifyOff": "Turn off",
+      "notifyDenied": "Notifications are blocked: allow them for this site in your browser settings.",
+      "installButton": "Add to Home Screen",
+      "iosTitle": "Put your card on your Home Screen",
+      "iosBody": "It opens like an app, with nothing to download, and you can get notifications.",
+      "iosShow": "How?",
+      "iosStep1": "Tap “Share” in the browser bar.",
+      "iosStep2": "Choose “Add to Home Screen”, then “Add”.",
+      "iosStep3": "Open the card from your Home Screen and turn on notifications."
+    }
   },
   "checkin": {
     "meta": "Stamp request",

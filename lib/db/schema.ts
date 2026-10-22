@@ -300,6 +300,26 @@ export const walletRegistrations = pgTable(
   (t) => [primaryKey({ columns: [t.deviceLibraryId, t.cardId] })],
 );
 
+// Notifications web de la carte (sans Wallet) : un abonnement par navigateur ou écran d'accueil.
+// endpoint, p256dh et auth viennent de PushSubscription ; supprimés à l'anonymisation du client.
+export const pushSubscriptions = pgTable(
+  "push_subscriptions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    cardId: uuid("card_id")
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    endpoint: text("endpoint").notNull(),
+    p256dh: text("p256dh").notNull(),
+    auth: text("auth").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("push_subscriptions_card_endpoint_key").on(t.cardId, t.endpoint)],
+);
+
 export const notificationQuota = pgTable(
   "notification_quota",
   {
