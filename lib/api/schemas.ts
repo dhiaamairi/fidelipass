@@ -35,10 +35,14 @@ export const birthdaySchema = z
   .object({ month: z.number().int().min(1).max(12), day: z.number().int().min(1).max(31) })
   .refine(({ month, day }) => day <= [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][month - 1]!, { message: validationKey("birthday"), path: ["day"] });
 
+// E-mail facultatif du client (messages de la carte, code de récupération), rangé en minuscules.
+export const customerEmailSchema = z.string().trim().toLowerCase().max(254).email(validationKey("email"));
+
 // Ce que le client saisit pour s'inscrire (prénom + téléphone, consentement jamais coché par défaut).
 export const enrollmentSchema = z.object({
   firstName: firstNameSchema,
   phone: phoneInputSchema,
   consentMarketing: z.boolean().default(false),
   birthday: birthdaySchema.optional(),
+  email: customerEmailSchema.optional(),
 });

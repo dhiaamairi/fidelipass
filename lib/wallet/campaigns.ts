@@ -10,6 +10,7 @@ import { customizedKinds, defaultAutomations } from "@/lib/automations/settings"
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
 import { unitsIn } from "@/lib/messaging/templates";
 import { fillMessage, type MessageContext } from "@/lib/messaging/tokens";
+import { sendCardEmails, type EmailSend } from "@/lib/notify/card-email";
 import { sendCardNotifications, type WebPushSend } from "@/lib/notify/web-push";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 import { pushAppleUpdate } from "./apple-updates";
@@ -39,7 +40,7 @@ export async function deliverCampaignBatch(
   campaignId: string,
   cardIds: string[],
   http: GoogleWalletHttp = createGoogleWalletHttp(),
-  options: { walletOnly?: boolean; send?: WebPushSend } = {},
+  options: { walletOnly?: boolean; send?: WebPushSend; sendEmail?: EmailSend } = {},
 ): Promise<{ sent: number; deferred: number }> {
   const prepared = await withMerchant(merchantId, async (tx) => {
     const [campaign] = await tx
@@ -102,17 +103,15 @@ export async function deliverCampaignBatch(
       enqueueOutbox(tx, "campaign.batch", { campaignId, cardIds: deferred, walletOnly: true }, { runAt: new Date(Date.now() + DAY_MS) }),
     );
   }
-  // Notifications web en dernier (jamais d'exception) : un nouvel essai du lot après un échec
-  // Apple ou Google ne les renvoie pas.
+  // Notifications web et e-mails en dernier (jamais d'exception) : un nouvel essai du lot après un
+  // échec Apple ou Google ne les renvoie pas.
   if (!options.walletOnly) {
-    await sendCardNotifications(
-      merchantId,
-      prepared.targets.map((card) => ({
-        cardId: card.id,
-        notification: { ...messageFor(prepared.campaign, card, prepared.proposed, prepared.merchantLocale), tag: `campaign-${campaignId}` },
-      })),
-      options.send,
-    );
+    const items = prepared.targets.map((card) => ({
+      cardId: card.id,
+      notification: { ...messageFor(prepared.campaign, card, prepared.proposed, prepared.merchantLocale), tag: `campaign-${campaignId}` },
+    }));
+    await sendCardNotifications(merchantId, items, options.send);
+    await sendCardEmails(merchantId, items, { send: options.sendEmail });
   }
   return { sent: prepared.targets.length - deferred.length, deferred: deferred.length };
 }

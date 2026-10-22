@@ -234,6 +234,7 @@
       "columns": {
         "firstName": "Prénom",
         "phone": "Téléphone",
+        "email": "E-mail",
         "balance": "Solde",
         "goal": "Objectif",
         "lastVisit": "Dernière visite",
@@ -258,6 +259,8 @@
     "notFound": "Client introuvable ou supprimé.",
     "since": "Client depuis le {date}",
     "phone": "Téléphone",
+    "email": "E-mail",
+    "emailOptedOut": "désinscrit des e-mails",
     "lastVisit": "Dernière visite",
     "offers": "Offres sur la carte",
     "offersAccepted": "Acceptées le {date}",
@@ -634,7 +637,7 @@
       },
       "email": {
         "name": "E-mails",
-        "enables": "Rapport du lundi, messages sur l'abonnement",
+        "enables": "Rapport du lundi, messages sur l'abonnement, e-mails aux clients (lien de la carte, récompenses, code de récupération gratuit)",
         "provider": "Brevo (clé d'API)"
       },
       "sms": {

@@ -29,6 +29,18 @@
     "weekly_report": {
       "subject": "{merchant}: your FidéliPass week ({visits} visits)",
       "text": "Hello,\n\nHere is your week from {weekStart} to {weekEnd}:\n\n- Visits: {visits} ({trend} compared with the previous week, {visitsPrevious} visits)\n- New customers: {newCustomers}\n- Rewards given: {rewards}\n- Customers who came back after a reminder: {winbackReturned}\n- Customers to remind (away for 30 days): {atRisk}\n\nSee the details in your dashboard.\n\nThe FidéliPass team"
+    },
+    "card_welcome": {
+      "subject": "Your {merchant} loyalty card",
+      "text": "Hello {firstName},\n\nYour {merchant} loyalty card is ready.{message}\n\nKeep this email: this link opens your card on any phone.\n{cardUrl}\n\nSee you soon at {merchant}!\n\n—\nStop receiving emails from {merchant}: {unsubscribeUrl}"
+    },
+    "card_message": {
+      "subject": "{merchant}: {header}",
+      "text": "Hello {firstName},\n\n{body}\n\nYour card: {cardUrl}\n\n—\n{merchant}\nStop receiving emails from {merchant}: {unsubscribeUrl}"
+    },
+    "otp": {
+      "subject": "{merchant}: your code {code}",
+      "text": "Hello,\n\nYour code to find your {merchant} loyalty card: {code}\nIt is valid for 10 minutes. Do not share it with anyone.\n\nIf you did not ask for it, ignore this email."
     }
   },
   "trend": {

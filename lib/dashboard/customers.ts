@@ -104,6 +104,8 @@ export async function getCustomerDetail(merchantId: string, customerId: string) 
         id: customers.id,
         firstName: customers.firstName,
         phoneE164: customers.phoneE164,
+        email: customers.email,
+        emailOptOutAt: customers.emailOptOutAt,
         birthday: customers.birthday,
         consentMarketingAt: customers.consentMarketingAt,
         lastVisitAt: customers.lastVisitAt,
@@ -202,6 +204,7 @@ export async function exportCustomersCsv(merchantId: string, userId: string, loc
       .select({
         firstName: customers.firstName,
         phoneE164: customers.phoneE164,
+        email: customers.email,
         balance: cards.balance,
         goal: cards.goal,
         lastVisitAt: customers.lastVisitAt,
@@ -218,13 +221,14 @@ export async function exportCustomersCsv(merchantId: string, userId: string, loc
       action: "customers.export",
       metadata: { rows: rows.length },
     });
-    const header = (["firstName", "phone", "balance", "goal", "lastVisit", "createdAt", "consent"] as const).map((column) =>
+    const header = (["firstName", "phone", "email", "balance", "goal", "lastVisit", "createdAt", "consent"] as const).map((column) =>
       t(`customers.csv.columns.${column}`),
     );
     const lines = rows.map((r) =>
       [
         r.firstName,
         r.phoneE164,
+        r.email,
         r.balance,
         r.goal,
         r.lastVisitAt?.toISOString() ?? null,

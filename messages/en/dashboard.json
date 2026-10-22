@@ -234,6 +234,7 @@
       "columns": {
         "firstName": "First name",
         "phone": "Phone",
+        "email": "Email",
         "balance": "Balance",
         "goal": "Goal",
         "lastVisit": "Last visit",
@@ -258,6 +259,8 @@
     "notFound": "Customer not found or deleted.",
     "since": "Customer since {date}",
     "phone": "Phone",
+    "email": "Email",
+    "emailOptedOut": "unsubscribed from emails",
     "lastVisit": "Last visit",
     "offers": "Offers on the card",
     "offersAccepted": "Accepted on {date}",
@@ -634,7 +637,7 @@
       },
       "email": {
         "name": "Emails",
-        "enables": "Monday report, subscription messages",
+        "enables": "Monday report, subscription messages, emails to customers (card link, rewards, free recovery code)",
         "provider": "Brevo (API key)"
       },
       "sms": {

@@ -43,5 +43,7 @@
   "bonusDays": "Kies minstens één dag",
   "bonusBothTimes": "Geef het begin en het einde op",
   "bonusEndAfterStart": "Het einde moet na het begin komen",
-  "pushEndpoint": "Meldingsadres geweigerd"
+  "pushEndpoint": "Meldingsadres geweigerd",
+  "email": "Ongeldig e-mailadres",
+  "unsubscribeLink": "Ongeldige afmeldlink"
 }

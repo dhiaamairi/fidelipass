@@ -29,6 +29,18 @@
     "weekly_report": {
       "subject": "{merchant} : votre semaine FidéliPass ({visits} visites)",
       "text": "Bonjour,\n\nVoici votre semaine du {weekStart} au {weekEnd} :\n\n- Visites : {visits} ({trend} par rapport à la semaine précédente, {visitsPrevious} visites)\n- Nouveaux clients : {newCustomers}\n- Récompenses offertes : {rewards}\n- Clients relancés revenus : {winbackReturned}\n- Clients à relancer (absents depuis 30 jours) : {atRisk}\n\nRetrouvez le détail dans votre tableau de bord.\n\nL'équipe FidéliPass"
+    },
+    "card_welcome": {
+      "subject": "Votre carte de fidélité {merchant}",
+      "text": "Bonjour {firstName},\n\nVotre carte de fidélité {merchant} est prête.{message}\n\nGardez cet e-mail : ce lien ouvre votre carte sur n'importe quel téléphone.\n{cardUrl}\n\nÀ bientôt chez {merchant} !\n\n—\nNe plus recevoir d'e-mails de {merchant} : {unsubscribeUrl}"
+    },
+    "card_message": {
+      "subject": "{merchant} : {header}",
+      "text": "Bonjour {firstName},\n\n{body}\n\nVotre carte : {cardUrl}\n\n—\n{merchant}\nNe plus recevoir d'e-mails de {merchant} : {unsubscribeUrl}"
+    },
+    "otp": {
+      "subject": "{merchant} : votre code {code}",
+      "text": "Bonjour,\n\nVotre code pour retrouver votre carte de fidélité {merchant} : {code}\nIl est valable 10 minutes. Ne le communiquez à personne.\n\nSi vous n'avez rien demandé, ignorez cet e-mail."
     }
   },
   "trend": {

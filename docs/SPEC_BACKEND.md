@@ -218,7 +218,7 @@ visites. Idempotence : la clé de l'annulation est enregistrée dans l'audit log
 ### 5.4 `adjust(ctx, { cardId, delta, reason })` (dashboard, owner/manager)
 `reason` obligatoire (min 5 caractères). Transaction `adjust`, audit log, outbox.
 
-### 5.5 `enroll(publicCtx, { slug, firstName, phone, consentMarketing, birthday? })`
+### 5.5 `enroll(publicCtx, { slug, firstName, phone, consentMarketing, birthday?, email? })`
 1. Résoudre le commerce par slug (admin), puis `withMerchant`.
 2. Normaliser le téléphone (`libphonenumber-js`, pays par défaut du commerce) → E.164.
 3. Client existant (même téléphone) : **ne pas révéler** ; répondre comme une inscription mais
@@ -347,7 +347,7 @@ commerce) :
 | GET | `/api/v1/public/merchants/{slug}/wallet/strip?b=&g=&v=` | bannière Google Wallet (`heroImage`) : PNG 1032 × 338 dessiné selon le design, le solde `b` et l'objectif `g` ; `v` = empreinte du design (cache un an si elle est celle du design actuel, 60 s sinon) |
 | GET | `/api/v1/public/merchants/{slug}/wallet/logo?v=` | logo carré 660 × 660 du programme Google (logo envoyé, centré sur la couleur de la carte) |
 | POST | `/api/v1/public/enroll` | inscription (CAPTCHA Turnstile vérifié côté serveur) |
-| POST | `/api/v1/public/otp/send` | `{ slug, phone }` : 3/h et 10/j par numéro, code 6 chiffres haché, 10 min |
+| POST | `/api/v1/public/otp/send` | `{ slug, phone, channel? }` : 3/h et 10/j par numéro, code 6 chiffres haché, 10 min ; `channel = auto` (défaut) : par e-mail si le client en a donné un (gratuit), sinon SMS ; `sms` : SMS demandé par le client ; même réponse dans tous les cas |
 | POST | `/api/v1/public/otp/verify` | `{ slug, phone, code }` : 5 essais, pose le cookie |
 | GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) ; `wallets: { apple, google }` indique les Wallets configurés ; `push: { publicKey } \| null` (notifications web, §8.3) |
 | GET | `/api/v1/public/cards/{id}/manifest` | manifeste de la carte installable (cookie obligatoire, `<link rel="manifest" crossorigin="use-credentials">`) : nom et couleurs du commerce, logo, `start_url = /c/{id}#k=<jeton de reprise>`, `Cache-Control: private, no-store` |
@@ -358,6 +358,8 @@ commerce) :
 | GET | `/api/v1/public/cards/{id}/apple` | `.pkpass` (cookie obligatoire) |
 | GET | `/api/v1/public/cards/{id}/google` | redirection vers `pay.google.com/gp/v/save/<jwt>` |
 | DELETE | `/api/v1/public/me` | anonymisation du client du cookie (voir §9) |
+| POST | `/api/v1/public/me/email` | `{ email \| null }`, cookie obligatoire, 20/h par IP : adresse donnée (en minuscules, annule une désinscription) ou retirée ; renvoie l'adresse masquée |
+| POST | `/api/v1/public/email/unsubscribe` | `{ token }` (lien en bas des e-mails, page `/desinscription#t=…`), 30/h par IP : `email_opt_out_at = now()` ; jeton invalide → 400 |
 | POST | `/api/v1/public/checkin` | `{ token }` (QR du comptoir scanné) ou `{ nfc }` (présentoir NFC touché), cookie obligatoire, 20/min par IP → demande de tampon en attente |
 | GET | `/api/v1/public/checkin/{id}` | suivi par le client : `pending`, `confirmed` (nouveau solde, tampons ajoutés), `rejected`, `expired` |
 
@@ -546,7 +548,7 @@ commercial). En local, `after()` suffit ; on peut aussi appeler la route à la m
 | `message.welcome` | `{ cardId }` | message de bienvenue sur la carte (texte du patron ; coupé → rien) |
 | `campaign.batch` | `{ campaignId, cardIds[], walletOnly? }` | lot de 100 cartes ; `campaign_deliveries` ON CONFLICT DO NOTHING ; notifications web en dernier (§8.3) ; `walletOnly` : lot reporté faute de quota Google, seule la carte Google reçoit le message (Apple et notification web déjà partis) |
 | `sms.send` | `{ phone, template, vars }` | fournisseur SMS |
-| `email.send` | `{ to, template, vars }` | fournisseur email |
+| `email.send` | `{ to, template, vars, sealed? }` | fournisseur email (patron ; code de récupération du client, `sealed` = code chiffré) |
 
 Règle : chaque handler est **rejouable sans risque** (envoie l'état complet, jamais « +1 »).
 
@@ -634,6 +636,23 @@ sur l'écran d'accueil et reçoit des notifications, gratuitement (protocole Web
   au serveur ni journalisé) pendant que les étapes « Partager → Sur l'écran d'accueil » sont ouvertes,
   et dans `start_url` du manifeste ; la carte l'échange contre le cookie (`POST …/resume`).
 
+### 8.4 E-mails aux clients (`lib/notify/card-email.ts`)
+E-mail **facultatif** du client (`customers.email`, minuscules ; `email_opt_out_at` = désinscrit),
+donné à l'inscription ou depuis la carte. Brevo (`EMAIL_PROVIDER_API_KEY`), gratuit dans la limite
+de l'offre (300/jour) ; sans clé : rien en production, affiché dans le terminal en local.
+- `sendCardEmails(merchantId, items, { kind })` : comme les notifications web, **en dernier** dans
+  les handlers et **sans jamais lever d'exception** ; jamais à un client désinscrit ou anonymisé.
+  - `message.welcome` : e-mail de bienvenue (`card_welcome`), même si le message de bienvenue du patron
+    est coupé, avec le **lien de la carte** `APP_URL/c/{id}#k=<jeton de reprise>` (ouvre la carte sur
+    n'importe quel téléphone : récupération gratuite) ;
+  - `wallet.update` (`near_reward`, `reward`) et `campaign.batch` (campagnes, anniversaire, relance ;
+    clients consentants) : `card_message` (sujet « commerce : titre », texte, lien de la carte).
+  - Chaque e-mail finit par le lien `APP_URL/desinscription#t=<jeton>` (`lib/auth/email-link.ts`, JWT
+    HS256, clé dérivée `email-unsubscribe`). La page demande un toucher avant d'envoyer la désinscription.
+- Code de récupération (`requestOtp`) : par e-mail (`email.send`, gabarit `otp`, code chiffré dans
+  `sealed`) si le client a une adresse, sinon SMS ; le client peut demander le SMS.
+- Tableau de bord : adresse visible dans la fiche client (avec « désinscrit ») et dans l'export CSV.
+
 ---
 
 ## 9. RGPD — anonymisation d'un client
@@ -645,6 +664,7 @@ sur l'écran d'accueil et reçoit des notifications, gratuitement (protocole Web
 - Supprimer les `otp_codes` du client et ses SMS encore en attente dans l'outbox.
 - `wallet_registrations` : supprimés par le handler `wallet.update` (reason `expire`) **juste après**
   le signal APNs. Les supprimer dans la transaction empêcherait l'iPhone d'apprendre l'expiration.
+- `email = NULL`, `email_opt_out_at = NULL`.
 - `push_subscriptions` des cartes du client : supprimés dans la transaction (l'adresse d'abonnement
   identifie l'appareil ; aucune notification n'est due pour une carte expirée).
 - `audit_logs` : `customer.erase`.
@@ -732,6 +752,8 @@ RETURNING count`). Le téléphone et l'IP n'apparaissent jamais en clair dans le
 | `otp:ip:<h(ip)>` | 20 / heure |
 | `wallet-image:ip:<h(ip)>` | 300 / minute (bannière et logo Google) |
 | `card-push:ip:<h(ip)>` | 30 / minute (abonnement et désabonnement aux notifications web) |
+| `customer-email:ip:<h(ip)>` | 20 / heure (adresse donnée ou retirée depuis la carte) |
+| `email-unsubscribe:ip:<h(ip)>` | 30 / heure |
 | `card-resume:ip:<h(ip)>` | 30 / minute (jeton de reprise) ; 20 / minute pour l'échange contre le cookie |
 | PIN | 5 échecs → `devices.locked_until` +15 min |
 

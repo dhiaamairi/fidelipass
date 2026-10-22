@@ -63,6 +63,8 @@ export type CustomerDetail = {
   id: string;
   firstName: string;
   phoneE164: string;
+  email: string | null;
+  emailOptOutAt: string | null; // désinscrit des e-mails
   birthday: string | null;
   consentMarketingAt: string | null;
   lastVisitAt: string | null;

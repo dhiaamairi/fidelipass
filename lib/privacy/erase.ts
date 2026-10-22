@@ -26,6 +26,8 @@ export async function eraseCustomer(merchantId: string, customerId: string, acto
         phoneE164: `deleted:${customerId}`,
         birthday: null,
         consentMarketingAt: null,
+        email: null,
+        emailOptOutAt: null,
         deletedAt: sql`now()`,
       })
       .where(eq(customers.id, customerId));

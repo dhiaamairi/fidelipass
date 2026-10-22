@@ -18,7 +18,14 @@ import { cardView, grantWelcomeStampsWithinTx, type CardView, type TransactionAc
 const CUSTOMER_PHONE_CONSTRAINT = "customers_merchant_id_phone_e164_key";
 
 // `locale` : langue de l'interface au moment de l'inscription (cartes Wallet, notifications, SMS).
-export type EnrollInput = { firstName: string; phone: string; consentMarketing: boolean; birthday?: { month: number; day: number }; locale?: Locale };
+export type EnrollInput = {
+  firstName: string;
+  phone: string;
+  consentMarketing: boolean;
+  birthday?: { month: number; day: number };
+  email?: string;
+  locale?: Locale;
+};
 
 // L'année n'est pas demandée : l'anniversaire est rangé en 2000, année bissextile (29 février possible).
 export function birthdayDate(birthday: { month: number; day: number } | undefined): string | null {
@@ -88,7 +95,7 @@ async function createCustomerWithCard(
   tx: Tx,
   actor: EnrollActor,
   program: ActiveProgram,
-  input: { firstName: string; phoneE164: string; consentMarketing: boolean; birthday?: { month: number; day: number }; locale?: Locale },
+  input: { firstName: string; phoneE164: string; consentMarketing: boolean; birthday?: { month: number; day: number }; email?: string; locale?: Locale },
 ) {
   const [customer] = await tx
     .insert(customers)
@@ -100,6 +107,7 @@ async function createCustomerWithCard(
       // Consentement jamais coché par défaut, horodaté quand il est donné (CLAUDE.md règle 9).
       consentMarketingAt: input.consentMarketing ? sql`now()` : null,
       locale: input.locale ?? DEFAULT_LOCALE,
+      email: input.email ?? null,
     })
     .returning({ id: customers.id });
   if (!customer) throw new Error("client non créé");

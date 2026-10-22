@@ -13,22 +13,26 @@
     "firstName": "Nome",
     "phone": "Telefono",
     "phoneHint": "Per ritrovare la tua carta se cambi telefono.",
-    "consent": "Accetto di ricevere le offerte di questa attività sulla mia carta (facoltativo, disattivabile in qualsiasi momento).",
+    "email": "E-mail (facoltativa)",
+    "emailHint": "Per ricevere la tua carta e i tuoi premi via e-mail.",
+    "consent": "Accetto di ricevere le offerte di questa attività, sulla mia carta e via e-mail se l'ho indicata (facoltativo, disattivabile in qualsiasi momento).",
     "submit": "Ottieni la mia carta",
     "dataNotice": "Dati usati solo da questa attività per la tua carta.",
     "privacy": "Privacy",
     "haveCard": "Ho già una carta",
     "recoverTitle": "Ritrova la mia carta",
     "recoverPhone": "Telefono usato all'iscrizione",
-    "sendCode": "Ricevi un codice via SMS",
+    "sendCode": "Ricevi un codice",
     "back": "Indietro",
-    "codeTitle": "Codice ricevuto via SMS",
-    "codeKnown": "Questo numero ha già una carta presso questa attività: gli è appena stato inviato un codice di 6 cifre.",
-    "codeMaybe": "Se questo numero è registrato, gli è appena stato inviato un codice di 6 cifre.",
+    "codeTitle": "Codice ricevuto via e-mail o SMS",
+    "codeKnown": "Questo numero ha già una carta presso questa attività: è appena stato inviato un codice di 6 cifre, via e-mail se la carta ne ha una, altrimenti via SMS.",
+    "codeMaybe": "Se questo numero è registrato, è appena stato inviato un codice di 6 cifre, via e-mail se la carta ne ha una, altrimenti via SMS.",
     "codeValidity": "È valido 10 minuti.",
     "codeLabel": "Codice di 6 cifre",
     "verify": "Conferma",
     "resend": "Invia di nuovo il codice",
+    "resendSms": "Ricevi il codice via SMS",
+    "resentSms": "Un nuovo codice è appena stato inviato via SMS.",
     "resent": "È appena stato inviato un nuovo codice.",
     "birthday": "Compleanno (facoltativo)",
     "birthdayHint": "Per un pensiero il giorno stesso. L'anno non viene chiesto.",
@@ -84,6 +88,15 @@
       "iosStep1": "Tocca «Condividi» nella barra del browser.",
       "iosStep2": "Scegli «Aggiungi alla schermata Home», poi «Aggiungi».",
       "iosStep3": "Apri la carta dalla schermata Home e attiva le notifiche."
+    },
+    "email": {
+      "title": "La tua carta via e-mail",
+      "body": "Ricevi via e-mail il link della tua carta (la apre su qualsiasi telefono) e i tuoi premi.",
+      "optedOut": "Non ricevi più e-mail. Inserisci di nuovo il tuo indirizzo per riceverle.",
+      "label": "Indirizzo e-mail",
+      "save": "Salva",
+      "saved": "Messaggi inviati a {address}",
+      "remove": "Rimuovi"
     }
   },
   "checkin": {
@@ -109,5 +122,14 @@
     "rejectedText": "L'attività non ha confermato questa richiesta. Rivolgiti alla cassa.",
     "expiredText": "Nessuno l'ha confermata entro 5 minuti. Scansiona di nuovo il QR code della cassa.",
     "expiredTextNfc": "Nessuno l'ha confermata entro 5 minuti. Riavvicina il telefono all'espositore NFC."
+  },
+  "unsubscribe": {
+    "title": "Non ricevere più e-mail",
+    "body": "Non riceverai più e-mail da questa attività. La tua carta e i tuoi timbri restano intatti.",
+    "button": "Disiscrivimi",
+    "doneTitle": "Fatto",
+    "doneBody": "{merchant} non ti invierà più e-mail. La tua carta resta valida.",
+    "invalidTitle": "Link incompleto",
+    "invalidBody": "Apri il link così come appare in fondo all'e-mail ricevuta."
   }
 }

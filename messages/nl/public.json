@@ -13,22 +13,26 @@
     "firstName": "Voornaam",
     "phone": "Telefoon",
     "phoneHint": "Om je kaart terug te vinden als je van telefoon verandert.",
-    "consent": "Ik wil de aanbiedingen van deze zaak op mijn kaart ontvangen (optioneel, altijd uit te schakelen).",
+    "email": "E-mail (optioneel)",
+    "emailHint": "Om je kaart en je beloningen per e-mail te ontvangen.",
+    "consent": "Ik wil de aanbiedingen van deze zaak ontvangen, op mijn kaart en per e-mail als ik die heb opgegeven (optioneel, altijd uit te schakelen).",
     "submit": "Mijn kaart ontvangen",
     "dataNotice": "Gegevens worden alleen door deze zaak gebruikt voor je kaart.",
     "privacy": "Privacy",
     "haveCard": "Ik heb al een kaart",
     "recoverTitle": "Mijn kaart terugvinden",
     "recoverPhone": "Telefoon gebruikt bij de inschrijving",
-    "sendCode": "Een code per sms ontvangen",
+    "sendCode": "Een code ontvangen",
     "back": "Terug",
-    "codeTitle": "Code ontvangen per sms",
-    "codeKnown": "Dit nummer heeft al een kaart bij deze zaak: er is zojuist een code van 6 cijfers naartoe gestuurd.",
-    "codeMaybe": "Als dit nummer geregistreerd is, is er zojuist een code van 6 cijfers naartoe gestuurd.",
+    "codeTitle": "Code ontvangen per e-mail of sms",
+    "codeKnown": "Dit nummer heeft al een kaart bij deze zaak: er is zojuist een code van 6 cijfers gestuurd, per e-mail als de kaart er een heeft, anders per sms.",
+    "codeMaybe": "Als dit nummer geregistreerd is, is er zojuist een code van 6 cijfers gestuurd, per e-mail als de kaart er een heeft, anders per sms.",
     "codeValidity": "Hij is 10 minuten geldig.",
     "codeLabel": "Code van 6 cijfers",
     "verify": "Bevestigen",
     "resend": "Code opnieuw sturen",
+    "resendSms": "Code per sms ontvangen",
+    "resentSms": "Er is zojuist een nieuwe code per sms gestuurd.",
     "resent": "Er is zojuist een nieuwe code gestuurd.",
     "birthday": "Verjaardag (optioneel)",
     "birthdayHint": "Voor een attentie op de dag zelf. Het jaar wordt niet gevraagd.",
@@ -84,6 +88,15 @@
       "iosStep1": "Tik op ‘Deel’ in de balk van de browser.",
       "iosStep2": "Kies ‘Zet op beginscherm’ en daarna ‘Voeg toe’.",
       "iosStep3": "Open de kaart vanaf je beginscherm en zet meldingen aan."
+    },
+    "email": {
+      "title": "Je kaart per e-mail",
+      "body": "Ontvang de link van je kaart (die opent hem op elke telefoon) en je beloningen per e-mail.",
+      "optedOut": "Je ontvangt geen e-mails meer. Vul je adres opnieuw in om ze weer te ontvangen.",
+      "label": "E-mailadres",
+      "save": "Opslaan",
+      "saved": "Berichten gestuurd naar {address}",
+      "remove": "Verwijderen"
     }
   },
   "checkin": {
@@ -109,5 +122,14 @@
     "rejectedText": "De zaak heeft dit verzoek niet goedgekeurd. Vraag het aan de kassa.",
     "expiredText": "Niemand heeft het binnen 5 minuten goedgekeurd. Scan de QR-code aan de kassa opnieuw.",
     "expiredTextNfc": "Niemand heeft het binnen 5 minuten goedgekeurd. Houd je telefoon opnieuw tegen de NFC-standaard."
+  },
+  "unsubscribe": {
+    "title": "Geen e-mails meer ontvangen",
+    "body": "Je ontvangt geen e-mails meer van deze zaak. Je kaart en je stempels blijven behouden.",
+    "button": "Afmelden",
+    "doneTitle": "Gelukt",
+    "doneBody": "{merchant} stuurt je geen e-mails meer. Je kaart blijft geldig.",
+    "invalidTitle": "Onvolledige link",
+    "invalidBody": "Open de link precies zoals hij onderaan de ontvangen e-mail staat."
   }
 }

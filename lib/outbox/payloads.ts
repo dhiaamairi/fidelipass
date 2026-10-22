@@ -26,7 +26,7 @@ export const outboxPayloadSchemas = {
     sealed: z.string().optional(),
     locale,
   }),
-  "email.send": z.object({ to: z.string(), template: z.string(), vars: z.record(z.string(), z.string()), locale }),
+  "email.send": z.object({ to: z.string(), template: z.string(), vars: z.record(z.string(), z.string()), sealed: z.string().optional(), locale }),
 } as const;
 
 export type OutboxKind = keyof typeof outboxPayloadSchemas;

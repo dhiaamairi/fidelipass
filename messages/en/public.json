@@ -13,22 +13,26 @@
     "firstName": "First name",
     "phone": "Phone",
     "phoneHint": "To find your card again if you change phones.",
-    "consent": "I agree to receive this business's offers on my card (optional, can be turned off at any time).",
+    "email": "Email (optional)",
+    "emailHint": "To receive your card and your rewards by email.",
+    "consent": "I agree to receive this business's offers, on my card and by email if I gave it (optional, can be turned off at any time).",
     "submit": "Get my card",
     "dataNotice": "Data used only by this business for your card.",
     "privacy": "Privacy",
     "haveCard": "I already have a card",
     "recoverTitle": "Find my card",
     "recoverPhone": "Phone used when signing up",
-    "sendCode": "Get a code by text message",
+    "sendCode": "Get a code",
     "back": "Back",
-    "codeTitle": "Code received by text message",
-    "codeKnown": "This number already has a card at this business: a 6-digit code has just been sent to it.",
-    "codeMaybe": "If this number is registered, a 6-digit code has just been sent to it.",
+    "codeTitle": "Code received by email or text message",
+    "codeKnown": "This number already has a card at this business: a 6-digit code has just been sent, by email if the card has one, otherwise by text message.",
+    "codeMaybe": "If this number is registered, a 6-digit code has just been sent, by email if the card has one, otherwise by text message.",
     "codeValidity": "It is valid for 10 minutes.",
     "codeLabel": "6-digit code",
     "verify": "Confirm",
     "resend": "Resend the code",
+    "resendSms": "Get the code by text message",
+    "resentSms": "A new code has just been sent by text message.",
     "resent": "A new code has just been sent.",
     "birthday": "Birthday (optional)",
     "birthdayHint": "For a little treat on the day. The year is not asked.",
@@ -84,6 +88,15 @@
       "iosStep1": "Tap “Share” in the browser bar.",
       "iosStep2": "Choose “Add to Home Screen”, then “Add”.",
       "iosStep3": "Open the card from your Home Screen and turn on notifications."
+    },
+    "email": {
+      "title": "Your card by email",
+      "body": "Get your card's link (it opens it on any phone) and your rewards by email.",
+      "optedOut": "You no longer receive emails. Enter your address again to receive them.",
+      "label": "Email address",
+      "save": "Save",
+      "saved": "Messages sent to {address}",
+      "remove": "Remove"
     }
   },
   "checkin": {
@@ -109,5 +122,14 @@
     "rejectedText": "The business did not approve this request. Please ask at the counter.",
     "expiredText": "Nobody approved it within 5 minutes. Scan the counter QR code again.",
     "expiredTextNfc": "Nobody approved it within 5 minutes. Tap your phone on the NFC stand again."
+  },
+  "unsubscribe": {
+    "title": "Stop receiving emails",
+    "body": "You will no longer receive emails from this business. Your card and your stamps stay as they are.",
+    "button": "Unsubscribe",
+    "doneTitle": "Done",
+    "doneBody": "{merchant} will no longer send you emails. Your card is still valid.",
+    "invalidTitle": "Incomplete link",
+    "invalidBody": "Open the link exactly as it appears at the bottom of the email you received."
   }
 }

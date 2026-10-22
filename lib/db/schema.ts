@@ -173,6 +173,9 @@ export const customers = pgTable(
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
     // Langue du client (celle de son inscription) : cartes Wallet, notifications et SMS.
     locale: text("locale").notNull().default("fr"),
+    // E-mail facultatif (messages de la carte, code de récupération gratuit) ; désinscription datée.
+    email: text("email"),
+    emailOptOutAt: timestamp("email_opt_out_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [unique("customers_merchant_id_phone_e164_key").on(t.merchantId, t.phoneE164)],

@@ -115,6 +115,8 @@ CREATE TABLE customers (
   last_visit_at         timestamptz,
   deleted_at            timestamptz,                     -- anonymisé
   locale                text NOT NULL DEFAULT 'fr',      -- langue de l'inscription (Wallet, notifications, SMS)
+  email                 text,                            -- facultatif : messages de la carte, code de récupération
+  email_opt_out_at      timestamptz,                     -- « Ne plus recevoir d'e-mails » (le code reste envoyé)
   created_at            timestamptz NOT NULL DEFAULT now(),
   UNIQUE (merchant_id, phone_e164)
 );

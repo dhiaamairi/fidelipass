@@ -234,6 +234,7 @@
       "columns": {
         "firstName": "Voornaam",
         "phone": "Telefoon",
+        "email": "E-mail",
         "balance": "Saldo",
         "goal": "Doel",
         "lastVisit": "Laatste bezoek",
@@ -258,6 +259,8 @@
     "notFound": "Klant niet gevonden of verwijderd.",
     "since": "Klant sinds {date}",
     "phone": "Telefoon",
+    "email": "E-mail",
+    "emailOptedOut": "afgemeld voor e-mails",
     "lastVisit": "Laatste bezoek",
     "offers": "Aanbiedingen op de kaart",
     "offersAccepted": "Aanvaard op {date}",
@@ -634,7 +637,7 @@
       },
       "email": {
         "name": "E-mails",
-        "enables": "Maandagrapport, berichten over het abonnement",
+        "enables": "Maandagrapport, berichten over het abonnement, e-mails aan klanten (kaartlink, beloningen, gratis herstelcode)",
         "provider": "Brevo (API-sleutel)"
       },
       "sms": {

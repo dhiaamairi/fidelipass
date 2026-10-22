@@ -43,5 +43,7 @@
   "bonusDays": "Wählen Sie mindestens einen Tag",
   "bonusBothTimes": "Geben Sie Beginn und Ende an",
   "bonusEndAfterStart": "Das Ende muss nach dem Beginn liegen",
-  "pushEndpoint": "Benachrichtigungsadresse abgelehnt"
+  "pushEndpoint": "Benachrichtigungsadresse abgelehnt",
+  "email": "Ungültige E-Mail-Adresse",
+  "unsubscribeLink": "Ungültiger Abmeldelink"
 }

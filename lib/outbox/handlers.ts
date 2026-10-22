@@ -6,6 +6,7 @@ import { merchants } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { renderEmail, sendEmail } from "@/lib/messaging/email";
 import { sendSms } from "@/lib/messaging/sms";
+import { sendCardEmails } from "@/lib/notify/card-email";
 import { sendCardNotification } from "@/lib/notify/web-push";
 import { renderSms } from "@/lib/messaging/templates";
 import { pushAppleUpdate } from "@/lib/wallet/apple-updates";
@@ -25,17 +26,20 @@ export type OutboxHandler<K extends OutboxKind> = {
 };
 export type OutboxHandlers = { [K in OutboxKind]: OutboxHandler<K> };
 
+// Variables sensibles (code de récupération) : chiffrées dans la base, déchiffrées au moment d'envoyer.
+function unsealVars(sealed: string | undefined): Record<string, string> {
+  if (!sealed) return {};
+  try {
+    return JSON.parse(unseal(sealed)) as Record<string, string>;
+  } catch {
+    throw new PermanentOutboxError("variables chiffrées illisibles (clé changée ?)");
+  }
+}
+
 const smsSend: OutboxHandler<"sms.send"> = {
   schema: outboxPayloadSchemas["sms.send"],
   run: async (payload, ctx) => {
-    let secretVars: Record<string, string> = {};
-    if (payload.sealed) {
-      try {
-        secretVars = JSON.parse(unseal(payload.sealed)) as Record<string, string>;
-      } catch {
-        throw new PermanentOutboxError("variables chiffrées illisibles (clé changée ?)");
-      }
-    }
+    const secretVars = unsealVars(payload.sealed);
     const merchantName = await withMerchant(ctx.merchantId, async (tx) => {
       const [merchant] = await tx.select({ name: merchants.name }).from(merchants);
       return merchant?.name ?? "FidéliPass";
@@ -48,8 +52,8 @@ const smsSend: OutboxHandler<"sms.send"> = {
 // Apple : signal APNs à chaque iPhone abonné (carte expirée → abonnements supprimés après le signal),
 // après avoir écrit le message automatique (« presque là », récompense) au dos de la carte.
 // Google : solde complet, et message (notifié selon le quota) : presque là, récompense débloquée ou utilisée.
-// Notification web (carte sans Wallet) en dernier : un nouvel essai après un échec Apple ou Google
-// ne la renvoie pas (sendCardNotification ne lève jamais d'exception).
+// Notification web et e-mail (carte sans Wallet) en dernier : un nouvel essai après un échec Apple
+// ou Google ne les renvoie pas (sendCardNotification et sendCardEmails ne lèvent jamais d'exception).
 const walletUpdate: OutboxHandler<"wallet.update"> = {
   schema: outboxPayloadSchemas["wallet.update"],
   run: async (payload, ctx) => {
@@ -57,7 +61,11 @@ const walletUpdate: OutboxHandler<"wallet.update"> = {
       payload.reason === "reward" || payload.reason === "near_reward" ? await storeCardMessage(ctx.merchantId, payload.cardId, payload.reason) : null;
     await pushAppleUpdate(ctx.merchantId, payload.cardId, { removeRegistrationsAfter: payload.reason === "expire" });
     await updateGoogleCard(ctx.merchantId, payload.cardId, payload.reason, ctx.eventId);
-    if (message) await sendCardNotification(ctx.merchantId, payload.cardId, { ...message, tag: payload.reason });
+    if (message) {
+      const notification = { ...message, tag: payload.reason };
+      await sendCardNotification(ctx.merchantId, payload.cardId, notification);
+      await sendCardEmails(ctx.merchantId, [{ cardId: payload.cardId, notification }]);
+    }
   },
 };
 
@@ -73,14 +81,18 @@ const walletRefresh: OutboxHandler<"wallet.refresh"> = {
   },
 };
 
-// Message de bienvenue : au dos de la carte Apple (« Actualité ») et dans la carte Google.
-// Coupé par le patron (automatisations) : rien n'est envoyé.
+// Message de bienvenue : au dos de la carte Apple (« Actualité ») et dans la carte Google ; coupé
+// par le patron (automatisations) : rien sur les Wallets. L'e-mail de bienvenue (client qui a donné
+// son adresse) part dans tous les cas, en dernier : il porte le lien qui ouvre la carte partout.
 const messageWelcome: OutboxHandler<"message.welcome"> = {
   schema: outboxPayloadSchemas["message.welcome"],
   run: async (payload, ctx) => {
-    if ((await storeCardMessage(ctx.merchantId, payload.cardId, "welcome")) === null) return;
-    await pushAppleUpdate(ctx.merchantId, payload.cardId);
-    await welcomeGoogleCard(ctx.merchantId, payload.cardId, ctx.eventId);
+    const message = await storeCardMessage(ctx.merchantId, payload.cardId, "welcome");
+    if (message) {
+      await pushAppleUpdate(ctx.merchantId, payload.cardId);
+      await welcomeGoogleCard(ctx.merchantId, payload.cardId, ctx.eventId);
+    }
+    await sendCardEmails(ctx.merchantId, [{ cardId: payload.cardId, notification: message && { ...message, tag: "welcome" } }], { kind: "welcome" });
   },
 };
 
@@ -104,7 +116,7 @@ const campaignBatch: OutboxHandler<"campaign.batch"> = {
 const emailSend: OutboxHandler<"email.send"> = {
   schema: outboxPayloadSchemas["email.send"],
   run: async (payload) => {
-    const { subject, text } = renderEmail(payload.template, payload.vars, payload.locale);
+    const { subject, text } = renderEmail(payload.template, { ...payload.vars, ...unsealVars(payload.sealed) }, payload.locale);
     await sendEmail(payload.to, subject, text);
   },
 };

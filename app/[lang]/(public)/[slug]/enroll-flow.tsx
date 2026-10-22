@@ -10,7 +10,7 @@ import { Turnstile } from "@/components/turnstile";
 import { Alert, Button, buttonClass, Card, EmptyState, Field, Input, Select, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import type { PublicMerchant } from "@/lib/client/card";
-import { firstNameError, phoneError } from "@/lib/client/validation";
+import { emailError, firstNameError, phoneError } from "@/lib/client/validation";
 import { useT } from "@/lib/i18n/client";
 import { INTL_LOCALES, type Locale } from "@/lib/i18n/config";
 import type { Translator } from "@/lib/i18n/translator";
@@ -143,7 +143,8 @@ function EnrollForm({
   const common = useT("common");
   const [firstName, setFirstName] = useState("");
   const [phone, setPhone] = useState("");
-  const [touched, setTouched] = useState({ firstName: false, phone: false });
+  const [email, setEmail] = useState(""); // facultatif
+  const [touched, setTouched] = useState({ firstName: false, phone: false, email: false });
   const [consent, setConsent] = useState(false); // jamais coché par défaut (RGPD)
   const [birthday, setBirthday] = useState({ day: "", month: "" }); // facultatif, sans l'année
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
@@ -154,12 +155,19 @@ function EnrollForm({
   // Erreurs affichées dès que le champ est quitté, pas seulement à l'envoi.
   const firstNameIssue = error?.fieldMessage("firstName") ?? (touched.firstName ? firstNameError(firstName, common) : null);
   const phoneIssue = error?.fieldMessage("phone") ?? (touched.phone ? phoneError(phone, common) : null);
+  const optionalEmailError = (value: string) => (value.trim() ? emailError(value, common) : null);
+  const emailIssue = error?.fieldMessage("email") ?? (touched.email ? optionalEmailError(email) : null);
   const birthdayIssue = error?.fieldMessage("birthday.day") ?? birthdayError(birthday, t);
-  const ready = !firstNameError(firstName, common) && !phoneError(phone, common) && !birthdayError(birthday, t) && (!needsTurnstile || Boolean(turnstileToken));
+  const ready =
+    !firstNameError(firstName, common) &&
+    !phoneError(phone, common) &&
+    !optionalEmailError(email) &&
+    !birthdayError(birthday, t) &&
+    (!needsTurnstile || Boolean(turnstileToken));
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    setTouched({ firstName: true, phone: true });
+    setTouched({ firstName: true, phone: true, email: true });
     if (!ready) return;
     setLoading(true);
     setError(null);
@@ -171,6 +179,7 @@ function EnrollForm({
           firstName,
           phone,
           consentMarketing: consent,
+          ...(email.trim() ? { email: email.trim() } : {}),
           ...(birthday.day && birthday.month ? { birthday: { day: Number(birthday.day), month: Number(birthday.month) } } : {}),
           turnstileToken: turnstileToken ?? undefined,
         },
@@ -216,6 +225,21 @@ function EnrollForm({
               placeholder="06 12 34 56 78"
             />
           </Field>
+          <Field label={t("enroll.email")} hint={t("enroll.emailHint")} error={emailIssue}>
+            <Input
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setError(null);
+              }}
+              onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
+              invalid={Boolean(emailIssue)}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              maxLength={254}
+            />
+          </Field>
           <Field label={t("enroll.birthday")} hint={t("enroll.birthdayHint")} error={birthdayIssue}>
             <div className="grid grid-cols-[6rem_1fr] gap-2">
               <Select aria-label={t("enroll.day")} value={birthday.day} onChange={(e) => setBirthday((b) => ({ ...b, day: e.target.value }))} autoComplete="bday-day">
@@ -241,7 +265,7 @@ function EnrollForm({
             <span>{t("enroll.consent")}</span>
           </label>
           <Turnstile onToken={setTurnstileToken} />
-          {error && !error.details.fields?.some((f) => f.path === "firstName" || f.path === "phone") && <Alert>{errorText(error)}</Alert>}
+          {error && !error.details.fields?.some((f) => f.path === "firstName" || f.path === "phone" || f.path === "email") && <Alert>{errorText(error)}</Alert>}
           <Button type="submit" size="lg" loading={loading} disabled={!ready}>
             {t("enroll.submit")}
           </Button>
@@ -363,12 +387,13 @@ function CodeForm({
     }
   }
 
-  async function resend() {
+  // « sms » : le client n'a pas accès à sa boîte mail (sinon le code part par e-mail s'il en a un).
+  async function resend(channel: "auto" | "sms") {
     setError(null);
     setInfo(null);
     try {
-      await api("/api/v1/public/otp/send", { method: "POST", body: { slug, phone } });
-      setInfo(t("enroll.resent"));
+      await api("/api/v1/public/otp/send", { method: "POST", body: { slug, phone, channel } });
+      setInfo(t(channel === "sms" ? "enroll.resentSms" : "enroll.resent"));
     } catch (caught) {
       setError(errorText(caught));
     }
@@ -403,10 +428,13 @@ function CodeForm({
           <Button variant="ghost" onClick={onBack}>
             {t("enroll.back")}
           </Button>
-          <Button variant="ghost" onClick={resend}>
+          <Button variant="ghost" onClick={() => void resend("auto")}>
             {t("enroll.resend")}
           </Button>
         </div>
+        <button type="button" onClick={() => void resend("sms")} className="self-center py-1 text-sm text-muted underline underline-offset-2">
+          {t("enroll.resendSms")}
+        </button>
       </form>
     </Card>
   );

@@ -29,6 +29,18 @@
     "weekly_report": {
       "subject": "{merchant}: je FidéliPass-week ({visits} bezoeken)",
       "text": "Hallo,\n\nHier is je week van {weekStart} tot {weekEnd}:\n\n- Bezoeken: {visits} ({trend} ten opzichte van de vorige week, {visitsPrevious} bezoeken)\n- Nieuwe klanten: {newCustomers}\n- Gegeven beloningen: {rewards}\n- Klanten teruggekomen na een herinnering: {winbackReturned}\n- Klanten om te herinneren (30 dagen niet geweest): {atRisk}\n\nBekijk de details in je dashboard.\n\nHet FidéliPass-team"
+    },
+    "card_welcome": {
+      "subject": "Je klantenkaart van {merchant}",
+      "text": "Hallo {firstName},\n\nJe klantenkaart van {merchant} is klaar.{message}\n\nBewaar deze e-mail: deze link opent je kaart op elke telefoon.\n{cardUrl}\n\nTot snel bij {merchant}!\n\n—\nGeen e-mails meer van {merchant}: {unsubscribeUrl}"
+    },
+    "card_message": {
+      "subject": "{merchant}: {header}",
+      "text": "Hallo {firstName},\n\n{body}\n\nJe kaart: {cardUrl}\n\n—\n{merchant}\nGeen e-mails meer van {merchant}: {unsubscribeUrl}"
+    },
+    "otp": {
+      "subject": "{merchant}: je code {code}",
+      "text": "Hallo,\n\nJe code om je klantenkaart van {merchant} terug te vinden: {code}\nHij is 10 minuten geldig. Deel hem met niemand.\n\nHeb je niets gevraagd? Negeer dan deze e-mail."
     }
   },
   "trend": {

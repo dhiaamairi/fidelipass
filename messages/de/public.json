@@ -13,22 +13,26 @@
     "firstName": "Vorname",
     "phone": "Telefon",
     "phoneHint": "Um Ihre Karte wiederzufinden, falls Sie das Handy wechseln.",
-    "consent": "Ich möchte die Angebote dieses Geschäfts auf meiner Karte erhalten (freiwillig, jederzeit abschaltbar).",
+    "email": "E-Mail (freiwillig)",
+    "emailHint": "Um Ihre Karte und Ihre Prämien per E-Mail zu erhalten.",
+    "consent": "Ich möchte die Angebote dieses Geschäfts erhalten, auf meiner Karte und per E-Mail, falls ich sie angegeben habe (freiwillig, jederzeit abschaltbar).",
     "submit": "Meine Karte erhalten",
     "dataNotice": "Daten werden nur von diesem Geschäft für Ihre Karte verwendet.",
     "privacy": "Datenschutz",
     "haveCard": "Ich habe schon eine Karte",
     "recoverTitle": "Meine Karte wiederfinden",
     "recoverPhone": "Bei der Anmeldung verwendete Telefonnummer",
-    "sendCode": "Code per SMS erhalten",
+    "sendCode": "Code erhalten",
     "back": "Zurück",
-    "codeTitle": "Per SMS erhaltener Code",
-    "codeKnown": "Diese Nummer hat bei diesem Geschäft bereits eine Karte: Ein 6-stelliger Code wurde gerade an sie gesendet.",
-    "codeMaybe": "Falls diese Nummer registriert ist, wurde gerade ein 6-stelliger Code an sie gesendet.",
+    "codeTitle": "Per E-Mail oder SMS erhaltener Code",
+    "codeKnown": "Diese Nummer hat bei diesem Geschäft bereits eine Karte: Ein 6-stelliger Code wurde gerade gesendet, per E-Mail, falls die Karte eine hat, sonst per SMS.",
+    "codeMaybe": "Falls diese Nummer registriert ist, wurde gerade ein 6-stelliger Code gesendet, per E-Mail, falls die Karte eine hat, sonst per SMS.",
     "codeValidity": "Er ist 10 Minuten gültig.",
     "codeLabel": "6-stelliger Code",
     "verify": "Bestätigen",
     "resend": "Code erneut senden",
+    "resendSms": "Code per SMS erhalten",
+    "resentSms": "Ein neuer Code wurde gerade per SMS gesendet.",
     "resent": "Ein neuer Code wurde gerade gesendet.",
     "birthday": "Geburtstag (optional)",
     "birthdayHint": "Für eine kleine Aufmerksamkeit am Tag selbst. Das Jahr wird nicht abgefragt.",
@@ -84,6 +88,15 @@
       "iosStep1": "Tippen Sie in der Browserleiste auf „Teilen“.",
       "iosStep2": "Wählen Sie „Zum Home-Bildschirm“ und dann „Hinzufügen“.",
       "iosStep3": "Öffnen Sie die Karte vom Home-Bildschirm aus und aktivieren Sie Benachrichtigungen."
+    },
+    "email": {
+      "title": "Ihre Karte per E-Mail",
+      "body": "Erhalten Sie den Link Ihrer Karte (er öffnet sie auf jedem Telefon) und Ihre Prämien per E-Mail.",
+      "optedOut": "Sie erhalten keine E-Mails mehr. Geben Sie Ihre Adresse erneut ein, um sie wieder zu erhalten.",
+      "label": "E-Mail-Adresse",
+      "save": "Speichern",
+      "saved": "Nachrichten an {address}",
+      "remove": "Entfernen"
     }
   },
   "checkin": {
@@ -109,5 +122,14 @@
     "rejectedText": "Das Geschäft hat diese Anfrage nicht bestätigt. Wenden Sie sich bitte an die Kasse.",
     "expiredText": "Niemand hat sie innerhalb von 5 Minuten bestätigt. Scannen Sie den QR-Code an der Kasse erneut.",
     "expiredTextNfc": "Niemand hat sie innerhalb von 5 Minuten bestätigt. Halten Sie Ihr Telefon erneut an den NFC-Aufsteller."
+  },
+  "unsubscribe": {
+    "title": "Keine E-Mails mehr erhalten",
+    "body": "Sie erhalten keine E-Mails mehr von diesem Geschäft. Ihre Karte und Ihre Stempel bleiben erhalten.",
+    "button": "Abmelden",
+    "doneTitle": "Erledigt",
+    "doneBody": "{merchant} sendet Ihnen keine E-Mails mehr. Ihre Karte bleibt gültig.",
+    "invalidTitle": "Unvollständiger Link",
+    "invalidBody": "Öffnen Sie den Link genau so, wie er unten in der erhaltenen E-Mail steht."
   }
 }

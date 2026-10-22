@@ -11,6 +11,8 @@ import { withMerchant } from "@/lib/db/tenant";
 import { appleWalletConfigured } from "@/lib/wallet/apple";
 import { googleWalletConfigured } from "@/lib/wallet/google-http";
 import { webPushPublicKey } from "@/lib/notify/web-push";
+import { customerEmailConfigured } from "@/lib/notify/card-email";
+import { maskEmail } from "./card-app";
 import { translator } from "@/lib/i18n/catalog";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { describeBonusRule, parseBonusRules } from "./bonus";
@@ -71,6 +73,8 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
         goal: cards.goal,
         lastMessage: cards.lastMessage,
         firstName: customers.firstName,
+        email: customers.email,
+        emailOptOutAt: customers.emailOptOutAt,
         merchantName: merchants.name,
         merchantSlug: merchants.slug,
         logoUrl: merchants.logoUrl,
@@ -119,6 +123,9 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
       wallets: { apple: appleWalletConfigured(), google: googleWalletConfigured() },
       // Notifications web (carte sans Wallet) : clé publique pour s'abonner, null si non branchées.
       push: pushKey === null ? null : { publicKey: pushKey },
+      // E-mail du client, masqué ; `optedOut` : désinscrit des messages par e-mail.
+      email: row.email === null ? null : { address: maskEmail(row.email), optedOut: row.emailOptOutAt !== null },
+      emailEnabled: customerEmailConfigured(), // e-mails aux clients branchés sur ce serveur
       nfcStand,
     };
   });

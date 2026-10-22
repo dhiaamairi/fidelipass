@@ -234,6 +234,7 @@
       "columns": {
         "firstName": "Vorname",
         "phone": "Telefon",
+        "email": "E-Mail",
         "balance": "Stand",
         "goal": "Ziel",
         "lastVisit": "Letzter Besuch",
@@ -258,6 +259,8 @@
     "notFound": "Kunde nicht gefunden oder gelöscht.",
     "since": "Kunde seit {date}",
     "phone": "Telefon",
+    "email": "E-Mail",
+    "emailOptedOut": "von E-Mails abgemeldet",
     "lastVisit": "Letzter Besuch",
     "offers": "Angebote auf der Karte",
     "offersAccepted": "Akzeptiert am {date}",
@@ -634,7 +637,7 @@
       },
       "email": {
         "name": "E-Mails",
-        "enables": "Montagsbericht, Nachrichten zum Abonnement",
+        "enables": "Montagsbericht, Nachrichten zum Abonnement, E-Mails an Kunden (Kartenlink, Prämien, kostenloser Wiederherstellungscode)",
         "provider": "Brevo (API-Schlüssel)"
       },
       "sms": {
