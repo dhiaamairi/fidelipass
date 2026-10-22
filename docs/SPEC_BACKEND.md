@@ -609,7 +609,7 @@ Précisions d'implémentation (étape 7) :
   moment-là (route publique, pas le comptoir), car le lien ne contient que `{ id, classId }`.
 - `message.welcome` attend que l'objet existe (sinon nouvel essai par l'outbox) ; les messages
   portent l'identifiant `evt-<id de l'événement>` pour qu'un nouvel essai ne crée pas de doublon.
-- Sans compte Google configuré : événements sautés en local, échec définitif en production.
+- Sans compte Google configuré (local, ou MVP lancé sans Wallet) : la partie Google est sautée (`logInfo`), en production aussi ; le reste du handler continue (Apple, notification web, e-mail). Les réglages du tableau de bord montrent « Google Wallet » non branché.
 
 ### 8.3 Carte web installable et notifications web (`lib/notify/web-push.ts`, `lib/loyalty/card-app.ts`)
 Pour le MVP sans Wallet (aucun compte Apple Developer ni émetteur Google) : la carte web s'installe
