@@ -85,6 +85,13 @@
       "when": 1792697751773,
       "tag": "0011_referral",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1792699416388,
+      "tag": "0012_merchant_options",
+      "breakpoints": true
     }
   ]
 }

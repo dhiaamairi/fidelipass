@@ -100,7 +100,9 @@ CREATE TABLE programs (
   reward_label      text NOT NULL,                       -- « Coupe offerte »
   design            jsonb NOT NULL DEFAULT '{}',         -- design de la carte (lib/card-design/schema.ts)
   bonus_rules       jsonb NOT NULL DEFAULT '[]',         -- double tampon le mardi, etc. (lib/loyalty/bonus.ts)
-  referral_bonus    integer NOT NULL DEFAULT 1 CHECK (referral_bonus BETWEEN 0 AND 100), -- parrainage, 0 = coupé
+  referral_enabled  boolean NOT NULL DEFAULT false,      -- option du commerçant : parrainage
+  referral_bonus    integer NOT NULL DEFAULT 1 CHECK (referral_bonus BETWEEN 0 AND 100), -- au parrain ET au filleul
+  ask_amount        boolean NOT NULL DEFAULT false,      -- option : montant facultatif au comptoir (tampons)
   google_class_id   text UNIQUE,
   active            boolean NOT NULL DEFAULT true,
   created_at        timestamptz NOT NULL DEFAULT now()

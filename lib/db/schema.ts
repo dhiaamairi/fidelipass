@@ -153,8 +153,12 @@ export const programs = pgTable(
     design: jsonb("design").notNull().default({}),
     // Règles bonus (lib/loyalty/bonus.ts) : multiplicateur selon le jour et l'heure du commerce.
     bonusRules: jsonb("bonus_rules").notNull().default([]),
-    // Parrainage : tampons ou points offerts au parrain ET au filleul au premier passage du filleul (0 = coupé).
+    // Options réglées par le commerçant, coupées par défaut.
+    // Parrainage : tampons ou points offerts au parrain ET au filleul au premier passage du filleul.
+    referralEnabled: boolean("referral_enabled").notNull().default(false),
     referralBonus: integer("referral_bonus").notNull().default(1),
+    // Cartes à tampons : champ « montant de l'achat » (facultatif) au comptoir. Points : toujours demandé.
+    askAmount: boolean("ask_amount").notNull().default(false),
     googleClassId: text("google_class_id").unique(),
     active: boolean("active").notNull().default(true),
     createdAt: createdAt(),

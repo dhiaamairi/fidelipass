@@ -274,8 +274,11 @@ async function grantReferralWithinTx(
     .where(eq(customers.id, friendCard.customerId))
     .for("update");
   if (!friend?.referredByCardId || friend.rewardedAt) return null;
-  const [program] = await tx.select({ bonus: programs.referralBonus }).from(programs).where(eq(programs.id, friendCard.programId));
-  const bonus = program?.bonus ?? 0;
+  const [program] = await tx
+    .select({ enabled: programs.referralEnabled, bonus: programs.referralBonus })
+    .from(programs)
+    .where(eq(programs.id, friendCard.programId));
+  const bonus = program?.enabled ? program.bonus : 0; // option coupée par le commerçant : rien
   if (bonus <= 0) return null;
 
   const grant = (cardId: string, who: "friend" | "sponsor") =>

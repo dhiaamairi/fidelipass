@@ -1935,7 +1935,7 @@
     "welcomePoints": "Points offerts à l'inscription",
     "referralStamps": "Parrainage (tampons offerts)",
     "referralPoints": "Parrainage (points offerts)",
-    "referralHint": "Au parrain ET à l'ami qu'il fait inscrire, au premier passage de l'ami. 0 = pas de parrainage.",
+    "referralHint": "Au parrain ET à l'ami qu'il fait inscrire, au premier passage de l'ami.",
     "cooldown": "Délai entre deux tampons (minutes)",
     "cooldownHint": "Évite les tampons en double. 0 = aucun délai.",
     "maxPerDay": "Maximum par jour et par carte",
@@ -2281,5 +2281,14 @@
     "needBoth": "Indiquez le début et la fin",
     "endAfterStart": "La fin doit suivre le début",
     "incomplete": "Règle incomplète"
+  },
+  "options": {
+    "title": "Options",
+    "intro": "Activez seulement ce que vous voulez proposer. Tant qu'une option est coupée, rien ne change pour vos clients ni au comptoir.",
+    "referral": "Parrainage",
+    "referralHint": "Vos clients partagent un lien ; au premier passage de l'ami, lui et le parrain reçoivent un bonus.",
+    "amount": "Montant de l'achat au comptoir",
+    "amountHint": "Un champ facultatif sous le bouton du tampon, pour suivre votre chiffre d'affaires et le panier moyen.",
+    "amountPoints": "Toujours demandé : les points en dépendent."
   }
 }

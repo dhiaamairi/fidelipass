@@ -92,7 +92,9 @@ export type Program = {
   goal: number;
   pointsPerUnit: string;
   welcomeStamps: number;
-  referralBonus: number; // parrainage, 0 = coupé
+  referralEnabled: boolean; // option : parrainage
+  referralBonus: number; // tampons ou points offerts au parrain et au filleul
+  askAmount: boolean; // option : montant facultatif au comptoir (tampons)
   cooldownMinutes: number;
   maxPerDay: number;
   rewardLabel: string;

@@ -1935,7 +1935,7 @@
     "welcomePoints": "Points given at sign-up",
     "referralStamps": "Referral (stamps given)",
     "referralPoints": "Referral (points given)",
-    "referralHint": "To the customer AND the friend they bring, at the friend's first visit. 0 = no referral.",
+    "referralHint": "To the customer AND the friend they bring, at the friend's first visit.",
     "cooldown": "Delay between two stamps (minutes)",
     "cooldownHint": "Prevents duplicate stamps. 0 = no delay.",
     "maxPerDay": "Maximum per day and per card",
@@ -2281,5 +2281,14 @@
     "needBoth": "Enter the start and the end",
     "endAfterStart": "The end must come after the start",
     "incomplete": "Incomplete rule"
+  },
+  "options": {
+    "title": "Options",
+    "intro": "Turn on only what you want to offer. While an option is off, nothing changes for your customers or at the counter.",
+    "referral": "Referral",
+    "referralHint": "Your customers share a link; at the friend's first visit, they and the referrer get a bonus.",
+    "amount": "Purchase amount at the counter",
+    "amountHint": "An optional field under the stamp button, to track your revenue and average basket.",
+    "amountPoints": "Always asked: points depend on it."
   }
 }

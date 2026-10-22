@@ -17,6 +17,7 @@ export type CounterCardSheet = {
   rewardAvailable: boolean;
   rewardLabel: string;
   programType: "stamps" | "points";
+  askAmount: boolean; // tampons : montant facultatif demandé (option du commerçant)
   bonus: { multiplier: number; until: string | null; label: string } | null; // règle bonus en cours
   recent: {
     transactionId: string;

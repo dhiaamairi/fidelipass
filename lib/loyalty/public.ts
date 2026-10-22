@@ -32,6 +32,7 @@ export async function getPublicMerchant(slug: string, locale: Locale = DEFAULT_L
         goal: programs.goal,
         rewardLabel: programs.rewardLabel,
         welcomeStamps: programs.welcomeStamps,
+        referralEnabled: programs.referralEnabled,
         referralBonus: programs.referralBonus,
         design: programs.design,
         bonusRules: programs.bonusRules,
@@ -41,7 +42,7 @@ export async function getPublicMerchant(slug: string, locale: Locale = DEFAULT_L
       .orderBy(asc(programs.createdAt))
       .limit(1);
     if (!row) throw new ApiError(404, "MERCHANT_NOT_FOUND");
-    const { programName, type, goal, rewardLabel, welcomeStamps, referralBonus, bonusRules, ...merchant } = row;
+    const { programName, type, goal, rewardLabel, welcomeStamps, referralEnabled, referralBonus, bonusRules, ...merchant } = row;
     const design = parseCardDesign(row.design);
     const urls = designAssetUrls(design, row.slug);
     return {
@@ -54,7 +55,7 @@ export async function getPublicMerchant(slug: string, locale: Locale = DEFAULT_L
         goal,
         rewardLabel,
         welcomeStamps,
-        referralBonus, // offert au parrain et au filleul au premier passage (0 = pas de parrainage)
+        referralBonus: referralEnabled ? referralBonus : 0, // offert au parrain et au filleul au premier passage (0 = pas de parrainage)
         design,
         bannerUrl: urls.bannerUrl,
         backdropUrl: urls.backdropUrl,
@@ -85,6 +86,7 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
         rewardLabel: programs.rewardLabel,
         design: programs.design,
         bonusRules: programs.bonusRules,
+        referralEnabled: programs.referralEnabled,
         referralBonus: programs.referralBonus,
         referralCode: cards.referralCode,
       })
@@ -131,7 +133,8 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
       email: row.email === null ? null : { address: maskEmail(row.email), optedOut: row.emailOptOutAt !== null },
       emailEnabled: customerEmailConfigured(), // e-mails aux clients branchés sur ce serveur
       // Lien de parrainage /{slug}?ref={code} ; null si le commerce ne propose pas de parrainage.
-      referral: row.referralBonus > 0 && row.referralCode ? { bonus: row.referralBonus, slug: row.merchantSlug, code: row.referralCode } : null,
+      referral:
+        row.referralEnabled && row.referralBonus > 0 && row.referralCode ? { bonus: row.referralBonus, slug: row.merchantSlug, code: row.referralCode } : null,
       nfcStand,
     };
   });

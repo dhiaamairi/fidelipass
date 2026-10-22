@@ -356,18 +356,20 @@ export function CardPanel({
                 <Button size="lg" className="h-20 text-2xl" onClick={earn} loading={busy === "earn"} disabled={busy !== null}>
                   {t("card.addStamp", { count: card.bonus?.multiplier ?? 1 })}
                 </Button>
-                <Field label={t("card.amountOptional")}>
-                  <Input
-                    value={amount}
-                    onChange={(e) => {
-                      setAmount(e.target.value);
-                      earnKey.reset();
-                    }}
-                    inputMode="decimal"
-                    placeholder={t("card.amountPlaceholder")}
-                    className="tabular-nums"
-                  />
-                </Field>
+                {card.askAmount && (
+                  <Field label={t("card.amountOptional")}>
+                    <Input
+                      value={amount}
+                      onChange={(e) => {
+                        setAmount(e.target.value);
+                        earnKey.reset();
+                      }}
+                      inputMode="decimal"
+                      placeholder={t("card.amountPlaceholder")}
+                      className="tabular-nums"
+                    />
+                  </Field>
+                )}
               </div>
             )}
 

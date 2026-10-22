@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, type FormEvent } from "react";
-import { Alert, Button, Card, Field, Input, Skeleton, Slider } from "@/components/ui";
+import { Alert, Button, Card, Field, Input, Skeleton, Slider, Switch } from "@/components/ui";
 import { designAssetUrls } from "@/lib/card-design/banner";
 import type { CardDesign } from "@/lib/card-design/schema";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
@@ -44,7 +44,9 @@ type Draft = {
   rewardLabel: string;
   goal: number;
   welcomeStamps: number;
+  referralEnabled: boolean;
   referralBonus: number;
+  askAmount: boolean;
   cooldownMinutes: number;
   maxPerDay: number;
   pointsPerUnit: string;
@@ -59,7 +61,9 @@ function toDraft(program: Program): Draft {
     rewardLabel: program.rewardLabel,
     goal: program.goal,
     welcomeStamps: program.welcomeStamps,
+    referralEnabled: program.referralEnabled,
     referralBonus: program.referralBonus,
+    askAmount: program.askAmount,
     cooldownMinutes: program.cooldownMinutes,
     maxPerDay: program.maxPerDay,
     pointsPerUnit: program.pointsPerUnit,
@@ -79,7 +83,7 @@ function draftIssues(draft: Draft, t: Translator<"editor">, common: Translator<"
   set("rewardLabel", text(draft.rewardLabel));
   set("goal", rangeError(draft.goal, 2, 1000, common));
   set("welcomeStamps", rangeError(draft.welcomeStamps, 0, 10, common));
-  set("referralBonus", rangeError(draft.referralBonus, 0, 100, common));
+  set("referralBonus", rangeError(draft.referralBonus, 1, 100, common));
   set("cooldownMinutes", rangeError(draft.cooldownMinutes, 0, 1440, common));
   set("maxPerDay", rangeError(draft.maxPerDay, 1, 50, common));
   set("pointsPerUnit", /^\d{1,4}(\.\d{1,2})?$/.test(draft.pointsPerUnit) ? null : t("program.pointsFormat"));
@@ -221,16 +225,6 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
                 disabled={readOnly}
               />
             </Field>
-            <Field label={stamps ? t("program.referralStamps") : t("program.referralPoints")} hint={t("program.referralHint")} error={issue("referralBonus")}>
-              <Input
-                value={String(draft.referralBonus)}
-                onChange={(e) => set("referralBonus", number(e.target.value))}
-                invalid={Boolean(issue("referralBonus"))}
-                inputMode="numeric"
-                className="tabular-nums"
-                disabled={readOnly}
-              />
-            </Field>
             <Field label={t("program.cooldown")} hint={t("program.cooldownHint")} error={issue("cooldownMinutes")}>
               <Input
                 value={String(draft.cooldownMinutes)}
@@ -265,6 +259,53 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
             )}
           </div>
           <p className="text-xs text-muted">{stamps ? t("program.typeStamps") : t("program.typePoints")}</p>
+        </Card>
+
+        {/* Options du commerçant : coupées par défaut, rien ne change pour ses clients tant qu'elles le sont. */}
+        <Card className="flex flex-col gap-4">
+          <div>
+            <h2 className="text-xl font-semibold">{t("options.title")}</h2>
+            <p className="text-sm text-muted">{t("options.intro")}</p>
+          </div>
+          <div className="flex flex-col gap-3 divide-y divide-line">
+            <div className="flex flex-col gap-3">
+              <Switch
+                label={t("options.referral")}
+                hint={t("options.referralHint")}
+                checked={draft.referralEnabled}
+                onChange={(on) => set("referralEnabled", on)}
+                disabled={readOnly}
+              />
+              {draft.referralEnabled && (
+                <Field label={stamps ? t("program.referralStamps") : t("program.referralPoints")} hint={t("program.referralHint")} error={issue("referralBonus")}>
+                  <Input
+                    value={String(draft.referralBonus)}
+                    onChange={(e) => set("referralBonus", number(e.target.value))}
+                    invalid={Boolean(issue("referralBonus"))}
+                    inputMode="numeric"
+                    className="tabular-nums sm:max-w-40"
+                    disabled={readOnly}
+                  />
+                </Field>
+              )}
+            </div>
+            <div className="pt-3">
+              {stamps ? (
+                <Switch
+                  label={t("options.amount")}
+                  hint={t("options.amountHint")}
+                  checked={draft.askAmount}
+                  onChange={(on) => set("askAmount", on)}
+                  disabled={readOnly}
+                />
+              ) : (
+                <p className="text-sm">
+                  <span className="block font-medium">{t("options.amount")}</span>
+                  <span className="text-muted">{t("options.amountPoints")}</span>
+                </p>
+              )}
+            </div>
+          </div>
         </Card>
 
         <Card className="flex flex-col gap-4">

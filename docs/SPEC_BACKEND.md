@@ -250,7 +250,7 @@ Précisions d'implémentation (étape 5) :
   même commerce) remplit `customers.referred_by_card_id` ; un code inconnu est ignoré.
 - Au **premier passage** du filleul (premier `earn` hors `enroll`, comptoir, QR ou NFC, hors ligne
   compris), dans la même transaction SQL : client verrouillé (`FOR UPDATE`) ; si `referred_by_card_id`
-  et pas encore `referral_rewarded_at`, et `programs.referral_bonus > 0` (défaut 1, 0 = coupé) :
+  et pas encore `referral_rewarded_at`, et l'option du commerçant `programs.referral_enabled` (défaut **false**) avec `referral_bonus` (1 à 100, défaut 1) :
   `earn` méthode `referral` de `referral_bonus` sur la carte du filleul, puis sur celle du parrain
   (verrouillée ensuite ; ignorée si elle n'est plus active), sans employé, `reason =
   referral:<id du passage>`, clé `referral:<id du passage>:friend|sponsor` ; `referral_rewarded_at =
@@ -404,7 +404,7 @@ Précisions d'implémentation (étape 6) :
 | Méthode | Route | Permission |
 | --- | --- | --- |
 | GET | `/api/v1/dashboard/overview?from=&to=` | owner, manager ; `revenue: { total, visitsWithAmount, averageBasket }` : somme des montants saisis au comptoir (passages non annulés, hors bienvenue et parrainage ; montant obligatoire en points, facultatif en tampons), panier moyen = total / passages avec montant (null sans montant) |
-| GET/PATCH | `/api/v1/dashboard/program` | lecture owner/manager, écriture owner ; `referralBonus` 0 à 100 (parrainage, 0 = coupé) |
+| GET/PATCH | `/api/v1/dashboard/program` | lecture owner/manager, écriture owner  ; **options du commerçant**, coupées par défaut : `referralEnabled` + `referralBonus` (1 à 100, §5.6) et `askAmount` (tampons : champ montant facultatif au comptoir ; points : toujours demandé). Tant qu'une option est coupée, rien ne change pour les clients ni au comptoir |
 | POST | `/api/v1/dashboard/media` | owner — `{ kind: logo \| banner, data: base64 }` (image déjà cadrée et réduite par le navigateur) |
 | GET | `/api/v1/dashboard/customers?segment=&cursor=&limit=` | owner, manager — `segment` (offre Pro) : groupe de clients ; en première page, `counts` = taille de chaque groupe (null en Essentiel) |
 | POST | `/api/v1/dashboard/customers/search` | owner, manager — `{ search, cursor?, limit? }` (prénom ou téléphone) ; en POST pour que la recherche n'apparaisse jamais dans les journaux de requêtes ; lecture, donc permise abonnement inactif |

@@ -24,6 +24,7 @@ beforeEach(async () => {
   vi.spyOn(console, "info").mockImplementation(() => {});
   f = await createLoyaltyFixture({ cooldownMinutes: 120, maxPerDay: 3, balance: 2 });
   await superDb.update(cards).set({ referralCode: CODE }).where(eq(cards.id, f.cardId));
+  await superDb.update(programs).set({ referralEnabled: true }).where(eq(programs.id, f.programId)); // option du commerçant
 });
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -88,11 +89,11 @@ describe("bonus au premier passage du filleul", () => {
     expect(sponsorVisit.card.balance).toBe(4);
   });
 
-  it("parrainage coupé (0) : rien, et le bonus reste possible si le patron le rallume", async () => {
-    await superDb.update(programs).set({ referralBonus: 0, cooldownMinutes: 0 }).where(eq(programs.id, f.programId));
+  it("option coupée par le commerçant : rien, et le bonus reste possible s'il la rallume", async () => {
+    await superDb.update(programs).set({ referralEnabled: false, cooldownMinutes: 0 }).where(eq(programs.id, f.programId));
     const friend = await enrollFriend(CODE);
     expect((await earn(f.actor(), { cardToken: friend.qrToken, method: "scan" })).referralBonus).toBeUndefined();
-    await superDb.update(programs).set({ referralBonus: 2 }).where(eq(programs.id, f.programId));
+    await superDb.update(programs).set({ referralEnabled: true, referralBonus: 2 }).where(eq(programs.id, f.programId));
     expect((await earn(f.actor(), { cardToken: friend.qrToken, method: "scan" })).referralBonus).toBe(2);
     expect(await balanceOf(f.cardId)).toBe(4);
   });
@@ -135,7 +136,7 @@ describe("parrain prévenu, lien sur la carte", () => {
   it("la carte web donne le lien de parrainage, sauf si le commerce l'a coupé", async () => {
     const cookie = `fp_customer=${await signCustomerToken({ customerId: f.customerId, merchantId: f.merchantId })}`;
     expect((await call(getCard, { headers: { cookie }, params: { id: f.cardId } })).body).toMatchObject({ referral: { bonus: 1, slug: f.slug, code: CODE } });
-    await superDb.update(programs).set({ referralBonus: 0 }).where(eq(programs.id, f.programId));
+    await superDb.update(programs).set({ referralEnabled: false }).where(eq(programs.id, f.programId));
     expect((await call(getCard, { headers: { cookie }, params: { id: f.cardId } })).body).toMatchObject({ referral: null });
   });
 });
