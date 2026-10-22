@@ -46,6 +46,7 @@ export type Overview = {
   visits: number;
   rewards: number;
   returnRate30d: number | null;
+  revenue: { total: number; visitsWithAmount: number; averageBasket: number | null }; // euros
 };
 
 export type CustomerListItem = {

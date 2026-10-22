@@ -403,7 +403,7 @@ Précisions d'implémentation (étape 6) :
 ### 6.4 Dashboard (patron) — MVP
 | Méthode | Route | Permission |
 | --- | --- | --- |
-| GET | `/api/v1/dashboard/overview?from=&to=` | owner, manager |
+| GET | `/api/v1/dashboard/overview?from=&to=` | owner, manager ; `revenue: { total, visitsWithAmount, averageBasket }` : somme des montants saisis au comptoir (passages non annulés, hors bienvenue et parrainage ; montant obligatoire en points, facultatif en tampons), panier moyen = total / passages avec montant (null sans montant) |
 | GET/PATCH | `/api/v1/dashboard/program` | lecture owner/manager, écriture owner ; `referralBonus` 0 à 100 (parrainage, 0 = coupé) |
 | POST | `/api/v1/dashboard/media` | owner — `{ kind: logo \| banner, data: base64 }` (image déjà cadrée et réduite par le navigateur) |
 | GET | `/api/v1/dashboard/customers?segment=&cursor=&limit=` | owner, manager — `segment` (offre Pro) : groupe de clients ; en première page, `counts` = taille de chaque groupe (null en Essentiel) |

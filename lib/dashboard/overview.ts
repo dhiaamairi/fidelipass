@@ -16,7 +16,7 @@ export async function getOverview(merchantId: string, period: { from: Date; to: 
   const from = period.from.toISOString();
   const to = period.to.toISOString();
   return withMerchant(merchantId, async (tx) => {
-    const [counts] = await tx.execute<{ total: number; fresh: number; visits: number; rewards: number }>(sql`
+    const [counts] = await tx.execute<{ total: number; fresh: number; visits: number; rewards: number; revenue: number; with_amount: number }>(sql`
       SELECT
         (SELECT count(*) FROM customers WHERE deleted_at IS NULL)::int AS total,
         (SELECT count(*) FROM customers
@@ -26,7 +26,14 @@ export async function getOverview(merchantId: string, period: { from: Date; to: 
             AND created_at >= ${from}::timestamptz AND created_at < ${to}::timestamptz)::int AS visits,
         (SELECT count(*) FROM transactions
           WHERE type = 'redeem' AND voided_at IS NULL
-            AND created_at >= ${from}::timestamptz AND created_at < ${to}::timestamptz)::int AS rewards`);
+            AND created_at >= ${from}::timestamptz AND created_at < ${to}::timestamptz)::int AS rewards,
+        -- Chiffre d'affaires : montants saisis au comptoir (obligatoires en points, facultatifs en tampons).
+        (SELECT COALESCE(sum(amount), 0) FROM transactions
+          WHERE type = 'earn' AND method NOT IN ('enroll', 'referral') AND voided_at IS NULL AND amount IS NOT NULL
+            AND created_at >= ${from}::timestamptz AND created_at < ${to}::timestamptz)::float AS revenue,
+        (SELECT count(*) FROM transactions
+          WHERE type = 'earn' AND method NOT IN ('enroll', 'referral') AND voided_at IS NULL AND amount IS NOT NULL
+            AND created_at >= ${from}::timestamptz AND created_at < ${to}::timestamptz)::int AS with_amount`);
     const [rate] = await tx.execute<{ rate: number | null }>(sql`
       SELECT (COUNT(*) FILTER (WHERE days >= 2))::float / NULLIF(COUNT(*), 0) AS rate
       FROM (
@@ -42,6 +49,12 @@ export async function getOverview(merchantId: string, period: { from: Date; to: 
       visits: counts?.visits ?? 0,
       rewards: counts?.rewards ?? 0,
       returnRate30d: rate?.rate === null || rate?.rate === undefined ? null : Math.round(rate.rate * 1000) / 1000,
+      // Passages avec montant seulement ; panier moyen null tant qu'aucun montant n'est saisi.
+      revenue: {
+        total: Math.round((counts?.revenue ?? 0) * 100) / 100,
+        visitsWithAmount: counts?.with_amount ?? 0,
+        averageBasket: counts?.with_amount ? Math.round(((counts.revenue ?? 0) / counts.with_amount) * 100) / 100 : null,
+      },
     };
   });
 }

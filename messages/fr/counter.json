@@ -72,6 +72,7 @@
     "useReward": "Utiliser la récompense",
     "undo": "Annuler",
     "amount": "Montant du passage (€)",
+    "amountOptional": "Montant de l'achat (facultatif)",
     "amountPlaceholder": "12,50",
     "addPoints": "Ajouter les points",
     "addStamp": {

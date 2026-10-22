@@ -72,6 +72,7 @@
     "useReward": "Usa il premio",
     "undo": "Annulla",
     "amount": "Importo dell'acquisto (€)",
+    "amountOptional": "Importo dell'acquisto (facoltativo)",
     "amountPlaceholder": "12,50",
     "addPoints": "Aggiungi i punti",
     "addStamp": {

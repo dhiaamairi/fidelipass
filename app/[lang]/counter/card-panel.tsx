@@ -173,7 +173,9 @@ export function CardPanel({
     let usedKey: string | null = null;
     const value = Number(amount.replace(",", "."));
     try {
-      const body = { cardToken, method, ...(card.programType === "points" ? { amount: value } : {}) };
+      // Cartes à tampons : montant facultatif (chiffre d'affaires et panier moyen du tableau de bord).
+      const sentAmount = card.programType === "points" || value > 0 ? value : undefined;
+      const body = { cardToken, method, ...(sentAmount !== undefined ? { amount: sentAmount } : {}) };
       const result = await earnKey.run((idempotencyKey) => {
         usedKey = idempotencyKey;
         return counterApi<OperationResult>("/api/v1/counter/transactions", { method: "POST", body, idempotencyKey });
@@ -192,7 +194,7 @@ export function CardPanel({
     } catch (error) {
       if (isNetworkError(error) && usedKey) {
         earnKey.reset();
-        queueOffline(usedKey, card.programType === "points" ? value : undefined);
+        queueOffline(usedKey, card.programType === "points" || value > 0 ? value : undefined);
       } else {
         fail(error);
       }
@@ -350,9 +352,23 @@ export function CardPanel({
                 </Button>
               </div>
             ) : (
-              <Button size="lg" className="h-20 text-2xl" onClick={earn} loading={busy === "earn"} disabled={busy !== null}>
-                {t("card.addStamp", { count: card.bonus?.multiplier ?? 1 })}
-              </Button>
+              <div className="flex flex-col gap-3">
+                <Button size="lg" className="h-20 text-2xl" onClick={earn} loading={busy === "earn"} disabled={busy !== null}>
+                  {t("card.addStamp", { count: card.bonus?.multiplier ?? 1 })}
+                </Button>
+                <Field label={t("card.amountOptional")}>
+                  <Input
+                    value={amount}
+                    onChange={(e) => {
+                      setAmount(e.target.value);
+                      earnKey.reset();
+                    }}
+                    inputMode="decimal"
+                    placeholder={t("card.amountPlaceholder")}
+                    className="tabular-nums"
+                  />
+                </Field>
+              </div>
             )}
 
             {card.recent.length > 0 && (

@@ -72,6 +72,7 @@
     "useReward": "Use the reward",
     "undo": "Undo",
     "amount": "Purchase amount (€)",
+    "amountOptional": "Purchase amount (optional)",
     "amountPlaceholder": "12.50",
     "addPoints": "Add the points",
     "addStamp": {
