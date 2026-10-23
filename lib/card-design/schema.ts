@@ -238,8 +238,12 @@ export function designMediaIds(design: CardDesign): { banner: string | null; log
 
 // Empreinte courte et stable d'un design : version des images publiées (Google les met en cache).
 export function designHash(design: CardDesign): string {
-  const text = JSON.stringify(design);
-  let hash = 0x811c9dc5; // FNV-1a 32 bits
+  return shortHash(JSON.stringify(design));
+}
+
+// FNV-1a 32 bits, 8 caractères hexadécimaux.
+export function shortHash(text: string): string {
+  let hash = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) {
     hash ^= text.charCodeAt(i);
     hash = Math.imul(hash, 0x01000193) >>> 0;

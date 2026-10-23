@@ -1,12 +1,12 @@
 // Carte Google Wallet (SPEC §8.2) : une LoyaltyClass par programme, un LoyaltyObject par carte,
 // stockés chez Google et mis à jour par l'API. Chaque fonction envoie l'état COMPLET (rejouable).
 import { randomUUID } from "node:crypto";
-import { eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { importPKCS8, SignJWT } from "jose";
 import { parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
 import { cardTexts } from "@/lib/card-design/texts";
 import { requireEnv } from "@/lib/db/client";
-import { cards, customers, merchants, programs } from "@/lib/db/schema";
+import { cards, customers, merchants, programs, stores } from "@/lib/db/schema";
 import type { Tx } from "@/lib/db/tenant";
 import { translator } from "@/lib/i18n/catalog";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
@@ -32,6 +32,7 @@ export type GoogleCardData = {
   expired: boolean;
   firstName: string;
   locale: Locale; // langue du client : libellés et messages de sa carte
+  address: string | null; // première boutique du commerce, comme au dos de la carte Apple
   googleObjectId: string | null;
   program: GoogleProgramData;
 };
@@ -112,6 +113,7 @@ export async function loadGoogleCardData(tx: Tx, cardId: string): Promise<Google
     .innerJoin(merchants, eq(merchants.id, cards.merchantId))
     .where(eq(cards.id, cardId));
   if (!row) return null;
+  const [store] = await tx.select({ address: stores.address }).from(stores).orderBy(asc(stores.createdAt)).limit(1);
   return {
     cardId: row.cardId,
     qrToken: row.qrToken,
@@ -120,6 +122,7 @@ export async function loadGoogleCardData(tx: Tx, cardId: string): Promise<Google
     expired: row.status !== "active",
     firstName: row.firstName,
     locale: isLocale(row.locale) ? row.locale : DEFAULT_LOCALE,
+    address: store?.address?.trim() || null,
     googleObjectId: row.googleObjectId,
     program: toProgram(row),
   };
@@ -133,13 +136,10 @@ export async function saveGoogleObjectId(tx: Tx, cardId: string): Promise<void> 
 // Contenu envoyé à Google
 // ---------------------------------------------------------------------
 // Google exige un logo accessible publiquement en HTTPS : celui envoyé dans l'éditeur de carte,
-// sinon l'ancien logo hébergé par le commerce, sinon le logo par défaut.
+// sinon l'ancien logo hébergé par le commerce, sinon l'initiale du commerce (même route que le logo).
 function logoUri(program: GoogleProgramData): string {
-  const uploaded = googleLogoUrl(program.merchant.slug, program.design);
-  if (uploaded) return uploaded;
-  return program.merchant.logoUrl?.startsWith("https://")
-    ? program.merchant.logoUrl
-    : `${requireEnv("APP_URL")}/wallet/logo.png`;
+  if (!program.design.logo.mediaId && program.merchant.logoUrl?.startsWith("https://")) return program.merchant.logoUrl;
+  return googleLogoUrl(program.merchant.slug, program.design, program.merchant.name);
 }
 
 const text = (value: string, language: Locale) => ({ defaultValue: { language, value } });
@@ -157,7 +157,9 @@ export function buildLoyaltyClass(program: GoogleProgramData) {
 }
 
 // Même contenu que la carte web et Apple : compteur, bannière de tampons propre à la carte (son
-// adresse change avec le solde et le design, Google la relit), champs choisis et règles.
+// adresse change avec le solde et le design, Google la relit), champs choisis, règles et adresse.
+// Ni accountId ni accountName : Google afficherait l'identifiant technique de la carte sous le QR et
+// en « ID de membre », et répéterait le prénom déjà présent dans les champs.
 export function buildLoyaltyObject(card: GoogleCardData) {
   const { program } = card;
   const state = { type: program.type, balance: card.balance, goal: card.goal };
@@ -169,11 +171,9 @@ export function buildLoyaltyObject(card: GoogleCardData) {
     id: googleObjectId(card.cardId),
     classId: googleClassId(program.programId),
     state: card.expired ? "EXPIRED" : "ACTIVE",
-    accountId: card.cardId,
-    accountName: card.firstName,
     loyaltyPoints: { label: texts.header.label, balance: { int: card.balance } },
     secondaryLoyaltyPoints: { label: t("pass.goal").toLocaleUpperCase(card.locale), balance: { int: card.goal } },
-    barcode: { type: "QR_CODE", value: `fp:${card.qrToken}` },
+    barcode: { type: "QR_CODE", value: `fp:${card.qrToken}`, alternateText: translator(card.locale, "common")("card.showAtCounter") },
     heroImage: {
       sourceUri: { uri: googleHeroUrl(program.merchant.slug, program.design, state) },
       contentDescription: text(t("pass.progress", { shown, unit: unitLabel(program.type, shown, card.locale), goal: card.goal }), card.locale),
@@ -181,6 +181,7 @@ export function buildLoyaltyObject(card: GoogleCardData) {
     textModulesData: [
       ...texts.fields.map((field) => ({ id: field.key, header: field.label, body: field.value })),
       { id: "rules", header: t("pass.rules"), body: rules },
+      ...(card.address ? [{ id: "address", header: t("pass.address"), body: card.address }] : []),
     ],
   };
 }

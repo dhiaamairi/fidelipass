@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as googleRoute } from "@/app/api/v1/public/cards/[id]/google/route";
 import { signCustomerToken } from "@/lib/auth/customer";
 import { DEFAULT_DESIGN, designHash } from "@/lib/card-design/schema";
-import { cards, media, merchants, notificationQuota, outboxEvents, programs } from "@/lib/db/schema";
+import { cards, customers, media, merchants, notificationQuota, outboxEvents, programs, stores } from "@/lib/db/schema";
 import { enrollFromPublicPage } from "@/lib/loyalty/enroll";
 import { earn, redeem } from "@/lib/loyalty/transactions";
 import { dispatchOutbox } from "@/lib/outbox/dispatch";
@@ -22,6 +22,7 @@ import {
 } from "@/lib/wallet/google";
 import type { GoogleWalletRequest } from "@/lib/wallet/google-http";
 import { createGoogleCard, updateGoogleCard, welcomeGoogleCard } from "@/lib/wallet/google-updates";
+import { walletLogoVersion } from "@/lib/wallet/logo-url";
 import { withMerchant } from "@/lib/db/tenant";
 import { superDb, setupTestDatabase } from "../helpers/db";
 import { createLoyaltyFixture, type LoyaltyFixture } from "../helpers/loyalty";
@@ -79,15 +80,29 @@ describe("identifiants et contenu", () => {
     expect(googleObjectId(f.cardId)).toMatch(new RegExp(`^${ISSUER}\\.card_[0-9a-f]{32}$`));
   });
 
-  it("objet : solde complet, objectif, QR fp:, état et prénom", async () => {
-    expect(buildLoyaltyObject(await loadCard())).toMatchObject({
+  it("objet : solde complet, objectif, QR fp: avec « À présenter au comptoir » dessous, état", async () => {
+    const object = buildLoyaltyObject(await loadCard());
+    expect(object).toMatchObject({
       classId: googleClassId(f.programId),
       state: "ACTIVE",
-      accountName: "Karim",
       loyaltyPoints: { label: "TAMPONS", balance: { int: 1 } },
       secondaryLoyaltyPoints: { balance: { int: 3 } },
-      barcode: { type: "QR_CODE", value: `fp:${f.cardToken}` },
+      barcode: { type: "QR_CODE", value: `fp:${f.cardToken}`, alternateText: "À présenter au comptoir" },
     });
+    // Sans identifiant ni nom de membre : Google afficherait l'identifiant de la carte sous le QR
+    // et répéterait le prénom, déjà dans les champs.
+    expect(object).not.toHaveProperty("accountId");
+    expect(object).not.toHaveProperty("accountName");
+  });
+
+  it("objet : texte sous le QR dans la langue du client", async () => {
+    await superDb.update(customers).set({ locale: "en" }).where(eq(customers.id, f.customerId));
+    expect(buildLoyaltyObject(await loadCard()).barcode.alternateText).toBe("Show at the counter");
+  });
+
+  it("objet : adresse de la boutique dans les détails quand elle est renseignée", async () => {
+    await superDb.update(stores).set({ address: "12 rue des Lilas, 75011 Paris" }).where(eq(stores.merchantId, f.merchantId));
+    expect(buildLoyaltyObject(await loadCard()).textModulesData.at(-1)).toEqual({ id: "address", header: "Adresse", body: "12 rue des Lilas, 75011 Paris" });
   });
 
   it("objet : bannière de tampons propre à la carte (solde, objectif, version du design) et champs de la carte", async () => {
@@ -118,15 +133,22 @@ describe("identifiants et contenu", () => {
     expect(buildLoyaltyObject(card).loyaltyPoints.label).toBe("COUPES");
   });
 
-  it("classe : logo par défaut en HTTPS faute de logo du commerce, relecture demandée", async () => {
+  it("classe : initiale du commerce en logo faute de logo envoyé, relecture demandée", async () => {
     const card = await loadCard();
     expect(buildLoyaltyClass(card.program)).toMatchObject({
       issuerName: "Comptoir Test",
       programName: "Carte de fidélité",
-      programLogo: { sourceUri: { uri: "https://fidelipass.test/wallet/logo.png" } },
+      programLogo: {
+        sourceUri: { uri: `https://fidelipass.test/api/v1/public/merchants/${f.slug}/wallet/logo?v=${walletLogoVersion(DEFAULT_DESIGN, "Comptoir Test")}` },
+      },
       hexBackgroundColor: "#1F3A5F",
       reviewStatus: "UNDER_REVIEW",
     });
+  });
+
+  it("classe : l'ancien logo HTTPS du commerce reste utilisé tant qu'aucun logo n'est envoyé", async () => {
+    await superDb.update(merchants).set({ logoUrl: "https://exemple.test/logo.png" }).where(eq(merchants.id, f.merchantId));
+    expect(buildLoyaltyClass((await loadCard()).program).programLogo.sourceUri.uri).toBe("https://exemple.test/logo.png");
   });
 });
 

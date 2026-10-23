@@ -2,14 +2,15 @@
 // bannière et logo Google (adresses publiques que Google vient lire, versionnées par le design).
 import { asc, eq } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
-import { renderLogoPng, renderStripPng, type DesignImages } from "@/lib/card-design/png";
+import { renderLogoPng, renderMonogramPng, renderStripPng, type DesignImages } from "@/lib/card-design/png";
 import { STRIP, type CardState } from "@/lib/card-design/render";
 import { designHash, parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
 import { loadDesignMedia } from "@/lib/dashboard/media";
 import { findMerchantBySlug } from "@/lib/db/admin";
 import { requireEnv } from "@/lib/db/client";
-import { programs } from "@/lib/db/schema";
+import { merchants, programs } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
+import { monogramLetter, walletLogoPath, walletLogoVersion } from "./logo-url";
 
 export const GOOGLE_HERO = { width: 1032, height: 338 }; // même proportion que le bandeau Apple
 export const GOOGLE_LOGO = { width: 660, height: 660 };
@@ -46,8 +47,9 @@ export function googleHeroUrl(slug: string, design: CardDesign, state: CardState
   return `${walletBase(slug)}/strip?b=${balance}&g=${goal}&v=${designHash(design)}`;
 }
 
-export function googleLogoUrl(slug: string, design: CardDesign): string | null {
-  return design.logo.mediaId ? `${walletBase(slug)}/logo?v=${designHash(design)}` : null;
+// Logo carré du programme pour Google (affiché dans un cercle) : voir ./logo-url.
+export function googleLogoUrl(slug: string, design: CardDesign, merchantName: string): string {
+  return `${requireEnv("APP_URL")}${walletLogoPath(slug, design, merchantName)}`;
 }
 
 async function activeProgramDesign(slug: string) {
@@ -61,8 +63,9 @@ async function activeProgramDesign(slug: string) {
       .orderBy(asc(programs.createdAt))
       .limit(1);
     if (!program) throw new ApiError(404, "MEDIA_NOT_FOUND");
+    const [owner] = await tx.select({ name: merchants.name }).from(merchants).where(eq(merchants.id, merchant.merchantId));
     const design = parseCardDesign(program.design);
-    return { type: program.type, design, images: await loadDesignMedia(tx, design) };
+    return { type: program.type, design, merchantName: owner?.name ?? "", images: await loadDesignMedia(tx, design) };
   });
 }
 
@@ -74,8 +77,9 @@ export async function publicStripPng(slug: string, input: { balance: number; goa
 }
 
 export async function publicLogoPng(slug: string, version: string) {
-  const { design, images } = await activeProgramDesign(slug);
-  if (!images.logo) throw new ApiError(404, "MEDIA_NOT_FOUND");
-  const png = await renderLogoPng(images.logo, GOOGLE_LOGO, { background: design.colors.background, align: "center", padding: 96 });
-  return { png, current: version === designHash(design) };
+  const { design, merchantName, images } = await activeProgramDesign(slug);
+  const png = images.logo
+    ? await renderLogoPng(images.logo, GOOGLE_LOGO, { background: design.colors.background, align: "center", padding: 96 })
+    : await renderMonogramPng(monogramLetter(merchantName), GOOGLE_LOGO, design.colors);
+  return { png, current: version === walletLogoVersion(design, merchantName) };
 }

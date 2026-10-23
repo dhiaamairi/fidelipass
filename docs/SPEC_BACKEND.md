@@ -624,20 +624,24 @@ attend le lendemain.
 ### 8.2 Google (`lib/wallet/google.ts`)
 - Classe par programme : `${ISSUER}.program_<uuid sans tirets>`.
 - Objet par carte : `${ISSUER}.card_<uuid sans tirets>`, `loyaltyPoints.balance.int`,
-  `barcode { type: QR_CODE, value: fp:<qr_token> }`.
+  `barcode { type: QR_CODE, value: fp:<qr_token>, alternateText: « À présenter au comptoir » }` (langue
+  du client). Ni `accountId` ni `accountName` : Google afficherait l'identifiant technique de la carte
+  sous le QR et en « ID de membre », et répéterait le prénom déjà présent dans les champs.
 - Lien d'ajout : JWT RS256 signé avec la clé du compte de service, `typ: savetowallet`,
   `origins: [APP_URL]`, payload contenant seulement `{ id, classId }` (objet déjà créé).
 - Mise à jour : `PATCH loyaltyObject/{id}` avec le solde complet, la bannière et les champs.
 - Design : classe `hexBackgroundColor` = fond du design, `programLogo` = logo envoyé
-  (`/public/merchants/{slug}/wallet/logo?v=`), sinon logo HTTPS du commerce, sinon logo par défaut.
+  (`/public/merchants/{slug}/wallet/logo?v=`), sinon logo HTTPS du commerce, sinon l'initiale du
+  commerce aux couleurs du design (même route, PNG 660 × 660, comme la carte web ; aussi icône de la
+  carte installée). Version `v` : empreinte du design, plus l'initiale quand c'est elle le logo.
   Objet : `loyaltyPoints` (libellé du compteur), `secondaryLoyaltyPoints` (objectif), `heroImage` =
   `/public/merchants/{slug}/wallet/strip?b=&g=&v=` (l'adresse change avec le solde et le design :
-  Google relit l'image), `textModulesData` = les deux champs du design et les règles.
+  Google relit l'image), `textModulesData` = les deux champs du design, les règles et l'adresse de
+  la première boutique (si elle est renseignée, comme au dos de la carte Apple).
 
 Précisions d'implémentation (étape 7) :
-- Classe : `reviewStatus: 'UNDER_REVIEW'` ; logo du commerce s'il est en HTTPS, sinon le logo par
-  défaut `${APP_URL}/wallet/logo.png` (**provisoire**, Google exige une image publique en HTTPS).
-  Classe déjà existante (409) → `PATCH`.
+- Classe : `reviewStatus: 'UNDER_REVIEW'` ; logo comme ci-dessus (Google exige une image publique en
+  HTTPS). Classe déjà existante (409) → `PATCH`.
 - Objet : création idempotente (409 = déjà créé) ; classe absente (404) → classe créée puis
   nouvel essai ; objet absent lors d'un `PATCH` (404) → recréé avec l'état courant.
 - `GET /public/cards/{id}/google` : si l'outbox n'a pas encore créé l'objet, il est créé à ce

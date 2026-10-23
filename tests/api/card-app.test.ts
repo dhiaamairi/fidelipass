@@ -10,11 +10,13 @@ import { POST as resumeLink } from "@/app/api/v1/public/cards/[id]/resume-link/r
 import { GET as getCard } from "@/app/api/v1/public/cards/[id]/route";
 import { signCardResumeToken } from "@/lib/auth/card-link";
 import { signCustomerToken, verifyCustomerToken } from "@/lib/auth/customer";
+import { DEFAULT_DESIGN } from "@/lib/card-design/schema";
 import { campaigns, cards, pushSubscriptions } from "@/lib/db/schema";
 import { sendCardNotifications, type WebPushSend } from "@/lib/notify/web-push";
 import { outboxHandlers } from "@/lib/outbox/handlers";
 import { eraseCustomer } from "@/lib/privacy/erase";
 import { deliverCampaignBatch } from "@/lib/wallet/campaigns";
+import { walletLogoPath } from "@/lib/wallet/logo-url";
 import { superDb, setupTestDatabase } from "../helpers/db";
 import { call, type ApiResponse } from "../helpers/http";
 import { createLoyaltyFixture, type LoyaltyFixture } from "../helpers/loyalty";
@@ -118,6 +120,12 @@ describe("carte installée sur l'écran d'accueil", () => {
     expect(res.headers.get("cache-control")).toContain("no-store");
     expect(res.body).toMatchObject({ id: `/c/${f.cardId}`, name: "Comptoir Test", display: "standalone", scope: `/c/${f.cardId}` });
     expect(res.body.start_url).toMatch(new RegExp(`^/c/${f.cardId}#k=`));
+    // Icône : le logo du programme, ou l'initiale du commerce s'il n'en a pas envoyé.
+    const icon = { src: walletLogoPath(f.slug, DEFAULT_DESIGN, "Comptoir Test"), sizes: "660x660", type: "image/png" };
+    expect(res.body.icons).toEqual([
+      { ...icon, purpose: "any" },
+      { ...icon, purpose: "maskable" },
+    ]);
   });
 
   it("le jeton de reprise redonne le cookie, pour cette carte seulement et tant qu'elle est active", async () => {
