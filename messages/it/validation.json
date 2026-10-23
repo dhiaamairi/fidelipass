@@ -11,6 +11,7 @@
   "stripeSignature": "Firma Stripe non valida",
   "hexColor": "Colore #RRGGBB atteso",
   "accountEmail": "Email dell'account mancante",
+  "acceptTerms": "Accetta le condizioni generali per continuare",
   "cursor": "Cursore non valido",
   "unknownStore": "Negozio sconosciuto",
   "unknownStaff": "Dipendente sconosciuto",

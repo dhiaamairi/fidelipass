@@ -296,22 +296,6 @@
     "cta": "De gratis proefperiode starten",
     "note": "Maak je account aan met je e-mail: geen wachtwoord, geen bankkaart voor de proefperiode."
   },
-  "privacy": {
-    "meta": "Privacy",
-    "title": "Je gegevens",
-    "subtitle": "Wat je klantenkaart over jou bewaart, en hoe je het wist.",
-    "b1Title": "Wie is verantwoordelijk",
-    "b1Text": "Je klantenkaart wordt aangeboden door de zaak waar je je hebt ingeschreven, die verantwoordelijk is voor de verwerking van je gegevens. FidéliPass host de kaart voor haar, in Europa.",
-    "b2Title": "Wat wordt bewaard",
-    "b2Text": "Je voornaam, je telefoonnummer (om je kaart terug te vinden) en de geschiedenis van je bezoeken. Deze gegevens worden nooit gedeeld met een andere zaak.",
-    "b3Title": "Aanbiedingen",
-    "b3Text": "Je krijgt alleen aanbiedingen op je kaart als je dat bij de inschrijving hebt aanvaard.",
-    "b4Title": "Je gegevens wissen",
-    "b4Text": "Op elk moment via je kaart, met \"Mijn gegevens verwijderen\". Na 3 jaar zonder bezoek worden ze automatisch gewist.",
-    "b5Title": "Je taal",
-    "b5Text": "Als je met de keuzelijst een taal kiest, wordt die keuze een jaar bewaard in een voorkeurscookie (fp_locale), alleen op je toestel.",
-    "provisional": "Voorlopige pagina: het volledige privacybeleid (gegevens van de verantwoordelijke, bewaartermijnen, rechten, verwerkers) moet voor de lancering met een jurist worden opgesteld."
-  },
   "marquee": {
     "text": "Barbiers, cafés, bakkerijen, nagelstudio's, garages… {count} kaartsjablonen, in jouw kleuren."
   },

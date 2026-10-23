@@ -92,6 +92,13 @@
       "when": 1792699416388,
       "tag": "0012_merchant_options",
       "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1792777411777,
+      "tag": "0013_terms_acceptance",
+      "breakpoints": true
     }
   ]
 }

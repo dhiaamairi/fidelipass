@@ -11,6 +11,7 @@
   "stripeSignature": "Ungültige Stripe-Signatur",
   "hexColor": "Farbe im Format #RRGGBB erwartet",
   "accountEmail": "E-Mail-Adresse des Kontos fehlt",
+  "acceptTerms": "Akzeptieren Sie die AGB, um fortzufahren",
   "cursor": "Ungültiger Cursor",
   "unknownStore": "Unbekannte Filiale",
   "unknownStaff": "Unbekannter Mitarbeiter",

@@ -1,0 +1,263 @@
+{
+  "common": {
+    "missing": "nog in te vullen",
+    "updated": "Laatst bijgewerkt: {date}",
+    "nav": "Juridische documenten"
+  },
+  "nav": {
+    "notice": "Colofon",
+    "terms": "Voorwaarden",
+    "privacy": "Privacy",
+    "dpa": "Verwerkersovereenkomst"
+  },
+  "notice": {
+    "meta": "Colofon",
+    "title": "Colofon en wettelijke vermeldingen",
+    "subtitle": "Wie FidéliPass uitgeeft, wie het host en hoe je ons bereikt.",
+    "publisherTitle": "Uitgever van de dienst",
+    "fields": {
+      "name": "Handelsnaam of naam",
+      "form": "Rechtsvorm",
+      "registration": "Inschrijving",
+      "vat": "Btw",
+      "address": "Adres",
+      "phone": "Telefoon",
+      "email": "E-mail",
+      "publisher": "Verantwoordelijk uitgever"
+    },
+    "s1": {
+      "title": "Hosting",
+      "p1": "Applicatie en pagina's: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, Verenigde Staten (vercel.com). De servers die verzoeken verwerken staan in Parijs (Frankrijk).",
+      "p2": "Database en aanmelding van handelaars: Supabase, Inc. (supabase.com), op de infrastructuur van Amazon Web Services in Londen (Verenigd Koninkrijk)."
+    },
+    "s2": {
+      "title": "Intellectuele eigendom",
+      "p1": "De website, de software FidéliPass en hun teksten, afbeeldingen en logo's zijn beschermd door het auteursrecht en het merkenrecht. Elke reproductie zonder schriftelijke toestemming van {company} is verboden.",
+      "p2": "De namen, logo's en afbeeldingen van de zaken behoren toe aan elke zaak, die ze onder eigen verantwoordelijkheid aanlevert."
+    },
+    "s3": {
+      "title": "Persoonsgegevens en cookies",
+      "p1": "De verwerking van persoonsgegevens staat beschreven in de privacyverklaring. FidéliPass gebruikt geen advertentie- of analysecookies: alleen cookies die nodig zijn voor de dienst worden geplaatst (toegang tot je kaart of je omgeving, gekozen taal), waarvoor geen toestemming nodig is."
+    },
+    "s4": {
+      "title": "Contact",
+      "p1": "Voor vragen, klachten of het melden van onrechtmatige inhoud: {email}, of per post naar het adres van de uitgever."
+    }
+  },
+  "terms": {
+    "meta": "Voorwaarden",
+    "title": "Algemene gebruiks- en verkoopvoorwaarden",
+    "subtitle": "Het contract tussen FidéliPass en de zaken, en de kaartregels voor hun klanten.",
+    "s1": {
+      "title": "1. Voorwerp en aanvaarding",
+      "p1": "Deze voorwaarden regelen de toegang tot de dienst FidéliPass, uitgegeven door {company} (“FidéliPass”, “wij”), door de professionals die hem gebruiken voor hun spaarprogramma (“de Handelaar”), en het gebruik van de spaarkaarten door de klanten van die zaken (“de Klant”).",
+      "p2": "De Handelaar aanvaardt deze voorwaarden, en de verwerkersovereenkomst die er deel van uitmaakt, door bij het aanmaken van zijn account het daarvoor bedoelde vakje aan te vinken; de aanvaarde versie en de datum worden vastgelegd. De artikelen 1 tot en met 12 vormen een overeenkomst tussen professionals; artikel 13 richt zich tot de Klanten."
+    },
+    "s2": {
+      "title": "2. De dienst",
+      "p1": "FidéliPass levert digitale spaarkaarten (webkaart en, wanneer die optie beschikbaar is, Apple Wallet- of Google Wallet-kaarten), een toonbank-app voor medewerkers, een dashboard voor de Handelaar en het versturen van berichten naar Klanten die daarmee hebben ingestemd.",
+      "p2": "De inhoud van elk abonnement staat op de website en in de omgeving Abonnement. De dienst evolueert: we kunnen functies toevoegen, wijzigen of verwijderen, zonder een essentiële functie die al voor de lopende periode is betaald wezenlijk te beperken."
+    },
+    "s3": {
+      "title": "3. Account, toegang en medewerkers",
+      "p1": "De Handelaar meldt zich aan via een link die naar zijn e-mailadres wordt gestuurd. Hij houdt de toegang tot dat adres, de pincodes van zijn medewerkers en de gekoppelde toonbankapparaten vertrouwelijk, en meldt ons onverwijld elk onbevoegd gebruik.",
+      "p2": "De Handelaar is verantwoordelijk voor de handelingen die met zijn toegang en door zijn medewerkers worden verricht (stempels, beloningen, correcties, berichten). Hij kan op elk moment een apparaat of medewerker intrekken via zijn dashboard."
+    },
+    "s4": {
+      "title": "4. Prijzen, proefperiode en betaling",
+      "p1": "De geldende prijzen staan op de website en in de omgeving Abonnement, in euro exclusief belastingen. Een gratis proefperiode van 30 dagen wordt één keer per zaak aangeboden. Tijdens een schriftelijk aangekondigde gratis pilotfase is geen betaling verschuldigd.",
+      "p2": "Het abonnement is maandelijks of jaarlijks, vooraf te betalen met kaart of SEPA-incasso via onze betaaldienstverlener Stripe; FidéliPass ziet nooit kaartgegevens. Het wordt bij elke vervaldag automatisch verlengd. Facturen zijn beschikbaar via de omgeving Abonnement.",
+      "p3": "Bij te late betaling zijn van rechtswege boetes verschuldigd gelijk aan drie keer de Franse wettelijke rente en een forfaitaire vergoeding van € 40 voor invorderingskosten (artikel L. 441-10 van het Franse Wetboek van Koophandel). Bij een onbetaalde factuur worden wijzigingen in het dashboard en campagnes opgeschort tot betaling; de toonbank en de kaarten van de Klanten blijven werken."
+    },
+    "s5": {
+      "title": "5. Duur en opzegging",
+      "p1": "Het abonnement heeft geen verplichting na de lopende periode. De Handelaar kan het op elk moment opzeggen via de omgeving Abonnement: de opzegging gaat in aan het einde van de reeds betaalde periode, zonder terugbetaling van de begonnen periode.",
+      "p2": "We kunnen een account opschorten of sluiten bij een ernstige schending van deze voorwaarden (fraude, onrechtmatig gebruik, aantasting van de veiligheid van de dienst), na een ingebrekestelling die 15 dagen zonder gevolg is gebleven, of onmiddellijk in noodgevallen.",
+      "p3": "Vóór het einde van de overeenkomst kan de Handelaar zijn klantenlijst exporteren via zijn dashboard. De gegevens worden daarna gewist of geanonimiseerd volgens de verwerkersovereenkomst."
+    },
+    "s6": {
+      "title": "6. Verplichtingen van de Handelaar",
+      "p1": "De Handelaar verbindt zich ertoe:",
+      "l1": "de regels van zijn programma vast te leggen (stempels, punten, beloningen, bonussen) en de beloningen die zijn Klanten volgens die regels hebben verdiend te honoreren;",
+      "l2": "de regels na te leven die gelden voor zijn zaak en zijn spaarprogramma, met name het consumentenrecht en de gegevensbescherming;",
+      "l3": "alleen aanbiedingen te sturen naar Klanten die ermee hebben ingestemd, en alleen voor zijn eigen zaak;",
+      "l4": "zijn Klanten te informeren over het programma en hun rechten, bijvoorbeeld met de affiche van FidéliPass en de inschrijfpagina;",
+      "l5": "geen onrechtmatige inhoud te publiceren en over de rechten te beschikken op de namen, logo's en afbeeldingen die hij toevoegt."
+    },
+    "s7": {
+      "title": "7. Persoonsgegevens",
+      "p1": "Voor de gegevens van zijn Klanten en medewerkers is de Handelaar verwerkingsverantwoordelijke en treedt FidéliPass op als verwerker, volgens de verwerkersovereenkomst (artikel 28 AVG), die deel uitmaakt van deze voorwaarden.",
+      "p2": "Voor de gegevens van het account van de Handelaar (e-mail, facturatie, activiteitenlog) is FidéliPass verwerkingsverantwoordelijke, zoals beschreven in de privacyverklaring."
+    },
+    "s8": {
+      "title": "8. Beschikbaarheid en ondersteuning",
+      "p1": "We doen ons best om de dienst steeds beschikbaar te houden, zonder dat te kunnen garanderen: onderhoud en storingen bij onze leveranciers of netwerken kunnen hem onderbreken. De toonbank-app houdt handelingen vast zolang de verbinding wegvalt en verstuurt ze zodra die terug is.",
+      "p2": "Ondersteuning gebeurt per e-mail via {email}, op werkdagen."
+    },
+    "s9": {
+      "title": "9. Aansprakelijkheid",
+      "p1": "FidéliPass heeft een inspanningsverbintenis. Zijn aansprakelijkheid kan alleen worden ingeroepen bij bewezen fout en dekt alleen directe schade; ze is, voor alle schade samen, beperkt tot de bedragen die de Handelaar betaalde in de 12 maanden vóór de schadeveroorzakende gebeurtenis.",
+      "p2": "We zijn niet aansprakelijk voor diensten van derden (Apple, Google, operatoren, browsers, betaal- of verzenddienstverleners), noch voor de beslissingen van de Handelaar over zijn programma en beloningen. Deze beperkingen gelden niet bij grove schuld of opzet."
+    },
+    "s10": {
+      "title": "10. Intellectuele eigendom",
+      "p1": "FidéliPass blijft de enige eigenaar van de software, de website en hun inhoud; de Handelaar krijgt een persoonlijk, niet-overdraagbaar gebruiksrecht voor de duur van zijn abonnement. De Handelaar blijft eigenaar van zijn merken, logo's en afbeeldingen, en staat ons toe ze alleen te gebruiken om de dienst te leveren (kaarten, inschrijfpagina's, berichten)."
+    },
+    "s11": {
+      "title": "11. Wijziging van de voorwaarden",
+      "p1": "We kunnen deze voorwaarden wijzigen. De Handelaar wordt per e-mail of in zijn dashboard minstens 30 dagen vóór de inwerkingtreding van een belangrijke wijziging verwittigd; als hij die weigert, kan hij zijn abonnement vóór die datum opzeggen. Gebruik van de dienst na die datum geldt als aanvaarding."
+    },
+    "s12": {
+      "title": "12. Toepasselijk recht en geschillen",
+      "p1": "Deze voorwaarden vallen onder het Franse recht. Bij een geschil zoeken de partijen eerst een minnelijke oplossing; lukt dat niet, dan wordt het geschil voorgelegd aan de bevoegde rechtbanken van de plaats van de zetel van de uitgever."
+    },
+    "s13": {
+      "title": "13. Voor de Klanten van de zaken",
+      "p1": "De spaarkaart is gratis. Het programma (aantal stempels of punten, beloningen, bonussen, doorverwijzingen) wordt bepaald door de zaak, die als enige de beloningen toekent; FidéliPass levert alleen het hulpmiddel.",
+      "p2": "Stempels, punten en beloningen hebben geen geldwaarde: ze kunnen niet worden ingewisseld voor geld, overgedragen of gebruikt in een andere zaak. De zaak kan haar programma wijzigen of stopzetten; een lopende kaart behoudt het doel dat bij het aanmaken werd vastgelegd. Frauduleus gebruik kan leiden tot het annuleren van de betrokken stempels.",
+      "p3": "Je kunt je gegevens op elk moment verwijderen via je kaart (“Mijn gegevens verwijderen”); niet gebruikte stempels gaan dan verloren. Je gegevens worden verwerkt zoals beschreven in de privacyverklaring."
+    }
+  },
+  "privacy": {
+    "meta": "Privacy",
+    "title": "Privacyverklaring",
+    "subtitle": "Welke gegevens we verwerken, waarom, hoe lang, en hoe je je rechten uitoefent.",
+    "s1": {
+      "title": "Kort samengevat",
+      "l1": "Je spaarkaart hoort bij het programma van de zaak waar je je hebt ingeschreven: die zaak beslist hoe je gegevens worden gebruikt; FidéliPass host en verwerkt ze in haar opdracht.",
+      "l2": "We verkopen geen gegevens, tonen geen advertenties en gebruiken geen advertentietrackers of analysetools.",
+      "l3": "Je ontvangt alleen aanbiedingen als je daarmee hebt ingestemd, en je kunt je gegevens op elk moment verwijderen via je kaart."
+    },
+    "s2": {
+      "title": "Wie verantwoordelijk is",
+      "p1": "Voor de gegevens van de klanten van een zaak (spaarkaart) is die zaak de verwerkingsverantwoordelijke; haar naam staat op je kaart. FidéliPass, uitgegeven door {company}, treedt op als haar verwerker (artikel 28 AVG).",
+      "p2": "Voor de gegevens van de handelaars die FidéliPass gebruiken (account, facturatie) is {company}, {address}, de verwerkingsverantwoordelijke. Contact: {email}."
+    },
+    "s3": {
+      "title": "Klanten van de zaken: verwerkte gegevens",
+      "l1": "Je voornaam en je telefoonnummer, om je te herkennen en je kaart terug te vinden.",
+      "l2": "Je e-mailadres en je verjaardag (dag en maand, zonder jaar), alleen als je ze opgeeft.",
+      "l3": "De geschiedenis van je kaart: bezoeken, stempels of punten, beloningen, doorverwijzingen, en het bedrag van je aankopen als de zaak dat registreert.",
+      "l4": "Je toestemming om aanbiedingen te ontvangen, met de datum, en je taal.",
+      "l5": "De technische gegevens die nodig zijn voor meldingen als je ze inschakelt (technisch adres van je browser), of voor de Wallet-kaart als je die toevoegt.",
+      "l6": "Beveiligingsgegevens: je IP-adres, onomkeerbaar omgezet in een vingerafdruk om misbruik te beperken, en een anti-botcontrole bij de inschrijving."
+    },
+    "s4": {
+      "title": "Klanten van de zaken: waarom en op welke grondslag",
+      "l1": "Je kaart bijhouden, je stempels toevoegen en je beloningen geven: uitvoering van het spaarprogramma waaraan je deelneemt.",
+      "l2": "Je berichten sturen over je kaart (beloning beschikbaar, code om ze terug te vinden): uitvoering van het programma.",
+      "l3": "Je aanbiedingen, herinneringen of een verjaardagsbericht sturen: je toestemming, die je op elk moment kunt intrekken.",
+      "l4": "Fraude voorkomen en de dienst beschermen: gerechtvaardigd belang van de zaak en van FidéliPass.",
+      "l5": "De zaak statistieken geven over haar programma (bezoeken, omzet, terugkeerpercentage): gerechtvaardigd belang van de zaak."
+    },
+    "s5": {
+      "title": "Handelaars: verwerkte gegevens",
+      "p1": "E-mailadres van het account, naam en adres van de zaak, logo en afbeeldingen, namen van medewerkers (hun pincodes worden alleen als vingerafdruk bewaard), toonbankapparaten, activiteitenlog, taal, en abonnementsgegevens die Stripe doorgeeft (FidéliPass ziet nooit kaartnummers).",
+      "p2": "Doeleinden: de dienst en ondersteuning leveren (uitvoering van de overeenkomst), factureren (wettelijke verplichting), accounts beveiligen (gerechtvaardigd belang), service-e-mails sturen zoals het maandagrapport (uitvoering van de overeenkomst)."
+    },
+    "s6": {
+      "title": "Ontvangers en verwerkers",
+      "p1": "De gegevens van een klant zijn alleen toegankelijk voor de betrokken zaak, haar medewerkers en, voor onderhoud, FidéliPass; ze worden nooit gedeeld met een andere zaak. We werken met de volgende leveranciers:",
+      "l1": "Vercel Inc.: hosting van de applicatie (servers in Parijs, bedrijf in de Verenigde Staten).",
+      "l2": "Supabase, Inc.: database en aanmelding van handelaars (Londen, Verenigd Koninkrijk).",
+      "l3": "Cloudflare, Inc.: anti-botcontrole bij de inschrijving (Turnstile).",
+      "l4": "Brevo (Sendinblue SAS, Frankrijk): versturen van e-mails en, als die optie is ingeschakeld, sms'en.",
+      "l5": "Inngest, Inc.: starten van geplande taken (ontvangt alleen technische identificatoren).",
+      "l6": "Stripe: betaling van de abonnementen van handelaars.",
+      "l7": "Functional Software, Inc. (Sentry): opvolgen van technische fouten, zonder voornamen of telefoonnummers.",
+      "l8": "Meldingsdiensten van browsers (Google, Apple, Mozilla, Microsoft) om versleutelde meldingen af te leveren, als je ze inschakelt; Apple en Google voor Wallet-kaarten, als je er een toevoegt."
+    },
+    "s7": {
+      "title": "Doorgifte buiten de Europese Unie",
+      "p1": "De database wordt gehost in het Verenigd Koninkrijk, waarvoor een adequaatheidsbesluit van de Europese Commissie geldt. Sommige leveranciers zijn Amerikaanse bedrijven: die doorgiften vallen onder het EU-VS-kader voor gegevensbescherming (Data Privacy Framework) of de modelcontractbepalingen van de Europese Commissie."
+    },
+    "s8": {
+      "title": "Bewaartermijnen",
+      "l1": "Gegevens van een klant: zolang zijn kaart wordt gebruikt. Ze worden automatisch geanonimiseerd na 3 jaar zonder bezoek, of meteen op verzoek; de bezoekgeschiedenis wordt dan zonder enig identiteitsgegeven bewaard voor de boekhouding van de zaak.",
+      "l2": "Verificatiecodes en misbruiklimieten: verwijderd binnen een dag na het verlopen.",
+      "l3": "Account van een handelaar: zolang de overeenkomst loopt, daarna gewist of geanonimiseerd, behalve facturen en boekhoudstukken die 10 jaar worden bewaard (artikel L. 123-22 van het Franse Wetboek van Koophandel).",
+      "l4": "Versleutelde back-ups van de database: maximaal 30 dagen bewaard."
+    },
+    "s9": {
+      "title": "Cookies en opslag op je apparaat",
+      "p1": "FidéliPass gebruikt alleen cookies en lokale opslag die nodig zijn voor de dienst, waarvoor geen toestemming nodig is: een ondertekende cookie die je toegang geeft tot je kaart, sessiecookies voor de handelaarsomgeving en de toonbank, een cookie die je gekozen taal onthoudt (1 jaar), en lokale opslag waarmee de toonbank offline werkt. Geen advertentie- of analysecookies."
+    },
+    "s10": {
+      "title": "Je rechten",
+      "p1": "Je hebt recht op inzage, rectificatie, wissing, beperking, bezwaar en overdraagbaarheid van je gegevens, en je kunt je toestemming voor aanbiedingen op elk moment intrekken. Via je kaart wist “Mijn gegevens verwijderen” je identiteit meteen.",
+      "p2": "Om je rechten uit te oefenen, wend je je tot de zaak waar je je kaart hebt, of schrijf je ons via {email}: we sturen je verzoek door naar de zaak en helpen haar binnen een maand te antwoorden.",
+      "p3": "Als je vindt dat je rechten niet worden gerespecteerd, kun je een klacht indienen bij de CNIL (www.cnil.fr) of bij de gegevensbeschermingsautoriteit van je land."
+    },
+    "s11": {
+      "title": "Beveiliging",
+      "p1": "Versleutelde verbindingen (HTTPS), strikte scheiding van de gegevens van elke zaak in de database, pincodes, apparaattokens en verificatiecodes alleen als vingerafdruk bewaard, een onwijzigbaar logboek van handelingen, beperkte technische toegang en versleutelde back-ups."
+    }
+  },
+  "dpa": {
+    "meta": "Verwerkersovereenkomst",
+    "title": "Verwerkersovereenkomst",
+    "subtitle": "De verbintenissen van FidéliPass tegenover elke zaak voor de gegevens van haar klanten (artikel 28 AVG).",
+    "s1": {
+      "title": "1. Partijen en voorwerp",
+      "p1": "Deze overeenkomst maakt deel uit van de voorwaarden die de Handelaar (de “verwerkingsverantwoordelijke”) heeft aanvaard. Ze bepaalt onder welke voorwaarden {company}, uitgever van FidéliPass (de “verwerker”), persoonsgegevens in zijn opdracht verwerkt."
+    },
+    "s2": {
+      "title": "2. Beschrijving van de verwerking",
+      "l1": "Voorwerp: beheer van het spaarprogramma van de Handelaar (kaarten, stempels of punten, beloningen, berichten, statistieken).",
+      "l2": "Duur: die van het abonnement, plus de tijd om de gegevens terug te geven en te wissen (artikel 10).",
+      "l3": "Betrokkenen: de klanten van de Handelaar die aan zijn programma deelnemen, en zijn medewerkers die de toonbank gebruiken.",
+      "l4": "Gegevens: voornaam, telefoon, optioneel e-mailadres en verjaardag, kaartgeschiedenis, optionele aankoopbedragen, toestemming voor aanbiedingen, taal, technische meldingsgegevens; voor medewerkers naam en vingerafdruk van de pincode. Geen gevoelige gegevens in de zin van artikel 9 AVG.",
+      "l5": "Handelingen: verzameling bij inschrijving, registratie, bewaring, raadpleging, versturen van berichten, statistieken, anonimisering en wissing."
+    },
+    "s3": {
+      "title": "3. Instructies van de Handelaar",
+      "p1": "De verwerker verwerkt de gegevens alleen op gedocumenteerde instructie van de Handelaar: de voorwaarden, deze overeenkomst en de instellingen die de Handelaar in zijn dashboard kiest. Hij brengt de Handelaar onmiddellijk op de hoogte als hij meent dat een instructie inbreuk maakt op de regelgeving. Hij gebruikt de gegevens nooit voor eigen doeleinden of voor een andere zaak."
+    },
+    "s4": {
+      "title": "4. Vertrouwelijkheid",
+      "p1": "De personen die toegang hebben tot de gegevens zijn gebonden aan een geheimhoudingsplicht en raadplegen ze alleen wanneer nodig (onderhoud, ondersteuning op verzoek van de Handelaar)."
+    },
+    "s5": {
+      "title": "5. Beveiliging (artikel 32 AVG)",
+      "p1": "De verwerker neemt met name de volgende maatregelen:",
+      "l1": "versleuteling van de communicatie (HTTPS);",
+      "l2": "scheiding van de gegevens van elke zaak op databaseniveau;",
+      "l3": "pincodes, apparaattokens en verificatiecodes alleen als vingerafdruk bewaard;",
+      "l4": "onwijzigbaar logboek van handelingen en logboek van gevoelige acties;",
+      "l5": "geen voornamen of telefoonnummers in technische logs, IP-adressen omgezet in vingerafdrukken;",
+      "l6": "versleutelde back-ups en beperkte beheerderstoegang."
+    },
+    "s6": {
+      "title": "6. Subverwerkers",
+      "p1": "De Handelaar staat het gebruik toe van de subverwerkers die in de privacyverklaring staan. De verwerker brengt hem minstens 30 dagen vooraf per e-mail of in het dashboard op de hoogte van elke toevoeging of vervanging; de Handelaar kan bezwaar maken door zijn abonnement op te zeggen. Elke subverwerker is gebonden aan dezelfde verplichtingen inzake gegevensbescherming."
+    },
+    "s7": {
+      "title": "7. Rechten van betrokkenen",
+      "p1": "Met het dashboard kan de Handelaar een klant opzoeken, zijn gegevens inzien, exporteren en anonimiseren; elke klant kan zijn gegevens ook verwijderen via zijn kaart. De verwerker stuurt elk rechtstreeks ontvangen verzoek onverwijld door naar de Handelaar en helpt hem te antwoorden."
+    },
+    "s8": {
+      "title": "8. Datalek",
+      "p1": "De verwerker meldt de Handelaar elk datalek uiterlijk 48 uur nadat hij er kennis van heeft genomen, met de beschikbare informatie (aard, categorieën en geschat aantal betrokkenen, waarschijnlijke gevolgen, genomen maatregelen), zodat de Handelaar het zo nodig kan melden aan de toezichthoudende autoriteit en aan de betrokkenen."
+    },
+    "s9": {
+      "title": "9. Bijstand",
+      "p1": "De verwerker helpt de Handelaar naar vermogen bij een gegevensbeschermingseffectbeoordeling of bij het raadplegen van de toezichthoudende autoriteit wanneer dat nodig is, en bezorgt hem de informatie die nodig is om de naleving van deze overeenkomst aan te tonen."
+    },
+    "s10": {
+      "title": "10. Einde van de overeenkomst",
+      "p1": "Vóór het einde van zijn abonnement kan de Handelaar de gegevens van zijn klanten exporteren via zijn dashboard. Binnen 30 dagen na het einde van de overeenkomst wist of anonimiseert de verwerker die gegevens, tenzij een wettelijke bewaarplicht geldt; back-ups verdwijnen uiterlijk 30 dagen later."
+    },
+    "s11": {
+      "title": "11. Audit",
+      "p1": "De Handelaar kan de informatie opvragen die nodig is om de naleving van deze overeenkomst te controleren. Een audit kan maximaal één keer per jaar, behalve na een datalek, worden uitgevoerd door de Handelaar of door een onafhankelijke auditor met geheimhoudingsplicht, op zijn kosten en met een opzegtermijn van 30 dagen."
+    },
+    "s12": {
+      "title": "12. Doorgifte",
+      "p1": "De gegevens worden gehost in de Europese Unie of het Verenigd Koninkrijk (adequaatheidsbesluit). Elke doorgifte naar een ander land valt onder een adequaatheidsbesluit, het Data Privacy Framework of de modelcontractbepalingen van de Europese Commissie."
+    },
+    "s13": {
+      "title": "13. Verplichtingen van de Handelaar",
+      "p1": "De Handelaar levert gegevens aan die eerlijk zijn verzameld, informeert zijn klanten (affiche, inschrijfpagina, privacyverklaring), stuurt alleen aanbiedingen naar klanten die ermee hebben ingestemd en zorgt voor de beveiliging van zijn eigen toegang en die van zijn medewerkers."
+    }
+  }
+}

@@ -35,6 +35,8 @@ CREATE TABLE merchants (
   logo_url            text,                              -- URL HTTPS publique (exigée par Google)
   stripe_customer_id  text UNIQUE,
   automations         jsonb NOT NULL DEFAULT '{}',       -- messages automatiques (lib/dashboard/automations.ts)
+  terms_accepted_at   timestamptz,                       -- conditions générales + sous-traitance acceptées
+  terms_version       text,                              -- version acceptée (lib/legal/entity.ts)
   created_at          timestamptz NOT NULL DEFAULT now()
 );
 

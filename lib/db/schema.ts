@@ -69,6 +69,9 @@ export const merchants = pgTable("merchants", {
   stripeCustomerId: text("stripe_customer_id").unique(),
   // Messages automatiques réglés par le patron (lib/dashboard/automations.ts) ; {} = textes par défaut.
   automations: jsonb("automations").notNull().default({}),
+  // Acceptation des conditions générales et de l'accord de sous-traitance à la création du compte.
+  termsAcceptedAt: timestamp("terms_accepted_at", { withTimezone: true }),
+  termsVersion: text("terms_version"),
   createdAt: createdAt(),
 });
 

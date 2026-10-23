@@ -76,6 +76,7 @@
     "reward": "Reward",
     "rewardPlaceholder": "A free haircut",
     "stamps": "Stamps",
+    "acceptTerms": "I accept the FidéliPass <terms>terms</terms> and <dpa>data processing agreement</dpa>.",
     "submit": "Create my business"
   },
   "overview": {

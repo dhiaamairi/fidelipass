@@ -11,6 +11,7 @@
   "stripeSignature": "Invalid Stripe signature",
   "hexColor": "#RRGGBB colour expected",
   "accountEmail": "Account email missing",
+  "acceptTerms": "Accept the terms to continue",
   "cursor": "Invalid cursor",
   "unknownStore": "Unknown shop",
   "unknownStaff": "Unknown employee",
