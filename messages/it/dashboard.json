@@ -94,6 +94,10 @@
     "rewards": "Premi consegnati",
     "returnRate": "Tasso di ritorno",
     "returnRateHint": "clienti tornati, 30 giorni",
+    "revenue": "Fatturato",
+    "revenueHint": "{count} visite con importo su {visits}",
+    "revenueEmpty": "Inserisci l'importo alla cassa per seguirlo",
+    "averageBasket": "Scontrino medio",
     "atRisk": "Clienti da ricontattare",
     "seeAll": "Vedi tutti",
     "atRiskHint": "Non tornati da più di 30 giorni.",
@@ -234,6 +238,7 @@
       "columns": {
         "firstName": "Nome",
         "phone": "Telefono",
+        "email": "E-mail",
         "balance": "Saldo",
         "goal": "Obiettivo",
         "lastVisit": "Ultima visita",
@@ -253,11 +258,14 @@
       "counter_qr": "QR della cassa",
       "nfc": "NFC",
       "enroll": "benvenuto",
-      "dashboard": "dashboard"
+      "dashboard": "dashboard",
+      "referral": "passaparola"
     },
     "notFound": "Cliente non trovato o eliminato.",
     "since": "Cliente dal {date}",
     "phone": "Telefono",
+    "email": "E-mail",
+    "emailOptedOut": "disiscritto dalle e-mail",
     "lastVisit": "Ultima visita",
     "offers": "Offerte sulla carta",
     "offersAccepted": "Accettate il {date}",
@@ -572,6 +580,7 @@
     "redeem": "Premio utilizzato",
     "adjust": "Correzione {delta}",
     "welcome": "Benvenuto {delta}",
+    "referral": "Passaparola {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Annullata",
     "deletedCustomer": "Cliente eliminato",
@@ -583,7 +592,8 @@
       "nfc": "NFC (carta o espositore)",
       "scanner_usb": "Lettore di codici",
       "dashboard": "Dashboard",
-      "enroll": "Iscrizione"
+      "enroll": "Iscrizione",
+      "referral": "Passaparola"
     }
   },
   "settings": {
@@ -622,6 +632,11 @@
         "enables": "Carta in Android, notifiche",
         "provider": "Account Google Wallet (emittente) e account di servizio Google Cloud"
       },
+      "web_push": {
+        "name": "Notifiche web",
+        "enables": "Notifiche della carta web senza Wallet (Android, e iPhone se la carta è nella schermata Home), gratuite",
+        "provider": "Chiavi VAPID (npm run push:keys)"
+      },
       "scheduler": {
         "name": "Attività pianificate",
         "enables": "Compleanno, promemoria per gli assenti, report del lunedì, controllo dei saldi",
@@ -629,7 +644,7 @@
       },
       "email": {
         "name": "Email",
-        "enables": "Report del lunedì, messaggi sull'abbonamento",
+        "enables": "Report del lunedì, messaggi sull'abbonamento, e-mail ai clienti (link della carta, premi, codice di recupero gratuito)",
         "provider": "Brevo (chiave API)"
       },
       "sms": {

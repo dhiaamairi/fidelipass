@@ -213,7 +213,7 @@ export async function staffActivityWithinTx(tx: Tx, days: number) {
   const rows = await tx.execute<{ id: string; name: string; role: StaffRole; earns: number; voids: number }>(sql`
     SELECT s.id, s.name, s.role,
       (SELECT count(*) FROM transactions t
-        WHERE t.staff_id = s.id AND t.type = 'earn' AND t.method <> 'enroll' AND t.voided_at IS NULL
+        WHERE t.staff_id = s.id AND t.type = 'earn' AND t.method NOT IN ('enroll', 'referral') AND t.voided_at IS NULL
           AND t.created_at >= now() - make_interval(days => ${days}))::int AS earns,
       (SELECT count(*) FROM transactions t
         WHERE t.voided_by = s.id AND t.voided_at >= now() - make_interval(days => ${days}))::int AS voids

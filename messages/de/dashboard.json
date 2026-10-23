@@ -94,6 +94,10 @@
     "rewards": "Vergebene Prämien",
     "returnRate": "Wiederkehrrate",
     "returnRateHint": "zurückgekehrte Kunden, 30 Tage",
+    "revenue": "Umsatz",
+    "revenueHint": "{count} Besuche mit Betrag von {visits}",
+    "revenueEmpty": "Geben Sie den Betrag an der Kasse ein, um ihn zu verfolgen",
+    "averageBasket": "Durchschnittlicher Einkauf",
     "atRisk": "Zu erinnernde Kunden",
     "seeAll": "Alle anzeigen",
     "atRiskHint": "Seit über 30 Tagen nicht wiedergekommen.",
@@ -234,6 +238,7 @@
       "columns": {
         "firstName": "Vorname",
         "phone": "Telefon",
+        "email": "E-Mail",
         "balance": "Stand",
         "goal": "Ziel",
         "lastVisit": "Letzter Besuch",
@@ -253,11 +258,14 @@
       "counter_qr": "Kassen-QR",
       "nfc": "NFC",
       "enroll": "Willkommen",
-      "dashboard": "Dashboard"
+      "dashboard": "Dashboard",
+      "referral": "Empfehlung"
     },
     "notFound": "Kunde nicht gefunden oder gelöscht.",
     "since": "Kunde seit {date}",
     "phone": "Telefon",
+    "email": "E-Mail",
+    "emailOptedOut": "von E-Mails abgemeldet",
     "lastVisit": "Letzter Besuch",
     "offers": "Angebote auf der Karte",
     "offersAccepted": "Akzeptiert am {date}",
@@ -572,6 +580,7 @@
     "redeem": "Prämie eingelöst",
     "adjust": "Korrektur {delta}",
     "welcome": "Willkommen {delta}",
+    "referral": "Empfehlung {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Storniert",
     "deletedCustomer": "Gelöschter Kunde",
@@ -583,7 +592,8 @@
       "nfc": "NFC (Karte oder Aufsteller)",
       "scanner_usb": "Handscanner",
       "dashboard": "Dashboard",
-      "enroll": "Anmeldung"
+      "enroll": "Anmeldung",
+      "referral": "Empfehlung"
     }
   },
   "settings": {
@@ -622,6 +632,11 @@
         "enables": "Karte in Android, Benachrichtigungen",
         "provider": "Google-Wallet-Konto (Aussteller) und Google-Cloud-Dienstkonto"
       },
+      "web_push": {
+        "name": "Web-Benachrichtigungen",
+        "enables": "Benachrichtigungen der Webkarte ohne Wallet (Android und iPhone, wenn die Karte auf dem Home-Bildschirm liegt), kostenlos",
+        "provider": "VAPID-Schlüssel (npm run push:keys)"
+      },
       "scheduler": {
         "name": "Geplante Aufgaben",
         "enables": "Geburtstag, Erinnerung an Abwesende, Montagsbericht, Kontrolle der Stände",
@@ -629,7 +644,7 @@
       },
       "email": {
         "name": "E-Mails",
-        "enables": "Montagsbericht, Nachrichten zum Abonnement",
+        "enables": "Montagsbericht, Nachrichten zum Abonnement, E-Mails an Kunden (Kartenlink, Prämien, kostenloser Wiederherstellungscode)",
         "provider": "Brevo (API-Schlüssel)"
       },
       "sms": {

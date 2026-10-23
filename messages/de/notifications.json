@@ -4,7 +4,9 @@
   },
   "wallet": {
     "redeemHeader": "Prämie eingelöst",
-    "redeemBody": "Danke! Ihre Karte startet eine neue Runde."
+    "redeemBody": "Danke! Ihre Karte startet eine neue Runde.",
+    "referralHeader": "Danke für die Empfehlung!",
+    "referralBody": "Ihr Freund war bei {merchant}: Ihr Bonus ist auf Ihrer Karte."
   },
   "pass": {
     "description": "Treuekarte {merchant}",
@@ -29,6 +31,18 @@
     "weekly_report": {
       "subject": "{merchant}: Ihre FidéliPass-Woche ({visits} Besuche)",
       "text": "Guten Tag,\n\nhier ist Ihre Woche vom {weekStart} bis {weekEnd}:\n\n- Besuche: {visits} ({trend} im Vergleich zur Vorwoche, {visitsPrevious} Besuche)\n- Neue Kunden: {newCustomers}\n- Vergebene Prämien: {rewards}\n- Nach einer Erinnerung zurückgekehrte Kunden: {winbackReturned}\n- Zu erinnernde Kunden (seit 30 Tagen nicht da): {atRisk}\n\nDie Details finden Sie in Ihrem Dashboard.\n\nIhr FidéliPass-Team"
+    },
+    "card_welcome": {
+      "subject": "Ihre Treuekarte von {merchant}",
+      "text": "Guten Tag {firstName},\n\nIhre Treuekarte von {merchant} ist bereit.{message}\n\nBewahren Sie diese E-Mail auf: Dieser Link öffnet Ihre Karte auf jedem Telefon.\n{cardUrl}\n\nBis bald bei {merchant}!\n\n—\nKeine E-Mails mehr von {merchant} erhalten: {unsubscribeUrl}"
+    },
+    "card_message": {
+      "subject": "{merchant}: {header}",
+      "text": "Guten Tag {firstName},\n\n{body}\n\nIhre Karte: {cardUrl}\n\n—\n{merchant}\nKeine E-Mails mehr von {merchant} erhalten: {unsubscribeUrl}"
+    },
+    "otp": {
+      "subject": "{merchant}: Ihr Code {code}",
+      "text": "Guten Tag,\n\nIhr Code, um Ihre Treuekarte von {merchant} wiederzufinden: {code}\nEr ist 10 Minuten gültig. Geben Sie ihn an niemanden weiter.\n\nWenn Sie nichts angefordert haben, ignorieren Sie diese E-Mail."
     }
   },
   "trend": {

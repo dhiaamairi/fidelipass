@@ -42,5 +42,8 @@
   "bonusTime": "Invalid time (HH:MM)",
   "bonusDays": "Choose at least one day",
   "bonusBothTimes": "Enter the start and the end",
-  "bonusEndAfterStart": "The end must come after the start"
+  "bonusEndAfterStart": "The end must come after the start",
+  "pushEndpoint": "Notification address rejected",
+  "email": "Invalid email address",
+  "unsubscribeLink": "Invalid unsubscribe link"
 }

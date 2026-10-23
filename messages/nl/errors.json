@@ -27,6 +27,7 @@
   "OTP_EXPIRED": "Code verlopen, vraag een nieuwe aan",
   "RATE_LIMITED": "Te veel pogingen, even geduld",
   "WALLET_UNAVAILABLE": "Toevoegen aan Wallet is nu niet mogelijk, je webkaart werkt wel",
+  "PUSH_UNAVAILABLE": "Meldingen zijn nu niet beschikbaar, je kaart werkt wel",
   "BILLING_UNAVAILABLE": "Online betalen is nu niet mogelijk, probeer het later opnieuw",
   "INTERNAL_ERROR": "Onverwachte fout, probeer het opnieuw",
   "CAMPAIGN_QUOTA_REACHED": "Deze week zijn al twee campagnes verstuurd: je klanten krijgen nooit meer dan twee berichten per week",

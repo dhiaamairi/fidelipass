@@ -60,6 +60,7 @@
     "pointsAdded": "+{count} {unit}",
     "flash": "{added} · {balance} / {goal}",
     "unlocked": "Premio sbloccato!",
+    "referral": "di cui {count} di passaparola, offerto anche a chi l'ha invitato",
     "rewardGiven": "Premio consegnato: {reward}",
     "voided": "Operazione annullata · {balance} / {goal}",
     "fallbackTitle": "Carta",
@@ -71,6 +72,7 @@
     "useReward": "Usa il premio",
     "undo": "Annulla",
     "amount": "Importo dell'acquisto (€)",
+    "amountOptional": "Importo dell'acquisto (facoltativo)",
     "amountPlaceholder": "12,50",
     "addPoints": "Aggiungi i punti",
     "addStamp": {

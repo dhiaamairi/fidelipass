@@ -37,7 +37,7 @@ async function cardVolume(tx: Tx): Promise<DashboardAlert[]> {
           RANGE BETWEEN interval '24 hours' PRECEDING AND CURRENT ROW) AS n
       FROM transactions t
       WHERE t.created_at > now() - make_interval(days => ${ALERT_DAYS + 1})
-        AND t.type IN ('earn', 'redeem') AND t.method <> 'enroll'
+        AND t.type IN ('earn', 'redeem') AND t.method NOT IN ('enroll', 'referral')
     )
     SELECT cu.id AS customer_id, cu.first_name, max(o.n)::int AS max_ops, max(o.created_at) AS last_at
     FROM ops o

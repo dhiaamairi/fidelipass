@@ -1933,6 +1933,9 @@
     "goalHint": "Solo nuove carte: le carte in corso mantengono il loro obiettivo.",
     "welcomeStamps": "Timbri in omaggio all'iscrizione",
     "welcomePoints": "Punti in omaggio all'iscrizione",
+    "referralStamps": "Passaparola (timbri offerti)",
+    "referralPoints": "Passaparola (punti offerti)",
+    "referralHint": "Al cliente E all'amico che fa iscrivere, alla prima visita dell'amico.",
     "cooldown": "Intervallo tra due timbri (minuti)",
     "cooldownHint": "Evita i timbri doppi. 0 = nessun intervallo.",
     "maxPerDay": "Massimo al giorno e per carta",
@@ -2278,5 +2281,14 @@
     "needBoth": "Indica l'inizio e la fine",
     "endAfterStart": "La fine deve seguire l'inizio",
     "incomplete": "Regola incompleta"
+  },
+  "options": {
+    "title": "Opzioni",
+    "intro": "Attiva solo ciò che vuoi proporre. Finché un'opzione è disattivata, nulla cambia per i tuoi clienti né alla cassa.",
+    "referral": "Passaparola",
+    "referralHint": "I tuoi clienti condividono un link; alla prima visita dell'amico, lui e chi l'ha invitato ricevono un bonus.",
+    "amount": "Importo dell'acquisto alla cassa",
+    "amountHint": "Un campo facoltativo sotto il pulsante del timbro, per seguire fatturato e scontrino medio.",
+    "amountPoints": "Sempre richiesto: i punti ne dipendono."
   }
 }
