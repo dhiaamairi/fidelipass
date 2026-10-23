@@ -1,8 +1,23 @@
 // Calculs d'affichage côté navigateur : carte, délais, messages d'erreur.
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { buttonClass } from "@/components/ui";
 import { ApiClientError, errorText, formatDelay } from "@/lib/client/api";
-import { detectPlatform, progressPercent, remainingLabel, stampSlots, walletOrder } from "@/lib/client/card";
+import {
+  detectPlatform,
+  progressPercent,
+  remainingLabel,
+  stampSlots,
+  WALLET_BADGE_HEIGHT,
+  WALLET_BADGE_VIEWBOX,
+  walletBadge,
+  walletOrder,
+  type WalletKind,
+} from "@/lib/client/card";
 import { translator } from "@/lib/i18n/catalog";
+import { LOCALES, type Locale } from "@/lib/i18n/config";
 
 const common = translator("fr", "common");
 
@@ -98,5 +113,71 @@ describe("walletOrder", () => {
   it("omet un Wallet non configuré", () => {
     expect(walletOrder("android", { apple: true, google: false })).toEqual(["apple"]);
     expect(walletOrder("ios", { apple: false, google: false })).toEqual([]);
+  });
+});
+
+describe("walletBadge", () => {
+  const BADGES = join(process.cwd(), "public", "wallet", "badges");
+  const KINDS: WalletKind[] = ["apple", "google"];
+  // Empreintes des fichiers tels que livrés par Apple (Add-to-Apple-Wallet.zip) et Google
+  // (add-to-wallet-svg.zip, version condensée « add-wallet-badge ») : un badge ne se modifie pas.
+  const OFFICIAL: Record<Locale, Record<WalletKind, string>> = {
+    fr: {
+      apple: "a3012ff265f1b55d9fee01818439505eb4294f29bc0f412fea69a9882f45e065", // FR_Add_to_Apple_Wallet_RGB_102921.svg
+      google: "3bd51e93e8412d714d816e2d62c208ab60920d81f5889ae7c072efcd9499dcf0", // frFR_add_to_google_wallet_add-wallet-badge.svg
+    },
+    en: {
+      apple: "052b3b446860fd2f9b49c2f0336038947623a5a9433ee3583585b8552ff6f506", // US-UK_Add_to_Apple_Wallet_RGB_101421.svg
+      google: "1d6e1e9c6da8e8b20abd49607d80d339aec46594ee03bf85f3115460fb22abb3", // enGB_add_to_google_wallet_add-wallet-badge.svg
+    },
+    it: {
+      apple: "c1ab77ab71bae695c478ad47a12b25cc1de9831731cb1ab1bfa47d2e70d27805", // IT_Add_to_Apple_Wallet_RGB_101821.svg
+      google: "4b7548890dbd88f4b7b8c2722df6730b821f5e334016e692d445b5bcb47243d1", // it_add_to_google_wallet_add-wallet-badge.svg
+    },
+    de: {
+      apple: "cbb0a4cd86a5785b78057d5a82975d67eac15253fb705a829a85b1d512ddce52", // DE_Add_to_Apple_Wallet_RGB_101421.svg
+      google: "8ad2913864b48714d490e590dc5870c7252babf91213183c8890795b0b0698b8", // de_add_to_google_wallet_add-wallet-badge.svg
+    },
+    nl: {
+      apple: "ff2d79f592600ae7c9553e0f18f1f5a9e5fb82bdc6f301a428fde6462438d2ad", // NL_Add_to_Apple_Wallet_RGB_101921.svg
+      google: "b63ccccd5bf7818829e01e79c25be070e8476ce4d6fddec4899b8bfcb0992745", // nl_add_to_google_wallet_add-wallet-badge.svg
+    },
+  };
+
+  it("un dossier par langue du site, avec les deux badges et rien d'autre", () => {
+    expect(readdirSync(BADGES).sort()).toEqual([...LOCALES].sort());
+    for (const locale of LOCALES) expect(readdirSync(join(BADGES, locale)).sort(), locale).toEqual(["apple.svg", "google.svg"]);
+  });
+
+  it.each(LOCALES)("%s : badges officiels non modifiés, servis depuis le dossier de la langue", (locale) => {
+    for (const kind of KINDS) {
+      const file = readFileSync(join(BADGES, locale, `${kind}.svg`));
+      expect(createHash("sha256").update(file).digest("hex"), `${locale}/${kind}`).toBe(OFFICIAL[locale][kind]);
+      const viewBox = /viewBox="0 0 ([\d.]+) ([\d.]+)"/.exec(file.toString("utf8"));
+      expect(viewBox?.slice(1).map(Number), `${locale}/${kind}`).toEqual([...WALLET_BADGE_VIEWBOX[locale][kind]]);
+      expect(walletBadge(locale, kind).src).toBe(`/wallet/badges/${locale}/${kind}.svg`);
+    }
+  });
+
+  it("respecte les tailles des chartes et tient sur un téléphone", () => {
+    // Google : 48 dp minimum, et au moins aussi haut que les autres boutons de la page (h-14).
+    expect(WALLET_BADGE_HEIGHT).toBeGreaterThanOrEqual(48);
+    expect(buttonClass("primary", "lg")).toContain("h-14");
+    expect(WALLET_BADGE_HEIGHT).toBe(56);
+    for (const locale of LOCALES) {
+      for (const kind of KINDS) {
+        const { width, height } = walletBadge(locale, kind);
+        const [vw, vh] = WALLET_BADGE_VIEWBOX[locale][kind];
+        expect(height).toBe(WALLET_BADGE_HEIGHT);
+        expect(Math.abs(width / height - vw / vh), `${locale}/${kind} : proportions`).toBeLessThan(0.01);
+        expect(width, `${locale}/${kind} : écran de 375 px moins 2 × 16 px`).toBeLessThanOrEqual(343);
+      }
+    }
+  });
+
+  it.each(LOCALES)("%s : texte alternatif traduit pour chaque badge", (locale) => {
+    const t = translator(locale, "public");
+    expect(t("card.addApple")).toMatch(/Apple/);
+    expect(t("card.addGoogle")).toMatch(/Google Wallet/);
   });
 });

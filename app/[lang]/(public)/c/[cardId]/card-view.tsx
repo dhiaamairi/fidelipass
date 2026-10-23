@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { CheckCircleIcon, ExclamationTriangleIcon, GiftIcon, PhoneIcon, SparklesIcon, TicketIcon } from "@/components/icons";
 import { LoyaltyCard } from "@/components/loyalty-card";
-import { Alert, Button, buttonClass, Card, EmptyState, PRESSABLE, Skeleton } from "@/components/ui";
+import { Alert, Button, buttonClass, Card, EmptyState, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { detectPlatform, remainingLabel, walletOrder, type CustomerCard, type Platform, type WalletKind } from "@/lib/client/card";
+import { detectPlatform, remainingLabel, walletBadge, walletOrder, type CustomerCard, type Platform, type WalletKind } from "@/lib/client/card";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { useT } from "@/lib/i18n/client";
+import { useLocale, useT } from "@/lib/i18n/client";
 import { isStandalone, resumeTokenFromHash } from "@/lib/client/card-app";
 import { CardApp } from "./card-app";
 import { CardEmail } from "./card-email";
@@ -197,30 +197,37 @@ async function fetchCard(cardId: string): Promise<State> {
   }
 }
 
-// Le bouton du Wallet du téléphone passe en premier ; un Wallet non configuré n'est pas proposé.
-// (Avant la mise en ligne : remplacer par les badges officiels « Ajouter à Apple Wallet » /
-// « Ajouter à Google Wallet », obligatoires.)
+// Badges officiels d'Apple et de Google dans la langue de la page, celui du téléphone en premier ;
+// un Wallet non configuré n'est pas proposé. Les chartes interdisent de toucher au badge : pas
+// d'effet à l'appui ni d'assombrissement, et 12 px de marge entre les deux (8 px minimum).
 // Sans Wallet mais avec les notifications web : la carte web suffit, pas de « bientôt ».
 function WalletButtons({ cardId, kinds, hideSoon }: { cardId: string; kinds: WalletKind[]; hideSoon: boolean }) {
   const t = useT("public");
+  const locale = useLocale();
   if (kinds.length === 0) {
     return hideSoon ? null : <p className="text-center text-sm text-muted">{t("card.walletSoon")}</p>;
   }
-  const styles: Record<WalletKind, string> = {
-    apple: "bg-black text-white dark:ring-1 dark:ring-white/25",
-    google: "bg-surface text-ink ring-1 ring-line",
-  };
+  // Contour du focus clavier calqué sur la forme du badge.
+  const shapes: Record<WalletKind, string> = { apple: "rounded-[9px]", google: "rounded-full" };
   return (
-    <div className="flex flex-col gap-3">
-      {kinds.map((kind) => (
-        <a
-          key={kind}
-          href={`/api/v1/public/cards/${cardId}/${kind}`}
-          className={`flex h-14 items-center justify-center rounded-full text-base font-semibold ${styles[kind]} ${PRESSABLE}`}
-        >
-          {kind === "apple" ? t("card.addApple") : t("card.addGoogle")}
-        </a>
-      ))}
+    <div className="flex flex-wrap justify-center gap-3">
+      {kinds.map((kind) => {
+        const badge = walletBadge(locale, kind);
+        return (
+          <a key={kind} href={`/api/v1/public/cards/${cardId}/${kind}`} className={`block ${shapes[kind]}`}>
+            {/* Fichier SVG officiel, affiché tel quel. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={badge.src}
+              width={badge.width}
+              height={badge.height}
+              alt={kind === "apple" ? t("card.addApple") : t("card.addGoogle")}
+              className="block"
+              draggable={false}
+            />
+          </a>
+        );
+      })}
     </div>
   );
 }
