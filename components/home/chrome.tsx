@@ -95,6 +95,7 @@ export async function HomeHeader() {
 
 export async function HomeFooter() {
   const t = await getT("home");
+  const legal = await getT("legal");
   const footerLinks = [
     { title: t("footer.colPage"), links: sections(t) },
     {
@@ -104,7 +105,15 @@ export async function HomeFooter() {
         { href: "/counter", label: t("footer.openCounter") },
       ],
     },
-    { title: t("footer.colInfo"), links: [{ href: "/confidentialite", label: t("footer.privacy") }] },
+    {
+      title: t("footer.colInfo"),
+      links: [
+        { href: "/mentions-legales", label: legal("nav.notice") },
+        { href: "/conditions", label: legal("nav.terms") },
+        { href: "/confidentialite", label: t("footer.privacy") },
+        { href: "/sous-traitance", label: legal("nav.dpa") },
+      ],
+    },
   ];
   return (
     <footer className="bg-black pb-[env(safe-area-inset-bottom)] text-white">

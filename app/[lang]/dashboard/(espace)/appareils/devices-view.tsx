@@ -9,7 +9,6 @@ import { useApiData } from "@/lib/client/use-api-data";
 import { useT } from "@/lib/i18n/client";
 import { useDashboard } from "../dashboard-context";
 import { useNow } from "../use-now";
-import { NfcStandSetup, NfcStandWriter } from "./nfc-stand";
 
 // « Aujourd'hui » → « aujourd'hui » au milieu d'une phrase (seule la première lettre change).
 const lowerFirst = (text: string) => text.charAt(0).toLocaleLowerCase() + text.slice(1);
@@ -36,7 +35,6 @@ export function DevicesView() {
       ) : (
         <>
           <PairDevice stores={stores.data} onPaired={devices.reload} />
-          <NfcStandSetup stores={stores.data} onCreated={devices.reload} />
           <DeviceList devices={devices.data} stores={stores.data} onChanged={devices.reload} />
           <StoreList stores={stores.data} onChanged={stores.reload} />
         </>
@@ -155,7 +153,7 @@ function DeviceRow({ device, stores, onChanged }: { device: Device; stores: Stor
   const { readOnly, onAuthError } = useDashboard();
   const now = useNow();
   const [label, setLabel] = useState(device.label ?? "");
-  const [mode, setMode] = useState<"view" | "rename" | "revoke" | "write">("view");
+  const [mode, setMode] = useState<"view" | "rename" | "revoke">("view");
   const stand = device.kind === "nfc_stand";
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
@@ -188,13 +186,8 @@ function DeviceRow({ device, stores, onChanged }: { device: Device; stores: Stor
             {t("devices.lastActivity", { when: device.lastSeenAt ? lowerFirst(lastVisitLabel(device.lastSeenAt, now, common)) : t("devices.never") })}
           </p>
         </div>
-        {(mode === "view" || mode === "write") && (
+        {mode === "view" && (
           <div className="flex gap-1">
-            {device.nfcPath && (
-              <Button variant="ghost" onClick={() => setMode(mode === "write" ? "view" : "write")}>
-                {t("devices.rewrite")}
-              </Button>
-            )}
             <Button variant="ghost" onClick={() => setMode("rename")} disabled={readOnly}>
               {t("actions.rename")}
             </Button>
@@ -220,11 +213,6 @@ function DeviceRow({ device, stores, onChanged }: { device: Device; stores: Stor
             {t("actions.cancel")}
           </Button>
         </form>
-      )}
-      {mode === "write" && device.nfcPath && (
-        <div className="animate-fade-up">
-          <NfcStandWriter path={device.nfcPath} />
-        </div>
       )}
       {mode === "revoke" && (
         // Définitif : confirmation sur place, à côté de l'appareil concerné.

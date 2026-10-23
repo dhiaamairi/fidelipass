@@ -44,11 +44,25 @@ export function OverviewView() {
       {overview.error ? (
         <Alert>{errorText(overview.error)}</Alert>
       ) : (
-        <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-3">
           <Stat label={t("overview.visits")} value={stats?.visits} hint={t("overview.overDays", { days })} />
           <Stat label={t("overview.newCustomers")} value={stats?.customers.new} hint={stats ? t("overview.total", { count: stats.customers.total }) : "…"} />
           <Stat label={t("overview.rewards")} value={stats?.rewards} hint={t("overview.overDays", { days })} />
           <Stat label={t("overview.returnRate")} value={stats ? percent(stats.returnRate30d, t.locale) : undefined} hint={t("overview.returnRateHint")} />
+          <Stat
+            label={t("overview.revenue")}
+            value={stats ? euros(stats.revenue.total, t.locale) : undefined}
+            hint={
+              stats && stats.revenue.visitsWithAmount > 0
+                ? t("overview.revenueHint", { count: stats.revenue.visitsWithAmount, visits: stats.visits })
+                : t("overview.revenueEmpty")
+            }
+          />
+          <Stat
+            label={t("overview.averageBasket")}
+            value={stats ? (stats.revenue.averageBasket === null ? "—" : euros(stats.revenue.averageBasket, t.locale)) : undefined}
+            hint={t("overview.overDays", { days })}
+          />
         </div>
       )}
 
@@ -121,6 +135,8 @@ export function OverviewView() {
   );
 }
 
+const euros = (value: number, locale: Parameters<typeof formatNumber>[0]) => formatNumber(locale, value, { style: "currency", currency: "EUR" });
+
 function Stat({ label, value, hint }: { label: string; value: number | string | undefined; hint: string }) {
   const t = useT("dashboard");
   return (
@@ -129,7 +145,9 @@ function Stat({ label, value, hint }: { label: string; value: number | string | 
       {value === undefined ? (
         <Skeleton className="my-1 h-9 w-20" />
       ) : (
-        <p className="text-4xl font-bold tabular-nums">{typeof value === "number" ? formatNumber(t.locale, value) : value}</p>
+        <p className={`font-bold tabular-nums ${typeof value === "string" && value.length > 7 ? "text-2xl sm:text-3xl" : "text-4xl"}`}>
+          {typeof value === "number" ? formatNumber(t.locale, value) : value}
+        </p>
       )}
       <p className="text-xs text-muted">{hint}</p>
     </Card>

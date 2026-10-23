@@ -12,6 +12,7 @@ const createSchema = z.object({
   address: z.string().trim().max(200).optional(),
   rewardLabel: z.string().trim().min(2).max(60).optional(),
   goal: z.number().int().min(2).max(50).default(10),
+  acceptTerms: z.literal(true, { message: validationKey("acceptTerms") }),
 });
 
 // Après le premier lien magique : crée le commerce, sa boutique et son programme (idempotent).

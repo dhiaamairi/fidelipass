@@ -996,6 +996,82 @@
       "car-wash": {
         "label": "Carwash",
         "keywords": "autowasstraat station"
+      },
+      "mustache": {
+        "label": "Snor",
+        "keywords": "barbier baard retro"
+      },
+      "beard": {
+        "label": "Baard",
+        "keywords": "barbier baard trimmen"
+      },
+      "barber-pole": {
+        "label": "Kapperspaal",
+        "keywords": "barbier kapper salon"
+      },
+      "hair-clipper": {
+        "label": "Tondeuse",
+        "keywords": "barbier knippen fade"
+      },
+      "shaving-brush": {
+        "label": "Scheerkwast",
+        "keywords": "barbier scheren schuim"
+      },
+      "eyelash": {
+        "label": "Wimpers",
+        "keywords": "wimperextensions blik make-up"
+      },
+      "mirror": {
+        "label": "Spiegel",
+        "keywords": "salon kapper make-up"
+      },
+      "perfume": {
+        "label": "Parfum",
+        "keywords": "parfumerie flesje geur"
+      },
+      "takeaway-cup": {
+        "label": "Koffiebeker",
+        "keywords": "koffie to go coffeeshop"
+      },
+      "moka-pot": {
+        "label": "Mokapot",
+        "keywords": "koffie moka espresso"
+      },
+      "espresso-machine": {
+        "label": "Espressomachine",
+        "keywords": "koffie bar barista"
+      },
+      "bread": {
+        "label": "Boerenbrood",
+        "keywords": "bakkerij landbrood"
+      },
+      "muffin": {
+        "label": "Muffin",
+        "keywords": "gebak tussendoortje brunch"
+      },
+      "pretzel": {
+        "label": "Pretzel",
+        "keywords": "bakkerij elzas snack"
+      },
+      "wrap": {
+        "label": "Wrap",
+        "keywords": "snack tortilla burrito"
+      },
+      "soda-can": {
+        "label": "Blikje",
+        "keywords": "frisdrank koud drankje snack"
+      },
+      "smoothie": {
+        "label": "Smoothie",
+        "keywords": "sapbar milkshake fruit"
+      },
+      "bouquet": {
+        "label": "Boeket",
+        "keywords": "bloemist bloemen cadeau"
+      },
+      "potted-plant": {
+        "label": "Potplant",
+        "keywords": "bloemist tuincentrum decoratie"
       }
     },
     "art": {
@@ -1198,6 +1274,66 @@
       "coeur": {
         "label": "Hart",
         "keywords": "liefde trouw"
+      },
+      "moustache": {
+        "label": "Snor",
+        "keywords": "barbier baard retro"
+      },
+      "blaireau": {
+        "label": "Scheerkwast",
+        "keywords": "barbier scheren schuim"
+      },
+      "tondeuse": {
+        "label": "Tondeuse",
+        "keywords": "barbier knippen fade"
+      },
+      "enseigne": {
+        "label": "Kapperspaal",
+        "keywords": "barbier kapper salon"
+      },
+      "gobelet": {
+        "label": "Koffie to go",
+        "keywords": "coffeeshop beker"
+      },
+      "grains": {
+        "label": "Koffiebonen",
+        "keywords": "branderij koffie"
+      },
+      "sandwich": {
+        "label": "Panini",
+        "keywords": "snack broodje tosti"
+      },
+      "wrap": {
+        "label": "Wrap",
+        "keywords": "snack tortilla kip"
+      },
+      "nuggets": {
+        "label": "Nuggets",
+        "keywords": "kip snack fastfood"
+      },
+      "canette": {
+        "label": "Blikje",
+        "keywords": "frisdrank drankje snack"
+      },
+      "smoothie": {
+        "label": "Smoothie",
+        "keywords": "sapbar milkshake fruit"
+      },
+      "pain": {
+        "label": "Boerenbrood",
+        "keywords": "bakkerij brood"
+      },
+      "bouquet": {
+        "label": "Boeket",
+        "keywords": "bloemist bloemen"
+      },
+      "plante": {
+        "label": "Plant",
+        "keywords": "bloemist tuincentrum decoratie"
+      },
+      "parfum": {
+        "label": "Parfum",
+        "keywords": "parfumerie schoonheid geur"
       }
     },
     "library": {
@@ -1263,7 +1399,20 @@
       "cloud": "Wolk",
       "bubble": "Bel",
       "ticket": "Ticket",
-      "postage": "Postzegel"
+      "postage": "Postzegel",
+      "cup": "Kopje",
+      "bean": "Koffieboon",
+      "scissors": "Schaar",
+      "mustache": "Snor",
+      "cone": "IJshoorntje",
+      "pizza": "Pizzapunt",
+      "crown": "Kroon",
+      "paw": "Poot",
+      "tag": "Label",
+      "capsule": "Capsule",
+      "house": "Huis",
+      "daisy": "Madeliefje",
+      "gear": "Tandwiel"
     },
     "styles": {
       "sober": "Sober en professioneel",
@@ -1281,7 +1430,8 @@
       "luxe": "Zwart en goud",
       "vif": "Felle kleur",
       "chaleureux": "Handgemaakt",
-      "nature": "Natuur"
+      "nature": "Natuur",
+      "decor": "Decoratie"
     },
     "palettes": {
       "nuit": "Nachtblauw",
@@ -1319,7 +1469,18 @@
       "confetti": "Confetti",
       "stars": "Sterren",
       "hearts": "Harten",
-      "crosses": "Kruisjes"
+      "crosses": "Kruisjes",
+      "chevrons": "Chevrons",
+      "triangles": "Driehoeken",
+      "rings": "Ringen",
+      "diamonds": "Ruiten",
+      "scales": "Schubben",
+      "sunburst": "Zonnestralen",
+      "halftone": "Raster",
+      "beans": "Koffiebonen",
+      "leaves": "Bladeren",
+      "sparkles": "Sterretjes",
+      "tartan": "Schotse ruit"
     },
     "templateGroups": {
       "pro": "Professioneel en sober",
@@ -1587,6 +1748,110 @@
       "aquarelle": {
         "name": "Aquarel",
         "sector": "Zacht, artistiek"
+      },
+      "pizza-vichy": {
+        "name": "Geruit tafelkleed",
+        "sector": "Pizzeria, trattoria"
+      },
+      "snack-pop": {
+        "name": "Snack pop",
+        "sector": "Burgers, friet"
+      },
+      "wrap-street": {
+        "name": "Street wrap",
+        "sector": "Wraps, broodjes"
+      },
+      "agrumes": {
+        "name": "Citrus",
+        "sector": "Sappen, gezond"
+      },
+      "fournil": {
+        "name": "Bakhuis",
+        "sector": "Ambachtelijke bakkerij"
+      },
+      "cornet": {
+        "name": "Hoorntje",
+        "sector": "IJssalon, desserts"
+      },
+      "bonbons": {
+        "name": "Snoep",
+        "sector": "Snoepwinkel, tussendoortjes"
+      },
+      "torrefacteur": {
+        "name": "Branderij",
+        "sector": "Speciaalkoffie"
+      },
+      "tasse": {
+        "name": "Dampend kopje",
+        "sector": "Coffeeshop"
+      },
+      "smoothie-bar": {
+        "name": "Smoothiebar",
+        "sector": "Sappen, smoothies"
+      },
+      "a-emporter": {
+        "name": "To go",
+        "sector": "Koffie to go"
+      },
+      "gentleman": {
+        "name": "Gentleman",
+        "sector": "Barbier, baard"
+      },
+      "ciseaux": {
+        "name": "Schaar",
+        "sector": "Barbier, kapper"
+      },
+      "barber-shop": {
+        "name": "Barbershop",
+        "sector": "Amerikaanse barbier"
+      },
+      "parfumerie": {
+        "name": "Parfumerie",
+        "sector": "Parfums, cosmetica"
+      },
+      "marguerite": {
+        "name": "Madeliefje",
+        "sector": "Bloemist, tuincentrum"
+      },
+      "patte": {
+        "name": "Pootje",
+        "sector": "Dierenwinkel, trimsalon"
+      },
+      "etiquette": {
+        "name": "Prijskaartje",
+        "sector": "Boetiek, confectie"
+      },
+      "engrenage": {
+        "name": "Tandwiel",
+        "sector": "Garage, reparatie"
+      },
+      "gelule": {
+        "name": "Capsule",
+        "sector": "Apotheek, drogisterij"
+      },
+      "maison": {
+        "name": "Huis",
+        "sector": "Vastgoed, conciërge"
+      },
+      "royal": {
+        "name": "Koninklijk",
+        "sector": "VIP, premium"
+      },
+      "pop-art": {
+        "name": "Pop-art",
+        "sector": "Kleurrijk, speels"
+      },
+      "confettis": {
+        "name": "Confetti",
+        "sector": "Feest, verjaardagen"
+      },
+      "jungle": {
+        "name": "Jungle",
+        "sector": "Zomer, natuur"
+      },
+      "rayons": {
+        "name": "Zonnestralen",
+        "sector": "Retro, zon"
       }
     },
     "sectors": {
@@ -1908,6 +2173,29 @@
           }
         }
       }
+    },
+    "decors": {
+      "cafe": "Koffiebonen",
+      "barbier": "Barbiersgereedschap",
+      "snack": "Snack",
+      "boulangerie": "Bakkerij",
+      "douceurs": "Snoepjes",
+      "agrumes": "Citrusvruchten",
+      "fleurs": "Bloemen",
+      "feuillage": "Tropische bladeren",
+      "fete": "Feest",
+      "photo-sushi": "Sushischotel",
+      "photo-epicerie": "Boodschappen",
+      "photo-burger": "Burger en friet",
+      "photo-pizza": "Pizza",
+      "photo-cafe": "Koffie en croissants",
+      "photo-boulangerie": "Broden",
+      "photo-patisserie": "Gebak",
+      "photo-barbier": "Barbier",
+      "photo-beaute": "Cosmetica",
+      "photo-fleurs": "Boeketten",
+      "photo-streetfood": "Streetfood",
+      "photo-jus": "Verse sappen"
     }
   },
   "program": {
@@ -1933,6 +2221,9 @@
     "goalHint": "Alleen nieuwe kaarten: lopende kaarten houden hun doel.",
     "welcomeStamps": "Stempels cadeau bij inschrijving",
     "welcomePoints": "Punten cadeau bij inschrijving",
+    "referralStamps": "Doorverwijzing (gratis stempels)",
+    "referralPoints": "Doorverwijzing (gratis punten)",
+    "referralHint": "Voor de klant ÉN de vriend die hij aanbrengt, bij het eerste bezoek van de vriend.",
     "cooldown": "Tijd tussen twee stempels (minuten)",
     "cooldownHint": "Voorkomt dubbele stempels. 0 = geen wachttijd.",
     "maxPerDay": "Maximum per dag en per kaart",
@@ -2005,7 +2296,7 @@
     "shapeBadge": "Vorm van de beloningsbadge",
     "iconStamps": "Icoon van de stempels",
     "iconBadge": "Icoon van de badge",
-    "iconHint": "Meer dan 200 lijniconen per thema, 50 kleurenillustraties, of je logo.",
+    "iconHint": "Meer dan 230 lijniconen per thema, 65 kleurenillustraties, of je logo.",
     "noIcon": "Zonder icoon (alleen vorm)",
     "weight": "Lijndikte van de iconen",
     "colorsStamp": "Kleuren van de stempel",
@@ -2137,6 +2428,17 @@
       "order": {
         "stamps-first": "Stempels, dan velden",
         "fields-first": "Velden, dan stempels"
+      },
+      "frame": {
+        "none": "Geen",
+        "thin": "Dun",
+        "double": "Dubbel",
+        "dashed": "Stippellijn"
+      },
+      "finish": {
+        "flat": "Mat",
+        "gloss": "Glanzend",
+        "grain": "Papierstructuur"
       }
     },
     "webCard": "Webkaart",
@@ -2145,7 +2447,40 @@
     "logoSize": "Grootte van het logo",
     "qrSize": "Grootte van de QR-code",
     "corners": "Hoeken van de kaart",
-    "blockOrder": "Volgorde van de blokken"
+    "blockOrder": "Volgorde van de blokken",
+    "silhouetteHint": "Objectvorm: beter leesbaar zonder icoon erin.",
+    "removeIcon": "Icoon verwijderen",
+    "effectTitle": "Stempeleffect",
+    "effectHint": "Voor gevulde vakjes, op de webkaart en in Apple Wallet en Google Wallet.",
+    "gradientStyle": "Soort verloop",
+    "center": "Midden",
+    "edges": "Randen",
+    "middle": "Middenkleur",
+    "threeColors": "Verloop met drie kleuren",
+    "threeColorsHint": "Voegt een kleur toe in het midden van het verloop.",
+    "decorTitle": "Vrijstaande decoratie",
+    "decorHint": "Afbeeldingen zonder achtergrond op de strook, achter de stempels: productfoto's of illustraties. Hetzelfde op de webkaart, in Apple Wallet en Google Wallet.",
+    "decorKind": "Soort decoratie",
+    "decors": "Decoraties",
+    "noDecor": "Geen decoratie",
+    "decorOpacity": "Sterkte van de decoratie",
+    "frame": "Rand",
+    "finish": "Afwerking",
+    "effects": {
+      "none": "Geen",
+      "ring": "Zegel",
+      "shadow": "Schaduw",
+      "badge": "Badge",
+      "sticker": "Sticker"
+    },
+    "gradientStyles": {
+      "linear": "Lineair",
+      "radial": "Radiaal"
+    },
+    "decorGroups": {
+      "photo": "Vrijstaande foto's",
+      "illustration": "Illustraties"
+    }
   },
   "pickers": {
     "lowContrast": "Slecht leesbaar op {against} (contrast {ratio}:1).",
@@ -2278,5 +2613,14 @@
     "needBoth": "Geef het begin en het einde op",
     "endAfterStart": "Het einde moet na het begin komen",
     "incomplete": "Onvolledige regel"
+  },
+  "options": {
+    "title": "Opties",
+    "intro": "Zet alleen aan wat je wilt aanbieden. Zolang een optie uit staat, verandert er niets voor je klanten of aan de kassa.",
+    "referral": "Doorverwijzing",
+    "referralHint": "Je klanten delen een link; bij het eerste bezoek van de vriend krijgen hij en de doorverwijzer een bonus.",
+    "amount": "Aankoopbedrag aan de kassa",
+    "amountHint": "Een optioneel veld onder de stempelknop, om je omzet en gemiddelde besteding te volgen.",
+    "amountPoints": "Altijd gevraagd: de punten hangen ervan af."
   }
 }

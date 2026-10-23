@@ -76,6 +76,7 @@
     "reward": "Reward",
     "rewardPlaceholder": "A free haircut",
     "stamps": "Stamps",
+    "acceptTerms": "I accept the FidéliPass <terms>terms</terms> and <dpa>data processing agreement</dpa>.",
     "submit": "Create my business"
   },
   "overview": {
@@ -94,6 +95,10 @@
     "rewards": "Rewards given",
     "returnRate": "Return rate",
     "returnRateHint": "customers who came back, 30 days",
+    "revenue": "Revenue",
+    "revenueHint": "{count} visits with an amount out of {visits}",
+    "revenueEmpty": "Enter the amount at the counter to track it",
+    "averageBasket": "Average basket",
     "atRisk": "Customers to remind",
     "seeAll": "See all",
     "atRiskHint": "Have not come back for more than 30 days.",
@@ -195,30 +200,8 @@
     "noAddress": "No address given",
     "name": "Name",
     "address": "Address",
-    "nfcTitle": "NFC stand",
-    "nfcIntro": "An NFC sticker on the counter: customers tap it with their phone (iPhone or Android, no app) and their stamp request reaches the tablet, just like with the customer QR.",
-    "nfcCreate": "Create an NFC stand",
-    "nfcProTitle": "NFC stand: Pro plan",
-    "nfcProText": "Customers tap their phone on an NFC sticker at the counter: their stamp request reaches the tablet and staff approve it in one tap.",
-    "nfcWrite": "Write to the sticker",
-    "nfcWriteAgain": "Write another sticker",
-    "nfcWriting": "Hold the NFC sticker against the back of the phone and keep still…",
-    "nfcWritten": "Sticker ready. Test it: tap a phone on it and the stamp request page opens.",
-    "nfcNoWebNfc": "This browser can't write NFC. Open this page in Chrome on an Android phone, or write this link with an NFC app (for example NFC Tools on iPhone).",
-    "nfcLink": "Link to write on the sticker",
-    "nfcTagHint": "Blank NFC sticker (NTAG213 or larger). The link never changes: a damaged sticker can be replaced with an identical one.",
-    "copy": "Copy",
-    "copied": "Copied",
     "nfcUnnamed": "NFC stand",
-    "rewrite": "Rewrite",
-    "nfcRevokeConfirm": "Deactivate this stand? Its sticker will stop working: you'll need to create a new stand.",
-    "nfcErrors": {
-      "denied": "NFC access blocked: allow it in the site settings.",
-      "disabled": "This phone's NFC is off: turn it on in settings.",
-      "unsupported": "This phone has no NFC: use an NFC app on another phone.",
-      "io": "Sticker moved away too soon: hold it against the phone again and keep still.",
-      "failed": "Couldn't write: the sticker may be locked or too small."
-    }
+    "nfcRevokeConfirm": "Deactivate this stand? Its sticker will stop working: the tablet will offer to write a new one (QR / NFC button)."
   },
   "customers": {
     "tabs": {
@@ -256,6 +239,7 @@
       "columns": {
         "firstName": "First name",
         "phone": "Phone",
+        "email": "Email",
         "balance": "Balance",
         "goal": "Goal",
         "lastVisit": "Last visit",
@@ -275,11 +259,14 @@
       "counter_qr": "counter QR",
       "nfc": "NFC",
       "enroll": "welcome",
-      "dashboard": "dashboard"
+      "dashboard": "dashboard",
+      "referral": "referral"
     },
     "notFound": "Customer not found or deleted.",
     "since": "Customer since {date}",
     "phone": "Phone",
+    "email": "Email",
+    "emailOptedOut": "unsubscribed from emails",
     "lastVisit": "Last visit",
     "offers": "Offers on the card",
     "offersAccepted": "Accepted on {date}",
@@ -594,6 +581,7 @@
     "redeem": "Reward used",
     "adjust": "Correction {delta}",
     "welcome": "Welcome {delta}",
+    "referral": "Referral {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Cancelled",
     "deletedCustomer": "Deleted customer",
@@ -605,7 +593,8 @@
       "nfc": "NFC (card or stand)",
       "scanner_usb": "Barcode scanner",
       "dashboard": "Dashboard",
-      "enroll": "Sign-up"
+      "enroll": "Sign-up",
+      "referral": "Referral"
     }
   },
   "settings": {
@@ -644,6 +633,11 @@
         "enables": "Card in Android, notifications",
         "provider": "Google Wallet account (issuer) and Google Cloud service account"
       },
+      "web_push": {
+        "name": "Web notifications",
+        "enables": "Web card notifications without Wallet (Android, and iPhone when the card is on the home screen), free",
+        "provider": "VAPID keys (npm run push:keys)"
+      },
       "scheduler": {
         "name": "Scheduled tasks",
         "enables": "Birthday, win-back of absent customers, Monday report, balance check",
@@ -651,7 +645,7 @@
       },
       "email": {
         "name": "Emails",
-        "enables": "Monday report, subscription messages",
+        "enables": "Monday report, subscription messages, emails to customers (card link, rewards, free recovery code)",
         "provider": "Brevo (API key)"
       },
       "sms": {

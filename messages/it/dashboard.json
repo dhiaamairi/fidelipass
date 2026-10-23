@@ -76,6 +76,7 @@
     "reward": "Premio",
     "rewardPlaceholder": "Un taglio in omaggio",
     "stamps": "Timbri",
+    "acceptTerms": "Accetto le <terms>condizioni generali</terms> e l'<dpa>accordo sul trattamento dei dati</dpa> di FidéliPass.",
     "submit": "Crea la mia attività"
   },
   "overview": {
@@ -94,6 +95,10 @@
     "rewards": "Premi consegnati",
     "returnRate": "Tasso di ritorno",
     "returnRateHint": "clienti tornati, 30 giorni",
+    "revenue": "Fatturato",
+    "revenueHint": "{count} visite con importo su {visits}",
+    "revenueEmpty": "Inserisci l'importo alla cassa per seguirlo",
+    "averageBasket": "Scontrino medio",
     "atRisk": "Clienti da ricontattare",
     "seeAll": "Vedi tutti",
     "atRiskHint": "Non tornati da più di 30 giorni.",
@@ -195,30 +200,8 @@
     "noAddress": "Indirizzo non indicato",
     "name": "Nome",
     "address": "Indirizzo",
-    "nfcTitle": "Espositore NFC",
-    "nfcIntro": "Un adesivo NFC sul banco: il cliente ci avvicina il telefono (iPhone o Android, senza app) e la sua richiesta di timbro arriva sul tablet, come con il QR cliente.",
-    "nfcCreate": "Crea un espositore NFC",
-    "nfcProTitle": "Espositore NFC: piano Pro",
-    "nfcProText": "Il cliente avvicina il telefono a un adesivo NFC alla cassa: la richiesta di timbro arriva sul tablet e il personale la conferma con un tocco.",
-    "nfcWrite": "Scrivi sull'adesivo",
-    "nfcWriteAgain": "Scrivi un altro adesivo",
-    "nfcWriting": "Avvicina l'adesivo NFC al retro del telefono e non muoverlo…",
-    "nfcWritten": "Adesivo pronto. Provalo: avvicina un telefono e si apre la pagina di richiesta del timbro.",
-    "nfcNoWebNfc": "Questo browser non può scrivere in NFC. Apri questa pagina in Chrome su un telefono Android, oppure scrivi questo link con un'app NFC (per esempio NFC Tools su iPhone).",
-    "nfcLink": "Link da scrivere sull'adesivo",
-    "nfcTagHint": "Adesivo NFC vuoto (NTAG213 o più grande). Il link non cambia: un adesivo rovinato si sostituisce con uno identico.",
-    "copy": "Copia",
-    "copied": "Copiato",
     "nfcUnnamed": "Espositore NFC",
-    "rewrite": "Riscrivi",
-    "nfcRevokeConfirm": "Disattivare questo espositore? Il suo adesivo non funzionerà più: dovrai creare un nuovo espositore.",
-    "nfcErrors": {
-      "denied": "Accesso NFC negato: consentilo nelle impostazioni del sito.",
-      "disabled": "L'NFC di questo telefono è spento: attivalo nelle impostazioni.",
-      "unsupported": "Questo telefono non ha l'NFC: usa un'app NFC su un altro telefono.",
-      "io": "Adesivo allontanato troppo presto: riavvicinalo e non muoverlo.",
-      "failed": "Scrittura impossibile: l'adesivo potrebbe essere bloccato o troppo piccolo."
-    }
+    "nfcRevokeConfirm": "Disattivare questo espositore? Il suo adesivo non funzionerà più: il tablet proporrà di scriverne uno nuovo (pulsante QR / NFC)."
   },
   "customers": {
     "tabs": {
@@ -256,6 +239,7 @@
       "columns": {
         "firstName": "Nome",
         "phone": "Telefono",
+        "email": "E-mail",
         "balance": "Saldo",
         "goal": "Obiettivo",
         "lastVisit": "Ultima visita",
@@ -275,11 +259,14 @@
       "counter_qr": "QR della cassa",
       "nfc": "NFC",
       "enroll": "benvenuto",
-      "dashboard": "dashboard"
+      "dashboard": "dashboard",
+      "referral": "passaparola"
     },
     "notFound": "Cliente non trovato o eliminato.",
     "since": "Cliente dal {date}",
     "phone": "Telefono",
+    "email": "E-mail",
+    "emailOptedOut": "disiscritto dalle e-mail",
     "lastVisit": "Ultima visita",
     "offers": "Offerte sulla carta",
     "offersAccepted": "Accettate il {date}",
@@ -594,6 +581,7 @@
     "redeem": "Premio utilizzato",
     "adjust": "Correzione {delta}",
     "welcome": "Benvenuto {delta}",
+    "referral": "Passaparola {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Annullata",
     "deletedCustomer": "Cliente eliminato",
@@ -605,7 +593,8 @@
       "nfc": "NFC (carta o espositore)",
       "scanner_usb": "Lettore di codici",
       "dashboard": "Dashboard",
-      "enroll": "Iscrizione"
+      "enroll": "Iscrizione",
+      "referral": "Passaparola"
     }
   },
   "settings": {
@@ -644,6 +633,11 @@
         "enables": "Carta in Android, notifiche",
         "provider": "Account Google Wallet (emittente) e account di servizio Google Cloud"
       },
+      "web_push": {
+        "name": "Notifiche web",
+        "enables": "Notifiche della carta web senza Wallet (Android, e iPhone se la carta è nella schermata Home), gratuite",
+        "provider": "Chiavi VAPID (npm run push:keys)"
+      },
       "scheduler": {
         "name": "Attività pianificate",
         "enables": "Compleanno, promemoria per gli assenti, report del lunedì, controllo dei saldi",
@@ -651,7 +645,7 @@
       },
       "email": {
         "name": "Email",
-        "enables": "Report del lunedì, messaggi sull'abbonamento",
+        "enables": "Report del lunedì, messaggi sull'abbonamento, e-mail ai clienti (link della carta, premi, codice di recupero gratuito)",
         "provider": "Brevo (chiave API)"
       },
       "sms": {

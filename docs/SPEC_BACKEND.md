@@ -120,6 +120,7 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | OTP_INVALID / OTP_EXPIRED | 400 | Code SMS faux ou expiré |
 | RATE_LIMITED | 429 | Trop d'appels (renvoie `retryAfter`) |
 | WALLET_UNAVAILABLE | 503 | Ajout Apple ou Google Wallet demandé alors que ce Wallet n'est pas configuré |
+| PUSH_UNAVAILABLE | 503 | Abonnement aux notifications web alors que les clés VAPID ne sont pas configurées |
 | BILLING_UNAVAILABLE | 503 | Checkout ou portail Stripe demandé sans Stripe configuré (signalé à Sentry en production) |
 | MEDIA_NOT_FOUND | 404 | Image (logo, bannière) inconnue ou d'un autre commerce ; image Wallet d'un commerce sans programme actif ou sans logo |
 | INTERNAL_ERROR | 500 | Erreur inattendue |
@@ -217,7 +218,7 @@ visites. Idempotence : la clé de l'annulation est enregistrée dans l'audit log
 ### 5.4 `adjust(ctx, { cardId, delta, reason })` (dashboard, owner/manager)
 `reason` obligatoire (min 5 caractères). Transaction `adjust`, audit log, outbox.
 
-### 5.5 `enroll(publicCtx, { slug, firstName, phone, consentMarketing, birthday? })`
+### 5.5 `enroll(publicCtx, { slug, firstName, phone, consentMarketing, birthday?, email?, referralCode? })`
 1. Résoudre le commerce par slug (admin), puis `withMerchant`.
 2. Normaliser le téléphone (`libphonenumber-js`, pays par défaut du commerce) → E.164.
 3. Client existant (même téléphone) : **ne pas révéler** ; répondre comme une inscription mais
@@ -243,6 +244,25 @@ Précisions d'implémentation (étape 5) :
 - Limite connue : un navigateur ne garde qu'**un** cookie `fp_customer`, donc un seul commerce à
   la fois ; le code SMS permet de récupérer une carte d'un autre commerce.
 
+### 5.6 Parrainage (`earnWithinTx`, `voidTransaction`)
+- Chaque carte a un `referral_code` (48 bits aléatoires, unique dans le commerce) : lien
+  `/{slug}?ref={code}`, partagé depuis la carte web. À l'inscription, un code valide (carte active du
+  même commerce) remplit `customers.referred_by_card_id` ; un code inconnu est ignoré.
+- Au **premier passage** du filleul (premier `earn` hors `enroll`, comptoir, QR ou NFC, hors ligne
+  compris), dans la même transaction SQL : client verrouillé (`FOR UPDATE`) ; si `referred_by_card_id`
+  et pas encore `referral_rewarded_at`, et l'option du commerçant `programs.referral_enabled` (défaut **false**) avec `referral_bonus` (1 à 100, défaut 1) :
+  `earn` méthode `referral` de `referral_bonus` sur la carte du filleul, puis sur celle du parrain
+  (verrouillée ensuite ; ignorée si elle n'est plus active), sans employé, `reason =
+  referral:<id du passage>`, clé `referral:<id du passage>:friend|sponsor` ; `referral_rewarded_at =
+  now()` ; audit `referral.reward` ; outbox `wallet.update` du parrain, raison `referral` (message
+  « Merci pour le parrainage », notification web, e-mail) ou `reward` si sa récompense se débloque.
+  La réponse du comptoir porte `referralBonus`.
+- Les bonus ne comptent ni pour le délai ni pour le plafond du jour, ni comme visite (statistiques,
+  alertes, « clients revenus », groupe « fidèles »).
+- Annuler le passage déclencheur annule ses bonus (`reason = referral:<id>`) et remet
+  `referral_rewarded_at` à NULL : le prochain vrai passage les redonne.
+- Pas de verrou circulaire : un parrain est toujours inscrit avant son filleul.
+
 ---
 
 ## 6. Endpoints du MVP
@@ -260,6 +280,8 @@ Précisions d'implémentation (étape 5) :
 | POST | `/api/v1/counter/redemptions` | oui | `redeem` |
 | POST | `/api/v1/counter/enrollments` | oui | inscription par l'employé (prénom + téléphone, consentement demandé oralement → false par défaut) |
 | GET | `/api/v1/counter/checkin-qr` | oui | QR à afficher pour les clients (offre Pro) : `{ path: "/q/{slug}?t=…", merchantName, expiresAt }` |
+| GET | `/api/v1/counter/nfc-stand` | oui | présentoir NFC actif de la boutique de l'appareil (offre Pro) : `{ path: "/q/{slug}?n=…" }` ou `{ path: null }` |
+| POST | `/api/v1/counter/nfc-stand` | oui | crée le présentoir de la boutique s'il n'existe pas (rejouable, verrou de la boutique : un seul à la fois) → `{ path }` |
 | GET | `/api/v1/counter/requests` | oui | demandes de tampon en attente de la boutique de l'appareil (20 au plus, non expirées) |
 | POST | `/api/v1/counter/requests/{id}/confirm` | oui | `{ amount? }` : validation = `earn` avec la méthode de la demande (`counter_qr` ou `nfc`), dans la même transaction que la demande |
 | POST | `/api/v1/counter/requests/{id}/reject` | oui | refus (rejouable) |
@@ -279,7 +301,7 @@ QR du comptoir et demandes de tampon (`lib/counter/qr.ts`, `lib/counter/checkin.
   bonus comme un scan), puis `status = confirmed`, `resolved_by`, `resolved_at`, `transaction_id`.
   Une erreur de règle (délai…) annule tout : la demande reste en attente. Une tablette ne voit et
   ne traite que les demandes de **sa** boutique.
-- Temps réel : la tablette relit `GET /counter/requests` toutes les 3 s tant que l'écran est
+- Temps réel : la tablette relit `GET /counter/requests` toutes les 2 s tant que l'écran est
   visible (son + vibration à chaque nouvelle demande). Pas de Supabase Realtime : la tablette
   n'accède jamais directement à la base (CLAUDE.md règle 1) et le rôle `anon` n'a aucun droit.
 - Alerte du patron `checkin_rejects` : au moins 5 demandes refusées en 24 h.
@@ -296,14 +318,27 @@ carte web ni un Wallet ne se lisent donc en NFC). Deux usages, à base d'étique
   Android ouvrent le lien sans application ; la carte web sous Chrome Android le lit aussi
   (bouton « Valider mon passage en NFC »). La page envoie `POST /public/checkin { nfc }` : demande
   de tampon méthode `nfc`, validée à la tablette comme une demande QR.
+- Un seul autocollant pour l'inscription et les tampons : sans carte sur ce téléphone (401 ou
+  `CARD_NOT_FOUND`), la page du présentoir affiche directement l'inscription (ou la carte retrouvée
+  par code SMS) ; dès que le cookie est posé, elle renvoie la demande avec le même jeton fixe, sans
+  nouveau contact. Le QR du comptoir, périmé au bout de 30 s, garde son parcours : inscription sur
+  `/{slug}`, puis nouveau scan.
 - Le présentoir est un appareil `devices.kind = 'nfc_stand'` de la boutique (sans `token_hash` :
-  il ne s'authentifie jamais comme tablette), créé par le patron. Jeton fixe
+  il ne s'authentifie jamais comme tablette), un actif par boutique. Il se crée et s'écrit dans la
+  **même fenêtre que le QR client** (bouton « QR / NFC » de la tablette) : un seul endroit pour tout
+  ce que le client fait avec son téléphone. Le tableau de bord ne fait que le lister, le renommer ou
+  le désactiver ; désactivé, la tablette propose d'en écrire un nouveau. Jeton fixe
   `<id en base64url>.<signature>` (HMAC-SHA256, clé dérivée `nfc-stand`, 45 caractères pour tenir
   sur un NTAG213), jamais stocké, recalculable pour réécrire un autocollant. Un autocollant ne peut
   pas changer toutes les 30 s : c'est la validation par l'employé qui empêche un tampon à distance
   avec un lien recopié ; désactiver le présentoir rend son lien inutile (`NFC_TAG_INVALID`). Créneau
   de la demande = créneau de 30 s de l'heure du contact (même unicité `(card_id, qr_slot)` que le
   QR). Chaque contact met à jour `last_seen_at` du présentoir.
+- La tablette ne lit pas un téléphone posé sur elle : l'autocollant se colle sur son **support,
+  juste sous l'écran** (pas au dos, où il gênerait la lecture des cartes NFC). Dès que la boutique
+  a un présentoir actif, l'écran du comptoir affiche en bas « Téléphone ? Posez-le sur l'autocollant
+  NFC juste en dessous ». La tablette ignore sans message son propre autocollant ; un téléphone ou
+  une carte bancaire posé sur elle (rien de lisible en NFC) fait afficher où aller.
 - Plus tard (dossier initial) : NTAG 424 DNA, dont le compteur signé à chaque contact remplacera le
   jeton fixe (colonnes `nfc_uid`, `nfc_key_ref`, `nfc_last_counter`).
 
@@ -341,12 +376,19 @@ commerce) :
 | GET | `/api/v1/public/merchants/{slug}/wallet/strip?b=&g=&v=` | bannière Google Wallet (`heroImage`) : PNG 1032 × 338 dessiné selon le design, le solde `b` et l'objectif `g` ; `v` = empreinte du design (cache un an si elle est celle du design actuel, 60 s sinon) |
 | GET | `/api/v1/public/merchants/{slug}/wallet/logo?v=` | logo carré 660 × 660 du programme Google (logo envoyé, centré sur la couleur de la carte) |
 | POST | `/api/v1/public/enroll` | inscription (CAPTCHA Turnstile vérifié côté serveur) |
-| POST | `/api/v1/public/otp/send` | `{ slug, phone }` : 3/h et 10/j par numéro, code 6 chiffres haché, 10 min |
+| POST | `/api/v1/public/otp/send` | `{ slug, phone, channel? }` : 3/h et 10/j par numéro, code 6 chiffres haché, 10 min ; `channel = auto` (défaut) : par e-mail si le client en a donné un (gratuit), sinon SMS ; `sms` : SMS demandé par le client ; même réponse dans tous les cas |
 | POST | `/api/v1/public/otp/verify` | `{ slug, phone, code }` : 5 essais, pose le cookie |
-| GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) ; `wallets: { apple, google }` indique les Wallets configurés |
+| GET | `/api/v1/public/cards/{id}` | carte web (cookie obligatoire, carte du client du cookie) ; `wallets: { apple, google }` indique les Wallets configurés ; `push: { publicKey } \| null` (notifications web, §8.3) ; `referral: { bonus, slug, code } \| null` (lien de parrainage, §5.6) |
+| GET | `/api/v1/public/cards/{id}/manifest` | manifeste de la carte installable (cookie obligatoire, `<link rel="manifest" crossorigin="use-credentials">`) : nom et couleurs du commerce, logo, `start_url = /c/{id}#k=<jeton de reprise>`, `Cache-Control: private, no-store` |
+| POST | `/api/v1/public/cards/{id}/push` | `{ endpoint, keys: { p256dh, auth } }` (PushSubscription), cookie obligatoire, 30/min par IP ; `endpoint` https d'un service de notifications connu (§8.3) ; rejouable |
+| POST | `/api/v1/public/cards/{id}/push/unsubscribe` | `{ endpoint }`, cookie obligatoire : oublie l'abonnement de ce navigateur |
+| POST | `/api/v1/public/cards/{id}/resume-link` | cookie obligatoire → `{ token }` : jeton de reprise à placer après le `#` avant « Sur l'écran d'accueil » (iPhone) |
+| POST | `/api/v1/public/cards/{id}/resume` | `{ token }`, sans cookie, 20/min par IP : jeton valide pour cette carte, carte active, client non anonymisé → pose le cookie ; sinon 401 |
 | GET | `/api/v1/public/cards/{id}/apple` | `.pkpass` (cookie obligatoire) |
 | GET | `/api/v1/public/cards/{id}/google` | redirection vers `pay.google.com/gp/v/save/<jwt>` |
 | DELETE | `/api/v1/public/me` | anonymisation du client du cookie (voir §9) |
+| POST | `/api/v1/public/me/email` | `{ email \| null }`, cookie obligatoire, 20/h par IP : adresse donnée (en minuscules, annule une désinscription) ou retirée ; renvoie l'adresse masquée |
+| POST | `/api/v1/public/email/unsubscribe` | `{ token }` (lien en bas des e-mails, page `/desinscription#t=…`), 30/h par IP : `email_opt_out_at = now()` ; jeton invalide → 400 |
 | POST | `/api/v1/public/checkin` | `{ token }` (QR du comptoir scanné) ou `{ nfc }` (présentoir NFC touché), cookie obligatoire, 20/min par IP → demande de tampon en attente |
 | GET | `/api/v1/public/checkin/{id}` | suivi par le client : `pending`, `confirmed` (nouveau solde, tampons ajoutés), `rejected`, `expired` |
 
@@ -371,8 +413,8 @@ Précisions d'implémentation (étape 6) :
 ### 6.4 Dashboard (patron) — MVP
 | Méthode | Route | Permission |
 | --- | --- | --- |
-| GET | `/api/v1/dashboard/overview?from=&to=` | owner, manager |
-| GET/PATCH | `/api/v1/dashboard/program` | lecture owner/manager, écriture owner |
+| GET | `/api/v1/dashboard/overview?from=&to=` | owner, manager ; `revenue: { total, visitsWithAmount, averageBasket }` : somme des montants saisis au comptoir (passages non annulés, hors bienvenue et parrainage ; montant obligatoire en points, facultatif en tampons), panier moyen = total / passages avec montant (null sans montant) |
+| GET/PATCH | `/api/v1/dashboard/program` | lecture owner/manager, écriture owner  ; **options du commerçant**, coupées par défaut : `referralEnabled` + `referralBonus` (1 à 100, §5.6) et `askAmount` (tampons : champ montant facultatif au comptoir ; points : toujours demandé). Tant qu'une option est coupée, rien ne change pour les clients ni au comptoir |
 | POST | `/api/v1/dashboard/media` | owner — `{ kind: logo \| banner, data: base64 }` (image déjà cadrée et réduite par le navigateur) |
 | GET | `/api/v1/dashboard/customers?segment=&cursor=&limit=` | owner, manager — `segment` (offre Pro) : groupe de clients ; en première page, `counts` = taille de chaque groupe (null en Essentiel) |
 | POST | `/api/v1/dashboard/customers/search` | owner, manager — `{ search, cursor?, limit? }` (prénom ou téléphone) ; en POST pour que la recherche n'apparaisse jamais dans les journaux de requêtes ; lecture, donc permise abonnement inactif |
@@ -385,7 +427,6 @@ Précisions d'implémentation (étape 6) :
 | GET/POST/PATCH | `/api/v1/dashboard/stores` | owner |
 | GET/PATCH | `/api/v1/dashboard/devices` (révocation) | owner |
 | POST | `/api/v1/dashboard/devices/pairing-codes` | owner |
-| POST | `/api/v1/dashboard/devices/nfc-stands` | owner : `{ storeId, label? }` → `{ id, path }` (présentoir NFC, offre Pro) ; la liste des appareils donne `nfcPath` pour chaque présentoir actif |
 | GET | `/api/v1/dashboard/staff-activity?days=7` | owner, manager (alerte : plus de 3 × la moyenne des **autres** employés actifs) |
 | GET/POST | `/api/v1/dashboard/campaigns` | owner, manager — GET : quota, taille des groupes, 30 dernières campagnes (clients revenus) ; POST `{ segment, header ≤ 40, body ≤ 160 }` (2/semaine max) |
 | GET | `/api/v1/dashboard/transactions?store=&staff=&type=&cursor=&limit=` | owner, manager — historique de toutes les opérations |
@@ -394,7 +435,7 @@ Précisions d'implémentation (étape 6) :
 | PATCH | `/api/v1/dashboard/account` | owner — `{ name?, ownerEmail? }` (infos du commerce) |
 | POST | `/api/v1/dashboard/billing/checkout` | owner |
 | POST | `/api/v1/dashboard/billing/portal` | owner |
-| GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent) ; GET : commerce, abonnement, offre en vigueur (`plan`, `features`, `staffLimit`), services de la plateforme branchés sur ce serveur (`integrations` : `apple_wallet`, `google_wallet`, `scheduler`, `email`, `sms`, `payments`, booléens tirés de la seule présence des variables d'environnement, jamais leur valeur) |
+| GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent, `acceptTerms: true` obligatoire) ; GET : commerce, abonnement, offre en vigueur (`plan`, `features`, `staffLimit`), services de la plateforme branchés sur ce serveur (`integrations` : `apple_wallet`, `google_wallet`, `scheduler`, `email`, `sms`, `payments`, booléens tirés de la seule présence des variables d'environnement, jamais leur valeur) |
 | GET | `/auth/callback?code=` | retour du lien magique : session Supabase posée, redirection fixe vers `/dashboard` |
 
 Règles complémentaires :
@@ -484,6 +525,10 @@ Règles complémentaires :
   `findMerchantBySlug`, générer l'`id` du commerce côté serveur (`randomUUID()`), puis
   `withMerchant(id)` pour insérer `merchants` (avec `owner_email` = email de la session Supabase),
   la première boutique et le programme par défaut, dans une seule transaction. La politique RLS de `merchants` exige que l'`id` soit connu avant l'insertion.
+  `acceptTerms: true` est obligatoire (conditions générales + accord de sous-traitance, case non
+  cochée par défaut) : sinon 400 `INVALID_INPUT` sur `acceptTerms`. `merchants.terms_accepted_at` et
+  `terms_version` (`TERMS_VERSION`, `lib/legal/entity.ts`) gardent la preuve de l'acceptation. Les
+  adresses des pages légales (`lib/legal/documents.ts`) sont réservées, comme les préfixes de langue.
 
 ### 6.5 Interne
 | Méthode | Route | Rôle |
@@ -529,14 +574,14 @@ commercial). En local, `after()` suffit ; on peut aussi appeler la route à la m
 ### 7.3 Types d'événements (MVP)
 | kind | Payload | Handler |
 | --- | --- | --- |
-| `wallet.update` | `{ cardId, reason }` | `reason in (near_reward, reward)` : message automatique (si activé) écrit dans `cards.last_message` (« Actualité » Apple) ; Apple : signal APNs à chaque `wallet_registrations` de la carte ; Google : PATCH du solde ; si `reason in (near_reward, reward, redeem)` → `addMessage`, `TEXT_AND_NOTIFY` si quota OK |
+| `wallet.update` | `{ cardId, reason }` | `reason = referral` : message « Merci pour le parrainage » (texte de la plateforme) écrit et envoyé comme un message automatique ; `reason in (near_reward, reward)` : message automatique (si activé) écrit dans `cards.last_message` (« Actualité » Apple) ; Apple : signal APNs à chaque `wallet_registrations` de la carte ; Google : PATCH du solde ; si `reason in (near_reward, reward, redeem)` → `addMessage`, `TEXT_AND_NOTIFY` si quota OK ; enfin, si un message automatique a été écrit, notification web (§8.3) |
 | `wallet.google.create` | `{ cardId }` | création de l'objet Google (idempotent : 409 = déjà créé) |
 | `wallet.google.class` | `{ programId }` | création/mise à jour de la classe Google |
 | `wallet.refresh` | `{ cardIds[] }` (1 à 100) | design, nom ou récompense changés : signal APNs à chaque iPhone abonné (il recharge la carte, avec le nouveau bandeau) et PATCH de chaque objet Google (raison `design`, sans message) |
 | `message.welcome` | `{ cardId }` | message de bienvenue sur la carte (texte du patron ; coupé → rien) |
-| `campaign.batch` | `{ campaignId, cardIds[] }` | lot de 100 cartes ; `campaign_deliveries` ON CONFLICT DO NOTHING |
+| `campaign.batch` | `{ campaignId, cardIds[], walletOnly? }` | lot de 100 cartes ; `campaign_deliveries` ON CONFLICT DO NOTHING ; notifications web en dernier (§8.3) ; `walletOnly` : lot reporté faute de quota Google, seule la carte Google reçoit le message (Apple et notification web déjà partis) |
 | `sms.send` | `{ phone, template, vars }` | fournisseur SMS |
-| `email.send` | `{ to, template, vars }` | fournisseur email |
+| `email.send` | `{ to, template, vars, sealed? }` | fournisseur email (patron ; code de récupération du client, `sealed` = code chiffré) |
 
 Règle : chaque handler est **rejouable sans risque** (envoie l'état complet, jamais « +1 »).
 
@@ -568,8 +613,11 @@ attend le lendemain.
   `webServiceURL`, `authenticationToken = card.apple_auth_token`, `serialNumber = card.apple_serial`.
 - Design : couleurs de fond, de texte et de libellés du design ; bandeau `strip.png` (375 × 123 pt,
   @2x et @3x, le @3x omis au-delà de 300 Ko) dessiné côté serveur par `next/og`
-  (`lib/card-design/png.ts`) : fond (couleur, dégradé, photo recadrée et son voile) et tampons, même
-  géométrie que la carte web (`lib/card-design/render.ts`). Logo envoyé dans l'éditeur
+  (`lib/card-design/png.ts`) : fond (couleur, dégradé linéaire ou radial à deux ou trois couleurs,
+  motif, photo recadrée et son voile), décor détouré éventuel (`design.decor` : PNG transparent de
+  `public/card-library/decors`, photos de produits ou illustrations, avec son opacité) et tampons
+  (forme, icône, effet), même géométrie que la carte web (`lib/card-design/render.ts`). Le liseré
+  et la finition (`layout.frame`, `layout.finish`) ne concernent que la carte web. Logo envoyé dans l'éditeur
   (`logo.png`, 160 × 50 pt, @2x et @3x), sinon logo HTTPS du commerce ; `logoText` = nom du
   commerce, sauf si un logo est envoyé avec « afficher le nom » désactivé. Les images de
   `public/card-library` sont embarquées dans les fonctions concernées (`outputFileTracingIncludes`).
@@ -579,27 +627,71 @@ attend le lendemain.
 ### 8.2 Google (`lib/wallet/google.ts`)
 - Classe par programme : `${ISSUER}.program_<uuid sans tirets>`.
 - Objet par carte : `${ISSUER}.card_<uuid sans tirets>`, `loyaltyPoints.balance.int`,
-  `barcode { type: QR_CODE, value: fp:<qr_token> }`.
+  `barcode { type: QR_CODE, value: fp:<qr_token>, alternateText: « À présenter au comptoir » }` (langue
+  du client). Ni `accountId` ni `accountName` : Google afficherait l'identifiant technique de la carte
+  sous le QR et en « ID de membre », et répéterait le prénom déjà présent dans les champs.
 - Lien d'ajout : JWT RS256 signé avec la clé du compte de service, `typ: savetowallet`,
   `origins: [APP_URL]`, payload contenant seulement `{ id, classId }` (objet déjà créé).
 - Mise à jour : `PATCH loyaltyObject/{id}` avec le solde complet, la bannière et les champs.
 - Design : classe `hexBackgroundColor` = fond du design, `programLogo` = logo envoyé
-  (`/public/merchants/{slug}/wallet/logo?v=`), sinon logo HTTPS du commerce, sinon logo par défaut.
+  (`/public/merchants/{slug}/wallet/logo?v=`), sinon logo HTTPS du commerce, sinon l'initiale du
+  commerce aux couleurs du design (même route, PNG 660 × 660, comme la carte web ; aussi icône de la
+  carte installée). Version `v` : empreinte du design, plus l'initiale quand c'est elle le logo.
   Objet : `loyaltyPoints` (libellé du compteur), `secondaryLoyaltyPoints` (objectif), `heroImage` =
   `/public/merchants/{slug}/wallet/strip?b=&g=&v=` (l'adresse change avec le solde et le design :
-  Google relit l'image), `textModulesData` = les deux champs du design et les règles.
+  Google relit l'image), `textModulesData` = les deux champs du design, les règles et l'adresse de
+  la première boutique (si elle est renseignée, comme au dos de la carte Apple).
 
 Précisions d'implémentation (étape 7) :
-- Classe : `reviewStatus: 'UNDER_REVIEW'` ; logo du commerce s'il est en HTTPS, sinon le logo par
-  défaut `${APP_URL}/wallet/logo.png` (**provisoire**, Google exige une image publique en HTTPS).
-  Classe déjà existante (409) → `PATCH`.
+- Classe : `reviewStatus: 'UNDER_REVIEW'` ; logo comme ci-dessus (Google exige une image publique en
+  HTTPS). Classe déjà existante (409) → `PATCH`.
 - Objet : création idempotente (409 = déjà créé) ; classe absente (404) → classe créée puis
   nouvel essai ; objet absent lors d'un `PATCH` (404) → recréé avec l'état courant.
 - `GET /public/cards/{id}/google` : si l'outbox n'a pas encore créé l'objet, il est créé à ce
   moment-là (route publique, pas le comptoir), car le lien ne contient que `{ id, classId }`.
 - `message.welcome` attend que l'objet existe (sinon nouvel essai par l'outbox) ; les messages
   portent l'identifiant `evt-<id de l'événement>` pour qu'un nouvel essai ne crée pas de doublon.
-- Sans compte Google configuré : événements sautés en local, échec définitif en production.
+- Sans compte Google configuré (local, ou MVP lancé sans Wallet) : la partie Google est sautée (`logInfo`), en production aussi ; le reste du handler continue (Apple, notification web, e-mail). Les réglages du tableau de bord montrent « Google Wallet » non branché.
+
+### 8.3 Carte web installable et notifications web (`lib/notify/web-push.ts`, `lib/loyalty/card-app.ts`)
+Pour le MVP sans Wallet (aucun compte Apple Developer ni émetteur Google) : la carte web s'installe
+sur l'écran d'accueil et reçoit des notifications, gratuitement (protocole Web Push, clés VAPID).
+- Variables : `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (`mailto:`), générées une fois
+  par `npm run push:keys` ; ne plus les changer (les abonnements en dépendent). Sans elles : `push: null`,
+  aucun envoi, intégration « Notifications web » non branchée dans les réglages.
+- Table `push_subscriptions` (RLS) : `(card_id, endpoint)` unique, clés `p256dh` et `auth`.
+- Adresses acceptées : https sans port, sur `fcm.googleapis.com`, `web.push.apple.com`,
+  `*.push.services.mozilla.com`, `*.notify.windows.com` (le serveur n'appelle jamais une adresse
+  arbitraire fournie par le navigateur).
+- Envoi : `sendCardNotifications(merchantId, items)` lit les abonnements dans `withMerchant`, envoie
+  (10 en parallèle, TTL 24 h, `Topic` = genre du message) `{ title: nom du commerce, body: titre + texte
+  du message, tag, url: /c/{id} }` ; 404/410 → abonnement supprimé ; autre échec → `logError` sans
+  l'adresse. **Ne lève jamais d'exception** et passe **en dernier** dans les handlers (`wallet.update`
+  pour `near_reward`/`reward`, `campaign.batch` pour campagnes, anniversaire et relance) : un nouvel
+  essai après un échec Apple ou Google ne renvoie pas la notification. Un simple tampon ne notifie pas.
+- Service worker `public/card-sw.js` (portée `/c/`) : affiche la notification, ouvre la carte au toucher.
+- iPhone : notifications seulement pour une carte ouverte depuis l'écran d'accueil (iOS 16.4+), dont
+  les cookies sont séparés de Safari. Jeton de reprise (`lib/auth/card-link.ts`, JWT HS256, clé dérivée
+  `card-resume`, 1 an, `{ sub: customerId, mid, cid }`) placé après le `#` de l'adresse (jamais envoyé
+  au serveur ni journalisé) pendant que les étapes « Partager → Sur l'écran d'accueil » sont ouvertes,
+  et dans `start_url` du manifeste ; la carte l'échange contre le cookie (`POST …/resume`).
+
+### 8.4 E-mails aux clients (`lib/notify/card-email.ts`)
+E-mail **facultatif** du client (`customers.email`, minuscules ; `email_opt_out_at` = désinscrit),
+donné à l'inscription ou depuis la carte. Brevo (`EMAIL_PROVIDER_API_KEY`), gratuit dans la limite
+de l'offre (300/jour) ; sans clé : rien en production, affiché dans le terminal en local.
+- `sendCardEmails(merchantId, items, { kind })` : comme les notifications web, **en dernier** dans
+  les handlers et **sans jamais lever d'exception** ; jamais à un client désinscrit ou anonymisé.
+  - `message.welcome` : e-mail de bienvenue (`card_welcome`), même si le message de bienvenue du patron
+    est coupé, avec le **lien de la carte** `APP_URL/c/{id}#k=<jeton de reprise>` (ouvre la carte sur
+    n'importe quel téléphone : récupération gratuite) ;
+  - `wallet.update` (`near_reward`, `reward`) et `campaign.batch` (campagnes, anniversaire, relance ;
+    clients consentants) : `card_message` (sujet « commerce : titre », texte, lien de la carte).
+  - Chaque e-mail finit par le lien `APP_URL/desinscription#t=<jeton>` (`lib/auth/email-link.ts`, JWT
+    HS256, clé dérivée `email-unsubscribe`). La page demande un toucher avant d'envoyer la désinscription.
+- Code de récupération (`requestOtp`) : par e-mail (`email.send`, gabarit `otp`, code chiffré dans
+  `sealed`) si le client a une adresse, sinon SMS ; le client peut demander le SMS.
+- Tableau de bord : adresse visible dans la fiche client (avec « désinscrit ») et dans l'export CSV.
 
 ### 8.3 Lecture NFC des cartes Wallet au comptoir (facultative)
 Le NFC de la tablette lu par le navigateur (Web NFC) ne parle pas les protocoles des Wallet, et une
@@ -628,6 +720,9 @@ comptoir l'ouvre (méthode `scanner_usb`). Message = contenu du QR, `fp:<qr_toke
 - Supprimer les `otp_codes` du client et ses SMS encore en attente dans l'outbox.
 - `wallet_registrations` : supprimés par le handler `wallet.update` (reason `expire`) **juste après**
   le signal APNs. Les supprimer dans la transaction empêcherait l'iPhone d'apprendre l'expiration.
+- `email = NULL`, `email_opt_out_at = NULL`.
+- `push_subscriptions` des cartes du client : supprimés dans la transaction (l'adresse d'abonnement
+  identifie l'appareil ; aucune notification n'est due pour une carte expirée).
 - `audit_logs` : `customer.erase`.
 - Les `transactions` restent (statistiques justes, personne non identifiable).
 Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.
@@ -712,6 +807,10 @@ RETURNING count`). Le téléphone et l'IP n'apparaissent jamais en clair dans le
 | `otp:phone:<h(e164)>` | 3 / heure et 10 / jour |
 | `otp:ip:<h(ip)>` | 20 / heure |
 | `wallet-image:ip:<h(ip)>` | 300 / minute (bannière et logo Google) |
+| `card-push:ip:<h(ip)>` | 30 / minute (abonnement et désabonnement aux notifications web) |
+| `customer-email:ip:<h(ip)>` | 20 / heure (adresse donnée ou retirée depuis la carte) |
+| `email-unsubscribe:ip:<h(ip)>` | 30 / heure |
+| `card-resume:ip:<h(ip)>` | 30 / minute (jeton de reprise) ; 20 / minute pour l'échange contre le cookie |
 | PIN | 5 échecs → `devices.locked_until` +15 min |
 
 ---

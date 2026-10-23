@@ -32,7 +32,7 @@ export type Account = {
 
 // Services extérieurs, dans l'ordre d'affichage (sans importer lib/system/integrations, réservé au
 // serveur) ; ce que chacun rend possible et qui le fournit : dashboard.json, settings.integrations.
-export const INTEGRATIONS: Integration[] = ["apple_wallet", "google_wallet", "scheduler", "email", "sms", "payments"];
+export const INTEGRATIONS: Integration[] = ["apple_wallet", "google_wallet", "web_push", "scheduler", "email", "sms", "payments"];
 
 export function walletConfigured(account: Pick<Account, "integrations">): boolean {
   return account.integrations.apple_wallet || account.integrations.google_wallet;
@@ -46,6 +46,7 @@ export type Overview = {
   visits: number;
   rewards: number;
   returnRate30d: number | null;
+  revenue: { total: number; visitsWithAmount: number; averageBasket: number | null }; // euros
 };
 
 export type CustomerListItem = {
@@ -63,6 +64,8 @@ export type CustomerDetail = {
   id: string;
   firstName: string;
   phoneE164: string;
+  email: string | null;
+  emailOptOutAt: string | null; // désinscrit des e-mails
   birthday: string | null;
   consentMarketingAt: string | null;
   lastVisitAt: string | null;
@@ -89,6 +92,9 @@ export type Program = {
   goal: number;
   pointsPerUnit: string;
   welcomeStamps: number;
+  referralEnabled: boolean; // option : parrainage
+  referralBonus: number; // tampons ou points offerts au parrain et au filleul
+  askAmount: boolean; // option : montant facultatif au comptoir (tampons)
   cooldownMinutes: number;
   maxPerDay: number;
   rewardLabel: string;
@@ -108,7 +114,6 @@ export type Device = {
   lastSeenAt: string | null;
   revokedAt: string | null;
   createdAt: string;
-  nfcPath: string | null; // présentoir NFC actif : chemin écrit sur l'autocollant
 };
 export type StaffActivity = {
   days: number;

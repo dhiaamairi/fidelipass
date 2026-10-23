@@ -251,6 +251,25 @@ export function BellIcon(props: IconProps) {
   );
 }
 
+// Bouton « Partager » de Safari : carré ouvert, flèche vers le haut.
+export function ShareIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 3v12M8 7l4-4 4 4M8 11H6a1 1 0 00-1 1v8a1 1 0 001 1h12a1 1 0 001-1v-8a1 1 0 00-1-1h-2" />
+    </Icon>
+  );
+}
+
+// « Sur l'écran d'accueil » : carré arrondi avec un plus.
+export function AddSquareIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <rect x="4" y="4" width="16" height="16" rx="4" />
+      <path d="M12 8.5v7M8.5 12h7" />
+    </Icon>
+  );
+}
+
 export function SignpostIcon(props: IconProps) {
   return (
     <Icon {...props}>

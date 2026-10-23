@@ -94,6 +94,7 @@ describe("fiches gardées pour l'affichage hors ligne", () => {
     rewardAvailable: false,
     rewardLabel: "Café offert",
     programType: "stamps",
+    askAmount: false,
     bonus: null,
     recent: [],
   });

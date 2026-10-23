@@ -1,4 +1,5 @@
-// Codes SMS de récupération de carte (SPEC §6.2) : 6 chiffres, 10 minutes, 5 essais.
+// Codes de récupération de carte (SPEC §6.2) : 6 chiffres, 10 minutes, 5 essais, envoyés par e-mail
+// si le client en a donné un (gratuit), sinon par SMS.
 // Stockés uniquement hachés (HMAC avec une clé secrète : un code à 6 chiffres haché sans clé se
 // retrouverait par force brute). Le code ne voyage vers le fournisseur SMS que chiffré (outbox).
 import { createHmac, randomInt, timingSafeEqual } from "node:crypto";
@@ -11,6 +12,7 @@ import { cards, customers, merchants, otpCodes } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { assertRateLimit, rateLimitKeys } from "@/lib/fraud/rateLimit";
 import { isLocale, type Locale } from "@/lib/i18n/config";
+import { customerEmailConfigured } from "@/lib/notify/card-email";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 import { normalizePhone } from "@/lib/phone";
 
@@ -38,9 +40,9 @@ async function merchantIdFromSlug(slug: string): Promise<string> {
 }
 
 // POST /public/otp/send : réponse identique que le numéro soit client ou non.
-export async function sendRecoveryCode(slug: string, rawPhone: string, locale?: Locale): Promise<void> {
+export async function sendRecoveryCode(slug: string, rawPhone: string, locale?: Locale, channel: OtpChannel = "auto"): Promise<void> {
   const merchantId = await merchantIdFromSlug(slug);
-  await requestOtp(merchantId, await normalizeMerchantPhone(merchantId, rawPhone), locale);
+  await requestOtp(merchantId, await normalizeMerchantPhone(merchantId, rawPhone), locale, channel);
 }
 
 // POST /public/otp/verify : renvoie de quoi poser le cookie du client.
@@ -60,14 +62,19 @@ export async function assertOtpPhoneLimits(phoneE164: string): Promise<void> {
   await assertRateLimit({ key: rateLimitKeys.phone("otp-day", phoneE164), limit: 10, windowSeconds: 86_400 });
 }
 
-// N'envoie un code qu'à un client existant du commerce, sans jamais révéler s'il existe.
-// SMS dans la langue de la page qui le demande, sinon dans celle du client.
-export async function requestOtp(merchantId: string, phoneE164: string, locale?: Locale): Promise<void> {
+// « auto » : par e-mail (gratuit) si le client en a donné un, sinon par SMS ; « sms » : SMS demandé
+// par le client (pas accès à sa boîte mail).
+export type OtpChannel = "auto" | "sms";
+
+// N'envoie un code qu'à un client existant du commerce, sans jamais révéler s'il existe ni par
+// quel moyen. Message dans la langue de la page qui le demande, sinon dans celle du client.
+export async function requestOtp(merchantId: string, phoneE164: string, locale?: Locale, channel: OtpChannel = "auto"): Promise<void> {
   await assertOtpPhoneLimits(phoneE164);
   await withMerchant(merchantId, async (tx) => {
     const [customer] = await tx
-      .select({ id: customers.id, locale: customers.locale })
+      .select({ id: customers.id, locale: customers.locale, email: customers.email, merchant: merchants.name })
       .from(customers)
+      .innerJoin(merchants, eq(merchants.id, customers.merchantId))
       .where(and(eq(customers.phoneE164, phoneE164), isNull(customers.deletedAt)));
     if (!customer) return;
 
@@ -78,12 +85,23 @@ export async function requestOtp(merchantId: string, phoneE164: string, locale?:
       codeHash: hashCode(merchantId, phoneE164, code),
       expiresAt: sql`now() + make_interval(mins => ${OTP_TTL_MINUTES})`,
     });
+    const messageLocale = locale ?? (isLocale(customer.locale) ? customer.locale : undefined);
+    if (channel === "auto" && customer.email && customerEmailConfigured()) {
+      await enqueueOutbox(tx, "email.send", {
+        to: customer.email,
+        template: "otp",
+        vars: { merchant: customer.merchant },
+        sealed: seal(JSON.stringify({ code })),
+        locale: messageLocale,
+      });
+      return;
+    }
     await enqueueOutbox(tx, "sms.send", {
       phone: phoneE164,
       template: "otp",
       vars: {},
       sealed: seal(JSON.stringify({ code })),
-      locale: locale ?? (isLocale(customer.locale) ? customer.locale : undefined),
+      locale: messageLocale,
     });
   });
 }

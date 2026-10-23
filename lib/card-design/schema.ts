@@ -7,7 +7,7 @@
 import { z } from "zod";
 import { FONT_IDS } from "./fonts";
 import { STAMP_ICON_IDS } from "./icons";
-import { BANNER_LIBRARY_IDS, STAMP_ART_VALUES } from "./library";
+import { BANNER_DECOR_IDS, BANNER_LIBRARY_IDS, STAMP_ART_VALUES } from "./library";
 import { PATTERN_IDS } from "./patterns";
 import { SHAPE_IDS } from "./shapes";
 import { validationKey } from "@/lib/i18n/keys";
@@ -26,6 +26,13 @@ export const HEADER_ALIGNS = ["left", "center"] as const;
 export const SIZES = ["small", "medium", "large"] as const;
 export const CORNERS = ["square", "rounded", "round"] as const;
 export const CARD_ORDERS = ["stamps-first", "fields-first"] as const;
+// Liseré et finition : carte web seulement (Apple et Google dessinent leur propre carte).
+export const CARD_FRAMES = ["none", "thin", "double", "dashed"] as const;
+export const CARD_FINISHES = ["flat", "gloss", "grain"] as const;
+// Effet des tampons remplis : cachet (anneau intérieur), ombre, pastille (contour détaché) ou
+// autocollant (bord blanc). Dessiné dans le SVG : même rendu sur la carte web et les Wallet.
+export const STAMP_EFFECTS = ["none", "ring", "shadow", "badge", "sticker"] as const;
+export const GRADIENT_STYLES = ["linear", "radial"] as const;
 export type FieldKind = (typeof FIELD_KINDS)[number];
 
 // Icône d'un tampon : tracé de la bibliothèque, tampon illustré (« art:sushi »), logo du commerce ou rien.
@@ -41,7 +48,16 @@ const dim = z.number().min(0).max(0.8);
 
 const bannerSchema = z.discriminatedUnion("kind", [
   z.object({ kind: z.literal("color"), color: hex }),
-  z.object({ kind: z.literal("gradient"), from: hex, to: hex, angle: z.number().int().min(0).max(359).default(135) }),
+  // `via` : couleur du milieu (dégradé à trois couleurs) ; « radial » : du centre vers les bords.
+  // Absents des designs plus anciens : dégradé linéaire à deux couleurs.
+  z.object({
+    kind: z.literal("gradient"),
+    from: hex,
+    to: hex,
+    angle: z.number().int().min(0).max(359).default(135),
+    via: hex.optional(),
+    style: z.enum(GRADIENT_STYLES).optional(),
+  }),
   // Motif SVG (pois, rayures…) d'une couleur sur un fond ; `strength` : son opacité.
   z.object({ kind: z.literal("pattern"), pattern: z.enum(PATTERN_IDS), background: hex, color: hex, strength: z.number().min(0.1).max(1).default(0.35) }),
   // `dim` : voile sombre posé sur la photo pour que les tampons restent lisibles.
@@ -66,8 +82,22 @@ const layoutSchema = z.object({
   qrSize: z.enum(SIZES),
   corners: z.enum(CORNERS),
   order: z.enum(CARD_ORDERS), // tampons puis champs, ou champs puis tampons
+  frame: z.enum(CARD_FRAMES).default("none"), // liseré autour de la carte
+  finish: z.enum(CARD_FINISHES).default("flat"), // reflet brillant ou grain de papier
 });
-const DEFAULT_LAYOUT = { rows: "auto", header: "left", logoSize: "medium", qrSize: "medium", corners: "rounded", order: "stamps-first" } as const;
+const DEFAULT_LAYOUT = {
+  rows: "auto",
+  header: "left",
+  logoSize: "medium",
+  qrSize: "medium",
+  corners: "rounded",
+  order: "stamps-first",
+  frame: "none",
+  finish: "flat",
+} as const;
+
+// Décor détouré posé sur le bandeau ; `opacity` : sa présence (les tampons restent lisibles).
+const decorSchema = z.object({ id: z.enum(BANNER_DECOR_IDS), opacity: z.number().min(0.15).max(1) }).nullable();
 
 export const cardDesignSchema = z.object({
   version: z.literal(2),
@@ -87,8 +117,10 @@ export const cardDesignSchema = z.object({
     tilt: z.boolean().default(false), // tampons penchés, comme donnés à la main avec un tampon encreur
     numbers: z.boolean().default(false), // numéro de chaque case vide
     iconWeight: z.enum(ICON_WEIGHTS).default("regular"), // épaisseur du trait des icônes (pas des illustrations)
+    effect: z.enum(STAMP_EFFECTS).default("none"),
   }),
   banner: bannerSchema,
+  decor: decorSchema.default(null),
   logo: z.object({ mediaId: z.uuid().nullable(), showName: z.boolean() }),
   balanceLabel: z.string().trim().max(16), // vide : « TAMPONS » ou « POINTS »
   fields,
@@ -112,6 +144,7 @@ export type CardDesign = z.infer<typeof cardDesignSchema>;
 export type BannerDesign = CardDesign["banner"];
 export type BackdropDesign = CardDesign["backdrop"];
 export type CardLayout = CardDesign["layout"];
+export type DecorDesign = CardDesign["decor"];
 export type StampIconValue = CardDesign["stamp"]["icon"];
 export type RewardIconValue = CardDesign["stamp"]["rewardIcon"];
 
@@ -133,8 +166,10 @@ export const DEFAULT_DESIGN: CardDesign = {
     tilt: false,
     numbers: false,
     iconWeight: "regular",
+    effect: "none",
   },
   banner: { kind: "gradient", from: "#1F3A5F", to: "#2F5C93", angle: 135 },
+  decor: null,
   logo: { mediaId: null, showName: true },
   balanceLabel: "",
   fields: [
@@ -175,9 +210,11 @@ const tolerant = z.object({
       tilt: z.boolean().catch(false),
       numbers: z.boolean().catch(false),
       iconWeight: z.enum(ICON_WEIGHTS).catch("regular"),
+      effect: z.enum(STAMP_EFFECTS).catch("none"),
     })
     .catch(DEFAULT_DESIGN.stamp),
   banner: bannerSchema.catch(DEFAULT_DESIGN.banner),
+  decor: decorSchema.catch(null),
   logo: z
     .object({ mediaId: z.uuid().nullable().catch(null), showName: z.boolean().catch(true) })
     .catch(DEFAULT_DESIGN.logo),
@@ -193,6 +230,8 @@ const tolerant = z.object({
       qrSize: z.enum(SIZES).catch(DEFAULT_DESIGN.layout.qrSize),
       corners: z.enum(CORNERS).catch(DEFAULT_DESIGN.layout.corners),
       order: z.enum(CARD_ORDERS).catch(DEFAULT_DESIGN.layout.order),
+      frame: z.enum(CARD_FRAMES).catch("none"),
+      finish: z.enum(CARD_FINISHES).catch("flat"),
     })
     .catch(DEFAULT_DESIGN.layout),
   profile: cardDesignSchema.shape.profile.catch(null),
@@ -238,8 +277,12 @@ export function designMediaIds(design: CardDesign): { banner: string | null; log
 
 // Empreinte courte et stable d'un design : version des images publiées (Google les met en cache).
 export function designHash(design: CardDesign): string {
-  const text = JSON.stringify(design);
-  let hash = 0x811c9dc5; // FNV-1a 32 bits
+  return shortHash(JSON.stringify(design));
+}
+
+// FNV-1a 32 bits, 8 caractères hexadécimaux.
+export function shortHash(text: string): string {
+  let hash = 0x811c9dc5;
   for (let i = 0; i < text.length; i++) {
     hash ^= text.charCodeAt(i);
     hash = Math.imul(hash, 0x01000193) >>> 0;

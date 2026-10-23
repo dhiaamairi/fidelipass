@@ -1,4 +1,4 @@
-// En-tête et pied de page des pages FidéliPass (confidentialité, page introuvable).
+// En-tête et pied de page des pages FidéliPass (pages légales, page introuvable).
 // Les pages d'un commerce (inscription, carte) gardent l'identité du commerce et ne les ont pas.
 import Link from "next/link";
 import { getT } from "@/lib/i18n/server";
@@ -24,11 +24,18 @@ export async function SiteHeader() {
 
 export async function SiteFooter() {
   const t = await getT("common");
+  const legal = await getT("legal");
   return (
     <footer className="mt-auto border-t border-line pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>{t("site.tagline")}</p>
         <nav aria-label={t("site.usefulLinks")} className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link href="/mentions-legales" className="hover:text-ink">
+            {legal("nav.notice")}
+          </Link>
+          <Link href="/conditions" className="hover:text-ink">
+            {legal("nav.terms")}
+          </Link>
           <Link href="/confidentialite" className="hover:text-ink">
             {t("site.privacy")}
           </Link>

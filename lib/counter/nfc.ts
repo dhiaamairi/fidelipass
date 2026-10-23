@@ -7,8 +7,8 @@
 // Le jeton est signé (HMAC, clé dérivée « nfc-stand »), jamais stocké : il se recalcule pour
 // réécrire un autocollant. Format compact (UUID en base64url) pour tenir sur un NTAG213.
 import { createHmac, timingSafeEqual } from "node:crypto";
-import { eq } from "drizzle-orm";
-import { ApiError, validationKey } from "@/lib/api/errors";
+import { and, desc, eq, isNull } from "drizzle-orm";
+import { ApiError } from "@/lib/api/errors";
 import { merchantPlanWithinTx, planHas } from "@/lib/billing/plans";
 import { deriveKey } from "@/lib/crypto/keys";
 import { auditLogs, devices, merchants, stores } from "@/lib/db/schema";
@@ -54,19 +54,50 @@ export async function assertCheckinAllowed(tx: Tx): Promise<void> {
   if (!planHas(await merchantPlanWithinTx(tx), "counter_qr")) throw new ApiError(403, "PLAN_UPGRADE_REQUIRED");
 }
 
-export async function createNfcStand(merchantId: string, input: { storeId: string; label?: string }, userId: string) {
+// ---------------------------------------------------------------------
+// Tablette : le présentoir de sa boutique, dans la même fenêtre que le QR client (un seul endroit
+// pour tout ce que le client fait avec son téléphone). Un présentoir actif par boutique : le
+// désactiver depuis le tableau de bord (autocollant perdu, lien recopié) en fait créer un nouveau.
+// ---------------------------------------------------------------------
+async function activeStand(tx: Tx, storeId: string): Promise<string | null> {
+  const [stand] = await tx
+    .select({ id: devices.id })
+    .from(devices)
+    .where(and(eq(devices.storeId, storeId), eq(devices.kind, "nfc_stand"), isNull(devices.revokedAt)))
+    .orderBy(desc(devices.createdAt))
+    .limit(1);
+  return stand?.id ?? null;
+}
+
+async function merchantSlug(tx: Tx): Promise<string> {
+  const [merchant] = await tx.select({ slug: merchants.slug }).from(merchants);
+  if (!merchant) throw new ApiError(404, "MERCHANT_NOT_FOUND");
+  return merchant.slug;
+}
+
+export async function counterNfcStand(merchantId: string, storeId: string): Promise<{ path: string | null }> {
   return withMerchant(merchantId, async (tx) => {
     await assertCheckinAllowed(tx);
-    const [store] = await tx.select({ id: stores.id }).from(stores).where(eq(stores.id, input.storeId));
-    if (!store) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "storeId", message: validationKey("unknownStore") }] });
-    const [merchant] = await tx.select({ slug: merchants.slug }).from(merchants);
-    if (!merchant) throw new ApiError(404, "MERCHANT_NOT_FOUND");
+    const standId = await activeStand(tx, storeId);
+    return { path: standId ? nfcStandPath(await merchantSlug(tx), standId) : null };
+  });
+}
+
+// Rejouable : le présentoir déjà actif est renvoyé tel quel. Deux tablettes de la même boutique à
+// la fois : le verrou de la boutique fait attendre la seconde, qui trouve celui de la première.
+export async function ensureCounterNfcStand(actor: { merchantId: string; storeId: string; staffId: string }): Promise<{ path: string }> {
+  return withMerchant(actor.merchantId, async (tx) => {
+    await assertCheckinAllowed(tx);
+    await tx.select({ id: stores.id }).from(stores).where(eq(stores.id, actor.storeId)).for("update");
+    const slug = await merchantSlug(tx);
+    const existing = await activeStand(tx, actor.storeId);
+    if (existing) return { path: nfcStandPath(slug, existing) };
     const [device] = await tx
       .insert(devices)
-      .values({ merchantId, storeId: input.storeId, kind: "nfc_stand", label: input.label ?? null })
+      .values({ merchantId: actor.merchantId, storeId: actor.storeId, kind: "nfc_stand" })
       .returning({ id: devices.id });
     if (!device) throw new Error("présentoir NFC non créé");
-    await tx.insert(auditLogs).values({ merchantId, actor: `owner:${userId}`, action: "device.nfc_stand", target: `device:${device.id}` });
-    return { id: device.id, path: nfcStandPath(merchant.slug, device.id) };
+    await tx.insert(auditLogs).values({ merchantId: actor.merchantId, actor: `staff:${actor.staffId}`, action: "device.nfc_stand", target: `device:${device.id}` });
+    return { path: nfcStandPath(slug, device.id) };
   });
 }

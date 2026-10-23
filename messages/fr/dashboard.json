@@ -76,6 +76,7 @@
     "reward": "Récompense",
     "rewardPlaceholder": "Une coupe offerte",
     "stamps": "Tampons",
+    "acceptTerms": "J'accepte les <terms>conditions générales</terms> et l'<dpa>accord de sous-traitance des données</dpa> de FidéliPass.",
     "submit": "Créer mon commerce"
   },
   "overview": {
@@ -94,6 +95,10 @@
     "rewards": "Récompenses remises",
     "returnRate": "Taux de retour",
     "returnRateHint": "clients revenus, 30 jours",
+    "revenue": "Chiffre d'affaires",
+    "revenueHint": "{count} passages avec montant sur {visits}",
+    "revenueEmpty": "Saisissez le montant au comptoir pour le suivre",
+    "averageBasket": "Panier moyen",
     "atRisk": "Clients à relancer",
     "seeAll": "Tout voir",
     "atRiskHint": "Pas revenus depuis plus de 30 jours.",
@@ -195,30 +200,8 @@
     "noAddress": "Adresse non renseignée",
     "name": "Nom",
     "address": "Adresse",
-    "nfcTitle": "Présentoir NFC",
-    "nfcIntro": "Un autocollant NFC posé sur le comptoir : le client y approche son téléphone (iPhone ou Android, sans application) et sa demande de tampon arrive sur la tablette, comme avec le QR client.",
-    "nfcCreate": "Créer un présentoir NFC",
-    "nfcProTitle": "Présentoir NFC : offre Pro",
-    "nfcProText": "Le client approche son téléphone d'un autocollant NFC au comptoir : sa demande de tampon arrive sur la tablette, l'employé la valide d'un geste.",
-    "nfcWrite": "Écrire sur l'autocollant",
-    "nfcWriteAgain": "Écrire un autre autocollant",
-    "nfcWriting": "Approchez l'autocollant NFC du dos du téléphone et ne bougez plus…",
-    "nfcWritten": "Autocollant prêt. Testez-le : approchez un téléphone, la page de demande de tampon s'ouvre.",
-    "nfcNoWebNfc": "Ce navigateur ne sait pas écrire en NFC. Ouvrez cette page dans Chrome sur un téléphone Android, ou écrivez ce lien avec une application NFC (par exemple NFC Tools sur iPhone).",
-    "nfcLink": "Lien à écrire sur l'autocollant",
-    "nfcTagHint": "Autocollant NFC vierge (NTAG213 ou plus grand). Le lien ne change pas : un autocollant abîmé se remplace à l'identique.",
-    "copy": "Copier",
-    "copied": "Copié",
     "nfcUnnamed": "Présentoir NFC",
-    "rewrite": "Réécrire",
-    "nfcRevokeConfirm": "Désactiver ce présentoir ? Son autocollant ne servira plus : il faudra créer un nouveau présentoir.",
-    "nfcErrors": {
-      "denied": "Accès au NFC refusé : autorisez-le dans les réglages du site.",
-      "disabled": "Le NFC de ce téléphone est coupé : activez-le dans les réglages.",
-      "unsupported": "Ce téléphone n'a pas de NFC : utilisez une application NFC sur un autre téléphone.",
-      "io": "Autocollant éloigné trop tôt : approchez-le à nouveau et ne bougez plus.",
-      "failed": "Écriture impossible : l'autocollant est peut-être verrouillé ou trop petit."
-    }
+    "nfcRevokeConfirm": "Désactiver ce présentoir ? Son autocollant ne servira plus : la tablette proposera d'en écrire un nouveau (bouton QR / NFC)."
   },
   "customers": {
     "tabs": {
@@ -256,6 +239,7 @@
       "columns": {
         "firstName": "Prénom",
         "phone": "Téléphone",
+        "email": "E-mail",
         "balance": "Solde",
         "goal": "Objectif",
         "lastVisit": "Dernière visite",
@@ -275,11 +259,14 @@
       "counter_qr": "QR du comptoir",
       "nfc": "NFC",
       "enroll": "bienvenue",
-      "dashboard": "tableau de bord"
+      "dashboard": "tableau de bord",
+      "referral": "parrainage"
     },
     "notFound": "Client introuvable ou supprimé.",
     "since": "Client depuis le {date}",
     "phone": "Téléphone",
+    "email": "E-mail",
+    "emailOptedOut": "désinscrit des e-mails",
     "lastVisit": "Dernière visite",
     "offers": "Offres sur la carte",
     "offersAccepted": "Acceptées le {date}",
@@ -594,6 +581,7 @@
     "redeem": "Récompense utilisée",
     "adjust": "Correction {delta}",
     "welcome": "Bienvenue {delta}",
+    "referral": "Parrainage {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Annulée",
     "deletedCustomer": "Client supprimé",
@@ -605,7 +593,8 @@
       "nfc": "NFC (carte ou présentoir)",
       "scanner_usb": "Douchette",
       "dashboard": "Tableau de bord",
-      "enroll": "Inscription"
+      "enroll": "Inscription",
+      "referral": "Parrainage"
     }
   },
   "settings": {
@@ -644,6 +633,11 @@
         "enables": "Carte dans Android, notifications",
         "provider": "Compte Google Wallet (émetteur) et compte de service Google Cloud"
       },
+      "web_push": {
+        "name": "Notifications web",
+        "enables": "Notifications de la carte web sans Wallet (Android, et iPhone si la carte est sur l'écran d'accueil), gratuites",
+        "provider": "Clés VAPID (npm run push:keys)"
+      },
       "scheduler": {
         "name": "Tâches planifiées",
         "enables": "Anniversaire, relance des absents, rapport du lundi, contrôle des soldes",
@@ -651,7 +645,7 @@
       },
       "email": {
         "name": "E-mails",
-        "enables": "Rapport du lundi, messages sur l'abonnement",
+        "enables": "Rapport du lundi, messages sur l'abonnement, e-mails aux clients (lien de la carte, récompenses, code de récupération gratuit)",
         "provider": "Brevo (clé d'API)"
       },
       "sms": {

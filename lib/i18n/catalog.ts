@@ -8,6 +8,7 @@ import frEditor from "@/messages/fr/editor.json";
 import frErrors from "@/messages/fr/errors.json";
 import frFallback from "@/messages/fr/fallback.json";
 import frHome from "@/messages/fr/home.json";
+import frLegal from "@/messages/fr/legal.json";
 import frNotifications from "@/messages/fr/notifications.json";
 import frPublic from "@/messages/fr/public.json";
 import frValidation from "@/messages/fr/validation.json";
@@ -19,6 +20,7 @@ import enEditor from "@/messages/en/editor.json";
 import enErrors from "@/messages/en/errors.json";
 import enFallback from "@/messages/en/fallback.json";
 import enHome from "@/messages/en/home.json";
+import enLegal from "@/messages/en/legal.json";
 import enNotifications from "@/messages/en/notifications.json";
 import enPublic from "@/messages/en/public.json";
 import enValidation from "@/messages/en/validation.json";
@@ -30,6 +32,7 @@ import itEditor from "@/messages/it/editor.json";
 import itErrors from "@/messages/it/errors.json";
 import itFallback from "@/messages/it/fallback.json";
 import itHome from "@/messages/it/home.json";
+import itLegal from "@/messages/it/legal.json";
 import itNotifications from "@/messages/it/notifications.json";
 import itPublic from "@/messages/it/public.json";
 import itValidation from "@/messages/it/validation.json";
@@ -41,6 +44,7 @@ import deEditor from "@/messages/de/editor.json";
 import deErrors from "@/messages/de/errors.json";
 import deFallback from "@/messages/de/fallback.json";
 import deHome from "@/messages/de/home.json";
+import deLegal from "@/messages/de/legal.json";
 import deNotifications from "@/messages/de/notifications.json";
 import dePublic from "@/messages/de/public.json";
 import deValidation from "@/messages/de/validation.json";
@@ -52,6 +56,7 @@ import nlEditor from "@/messages/nl/editor.json";
 import nlErrors from "@/messages/nl/errors.json";
 import nlFallback from "@/messages/nl/fallback.json";
 import nlHome from "@/messages/nl/home.json";
+import nlLegal from "@/messages/nl/legal.json";
 import nlNotifications from "@/messages/nl/notifications.json";
 import nlPublic from "@/messages/nl/public.json";
 import nlValidation from "@/messages/nl/validation.json";
@@ -61,11 +66,11 @@ import type { Catalog, Messages, Namespace } from "./types";
 
 // Chaque langue doit avoir la même forme que le français : une clé manquante casse le typage.
 const CATALOGS: Record<Locale, Catalog> = {
-  fr: { automations: frAutomations, common: frCommon, counter: frCounter, dashboard: frDashboard, editor: frEditor, errors: frErrors, fallback: frFallback, home: frHome, notifications: frNotifications, public: frPublic, validation: frValidation, },
-  en: { automations: enAutomations, common: enCommon, counter: enCounter, dashboard: enDashboard, editor: enEditor, errors: enErrors, fallback: enFallback, home: enHome, notifications: enNotifications, public: enPublic, validation: enValidation, },
-  it: { automations: itAutomations, common: itCommon, counter: itCounter, dashboard: itDashboard, editor: itEditor, errors: itErrors, fallback: itFallback, home: itHome, notifications: itNotifications, public: itPublic, validation: itValidation, },
-  de: { automations: deAutomations, common: deCommon, counter: deCounter, dashboard: deDashboard, editor: deEditor, errors: deErrors, fallback: deFallback, home: deHome, notifications: deNotifications, public: dePublic, validation: deValidation, },
-  nl: { automations: nlAutomations, common: nlCommon, counter: nlCounter, dashboard: nlDashboard, editor: nlEditor, errors: nlErrors, fallback: nlFallback, home: nlHome, notifications: nlNotifications, public: nlPublic, validation: nlValidation, },
+  fr: { automations: frAutomations, common: frCommon, counter: frCounter, dashboard: frDashboard, editor: frEditor, errors: frErrors, fallback: frFallback, home: frHome, legal: frLegal, notifications: frNotifications, public: frPublic, validation: frValidation, },
+  en: { automations: enAutomations, common: enCommon, counter: enCounter, dashboard: enDashboard, editor: enEditor, errors: enErrors, fallback: enFallback, home: enHome, legal: enLegal, notifications: enNotifications, public: enPublic, validation: enValidation, },
+  it: { automations: itAutomations, common: itCommon, counter: itCounter, dashboard: itDashboard, editor: itEditor, errors: itErrors, fallback: itFallback, home: itHome, legal: itLegal, notifications: itNotifications, public: itPublic, validation: itValidation, },
+  de: { automations: deAutomations, common: deCommon, counter: deCounter, dashboard: deDashboard, editor: deEditor, errors: deErrors, fallback: deFallback, home: deHome, legal: deLegal, notifications: deNotifications, public: dePublic, validation: deValidation, },
+  nl: { automations: nlAutomations, common: nlCommon, counter: nlCounter, dashboard: nlDashboard, editor: nlEditor, errors: nlErrors, fallback: nlFallback, home: nlHome, legal: nlLegal, notifications: nlNotifications, public: nlPublic, validation: nlValidation, },
 };
 
 export function getCatalog(locale: Locale): Catalog {

@@ -38,9 +38,9 @@
       "phone": "Retrouver un client",
       "enroll": "Nouveau client",
       "card": "Carte du client",
-      "qr": "QR code client"
+      "qr": "QR code et NFC client"
     },
-    "qrButton": "QR client",
+    "qrButton": "QR / NFC",
     "hintOffline": "Hors ligne : scannez la carte (caméra ou douchette), le tampon partira au retour du réseau",
     "hintOfflineCameraOff": "Hors ligne : scannez la carte (douchette), le tampon partira au retour du réseau",
     "statusSending": "Envoi en cours",
@@ -49,7 +49,8 @@
       "one": "{count} opération en attente",
       "other": "{count} opérations en attente"
     },
-    "scanOnly": "scan de la carte seulement"
+    "scanOnly": "scan de la carte seulement",
+    "phoneToSticker": "Inscription ou passage : posez votre téléphone sur l'autocollant NFC juste en dessous"
   },
   "card": {
     "unknown": "Carte inconnue ou désactivée.",
@@ -60,6 +61,7 @@
     "pointsAdded": "+{count} {unit}",
     "flash": "{added} · {balance} / {goal}",
     "unlocked": "Récompense débloquée !",
+    "referral": "dont {count} de parrainage, offert aussi au parrain",
     "rewardGiven": "Récompense remise : {reward}",
     "voided": "Opération annulée · {balance} / {goal}",
     "fallbackTitle": "Carte",
@@ -71,6 +73,7 @@
     "useReward": "Utiliser la récompense",
     "undo": "Annuler",
     "amount": "Montant du passage (€)",
+    "amountOptional": "Montant de l'achat (facultatif)",
     "amountPlaceholder": "12,50",
     "addPoints": "Ajouter les points",
     "addStamp": {
@@ -128,7 +131,7 @@
     }
   },
   "qr": {
-    "title": "QR code client",
+    "title": "QR code et NFC client",
     "proOnly": "Le QR code client est compris dans l'offre Pro. Le patron peut la choisir dans son tableau de bord, rubrique Abonnement.",
     "offline": "Hors ligne : le QR code client a besoin du réseau. Les tampons par scan de la carte restent possibles.",
     "label": "QR code à scanner pour demander un tampon",
@@ -162,7 +165,7 @@
     "deniedHelp": "Accès au NFC refusé : autorisez-le dans les réglages du site (cadenas de la barre d'adresse), puis touchez « NFC ».",
     "disabledHelp": "Le NFC de la tablette est coupé : activez-le dans les réglages d'Android, puis touchez « NFC ».",
     "blank": "Étiquette NFC vierge ou illisible : approchez-la à nouveau, sans bouger.",
-    "stand": "C'est le présentoir des clients : approchez plutôt la carte NFC du client.",
+    "phoneToSticker": "Rien de lisible. Un téléphone se pose sur l'autocollant NFC sous l'écran, pas sur la tablette ; une carte NFC : approchez-la à nouveau, sans bouger.",
     "notACard": "Cette étiquette NFC n'est pas une carte de fidélité.",
     "write": "Associer une carte NFC",
     "writeHint": "Carte ou porte-clés NFC vierge : le client l'approche ensuite de la tablette, à la place du QR code.",
@@ -177,6 +180,26 @@
       "unsupported": "Cette tablette n'a pas de NFC.",
       "io": "Carte retirée trop tôt : approchez-la à nouveau et ne bougez plus.",
       "failed": "Écriture impossible : l'étiquette est peut-être verrouillée ou trop petite."
+    }
+  },
+  "nfcStand": {
+    "title": "Présentoir NFC",
+    "text": "Les clients posent leur téléphone sur l'autocollant NFC (iPhone ou Android, sans application) : un nouveau client y crée sa carte, et chaque demande de tampon arrive ici, comme avec le QR code. La tablette ne peut pas lire un téléphone elle-même : collez l'autocollant sur son support, juste sous l'écran.",
+    "create": "Créer le présentoir NFC",
+    "write": "Écrire l'autocollant",
+    "writeAgain": "Écrire un autre autocollant",
+    "writing": "Approchez l'autocollant NFC du dos de la tablette et ne bougez plus…",
+    "written": "Autocollant prêt : collez-le sur le support, juste sous l'écran (pas au dos de la tablette, elle lirait mal les cartes NFC), puis testez-le avec un téléphone.",
+    "noWebNfc": "Cette tablette ne sait pas écrire en NFC (il faut Chrome sur Android) : écrivez ce lien sur l'autocollant avec une application NFC, par exemple NFC Tools.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "tagHint": "Autocollant NFC vierge (NTAG213 ou plus grand). Toujours le même lien : un autocollant abîmé se réécrit à l'identique.",
+    "errors": {
+      "denied": "Accès au NFC refusé : autorisez-le dans les réglages du site.",
+      "disabled": "Le NFC de la tablette est coupé : activez-le dans les réglages d'Android.",
+      "unsupported": "Cette tablette n'a pas de NFC : écrivez le lien avec une application NFC sur un téléphone.",
+      "io": "Autocollant éloigné trop tôt : approchez-le à nouveau et ne bougez plus.",
+      "failed": "Écriture impossible : l'autocollant est peut-être verrouillé ou trop petit."
     }
   }
 }

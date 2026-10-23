@@ -6,7 +6,6 @@ import { cards } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { logInfo } from "@/lib/log";
 import { renderMessage } from "@/lib/messaging/templates";
-import { PermanentOutboxError } from "@/lib/outbox/errors";
 import type { WalletUpdateReason } from "@/lib/outbox/payloads";
 import {
   addMessage,
@@ -19,14 +18,14 @@ import {
   upsertLoyaltyClass,
 } from "./google";
 import { createGoogleWalletHttp, googleWalletConfigured, type GoogleWalletHttp } from "./google-http";
-import { renderCardMessage } from "./card-messages";
+import { renderCardMessage, renderReferralMessage } from "./card-messages";
 import { tryConsumeNotificationQuota } from "./quota";
 
-// Sans compte Google en local : on saute ; en production, c'est une configuration manquante.
+// Sans compte Google (en local, ou MVP lancé sans Wallet) : on saute. Le reste du handler (Apple,
+// notification web, e-mail) continue ; les réglages du tableau de bord disent « non branché ».
 function googleReady(event: string, context: Record<string, string>): boolean {
   if (googleWalletConfigured()) return true;
-  if (process.env.NODE_ENV === "production") throw new PermanentOutboxError("Google Wallet non configuré");
-  logInfo(`${event}_dev_skip`, context);
+  logInfo(`${event}_skip`, context);
   return false;
 }
 
@@ -68,6 +67,7 @@ export async function updateGoogleCard(
   await updateLoyaltyObject(http, card);
   const message = await withMerchant(merchantId, async (tx) => {
     if (reason === "reward" || reason === "near_reward") return renderCardMessage(tx, cardId, reason);
+    if (reason === "referral") return renderReferralMessage(tx, cardId);
     if (reason !== "redeem") return null;
     const vars = { reward: card.program.rewardLabel };
     return { header: renderMessage("redeemHeader", vars, card.locale), body: renderMessage("redeemBody", vars, card.locale) };

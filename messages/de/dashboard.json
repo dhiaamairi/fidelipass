@@ -76,6 +76,7 @@
     "reward": "Prämie",
     "rewardPlaceholder": "Ein Gratis-Haarschnitt",
     "stamps": "Stempel",
+    "acceptTerms": "Ich akzeptiere die <terms>AGB</terms> und die <dpa>Vereinbarung zur Auftragsverarbeitung</dpa> von FidéliPass.",
     "submit": "Mein Geschäft erstellen"
   },
   "overview": {
@@ -94,6 +95,10 @@
     "rewards": "Vergebene Prämien",
     "returnRate": "Wiederkehrrate",
     "returnRateHint": "zurückgekehrte Kunden, 30 Tage",
+    "revenue": "Umsatz",
+    "revenueHint": "{count} Besuche mit Betrag von {visits}",
+    "revenueEmpty": "Geben Sie den Betrag an der Kasse ein, um ihn zu verfolgen",
+    "averageBasket": "Durchschnittlicher Einkauf",
     "atRisk": "Zu erinnernde Kunden",
     "seeAll": "Alle anzeigen",
     "atRiskHint": "Seit über 30 Tagen nicht wiedergekommen.",
@@ -195,30 +200,8 @@
     "noAddress": "Keine Adresse angegeben",
     "name": "Name",
     "address": "Adresse",
-    "nfcTitle": "NFC-Aufsteller",
-    "nfcIntro": "Ein NFC-Aufkleber auf der Theke: Der Kunde hält sein Telefon daran (iPhone oder Android, ohne App) und seine Stempelanfrage erscheint auf dem Tablet – wie beim Kunden-QR.",
-    "nfcCreate": "NFC-Aufsteller anlegen",
-    "nfcProTitle": "NFC-Aufsteller: Pro-Tarif",
-    "nfcProText": "Der Kunde hält sein Telefon an einen NFC-Aufkleber an der Kasse: Seine Stempelanfrage erscheint auf dem Tablet, das Personal bestätigt sie mit einem Tippen.",
-    "nfcWrite": "Aufkleber beschreiben",
-    "nfcWriteAgain": "Weiteren Aufkleber beschreiben",
-    "nfcWriting": "Halten Sie den NFC-Aufkleber an die Rückseite des Telefons und bewegen Sie ihn nicht…",
-    "nfcWritten": "Aufkleber bereit. Testen Sie ihn: Halten Sie ein Telefon daran, die Seite der Stempelanfrage öffnet sich.",
-    "nfcNoWebNfc": "Dieser Browser kann kein NFC beschreiben. Öffnen Sie diese Seite in Chrome auf einem Android-Telefon oder schreiben Sie diesen Link mit einer NFC-App (zum Beispiel NFC Tools auf dem iPhone).",
-    "nfcLink": "Link für den Aufkleber",
-    "nfcTagHint": "Leerer NFC-Aufkleber (NTAG213 oder größer). Der Link ändert sich nie: Ein beschädigter Aufkleber lässt sich identisch ersetzen.",
-    "copy": "Kopieren",
-    "copied": "Kopiert",
     "nfcUnnamed": "NFC-Aufsteller",
-    "rewrite": "Neu beschreiben",
-    "nfcRevokeConfirm": "Diesen Aufsteller deaktivieren? Sein Aufkleber funktioniert dann nicht mehr: Sie müssen einen neuen Aufsteller anlegen.",
-    "nfcErrors": {
-      "denied": "NFC-Zugriff blockiert: Erlauben Sie ihn in den Website-Einstellungen.",
-      "disabled": "NFC ist auf diesem Telefon ausgeschaltet: Schalten Sie es in den Einstellungen ein.",
-      "unsupported": "Dieses Telefon hat kein NFC: Nutzen Sie eine NFC-App auf einem anderen Telefon.",
-      "io": "Aufkleber zu früh entfernt: Halten Sie ihn erneut ruhig an das Telefon.",
-      "failed": "Schreiben nicht möglich: Der Aufkleber ist vielleicht gesperrt oder zu klein."
-    }
+    "nfcRevokeConfirm": "Diesen Aufsteller deaktivieren? Sein Aufkleber funktioniert dann nicht mehr: Das Tablet bietet an, einen neuen zu beschreiben (Schaltfläche QR / NFC)."
   },
   "customers": {
     "tabs": {
@@ -256,6 +239,7 @@
       "columns": {
         "firstName": "Vorname",
         "phone": "Telefon",
+        "email": "E-Mail",
         "balance": "Stand",
         "goal": "Ziel",
         "lastVisit": "Letzter Besuch",
@@ -275,11 +259,14 @@
       "counter_qr": "Kassen-QR",
       "nfc": "NFC",
       "enroll": "Willkommen",
-      "dashboard": "Dashboard"
+      "dashboard": "Dashboard",
+      "referral": "Empfehlung"
     },
     "notFound": "Kunde nicht gefunden oder gelöscht.",
     "since": "Kunde seit {date}",
     "phone": "Telefon",
+    "email": "E-Mail",
+    "emailOptedOut": "von E-Mails abgemeldet",
     "lastVisit": "Letzter Besuch",
     "offers": "Angebote auf der Karte",
     "offersAccepted": "Akzeptiert am {date}",
@@ -594,6 +581,7 @@
     "redeem": "Prämie eingelöst",
     "adjust": "Korrektur {delta}",
     "welcome": "Willkommen {delta}",
+    "referral": "Empfehlung {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Storniert",
     "deletedCustomer": "Gelöschter Kunde",
@@ -605,7 +593,8 @@
       "nfc": "NFC (Karte oder Aufsteller)",
       "scanner_usb": "Handscanner",
       "dashboard": "Dashboard",
-      "enroll": "Anmeldung"
+      "enroll": "Anmeldung",
+      "referral": "Empfehlung"
     }
   },
   "settings": {
@@ -644,6 +633,11 @@
         "enables": "Karte in Android, Benachrichtigungen",
         "provider": "Google-Wallet-Konto (Aussteller) und Google-Cloud-Dienstkonto"
       },
+      "web_push": {
+        "name": "Web-Benachrichtigungen",
+        "enables": "Benachrichtigungen der Webkarte ohne Wallet (Android und iPhone, wenn die Karte auf dem Home-Bildschirm liegt), kostenlos",
+        "provider": "VAPID-Schlüssel (npm run push:keys)"
+      },
       "scheduler": {
         "name": "Geplante Aufgaben",
         "enables": "Geburtstag, Erinnerung an Abwesende, Montagsbericht, Kontrolle der Stände",
@@ -651,7 +645,7 @@
       },
       "email": {
         "name": "E-Mails",
-        "enables": "Montagsbericht, Nachrichten zum Abonnement",
+        "enables": "Montagsbericht, Nachrichten zum Abonnement, E-Mails an Kunden (Kartenlink, Prämien, kostenloser Wiederherstellungscode)",
         "provider": "Brevo (API-Schlüssel)"
       },
       "sms": {

@@ -1,5 +1,6 @@
 // Types renvoyés par l'API publique, et calculs d'affichage de la carte (sans réseau, testables).
 
+import type { Locale } from "@/lib/i18n/config";
 import type { Translator } from "@/lib/i18n/translator";
 import type { CardDesign } from "@/lib/card-design/schema";
 
@@ -13,6 +14,7 @@ export type PublicMerchant = {
     goal: number;
     rewardLabel: string;
     welcomeStamps: number;
+    referralBonus: number; // parrainage : bonus du parrain et du filleul (0 = coupé)
     design: CardDesign;
     bannerUrl: string | null;
     backdropUrl: string | null;
@@ -40,6 +42,10 @@ export type CustomerCard = {
   qrCode: string;
   lastMessage: string | null;
   wallets: { apple: boolean; google: boolean };
+  push: { publicKey: string } | null; // notifications web branchées sur ce serveur
+  email: { address: string; optedOut: boolean } | null; // adresse masquée
+  emailEnabled: boolean;
+  referral: { bonus: number; slug: string; code: string } | null; // lien de parrainage
   nfcStand: boolean; // le commerce a un présentoir NFC actif
 };
 
@@ -79,4 +85,28 @@ export type WalletKind = "apple" | "google";
 export function walletOrder(platform: Platform, wallets: CustomerCard["wallets"]): WalletKind[] {
   const order: WalletKind[] = platform === "android" ? ["google", "apple"] : ["apple", "google"];
   return order.filter((kind) => wallets[kind]);
+}
+
+// Badges officiels « Ajouter à Apple Wallet » / « Ajouter à Google Wallet », un par langue, copiés
+// sans aucune modification depuis les kits d'Apple et de Google (public/wallet/badges/<langue>/).
+// Google : version condensée (la version longue ne tient pas sur un téléphone en nl et en de).
+// Hauteur : au moins 48 dp (Google) et aussi haute que les autres boutons de la page (h-14).
+export const WALLET_BADGE_HEIGHT = 56;
+
+// viewBox de chaque fichier (largeur, hauteur), pour réserver la place avant le chargement.
+export const WALLET_BADGE_VIEWBOX: Record<Locale, Record<WalletKind, readonly [number, number]>> = {
+  fr: { apple: [113.408, 35.291], google: [199, 55] },
+  en: { apple: [110.739, 35.016], google: [199, 55] },
+  it: { apple: [110.758, 35.097], google: [199, 55] },
+  de: { apple: [110.278, 34.499], google: [199, 55] },
+  nl: { apple: [110.857, 35.265], google: [199, 55] },
+};
+
+export function walletBadge(locale: Locale, kind: WalletKind): { src: string; width: number; height: number } {
+  const [width, height] = WALLET_BADGE_VIEWBOX[locale][kind];
+  return {
+    src: `/wallet/badges/${locale}/${kind}.svg`,
+    width: Math.round((width / height) * WALLET_BADGE_HEIGHT),
+    height: WALLET_BADGE_HEIGHT,
+  };
 }

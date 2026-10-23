@@ -275,4 +275,203 @@ export const FIDELIPASS_ICONS = {
       ["path", { d: "M8 2.5c0 1-1 1.5-1 2.5a1 1 0 0 0 2 0c0-1-1-1.5-1-2.5ZM12 1.5c0 1-1 1.5-1 2.5a1 1 0 0 0 2 0c0-1-1-1.5-1-2.5ZM16 2.5c0 1-1 1.5-1 2.5a1 1 0 0 0 2 0c0-1-1-1.5-1-2.5Z" }],
     ],
   },
+  // Barbier et beauté
+  mustache: {
+    label: "Moustache",
+    category: "beauty",
+    keywords: "barbier barbe rétro",
+    nodes: [
+      ["path", { d: "M12 10.5c-1.6-2-4.6-2.3-6.4-.8-1 .8-1.5 2.4-3.1 2.1.4 2.6 2.4 4 4.8 3.7 2-.2 3.6-1.3 4.7-2.6 1.1 1.3 2.7 2.4 4.7 2.6 2.4.3 4.4-1.1 4.8-3.7-1.6.3-2.1-1.3-3.1-2.1-1.8-1.5-4.8-1.2-6.4.8Z" }],
+    ],
+  },
+  beard: {
+    label: "Barbe",
+    category: "beauty",
+    keywords: "barbier taille de barbe",
+    nodes: [
+      ["path", { d: "M5 3v6c0 6 3 11 7 12 4-1 7-6 7-12V3" }],
+      ["path", { d: "M8 11.5c1.5-1.2 2.8-1.2 4 0 1.2-1.2 2.5-1.2 4 0" }],
+      ["path", { d: "M9.5 15c1.5.8 3.5.8 5 0" }],
+    ],
+  },
+  "barber-pole": {
+    label: "Enseigne de barbier",
+    category: "beauty",
+    keywords: "barbier coiffeur salon",
+    nodes: [
+      ["path", { d: "M8 2h8M8 22h8" }],
+      ["rect", { x: "9", y: "4", width: "6", height: "16", rx: "1" }],
+      ["path", { d: "M9 9l6-3.5M9 14l6-3.5M9 19l6-3.5" }],
+    ],
+  },
+  "hair-clipper": {
+    label: "Tondeuse",
+    category: "beauty",
+    keywords: "barbier coupe dégradé",
+    nodes: [
+      ["path", { d: "M9 1v2M11 1v2M13 1v2M15 1v2" }],
+      ["path", { d: "M7 3h10v5a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1Z" }],
+      ["path", { d: "M8 9h8l-1 11a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2Z" }],
+      ["path", { d: "M12 13v3" }],
+    ],
+  },
+  "shaving-brush": {
+    label: "Blaireau",
+    category: "beauty",
+    keywords: "barbier rasage mousse",
+    nodes: [
+      ["path", { d: "M7 11c0-5 2.2-8 5-8s5 3 5 8Z" }],
+      ["path", { d: "M8 11h8l-1 3H9Z" }],
+      ["path", { d: "M9.5 14h5l-.5 6.5a1.5 1.5 0 0 1-1.5 1.5h-1a1.5 1.5 0 0 1-1.5-1.5Z" }],
+    ],
+  },
+  eyelash: {
+    label: "Cils",
+    category: "beauty",
+    keywords: "extension de cils regard maquillage",
+    nodes: [
+      ["path", { d: "M2 10c2.7 3.8 6.2 5.5 10 5.5s7.3-1.7 10-5.5" }],
+      ["path", { d: "M4.5 13 3 15.5M8.5 15l-.7 3M12 15.5v3M15.5 15l.7 3M19.5 13l1.5 2.5" }],
+    ],
+  },
+  mirror: {
+    label: "Miroir",
+    category: "beauty",
+    keywords: "salon coiffure maquillage",
+    nodes: [
+      ["ellipse", { cx: "12", cy: "9", rx: "6", ry: "7" }],
+      ["path", { d: "M12 16v6" }],
+      ["path", { d: "M9 7a3.5 3.5 0 0 1 2.5-2.5" }],
+    ],
+  },
+  perfume: {
+    label: "Parfum",
+    category: "beauty",
+    keywords: "parfumerie flacon senteur",
+    nodes: [
+      ["rect", { x: "9", y: "2", width: "6", height: "4", rx: "1" }],
+      ["path", { d: "M10.5 6v2.5M13.5 6v2.5" }],
+      ["rect", { x: "5", y: "8.5", width: "14", height: "13", rx: "3" }],
+      ["path", { d: "M17.5 4h2.5M17.5 2l2-1M17.5 6l2 1" }],
+    ],
+  },
+  // Café et boulangerie
+  "takeaway-cup": {
+    label: "Gobelet",
+    category: "cafe",
+    keywords: "café à emporter coffee shop",
+    nodes: [
+      ["path", { d: "M5 7h14" }],
+      ["path", { d: "M6 7l.6-2.4A2 2 0 0 1 8.5 3h7a2 2 0 0 1 1.9 1.6L18 7" }],
+      ["path", { d: "M6.5 7l1.4 13.2a2 2 0 0 0 2 1.8h4.2a2 2 0 0 0 2-1.8L17.5 7" }],
+      ["path", { d: "M7.2 12h9.6M7.7 17h8.6" }],
+    ],
+  },
+  "moka-pot": {
+    label: "Cafetière italienne",
+    category: "cafe",
+    keywords: "café moka expresso",
+    nodes: [
+      ["path", { d: "M12 1.5V3M8.5 3h7" }],
+      ["path", { d: "M8 3l1 7h6l1-7" }],
+      ["path", { d: "M9 10l-1.5 11h9L15 10Z" }],
+      ["path", { d: "M8 3 5.5 5" }],
+      ["path", { d: "M16 4.5h1.5A1.5 1.5 0 0 1 19 6v2.5a2.5 2.5 0 0 1-2.5 2.5H15" }],
+    ],
+  },
+  "espresso-machine": {
+    label: "Machine à expresso",
+    category: "cafe",
+    keywords: "café bar barista",
+    nodes: [
+      ["rect", { x: "3", y: "2", width: "18", height: "5", rx: "1" }],
+      ["path", { d: "M5 7v14M19 7v14M3 21h18" }],
+      ["path", { d: "M9 7v2h6V7" }],
+      ["path", { d: "M12 11v1" }],
+      ["path", { d: "M9.5 14h5v2a2.5 2.5 0 0 1-5 0Z" }],
+    ],
+  },
+  bread: {
+    label: "Miche de pain",
+    category: "cafe",
+    keywords: "boulangerie pain de campagne",
+    nodes: [
+      ["path", { d: "M3 16a9 8 0 0 1 18 0 2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" }],
+      ["path", { d: "M8 10.5l1.5 2.5M12 9.5v3M16 10.5 14.5 13" }],
+    ],
+  },
+  muffin: {
+    label: "Muffin",
+    category: "cafe",
+    keywords: "pâtisserie goûter brunch",
+    nodes: [
+      ["path", { d: "M5 12a7 6.5 0 0 1 14 0Z" }],
+      ["path", { d: "M5 12h14l-2 9H7Z" }],
+      ["path", { d: "M10 12l.5 9M14 12l-.5 9" }],
+    ],
+  },
+  pretzel: {
+    label: "Bretzel",
+    category: "cafe",
+    keywords: "boulangerie alsace snack",
+    nodes: [
+      ["path", { d: "M12 13c-2 3-6.5 4-8 1.5S4.5 7.5 8 7.5s4 2.5 4 5.5Zm0 0c2 3 6.5 4 8 1.5S19.5 7.5 16 7.5s-4 2.5-4 5.5Z" }],
+      ["path", { d: "M12 13 8.5 19M12 13l3.5 6" }],
+    ],
+  },
+  // Snack et boissons
+  wrap: {
+    label: "Wrap",
+    category: "food",
+    keywords: "snack tortilla burrito",
+    nodes: [
+      ["path", { d: "M4 15 15 4a3.5 3.5 0 0 1 5 5L9 20a3.5 3.5 0 0 1-5-5Z" }],
+      ["path", { d: "M15 4c0 2.5 2.5 5 5 5" }],
+      ["path", { d: "M8 12l4 4M11 9l4 4" }],
+    ],
+  },
+  "soda-can": {
+    label: "Canette",
+    category: "drinks",
+    keywords: "soda boisson fraîche snack",
+    nodes: [
+      ["path", { d: "M7 5a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2Z" }],
+      ["path", { d: "M7 7h10M7 17h10" }],
+      ["path", { d: "M10.5 5h3" }],
+    ],
+  },
+  smoothie: {
+    label: "Smoothie",
+    category: "drinks",
+    keywords: "bar à jus milkshake fruit",
+    nodes: [
+      ["path", { d: "M6 9a6 4 0 0 1 12 0M5 9h14" }],
+      ["path", { d: "M6.5 9l1.3 11.3A2 2 0 0 0 9.8 22h4.4a2 2 0 0 0 2-1.7L17.5 9" }],
+      ["path", { d: "M12 9l2-7h3" }],
+    ],
+  },
+  // Fleuriste
+  bouquet: {
+    label: "Bouquet",
+    category: "home",
+    keywords: "fleuriste fleurs cadeau",
+    nodes: [
+      ["path", { d: "M8 13h8l-4 9Z" }],
+      ["path", { d: "M12 13V9M10 13 8 10.5M14 13l2-2.5" }],
+      ["circle", { cx: "12", cy: "6", r: "3" }],
+      ["circle", { cx: "6.5", cy: "8.5", r: "2.5" }],
+      ["circle", { cx: "17.5", cy: "8.5", r: "2.5" }],
+    ],
+  },
+  "potted-plant": {
+    label: "Plante en pot",
+    category: "home",
+    keywords: "fleuriste jardinerie déco",
+    nodes: [
+      ["path", { d: "M7 15h10l-1.5 6.2a1 1 0 0 1-1 .8h-5a1 1 0 0 1-1-.8Z" }],
+      ["path", { d: "M12 15V7" }],
+      ["path", { d: "M12 11C9 11 6.5 9 6.5 6c3 0 5.5 2 5.5 5Z" }],
+      ["path", { d: "M12 8.5C12 5.5 14.5 3 17.5 3c0 3-2.5 5.5-5.5 5.5Z" }],
+    ],
+  },
 } as const satisfies Record<string, Icon>;

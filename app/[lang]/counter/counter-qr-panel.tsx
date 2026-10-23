@@ -8,10 +8,12 @@ import { ApiClientError, errorText } from "@/lib/client/api";
 import { counterApi, type CounterQrResponse } from "@/lib/client/counter";
 import { isNetworkError } from "@/lib/client/offline";
 import { useT } from "@/lib/i18n/client";
+import { NfcStandSection } from "./nfc-stand-section";
 
 const noSubscribe = () => () => {};
 
-// QR que les clients scannent avec l'appareil photo de leur téléphone (offre Pro). Il change toutes
+// Tout ce que le client fait avec son téléphone, au même endroit (offre Pro) : le QR qu'il scanne
+// avec l'appareil photo, et en dessous le présentoir NFC qu'il peut toucher. Le QR change toutes
 // les 30 s : une photo partagée ne sert plus. La tablette en redemande un à chaque créneau.
 export function CounterQrPanel({ onAuthError, children }: { onAuthError: (error: unknown) => boolean; children?: React.ReactNode }) {
   const t = useT("counter");
@@ -79,6 +81,7 @@ export function CounterQrPanel({ onAuthError, children }: { onAuthError: (error:
               <p className="text-sm text-muted">{t("qr.help", { seconds: remaining })}</p>
             </>
           )}
+          {qr && !error && <NfcStandSection onAuthError={onAuthError} />}
         </div>
         {children && <div className="mx-auto mt-6 max-w-md">{children}</div>}
       </div>

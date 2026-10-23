@@ -62,7 +62,7 @@ export async function campaignOverview(merchantId: string) {
         (SELECT count(DISTINCT d.card_id)::int FROM campaign_deliveries d
           WHERE d.campaign_id = ca.id AND EXISTS (
             SELECT 1 FROM transactions t
-            WHERE t.card_id = d.card_id AND t.type = 'earn' AND t.voided_at IS NULL
+            WHERE t.card_id = d.card_id AND t.type = 'earn' AND t.method <> 'referral' AND t.voided_at IS NULL
               AND t.created_at > d.sent_at AND t.created_at <= d.sent_at + make_interval(days => ${RETURN_DAYS}))) AS returned
       FROM campaigns ca
       ORDER BY ca.created_at DESC

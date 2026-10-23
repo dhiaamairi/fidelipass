@@ -3,7 +3,8 @@ import { publicHandler } from "@/lib/api/handlers";
 import { slugSchema } from "@/lib/api/schemas";
 import { publicLogoPng } from "@/lib/wallet/card-images";
 
-// Logo carré du programme pour Google Wallet (affiché dans un cercle), sur la couleur de la carte.
+// Logo carré du programme (Google Wallet, icône de la carte installée) : logo envoyé dans
+// l'éditeur, sinon initiale du commerce, sur la couleur de la carte.
 export const GET = publicHandler(
   z.object({ slug: slugSchema, v: z.string().regex(/^[0-9a-f]{8}$/) }),
   async (_ctx, input) => {

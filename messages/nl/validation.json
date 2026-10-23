@@ -11,6 +11,7 @@
   "stripeSignature": "Ongeldige Stripe-handtekening",
   "hexColor": "Kleur in de vorm #RRGGBB verwacht",
   "accountEmail": "E-mailadres van het account ontbreekt",
+  "acceptTerms": "Aanvaard de voorwaarden om verder te gaan",
   "cursor": "Ongeldige cursor",
   "unknownStore": "Onbekende winkel",
   "unknownStaff": "Onbekende medewerker",
@@ -42,5 +43,8 @@
   "bonusTime": "Ongeldig tijdstip (HH:MM)",
   "bonusDays": "Kies minstens één dag",
   "bonusBothTimes": "Geef het begin en het einde op",
-  "bonusEndAfterStart": "Het einde moet na het begin komen"
+  "bonusEndAfterStart": "Het einde moet na het begin komen",
+  "pushEndpoint": "Meldingsadres geweigerd",
+  "email": "Ongeldig e-mailadres",
+  "unsubscribeLink": "Ongeldige afmeldlink"
 }

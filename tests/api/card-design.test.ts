@@ -12,6 +12,7 @@ import { GET as logoRoute } from "@/app/api/v1/public/merchants/[slug]/wallet/lo
 import { GET as stripRoute } from "@/app/api/v1/public/merchants/[slug]/wallet/strip/route";
 import { DEFAULT_DESIGN, designHash, type CardDesign } from "@/lib/card-design/schema";
 import { auditLogs, cards, customers, media, merchants, outboxEvents, programs } from "@/lib/db/schema";
+import { walletLogoVersion } from "@/lib/wallet/logo-url";
 import { imageInfo } from "@/lib/media/image-info";
 import { superDb, setupTestDatabase } from "../helpers/db";
 import { call } from "../helpers/http";
@@ -254,13 +255,22 @@ describe("images Wallet publiques", () => {
     expect((await strip("b=1&g=10&v=00000000", "commerce-inconnu")).status).toBe(404);
   });
 
-  it("logo Google : 404 sans logo envoyé, PNG carré 660 × 660 ensuite", async () => {
-    const logo = (v: string) => logoRoute(new Request(`http://localhost/x?v=${v}`), { params: Promise.resolve({ slug: f.slug }) });
-    expect((await logo("00000000")).status).toBe(404);
+  it("logo Google : initiale du commerce sans logo envoyé, le logo envoyé ensuite ; PNG carré 660 × 660", async () => {
+    const logo = (v: string, slug = f.slug) => logoRoute(new Request(`http://localhost/x?v=${v}`), { params: Promise.resolve({ slug }) });
+    const initial = await logo(walletLogoVersion(DEFAULT_DESIGN, "Comptoir Test"));
+    expect(initial.status).toBe(200);
+    expect(initial.headers.get("cache-control")).toBe("public, max-age=31536000, immutable");
+    const initialPng = Buffer.from(await initial.arrayBuffer());
+    expect(imageInfo(initialPng)).toMatchObject({ width: 660, height: 660 });
+
     const design = designWith({ logo: { mediaId: await uploaded("logo", LOGO), showName: true } });
     await saveDesign(design);
     const res = await logo(designHash(design));
     expect(res.status).toBe(200);
-    expect(imageInfo(Buffer.from(await res.arrayBuffer()))).toMatchObject({ width: 660, height: 660 });
+    expect(res.headers.get("cache-control")).toBe("public, max-age=31536000, immutable");
+    const png = Buffer.from(await res.arrayBuffer());
+    expect(imageInfo(png)).toMatchObject({ width: 660, height: 660 });
+    expect(png.equals(initialPng)).toBe(false);
+    expect((await logo("00000000", "commerce-inconnu")).status).toBe(404);
   }, 30_000);
 });

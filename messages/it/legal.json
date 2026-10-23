@@ -1,0 +1,263 @@
+{
+  "common": {
+    "missing": "da completare",
+    "updated": "Ultimo aggiornamento: {date}",
+    "nav": "Documenti legali"
+  },
+  "nav": {
+    "notice": "Note legali",
+    "terms": "Condizioni generali",
+    "privacy": "Privacy",
+    "dpa": "Trattamento dei dati"
+  },
+  "notice": {
+    "meta": "Note legali",
+    "title": "Note legali",
+    "subtitle": "Chi pubblica FidéliPass, chi lo ospita e come contattarci.",
+    "publisherTitle": "Editore del servizio",
+    "fields": {
+      "name": "Ragione sociale o nome",
+      "form": "Forma giuridica",
+      "registration": "Iscrizione",
+      "vat": "IVA",
+      "address": "Indirizzo",
+      "phone": "Telefono",
+      "email": "E-mail",
+      "publisher": "Direttore della pubblicazione"
+    },
+    "s1": {
+      "title": "Hosting",
+      "p1": "Applicazione e pagine: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, Stati Uniti (vercel.com). I server che elaborano le richieste si trovano a Parigi (Francia).",
+      "p2": "Database e accesso dei commercianti: Supabase, Inc. (supabase.com), sull'infrastruttura di Amazon Web Services a Londra (Regno Unito)."
+    },
+    "s2": {
+      "title": "Proprietà intellettuale",
+      "p1": "Il sito, il software FidéliPass, i loro testi, grafiche e loghi sono protetti dal diritto d'autore e dal diritto dei marchi. È vietata qualsiasi riproduzione senza l'autorizzazione scritta di {company}.",
+      "p2": "I nomi, i loghi e le immagini delle attività appartengono a ciascuna attività, che li fornisce sotto la propria responsabilità."
+    },
+    "s3": {
+      "title": "Dati personali e cookie",
+      "p1": "Il trattamento dei dati personali è descritto nell'informativa sulla privacy. FidéliPass non usa cookie pubblicitari né di misurazione del pubblico: vengono impostati solo i cookie necessari al servizio (accesso alla tua carta o al tuo spazio, lingua scelta), che non richiedono consenso."
+    },
+    "s4": {
+      "title": "Contatti",
+      "p1": "Per qualsiasi domanda, reclamo o segnalazione di un contenuto illecito: {email}, oppure per posta all'indirizzo dell'editore."
+    }
+  },
+  "terms": {
+    "meta": "Condizioni generali",
+    "title": "Condizioni generali di utilizzo e di vendita",
+    "subtitle": "Il contratto tra FidéliPass e le attività, e le regole della carta per i loro clienti.",
+    "s1": {
+      "title": "1. Oggetto e accettazione",
+      "p1": "Le presenti condizioni regolano l'accesso al servizio FidéliPass, pubblicato da {company} («FidéliPass», «noi»), da parte dei professionisti che lo usano per il proprio programma fedeltà («il Commerciante»), nonché l'uso delle carte fedeltà da parte dei clienti di queste attività («il Cliente»).",
+      "p2": "Il Commerciante accetta queste condizioni, e l'accordo sul trattamento dei dati che ne fa parte, spuntando la casella prevista alla creazione del proprio account; la versione accettata e la sua data vengono registrate. Gli articoli da 1 a 12 costituiscono un contratto tra professionisti; l'articolo 13 si rivolge ai Clienti."
+    },
+    "s2": {
+      "title": "2. Il servizio",
+      "p1": "FidéliPass fornisce carte fedeltà digitali (carta web e, quando l'opzione è disponibile, carte Apple Wallet o Google Wallet), un'applicazione da banco per il personale, una dashboard per il Commerciante e l'invio di messaggi ai Clienti che li hanno accettati.",
+      "p2": "Il contenuto di ciascuna offerta è descritto sul sito e nello spazio Abbonamento. Il servizio evolve: possiamo aggiungere, modificare o rimuovere funzioni, senza ridurre in modo rilevante una funzione essenziale già pagata per il periodo in corso."
+    },
+    "s3": {
+      "title": "3. Account, accessi e personale",
+      "p1": "Il Commerciante accede tramite un link inviato al suo indirizzo e-mail. Mantiene riservati l'accesso a questo indirizzo, i codici PIN del suo personale e i dispositivi da banco associati, e ci avvisa senza ritardo di qualsiasi uso non autorizzato.",
+      "p2": "Il Commerciante è responsabile delle operazioni effettuate con i suoi accessi e dal suo personale (timbri, premi, correzioni, messaggi). Può revocare in qualsiasi momento un dispositivo o un membro del personale dalla propria dashboard."
+    },
+    "s4": {
+      "title": "4. Prezzi, prova e pagamento",
+      "p1": "I prezzi in vigore sono indicati sul sito e nello spazio Abbonamento, in euro IVA esclusa. Una prova gratuita di 30 giorni è offerta una sola volta per attività. Durante una fase pilota gratuita annunciata per iscritto, non è dovuto alcun pagamento.",
+      "p2": "L'abbonamento è mensile o annuale, pagabile in anticipo con carta o addebito diretto SEPA tramite il nostro fornitore di pagamento Stripe; FidéliPass non vede mai i dati della carta. Si rinnova automaticamente a ogni scadenza. Le fatture sono disponibili dallo spazio Abbonamento.",
+      "p3": "Ogni ritardo di pagamento comporta di diritto penali pari a tre volte il tasso di interesse legale francese e un'indennità forfettaria di 40 € per le spese di recupero (articolo L. 441-10 del Codice di commercio francese). In caso di mancato pagamento, la scrittura nella dashboard e le campagne sono sospese fino alla regolarizzazione; il banco e le carte dei Clienti continuano a funzionare."
+    },
+    "s5": {
+      "title": "5. Durata e recesso",
+      "p1": "L'abbonamento è senza vincolo oltre il periodo in corso. Il Commerciante può disdirlo in qualsiasi momento dallo spazio Abbonamento: la disdetta ha effetto alla fine del periodo già pagato, senza rimborso del periodo iniziato.",
+      "p2": "Possiamo sospendere o chiudere un account in caso di grave violazione di queste condizioni (frode, uso illecito, danno alla sicurezza del servizio), dopo una diffida rimasta senza effetto per 15 giorni, o immediatamente in caso di urgenza.",
+      "p3": "Prima della fine del contratto, il Commerciante può esportare l'elenco dei suoi clienti dalla dashboard. I dati vengono poi cancellati o anonimizzati alle condizioni dell'accordo sul trattamento dei dati."
+    },
+    "s6": {
+      "title": "6. Impegni del Commerciante",
+      "p1": "Il Commerciante si impegna a:",
+      "l1": "definire le regole del proprio programma (timbri, punti, premi, bonus) e onorare i premi ottenuti dai suoi Clienti secondo tali regole;",
+      "l2": "rispettare le norme applicabili alla sua attività e al suo programma fedeltà, in particolare il diritto dei consumatori e la protezione dei dati;",
+      "l3": "inviare offerte solo ai Clienti che le hanno accettate, e solo per la propria attività;",
+      "l4": "informare i suoi Clienti sul programma e sui loro diritti, ad esempio con il poster fornito da FidéliPass e la pagina di iscrizione;",
+      "l5": "non pubblicare alcun contenuto illecito e disporre dei diritti sui nomi, loghi e immagini che aggiunge."
+    },
+    "s7": {
+      "title": "7. Dati personali",
+      "p1": "Per i dati dei suoi Clienti e del suo personale, il Commerciante è titolare del trattamento e FidéliPass agisce come responsabile del trattamento, alle condizioni dell'accordo sul trattamento dei dati (articolo 28 del GDPR), che fa parte delle presenti condizioni.",
+      "p2": "Per i dati dell'account del Commerciante (e-mail, fatturazione, registro delle azioni), FidéliPass è titolare del trattamento, come descritto nell'informativa sulla privacy."
+    },
+    "s8": {
+      "title": "8. Disponibilità e assistenza",
+      "p1": "Facciamo del nostro meglio perché il servizio sia sempre disponibile, senza poterlo garantire: manutenzioni e guasti dei nostri fornitori o delle reti possono interromperlo. L'applicazione da banco conserva le operazioni in attesa quando la connessione è assente e le invia al suo ritorno.",
+      "p2": "L'assistenza è fornita via e-mail all'indirizzo {email}, nei giorni lavorativi."
+    },
+    "s9": {
+      "title": "9. Responsabilità",
+      "p1": "FidéliPass ha un'obbligazione di mezzi. La sua responsabilità può essere invocata solo in caso di colpa provata e copre solo i danni diretti; è limitata, per tutti i danni complessivamente, alle somme pagate dal Commerciante nei 12 mesi precedenti il fatto che l'ha causata.",
+      "p2": "Non siamo responsabili dei servizi di terzi (Apple, Google, operatori, browser, fornitori di pagamento o di invio), né delle decisioni del Commerciante sul suo programma e sui suoi premi. Questi limiti non si applicano in caso di colpa grave o dolo."
+    },
+    "s10": {
+      "title": "10. Proprietà intellettuale",
+      "p1": "FidéliPass resta l'unico titolare del software, del sito e del loro contenuto; il Commerciante riceve un diritto d'uso personale e non trasferibile per la durata del suo abbonamento. Il Commerciante resta titolare dei suoi marchi, loghi e immagini, e ci autorizza a usarli solo per fornire il servizio (carte, pagine di iscrizione, messaggi)."
+    },
+    "s11": {
+      "title": "11. Modifica delle condizioni",
+      "p1": "Possiamo modificare queste condizioni. Il Commerciante viene avvisato via e-mail o nella dashboard almeno 30 giorni prima dell'entrata in vigore di una modifica importante; se la rifiuta, può disdire l'abbonamento prima di tale data. L'uso del servizio dopo tale data vale come accettazione."
+    },
+    "s12": {
+      "title": "12. Legge applicabile e controversie",
+      "p1": "Queste condizioni sono regolate dal diritto francese. In caso di controversia, le parti cercano prima una soluzione amichevole; in mancanza, la controversia è sottoposta ai tribunali competenti del luogo della sede dell'editore."
+    },
+    "s13": {
+      "title": "13. Per i Clienti delle attività",
+      "p1": "La carta fedeltà è gratuita. Il programma (numero di timbri o di punti, premi, bonus, presentazione di amici) è definito dall'attività, che è l'unica a concedere i premi; FidéliPass fornisce solo lo strumento.",
+      "p2": "Timbri, punti e premi non hanno valore monetario: non possono essere convertiti in denaro, ceduti né usati in un'altra attività. L'attività può modificare o interrompere il proprio programma; una carta in corso mantiene l'obiettivo fissato alla sua creazione. Un uso fraudolento può comportare l'annullamento dei timbri interessati.",
+      "p3": "Puoi eliminare i tuoi dati in qualsiasi momento dalla tua carta («Elimina i miei dati»); i timbri non utilizzati vanno allora persi. I tuoi dati sono trattati come descritto nell'informativa sulla privacy."
+    }
+  },
+  "privacy": {
+    "meta": "Privacy",
+    "title": "Informativa sulla privacy",
+    "subtitle": "Quali dati trattiamo, perché, per quanto tempo e come esercitare i tuoi diritti.",
+    "s1": {
+      "title": "In breve",
+      "l1": "La tua carta fedeltà appartiene al programma dell'attività presso cui ti sei iscritto: è l'attività a decidere l'uso dei tuoi dati; FidéliPass li ospita e li tratta per suo conto.",
+      "l2": "Non vendiamo alcun dato, non mostriamo pubblicità e non usiamo tracker pubblicitari né strumenti di misurazione del pubblico.",
+      "l3": "Ricevi offerte solo se lo hai accettato, e puoi eliminare i tuoi dati in qualsiasi momento dalla tua carta."
+    },
+    "s2": {
+      "title": "Chi è responsabile",
+      "p1": "Per i dati dei clienti di un'attività (carta fedeltà), il titolare del trattamento è quell'attività, il cui nome compare sulla tua carta. FidéliPass, pubblicato da {company}, agisce come suo responsabile del trattamento (articolo 28 del GDPR).",
+      "p2": "Per i dati dei commercianti che usano FidéliPass (account, fatturazione), il titolare del trattamento è {company}, {address}. Contatto: {email}."
+    },
+    "s3": {
+      "title": "Clienti delle attività: dati trattati",
+      "l1": "Il tuo nome e il tuo numero di telefono, per identificarti e ritrovare la tua carta.",
+      "l2": "La tua e-mail e la tua data di compleanno (giorno e mese, senza l'anno), solo se le fornisci.",
+      "l3": "La cronologia della tua carta: passaggi, timbri o punti, premi, presentazioni di amici, e l'importo dei tuoi acquisti se l'attività lo registra.",
+      "l4": "Il tuo consenso a ricevere offerte, con la sua data, e la tua lingua.",
+      "l5": "I dati tecnici necessari alle notifiche se le attivi (indirizzo tecnico fornito dal tuo browser), o alla carta Wallet se la aggiungi.",
+      "l6": "Dati di sicurezza: il tuo indirizzo IP, trasformato in modo irreversibile in un'impronta per limitare gli abusi, e un controllo anti-robot all'iscrizione."
+    },
+    "s4": {
+      "title": "Clienti delle attività: perché e su quale base",
+      "l1": "Gestire la tua carta, aggiungere i tuoi timbri e darti i tuoi premi: esecuzione del programma fedeltà a cui hai aderito.",
+      "l2": "Inviarti i messaggi legati alla tua carta (premio disponibile, codice per ritrovarla): esecuzione del programma.",
+      "l3": "Inviarti offerte, promemoria o un messaggio di compleanno: il tuo consenso, che puoi revocare in qualsiasi momento.",
+      "l4": "Prevenire le frodi e proteggere il servizio: legittimo interesse dell'attività e di FidéliPass.",
+      "l5": "Fornire all'attività statistiche sul suo programma (passaggi, fatturato, tasso di ritorno): legittimo interesse dell'attività."
+    },
+    "s5": {
+      "title": "Commercianti: dati trattati",
+      "p1": "Indirizzo e-mail dell'account, nome e indirizzo dell'attività, logo e immagini, nomi del personale (i loro codici PIN sono conservati solo sotto forma di impronta), dispositivi da banco, registro delle azioni, lingua, e dati di abbonamento trasmessi da Stripe (FidéliPass non vede mai i numeri delle carte di pagamento).",
+      "p2": "Finalità: fornire il servizio e l'assistenza (esecuzione del contratto), fatturare (obbligo di legge), proteggere gli account (legittimo interesse), inviare le e-mail di servizio come il report del lunedì (esecuzione del contratto)."
+    },
+    "s6": {
+      "title": "Destinatari e responsabili del trattamento",
+      "p1": "I dati di un cliente sono accessibili solo all'attività interessata, al suo personale e, per la manutenzione, a FidéliPass; non sono mai condivisi con un'altra attività. Ci avvaliamo dei seguenti fornitori:",
+      "l1": "Vercel Inc.: hosting dell'applicazione (server a Parigi, società negli Stati Uniti).",
+      "l2": "Supabase, Inc.: database e accesso dei commercianti (Londra, Regno Unito).",
+      "l3": "Cloudflare, Inc.: controllo anti-robot all'iscrizione (Turnstile).",
+      "l4": "Brevo (Sendinblue SAS, Francia): invio delle e-mail e, se l'opzione è attiva, degli SMS.",
+      "l5": "Inngest, Inc.: avvio delle attività pianificate (riceve solo identificativi tecnici).",
+      "l6": "Stripe: pagamento degli abbonamenti dei commercianti.",
+      "l7": "Functional Software, Inc. (Sentry): monitoraggio degli errori tecnici, senza nomi né numeri di telefono.",
+      "l8": "Servizi di notifica dei browser (Google, Apple, Mozilla, Microsoft) per recapitare le notifiche cifrate, se le attivi; Apple e Google per le carte Wallet, se ne aggiungi una."
+    },
+    "s7": {
+      "title": "Trasferimenti al di fuori dell'Unione europea",
+      "p1": "Il database è ospitato nel Regno Unito, che beneficia di una decisione di adeguatezza della Commissione europea. Alcuni fornitori sono società statunitensi: questi trasferimenti sono disciplinati dal quadro UE–USA per la protezione dei dati (Data Privacy Framework) o dalle clausole contrattuali tipo della Commissione europea."
+    },
+    "s8": {
+      "title": "Periodi di conservazione",
+      "l1": "Dati di un cliente: finché la sua carta viene usata. Sono anonimizzati automaticamente dopo 3 anni senza passaggi, o subito su sua richiesta; la cronologia dei passaggi viene allora conservata senza alcun dato identificativo, per la contabilità dell'attività.",
+      "l2": "Codici di verifica e limiti anti-abuso: eliminati entro il giorno successivo alla loro scadenza.",
+      "l3": "Account di un commerciante: per tutta la durata del contratto, poi cancellato o anonimizzato, tranne le fatture e i documenti contabili conservati 10 anni (articolo L. 123-22 del Codice di commercio francese).",
+      "l4": "Backup cifrati del database: conservati al massimo 30 giorni."
+    },
+    "s9": {
+      "title": "Cookie e archiviazione sul tuo dispositivo",
+      "p1": "FidéliPass usa solo cookie e archiviazione locale necessari al servizio, che non richiedono consenso: un cookie firmato che ti dà accesso alla tua carta, cookie di sessione per lo spazio commercianti e per il banco, un cookie che conserva la lingua scelta (1 anno) e un'archiviazione locale che permette al banco di funzionare offline. Nessun cookie pubblicitario né di misurazione del pubblico."
+    },
+    "s10": {
+      "title": "I tuoi diritti",
+      "p1": "Hai diritto di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità dei tuoi dati, e puoi revocare in qualsiasi momento il consenso alle offerte. Dalla tua carta, «Elimina i miei dati» cancella subito la tua identità.",
+      "p2": "Per esercitare i tuoi diritti, rivolgiti all'attività presso cui hai la carta, oppure scrivici a {email}: inoltreremo la tua richiesta all'attività e la aiuteremo a risponderti entro un mese.",
+      "p3": "Se ritieni che i tuoi diritti non siano rispettati, puoi presentare un reclamo alla CNIL (www.cnil.fr) o all'autorità di protezione dei dati del tuo paese."
+    },
+    "s11": {
+      "title": "Sicurezza",
+      "p1": "Connessioni cifrate (HTTPS), rigoroso isolamento dei dati di ogni attività nel database, codici PIN, token dei dispositivi e codici di verifica conservati solo sotto forma di impronta, registro delle operazioni non modificabile, accessi tecnici limitati e backup cifrati."
+    }
+  },
+  "dpa": {
+    "meta": "Trattamento dei dati",
+    "title": "Accordo sul trattamento dei dati",
+    "subtitle": "Gli impegni di FidéliPass verso ogni attività per i dati dei suoi clienti (articolo 28 del GDPR).",
+    "s1": {
+      "title": "1. Parti e oggetto",
+      "p1": "Questo accordo fa parte delle condizioni generali accettate dal Commerciante (il «titolare del trattamento»). Stabilisce le condizioni alle quali {company}, editore di FidéliPass (il «responsabile del trattamento»), tratta dati personali per suo conto."
+    },
+    "s2": {
+      "title": "2. Descrizione del trattamento",
+      "l1": "Oggetto: gestione del programma fedeltà del Commerciante (carte, timbri o punti, premi, messaggi, statistiche).",
+      "l2": "Durata: quella dell'abbonamento, più il tempo necessario a restituire e cancellare i dati (articolo 10).",
+      "l3": "Interessati: i clienti del Commerciante iscritti al suo programma, e il suo personale che usa il banco.",
+      "l4": "Dati: nome, telefono, e-mail e compleanno facoltativi, cronologia della carta, importi d'acquisto facoltativi, consenso alle offerte, lingua, dati tecnici di notifica; per il personale, nome e impronta del codice PIN. Nessun dato sensibile ai sensi dell'articolo 9 del GDPR.",
+      "l5": "Operazioni: raccolta all'iscrizione, registrazione, conservazione, consultazione, invio di messaggi, statistiche, anonimizzazione e cancellazione."
+    },
+    "s3": {
+      "title": "3. Istruzioni del Commerciante",
+      "p1": "Il responsabile tratta i dati solo su istruzione documentata del Commerciante: le condizioni generali, questo accordo e le impostazioni scelte dal Commerciante nella sua dashboard. Informa immediatamente il Commerciante se ritiene che un'istruzione violi la normativa. Non usa mai i dati per fini propri né per un'altra attività."
+    },
+    "s4": {
+      "title": "4. Riservatezza",
+      "p1": "Le persone autorizzate ad accedere ai dati sono soggette a un obbligo di riservatezza e vi accedono solo quando necessario (manutenzione, assistenza richiesta dal Commerciante)."
+    },
+    "s5": {
+      "title": "5. Sicurezza (articolo 32 del GDPR)",
+      "p1": "Il responsabile attua in particolare le seguenti misure:",
+      "l1": "cifratura delle comunicazioni (HTTPS);",
+      "l2": "isolamento dei dati di ogni attività a livello del database;",
+      "l3": "codici PIN, token dei dispositivi e codici di verifica conservati solo sotto forma di impronta;",
+      "l4": "registro delle operazioni non modificabile e registro delle azioni sensibili;",
+      "l5": "nessun nome né numero di telefono nei log tecnici, indirizzi IP trasformati in impronte;",
+      "l6": "backup cifrati e accessi amministrativi limitati."
+    },
+    "s6": {
+      "title": "6. Sub-responsabili",
+      "p1": "Il Commerciante autorizza il ricorso ai sub-responsabili elencati nell'informativa sulla privacy. Il responsabile lo informa di ogni aggiunta o sostituzione almeno 30 giorni prima, via e-mail o nella dashboard; il Commerciante può opporsi disdicendo l'abbonamento. Ogni sub-responsabile è vincolato agli stessi obblighi di protezione dei dati."
+    },
+    "s7": {
+      "title": "7. Diritti degli interessati",
+      "p1": "La dashboard consente al Commerciante di cercare un cliente, consultarne ed esportarne i dati e anonimizzarli; ogni cliente può anche eliminare i propri dati dalla sua carta. Il responsabile inoltra senza ritardo al Commerciante qualsiasi richiesta ricevuta direttamente e lo aiuta a rispondere."
+    },
+    "s8": {
+      "title": "8. Violazione dei dati",
+      "p1": "Il responsabile notifica al Commerciante qualsiasi violazione dei dati personali entro un massimo di 48 ore da quando ne è venuto a conoscenza, con le informazioni disponibili (natura, categorie e numero approssimativo di persone interessate, conseguenze probabili, misure adottate), affinché il Commerciante possa, se necessario, notificarla all'autorità di controllo e agli interessati."
+    },
+    "s9": {
+      "title": "9. Assistenza",
+      "p1": "Il responsabile aiuta il Commerciante, nei limiti dei suoi mezzi, a effettuare una valutazione d'impatto o a consultare l'autorità di controllo quando necessario, e gli fornisce le informazioni utili per dimostrare il rispetto di questo accordo."
+    },
+    "s10": {
+      "title": "10. Fine del contratto",
+      "p1": "Prima della fine dell'abbonamento, il Commerciante può esportare i dati dei suoi clienti dalla dashboard. Entro 30 giorni dalla fine del contratto, il responsabile cancella o anonimizza tali dati, salvo obbligo di legge di conservazione; le copie di backup scompaiono al più tardi 30 giorni dopo."
+    },
+    "s11": {
+      "title": "11. Audit",
+      "p1": "Il Commerciante può richiedere le informazioni necessarie per verificare il rispetto di questo accordo. Un audit può essere svolto, al massimo una volta all'anno salvo violazione dei dati, dal Commerciante o da un revisore indipendente vincolato al segreto, a sue spese e con un preavviso di 30 giorni."
+    },
+    "s12": {
+      "title": "12. Trasferimenti",
+      "p1": "I dati sono ospitati nell'Unione europea o nel Regno Unito (decisione di adeguatezza). Ogni trasferimento verso un altro paese è disciplinato da una decisione di adeguatezza, dal Data Privacy Framework o dalle clausole contrattuali tipo della Commissione europea."
+    },
+    "s13": {
+      "title": "13. Obblighi del Commerciante",
+      "p1": "Il Commerciante fornisce dati raccolti in modo corretto, informa i suoi clienti (poster, pagina di iscrizione, informativa sulla privacy), invia offerte solo ai clienti che le hanno accettate e garantisce la sicurezza dei propri accessi e di quelli del suo personale."
+    }
+  }
+}

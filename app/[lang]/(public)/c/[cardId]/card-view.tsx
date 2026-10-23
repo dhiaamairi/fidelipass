@@ -4,11 +4,15 @@ import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { CheckCircleIcon, ExclamationTriangleIcon, GiftIcon, PhoneIcon, SparklesIcon, TicketIcon } from "@/components/icons";
 import { LoyaltyCard } from "@/components/loyalty-card";
-import { Alert, Button, buttonClass, Card, EmptyState, PRESSABLE, Skeleton } from "@/components/ui";
+import { Alert, Button, buttonClass, Card, EmptyState, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { detectPlatform, remainingLabel, walletOrder, type CustomerCard, type Platform, type WalletKind } from "@/lib/client/card";
+import { detectPlatform, remainingLabel, walletBadge, walletOrder, type CustomerCard, type Platform, type WalletKind } from "@/lib/client/card";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { useT } from "@/lib/i18n/client";
+import { useLocale, useT } from "@/lib/i18n/client";
+import { isStandalone, resumeTokenFromHash } from "@/lib/client/card-app";
+import { CardApp } from "./card-app";
+import { CardEmail } from "./card-email";
+import { CardReferral } from "./card-referral";
 import { NfcCheckin } from "./nfc-checkin";
 
 type State =
@@ -28,7 +32,7 @@ export function CardView({ cardId }: { cardId: string }) {
   useEffect(() => {
     if (erasedHere) return;
     let active = true;
-    const refresh = () => void fetchCard(cardId).then((next) => active && setState((prev) => (prev.name === "erased" ? prev : next)));
+    const refresh = () => void loadCard(cardId).then((next) => active && setState((prev) => (prev.name === "erased" ? prev : next)));
     refresh();
     // Solde à jour quand le client revient sur la page (après un passage au comptoir) : le
     // nouveau tampon s'imprime alors sous ses yeux.
@@ -81,7 +85,7 @@ export function CardView({ cardId }: { cardId: string }) {
         tone="danger"
         title={t("card.unavailableTitle")}
         action={
-          <Button size="lg" className="rounded-full px-7" onClick={() => void fetchCard(cardId).then(setState)}>
+          <Button size="lg" className="rounded-full px-7" onClick={() => void loadCard(cardId).then(setState)}>
             {common("error.retry")}
           </Button>
         }
@@ -133,7 +137,18 @@ export function CardView({ cardId }: { cardId: string }) {
 
       {card.nfcStand && <NfcCheckin merchantName={card.merchant.name} platform={platform} />}
 
-      <WalletButtons cardId={card.cardId} kinds={walletOrder(platform, card.wallets)} />
+      {/* Carte installable sur l'écran d'accueil : manifeste lu avec le cookie (il porte le jeton de reprise). */}
+      <link rel="manifest" href={`/api/v1/public/cards/${card.cardId}/manifest`} crossOrigin="use-credentials" />
+      <meta name="apple-mobile-web-app-capable" content="yes" />
+      <meta name="apple-mobile-web-app-title" content={card.merchant.name} />
+
+      <WalletButtons cardId={card.cardId} kinds={walletOrder(platform, card.wallets)} hideSoon={card.push !== null} />
+
+      <CardApp cardId={card.cardId} merchantName={card.merchant.name} platform={platform} publicKey={card.push?.publicKey ?? null} />
+
+      {card.referral && <CardReferral referral={card.referral} merchantName={card.merchant.name} type={card.program.type} />}
+
+      {card.emailEnabled && <CardEmail initial={card.email} />}
 
       {card.lastMessage && (
         <Card>
@@ -156,6 +171,22 @@ export function CardView({ cardId }: { cardId: string }) {
 
 const noSubscribe = () => () => {};
 
+// Carte ouverte depuis l'écran d'accueil de l'iPhone : ses cookies sont séparés de Safari. Le jeton
+// de reprise placé après le « # » redonne le cookie, puis l'adresse redevient normale.
+async function loadCard(cardId: string): Promise<State> {
+  const first = await fetchCard(cardId);
+  if (first.name !== "error" || first.reason !== "signed-out") return first;
+  const token = resumeTokenFromHash(location.hash);
+  if (!token) return first;
+  try {
+    await api(`/api/v1/public/cards/${encodeURIComponent(cardId)}/resume`, { method: "POST", body: { token } });
+  } catch {
+    return first;
+  }
+  if (isStandalone()) history.replaceState(history.state, "", location.pathname);
+  return fetchCard(cardId);
+}
+
 async function fetchCard(cardId: string): Promise<State> {
   try {
     return { name: "ready", card: await api<CustomerCard>(`/api/v1/public/cards/${encodeURIComponent(cardId)}`) };
@@ -166,29 +197,37 @@ async function fetchCard(cardId: string): Promise<State> {
   }
 }
 
-// Le bouton du Wallet du téléphone passe en premier ; un Wallet non configuré n'est pas proposé.
-// (Avant la mise en ligne : remplacer par les badges officiels « Ajouter à Apple Wallet » /
-// « Ajouter à Google Wallet », obligatoires.)
-function WalletButtons({ cardId, kinds }: { cardId: string; kinds: WalletKind[] }) {
+// Badges officiels d'Apple et de Google dans la langue de la page, celui du téléphone en premier ;
+// un Wallet non configuré n'est pas proposé. Les chartes interdisent de toucher au badge : pas
+// d'effet à l'appui ni d'assombrissement, et 12 px de marge entre les deux (8 px minimum).
+// Sans Wallet mais avec les notifications web : la carte web suffit, pas de « bientôt ».
+function WalletButtons({ cardId, kinds, hideSoon }: { cardId: string; kinds: WalletKind[]; hideSoon: boolean }) {
   const t = useT("public");
+  const locale = useLocale();
   if (kinds.length === 0) {
-    return <p className="text-center text-sm text-muted">{t("card.walletSoon")}</p>;
+    return hideSoon ? null : <p className="text-center text-sm text-muted">{t("card.walletSoon")}</p>;
   }
-  const styles: Record<WalletKind, string> = {
-    apple: "bg-black text-white dark:ring-1 dark:ring-white/25",
-    google: "bg-surface text-ink ring-1 ring-line",
-  };
+  // Contour du focus clavier calqué sur la forme du badge.
+  const shapes: Record<WalletKind, string> = { apple: "rounded-[9px]", google: "rounded-full" };
   return (
-    <div className="flex flex-col gap-3">
-      {kinds.map((kind) => (
-        <a
-          key={kind}
-          href={`/api/v1/public/cards/${cardId}/${kind}`}
-          className={`flex h-14 items-center justify-center rounded-full text-base font-semibold ${styles[kind]} ${PRESSABLE}`}
-        >
-          {kind === "apple" ? t("card.addApple") : t("card.addGoogle")}
-        </a>
-      ))}
+    <div className="flex flex-wrap justify-center gap-3">
+      {kinds.map((kind) => {
+        const badge = walletBadge(locale, kind);
+        return (
+          <a key={kind} href={`/api/v1/public/cards/${cardId}/${kind}`} className={`block ${shapes[kind]}`}>
+            {/* Fichier SVG officiel, affiché tel quel. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={badge.src}
+              width={badge.width}
+              height={badge.height}
+              alt={kind === "apple" ? t("card.addApple") : t("card.addGoogle")}
+              className="block"
+              draggable={false}
+            />
+          </a>
+        );
+      })}
     </div>
   );
 }
