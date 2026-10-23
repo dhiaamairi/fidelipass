@@ -13,6 +13,7 @@ export type PublicMerchant = {
     goal: number;
     rewardLabel: string;
     welcomeStamps: number;
+    referralBonus: number; // parrainage : bonus du parrain et du filleul (0 = coupé)
     design: CardDesign;
     bannerUrl: string | null;
     backdropUrl: string | null;
@@ -40,6 +41,10 @@ export type CustomerCard = {
   qrCode: string;
   lastMessage: string | null;
   wallets: { apple: boolean; google: boolean };
+  push: { publicKey: string } | null; // notifications web branchées sur ce serveur
+  email: { address: string; optedOut: boolean } | null; // adresse masquée
+  emailEnabled: boolean;
+  referral: { bonus: number; slug: string; code: string } | null; // lien de parrainage
   nfcStand: boolean; // le commerce a un présentoir NFC actif
 };
 

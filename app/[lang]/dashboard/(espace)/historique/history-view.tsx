@@ -19,6 +19,7 @@ function what(item: HistoryItem, t: Translator<"dashboard">): string {
   const delta = `${item.delta > 0 ? "+" : ""}${item.delta}`;
   if (item.type === "adjust") return t("history.adjust", { delta });
   if (item.method === "enroll") return t("history.welcome", { delta });
+  if (item.method === "referral") return t("history.referral", { delta });
   return item.amount !== null ? t("history.earnAmount", { delta, amount: formatNumber(t.locale, item.amount, { style: "currency", currency: "EUR" }) }) : delta;
 }
 

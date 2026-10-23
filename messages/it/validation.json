@@ -42,5 +42,8 @@
   "bonusTime": "Ora non valida (HH:MM)",
   "bonusDays": "Scegli almeno un giorno",
   "bonusBothTimes": "Indica l'inizio e la fine",
-  "bonusEndAfterStart": "La fine deve seguire l'inizio"
+  "bonusEndAfterStart": "La fine deve seguire l'inizio",
+  "pushEndpoint": "Indirizzo di notifica rifiutato",
+  "email": "Indirizzo e-mail non valido",
+  "unsubscribeLink": "Link di disiscrizione non valido"
 }

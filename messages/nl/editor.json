@@ -1933,6 +1933,9 @@
     "goalHint": "Alleen nieuwe kaarten: lopende kaarten houden hun doel.",
     "welcomeStamps": "Stempels cadeau bij inschrijving",
     "welcomePoints": "Punten cadeau bij inschrijving",
+    "referralStamps": "Doorverwijzing (gratis stempels)",
+    "referralPoints": "Doorverwijzing (gratis punten)",
+    "referralHint": "Voor de klant ÉN de vriend die hij aanbrengt, bij het eerste bezoek van de vriend.",
     "cooldown": "Tijd tussen twee stempels (minuten)",
     "cooldownHint": "Voorkomt dubbele stempels. 0 = geen wachttijd.",
     "maxPerDay": "Maximum per dag en per kaart",
@@ -2278,5 +2281,14 @@
     "needBoth": "Geef het begin en het einde op",
     "endAfterStart": "Het einde moet na het begin komen",
     "incomplete": "Onvolledige regel"
+  },
+  "options": {
+    "title": "Opties",
+    "intro": "Zet alleen aan wat je wilt aanbieden. Zolang een optie uit staat, verandert er niets voor je klanten of aan de kassa.",
+    "referral": "Doorverwijzing",
+    "referralHint": "Je klanten delen een link; bij het eerste bezoek van de vriend krijgen hij en de doorverwijzer een bonus.",
+    "amount": "Aankoopbedrag aan de kassa",
+    "amountHint": "Een optioneel veld onder de stempelknop, om je omzet en gemiddelde besteding te volgen.",
+    "amountPoints": "Altijd gevraagd: de punten hangen ervan af."
   }
 }

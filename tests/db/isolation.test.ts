@@ -25,6 +25,7 @@ const TABLES: [table: string, column: string][] = [
   ["audit_logs", "merchant_id"],
   ["subscriptions", "merchant_id"],
   ["media", "merchant_id"],
+  ["push_subscriptions", "merchant_id"],
 ];
 // Tables d'un commerce que la fixture ne remplit pas : leur RLS est tout de même vérifiée.
 const UNSEEDED = new Set([

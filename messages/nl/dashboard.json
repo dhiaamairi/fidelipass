@@ -94,6 +94,10 @@
     "rewards": "Gegeven beloningen",
     "returnRate": "Terugkeerpercentage",
     "returnRateHint": "teruggekomen klanten, 30 dagen",
+    "revenue": "Omzet",
+    "revenueHint": "{count} bezoeken met bedrag van {visits}",
+    "revenueEmpty": "Vul het bedrag in aan de kassa om het te volgen",
+    "averageBasket": "Gemiddelde besteding",
     "atRisk": "Klanten om te herinneren",
     "seeAll": "Alles bekijken",
     "atRiskHint": "Al meer dan 30 dagen niet teruggekomen.",
@@ -234,6 +238,7 @@
       "columns": {
         "firstName": "Voornaam",
         "phone": "Telefoon",
+        "email": "E-mail",
         "balance": "Saldo",
         "goal": "Doel",
         "lastVisit": "Laatste bezoek",
@@ -253,11 +258,14 @@
       "counter_qr": "kassa-QR",
       "nfc": "NFC",
       "enroll": "welkom",
-      "dashboard": "dashboard"
+      "dashboard": "dashboard",
+      "referral": "doorverwijzing"
     },
     "notFound": "Klant niet gevonden of verwijderd.",
     "since": "Klant sinds {date}",
     "phone": "Telefoon",
+    "email": "E-mail",
+    "emailOptedOut": "afgemeld voor e-mails",
     "lastVisit": "Laatste bezoek",
     "offers": "Aanbiedingen op de kaart",
     "offersAccepted": "Aanvaard op {date}",
@@ -572,6 +580,7 @@
     "redeem": "Beloning gebruikt",
     "adjust": "Correctie {delta}",
     "welcome": "Welkom {delta}",
+    "referral": "Doorverwijzing {delta}",
     "earnAmount": "{delta} ({amount})",
     "voided": "Geannuleerd",
     "deletedCustomer": "Verwijderde klant",
@@ -583,7 +592,8 @@
       "nfc": "NFC (kaart of standaard)",
       "scanner_usb": "Handscanner",
       "dashboard": "Dashboard",
-      "enroll": "Aanmelding"
+      "enroll": "Aanmelding",
+      "referral": "Doorverwijzing"
     }
   },
   "settings": {
@@ -622,6 +632,11 @@
         "enables": "Kaart in Android, meldingen",
         "provider": "Google Wallet-account (uitgever) en Google Cloud-serviceaccount"
       },
+      "web_push": {
+        "name": "Webmeldingen",
+        "enables": "Meldingen van de webkaart zonder Wallet (Android, en iPhone als de kaart op het beginscherm staat), gratis",
+        "provider": "VAPID-sleutels (npm run push:keys)"
+      },
       "scheduler": {
         "name": "Geplande taken",
         "enables": "Verjaardag, herinnering voor afwezigen, maandagrapport, controle van de saldi",
@@ -629,7 +644,7 @@
       },
       "email": {
         "name": "E-mails",
-        "enables": "Maandagrapport, berichten over het abonnement",
+        "enables": "Maandagrapport, berichten over het abonnement, e-mails aan klanten (kaartlink, beloningen, gratis herstelcode)",
         "provider": "Brevo (API-sleutel)"
       },
       "sms": {

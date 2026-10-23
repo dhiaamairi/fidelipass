@@ -18,6 +18,7 @@ export type CounterCardSheet = {
   rewardAvailable: boolean;
   rewardLabel: string;
   programType: "stamps" | "points"; // points : le comptoir demande le montant
+  askAmount: boolean; // tampons : champ « montant de l'achat » (option du commerçant)
   bonus: { multiplier: number; until: string | null; label: string } | null; // règle bonus en cours
   recent: {
     transactionId: string;
@@ -50,6 +51,7 @@ export async function getCounterCard(merchantId: string, cardToken: string, loca
         goal: cards.goal,
         rewardLabel: programs.rewardLabel,
         programType: programs.type,
+        askAmount: programs.askAmount,
         bonusRules: programs.bonusRules,
         timezone: merchants.timezone,
       })
@@ -85,6 +87,7 @@ export async function getCounterCard(merchantId: string, cardToken: string, loca
       rewardAvailable: rewardAvailable(card),
       rewardLabel: card.rewardLabel,
       programType: card.programType,
+      askAmount: card.programType === "points" || card.askAmount,
       bonus: counterBonus(parseBonusRules(card.bonusRules), card.programType, card.timezone, locale),
       recent: recent.map(({ voidedAt, ...op }) => ({ ...op, voided: voidedAt !== null })),
     };

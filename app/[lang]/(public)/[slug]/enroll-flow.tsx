@@ -1,16 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ExclamationTriangleIcon, GiftIcon, SignpostIcon, SparklesIcon } from "@/components/icons";
+import { ExclamationTriangleIcon, GiftIcon, PeopleIcon, SignpostIcon, SparklesIcon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LoyaltyCard } from "@/components/loyalty-card";
 import { Turnstile } from "@/components/turnstile";
 import { Alert, Button, buttonClass, Card, EmptyState, Field, Input, Select, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import type { PublicMerchant } from "@/lib/client/card";
-import { firstNameError, phoneError } from "@/lib/client/validation";
+import { emailError, firstNameError, phoneError } from "@/lib/client/validation";
 import { useT } from "@/lib/i18n/client";
 import { INTL_LOCALES, type Locale } from "@/lib/i18n/config";
 import type { Translator } from "@/lib/i18n/translator";
@@ -23,6 +23,8 @@ export function EnrollFlow({ slug, onCard }: { slug: string; onCard?: (cardId: s
   const t = useT("public");
   const common = useT("common");
   const router = useRouter();
+  // Lien de parrainage d'un client (/{slug}?ref=…) : transmis à l'inscription.
+  const referralCode = useSearchParams().get("ref")?.slice(0, 16) || undefined;
   const [merchant, setMerchant] = useState<PublicMerchant | null>(null);
   const [loadError, setLoadError] = useState<{ unknown: boolean; message: string } | null>(null);
   const [attempt, setAttempt] = useState(0);
@@ -98,6 +100,15 @@ export function EnrollFlow({ slug, onCard }: { slug: string; onCard?: (cardId: s
             {t("enroll.welcomeGift", { count: program.welcomeStamps, unit })}
           </span>
         )}
+        {referralCode && program.referralBonus > 0 && (
+          <span className="mt-1 inline-flex items-center gap-1.5 rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand">
+            <PeopleIcon className="size-4" />
+            {t("enroll.invited", {
+              count: program.referralBonus,
+              unit: common(program.type === "stamps" ? "card.units.stamps" : "card.units.points", { count: program.referralBonus }),
+            })}
+          </span>
+        )}
         {program.bonuses.map((bonus) => (
           <span key={bonus} className="inline-flex items-center gap-1.5 rounded-full bg-fill px-3 py-1 text-sm font-medium">
             <SparklesIcon className="size-4 text-brand" />
@@ -119,7 +130,7 @@ export function EnrollFlow({ slug, onCard }: { slug: string; onCard?: (cardId: s
       {/* Chaque étape apparaît en douceur, au même endroit (pas de saut de page). */}
       <div key={step.name} className="animate-fade-up">
         {step.name === "form" && (
-          <EnrollForm slug={slug} onCreated={openCard} onKnownPhone={(phone) => setStep({ name: "code", phone, known: true })} onRecover={() => setStep({ name: "recover" })} />
+          <EnrollForm slug={slug} referralCode={referralCode} onCreated={openCard} onKnownPhone={(phone) => setStep({ name: "code", phone, known: true })} onRecover={() => setStep({ name: "recover" })} />
         )}
         {step.name === "recover" && <RecoverForm slug={slug} onSent={(phone) => setStep({ name: "code", phone, known: false })} onBack={() => setStep({ name: "form" })} />}
         {step.name === "code" && <CodeForm slug={slug} phone={step.phone} known={step.known} onVerified={openCard} onBack={() => setStep({ name: "form" })} />}
@@ -132,11 +143,13 @@ export function EnrollFlow({ slug, onCard }: { slug: string; onCard?: (cardId: s
 
 function EnrollForm({
   slug,
+  referralCode,
   onCreated,
   onKnownPhone,
   onRecover,
 }: {
   slug: string;
+  referralCode: string | undefined;
   onCreated: (cardId: string) => void;
   onKnownPhone: (phone: string) => void;
   onRecover: () => void;
@@ -145,7 +158,8 @@ function EnrollForm({
   const common = useT("common");
   const [firstName, setFirstName] = useState("");
   const [phone, setPhone] = useState("");
-  const [touched, setTouched] = useState({ firstName: false, phone: false });
+  const [email, setEmail] = useState(""); // facultatif
+  const [touched, setTouched] = useState({ firstName: false, phone: false, email: false });
   const [consent, setConsent] = useState(false); // jamais coché par défaut (RGPD)
   const [birthday, setBirthday] = useState({ day: "", month: "" }); // facultatif, sans l'année
   const [turnstileToken, setTurnstileToken] = useState<string | null>(null);
@@ -156,12 +170,19 @@ function EnrollForm({
   // Erreurs affichées dès que le champ est quitté, pas seulement à l'envoi.
   const firstNameIssue = error?.fieldMessage("firstName") ?? (touched.firstName ? firstNameError(firstName, common) : null);
   const phoneIssue = error?.fieldMessage("phone") ?? (touched.phone ? phoneError(phone, common) : null);
+  const optionalEmailError = (value: string) => (value.trim() ? emailError(value, common) : null);
+  const emailIssue = error?.fieldMessage("email") ?? (touched.email ? optionalEmailError(email) : null);
   const birthdayIssue = error?.fieldMessage("birthday.day") ?? birthdayError(birthday, t);
-  const ready = !firstNameError(firstName, common) && !phoneError(phone, common) && !birthdayError(birthday, t) && (!needsTurnstile || Boolean(turnstileToken));
+  const ready =
+    !firstNameError(firstName, common) &&
+    !phoneError(phone, common) &&
+    !optionalEmailError(email) &&
+    !birthdayError(birthday, t) &&
+    (!needsTurnstile || Boolean(turnstileToken));
 
   async function submit(event: FormEvent) {
     event.preventDefault();
-    setTouched({ firstName: true, phone: true });
+    setTouched({ firstName: true, phone: true, email: true });
     if (!ready) return;
     setLoading(true);
     setError(null);
@@ -173,6 +194,8 @@ function EnrollForm({
           firstName,
           phone,
           consentMarketing: consent,
+          ...(email.trim() ? { email: email.trim() } : {}),
+          ...(referralCode ? { referralCode } : {}),
           ...(birthday.day && birthday.month ? { birthday: { day: Number(birthday.day), month: Number(birthday.month) } } : {}),
           turnstileToken: turnstileToken ?? undefined,
         },
@@ -218,6 +241,21 @@ function EnrollForm({
               placeholder="06 12 34 56 78"
             />
           </Field>
+          <Field label={t("enroll.email")} hint={t("enroll.emailHint")} error={emailIssue}>
+            <Input
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value);
+                setError(null);
+              }}
+              onBlur={() => setTouched((prev) => ({ ...prev, email: true }))}
+              invalid={Boolean(emailIssue)}
+              type="email"
+              inputMode="email"
+              autoComplete="email"
+              maxLength={254}
+            />
+          </Field>
           <Field label={t("enroll.birthday")} hint={t("enroll.birthdayHint")} error={birthdayIssue}>
             <div className="grid grid-cols-[6rem_1fr] gap-2">
               <Select aria-label={t("enroll.day")} value={birthday.day} onChange={(e) => setBirthday((b) => ({ ...b, day: e.target.value }))} autoComplete="bday-day">
@@ -243,7 +281,7 @@ function EnrollForm({
             <span>{t("enroll.consent")}</span>
           </label>
           <Turnstile onToken={setTurnstileToken} />
-          {error && !error.details.fields?.some((f) => f.path === "firstName" || f.path === "phone") && <Alert>{errorText(error)}</Alert>}
+          {error && !error.details.fields?.some((f) => f.path === "firstName" || f.path === "phone" || f.path === "email") && <Alert>{errorText(error)}</Alert>}
           <Button type="submit" size="lg" loading={loading} disabled={!ready}>
             {t("enroll.submit")}
           </Button>
@@ -365,12 +403,13 @@ function CodeForm({
     }
   }
 
-  async function resend() {
+  // « sms » : le client n'a pas accès à sa boîte mail (sinon le code part par e-mail s'il en a un).
+  async function resend(channel: "auto" | "sms") {
     setError(null);
     setInfo(null);
     try {
-      await api("/api/v1/public/otp/send", { method: "POST", body: { slug, phone } });
-      setInfo(t("enroll.resent"));
+      await api("/api/v1/public/otp/send", { method: "POST", body: { slug, phone, channel } });
+      setInfo(t(channel === "sms" ? "enroll.resentSms" : "enroll.resent"));
     } catch (caught) {
       setError(errorText(caught));
     }
@@ -405,10 +444,13 @@ function CodeForm({
           <Button variant="ghost" onClick={onBack}>
             {t("enroll.back")}
           </Button>
-          <Button variant="ghost" onClick={resend}>
+          <Button variant="ghost" onClick={() => void resend("auto")}>
             {t("enroll.resend")}
           </Button>
         </div>
+        <button type="button" onClick={() => void resend("sms")} className="self-center py-1 text-sm text-muted underline underline-offset-2">
+          {t("enroll.resendSms")}
+        </button>
       </form>
     </Card>
   );

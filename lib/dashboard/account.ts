@@ -25,7 +25,7 @@ export function slugify(name: string): string {
 }
 
 // Adresses déjà prises par l'application : préfixes de langue (/en, /it…) et pages de FidéliPass.
-const RESERVED_SLUGS = new Set<string>([...LOCALES, "c", "q", "counter", "dashboard", "confidentialite", "api", "auth"]);
+const RESERVED_SLUGS = new Set<string>([...LOCALES, "c", "q", "counter", "dashboard", "confidentialite", "desinscription", "api", "auth"]);
 
 async function slugTaken(slug: string): Promise<boolean> {
   return RESERVED_SLUGS.has(slug) || (await findMerchantBySlug(slug)) !== null;

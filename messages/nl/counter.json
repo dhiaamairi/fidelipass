@@ -61,6 +61,7 @@
     "pointsAdded": "+{count} {unit}",
     "flash": "{added} · {balance} / {goal}",
     "unlocked": "Beloning vrijgespeeld!",
+    "referral": "waarvan {count} doorverwijzingsbonus, ook voor wie hem uitnodigde",
     "rewardGiven": "Beloning overhandigd: {reward}",
     "voided": "Handeling geannuleerd · {balance} / {goal}",
     "fallbackTitle": "Kaart",
@@ -72,6 +73,7 @@
     "useReward": "Beloning gebruiken",
     "undo": "Ongedaan maken",
     "amount": "Aankoopbedrag (€)",
+    "amountOptional": "Aankoopbedrag (optioneel)",
     "amountPlaceholder": "12,50",
     "addPoints": "Punten toevoegen",
     "addStamp": {

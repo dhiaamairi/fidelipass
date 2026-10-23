@@ -59,6 +59,17 @@ export function CustomerDetailView({ id }: { id: string }) {
           <Card className="p-0">
             <dl className="divide-y divide-line">
               <InfoRow label={t("customer.phone")} value={<span className="tabular-nums">{formatPhone(c.phoneE164)}</span>} />
+              {c.email && (
+                <InfoRow
+                  label={t("customer.email")}
+                  value={
+                    <span className="break-all">
+                      {c.email}
+                      {c.emailOptOutAt && <span className="text-muted"> · {t("customer.emailOptedOut")}</span>}
+                    </span>
+                  }
+                />
+              )}
               <InfoRow label={t("customer.lastVisit")} value={formatDate(c.lastVisitAt, t.locale)} />
               <InfoRow
                 label={t("customer.offers")}

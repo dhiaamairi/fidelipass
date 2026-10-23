@@ -9,26 +9,31 @@
       "one": "{count} {unit} offert à l'inscription",
       "other": "{count} {unit} offerts à l'inscription"
     },
+    "invited": "Invité par un ami : +{count} {unit} à votre premier passage",
     "createTitle": "Créer ma carte",
     "firstName": "Prénom",
     "phone": "Téléphone",
     "phoneHint": "Pour retrouver votre carte si vous changez de téléphone.",
-    "consent": "J'accepte de recevoir les offres de ce commerce sur ma carte (facultatif, désactivable à tout moment).",
+    "email": "E-mail (facultatif)",
+    "emailHint": "Pour recevoir votre carte et vos récompenses par e-mail.",
+    "consent": "J'accepte de recevoir les offres de ce commerce, sur ma carte et par e-mail si je l'ai donné (facultatif, désactivable à tout moment).",
     "submit": "Obtenir ma carte",
     "dataNotice": "Données utilisées uniquement par ce commerce pour votre carte.",
     "privacy": "Confidentialité",
     "haveCard": "J'ai déjà une carte",
     "recoverTitle": "Retrouver ma carte",
     "recoverPhone": "Téléphone utilisé à l'inscription",
-    "sendCode": "Recevoir un code par SMS",
+    "sendCode": "Recevoir un code",
     "back": "Retour",
-    "codeTitle": "Code reçu par SMS",
-    "codeKnown": "Ce numéro a déjà une carte chez ce commerce : un code à 6 chiffres vient de lui être envoyé.",
-    "codeMaybe": "Si ce numéro est enregistré, un code à 6 chiffres vient de lui être envoyé.",
+    "codeTitle": "Code reçu par e-mail ou SMS",
+    "codeKnown": "Ce numéro a déjà une carte chez ce commerce : un code à 6 chiffres vient d'être envoyé, par e-mail si la carte en a un, sinon par SMS.",
+    "codeMaybe": "Si ce numéro est enregistré, un code à 6 chiffres vient d'être envoyé, par e-mail si la carte en a un, sinon par SMS.",
     "codeValidity": "Il est valable 10 minutes.",
     "codeLabel": "Code à 6 chiffres",
     "verify": "Valider",
     "resend": "Renvoyer le code",
+    "resendSms": "Recevoir le code par SMS",
+    "resentSms": "Un nouveau code vient d'être envoyé par SMS.",
     "resent": "Un nouveau code vient d'être envoyé.",
     "birthday": "Anniversaire (facultatif)",
     "birthdayHint": "Pour une attention le jour J. L'année n'est pas demandée.",
@@ -68,7 +73,40 @@
     "eraseConfirm": "Supprimer mes données ?",
     "eraseBody": "Votre prénom et votre numéro seront effacés et votre carte désactivée, y compris dans votre Wallet. Vos tampons seront perdus.",
     "cancel": "Annuler",
-    "delete": "Supprimer"
+    "delete": "Supprimer",
+    "app": {
+      "description": "Carte de fidélité {merchant}",
+      "notifyTitle": "Ne ratez pas votre récompense",
+      "notifyBody": "Activez les notifications : {merchant} vous prévient quand votre récompense est prête, et pour ses offres.",
+      "notifyButton": "Activer les notifications",
+      "notifyOn": "Notifications activées",
+      "notifyOff": "Couper",
+      "notifyDenied": "Notifications bloquées : autorisez-les pour ce site dans les réglages du navigateur.",
+      "installButton": "Ajouter à l'écran d'accueil",
+      "iosTitle": "Mettez votre carte sur l'écran d'accueil",
+      "iosBody": "Elle s'ouvre comme une application, sans rien télécharger, et vous pourrez recevoir les notifications.",
+      "iosShow": "Comment faire ?",
+      "iosStep1": "Touchez « Partager » dans la barre du navigateur.",
+      "iosStep2": "Choisissez « Sur l'écran d'accueil », puis « Ajouter ».",
+      "iosStep3": "Ouvrez la carte depuis l'écran d'accueil et activez les notifications."
+    },
+    "email": {
+      "title": "Votre carte par e-mail",
+      "body": "Recevez le lien de votre carte (il l'ouvre sur n'importe quel téléphone) et vos récompenses par e-mail.",
+      "optedOut": "Vous ne recevez plus d'e-mails. Redonnez votre adresse pour les recevoir à nouveau.",
+      "label": "Adresse e-mail",
+      "save": "Enregistrer",
+      "saved": "Messages envoyés à {address}",
+      "remove": "Retirer"
+    },
+    "referral": {
+      "title": "Parrainez un ami",
+      "body": "+{count} {unit} pour vous et pour votre ami, à son premier passage.",
+      "share": "Partager mon lien",
+      "copied": "Lien copié",
+      "shareText": "Rejoins-moi chez {merchant} : ta carte de fidélité en 20 secondes, et un bonus à ton premier passage !",
+      "copyPrompt": "Copiez ce lien :"
+    }
   },
   "checkin": {
     "meta": "Demande de tampon",
@@ -93,5 +131,14 @@
     "rejectedText": "Le commerce n'a pas validé cette demande. Adressez-vous au comptoir.",
     "expiredText": "Personne ne l'a validée dans les 5 minutes. Scannez à nouveau le QR code du comptoir.",
     "expiredTextNfc": "Personne ne l'a validée dans les 5 minutes. Approchez à nouveau votre téléphone du présentoir NFC."
+  },
+  "unsubscribe": {
+    "title": "Ne plus recevoir d'e-mails",
+    "body": "Vous ne recevrez plus d'e-mails de ce commerce. Votre carte et vos tampons restent intacts.",
+    "button": "Me désinscrire",
+    "doneTitle": "C'est fait",
+    "doneBody": "{merchant} ne vous enverra plus d'e-mails. Votre carte reste valable.",
+    "invalidTitle": "Lien incomplet",
+    "invalidBody": "Ouvrez le lien tel qu'il apparaît en bas de l'e-mail reçu."
   }
 }

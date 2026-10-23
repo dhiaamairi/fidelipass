@@ -2,7 +2,7 @@
 // fuite d'un usage ne compromette pas les autres.
 import { hkdfSync } from "node:crypto";
 
-export type KeyPurpose = "customer-cookie" | "otp-hash" | "outbox-seal" | "counter-qr" | "nfc-stand";
+export type KeyPurpose = "customer-cookie" | "otp-hash" | "outbox-seal" | "counter-qr" | "nfc-stand" | "card-resume" | "email-unsubscribe";
 
 export function deriveKey(purpose: KeyPurpose): Buffer {
   const secret = process.env.CUSTOMER_COOKIE_SECRET;

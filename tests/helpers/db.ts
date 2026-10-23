@@ -46,7 +46,8 @@ export type MerchantFixture = {
 };
 
 // Un commerce complet (boutique, programme, employé, appareil, client, carte, transaction,
-// événement outbox, audit, abonnement, image), inséré hors RLS pour préparer un test.
+// événement outbox, audit, abonnement, image, abonnement aux notifications web), inséré hors RLS
+// pour préparer un test.
 export async function createMerchantFixture(label: string): Promise<MerchantFixture> {
   const merchantId = randomUUID();
   const suffix = randomBytes(4).toString("hex");
@@ -125,6 +126,13 @@ export async function createMerchantFixture(label: string): Promise<MerchantFixt
     height: 1,
     bytes: Buffer.from(`logo-${label}`),
     sha256: "0".repeat(64),
+  });
+  await superDb.insert(schema.pushSubscriptions).values({
+    merchantId,
+    cardId: card.id,
+    endpoint: `https://fcm.googleapis.com/fcm/send/${label}-${suffix}`,
+    p256dh: "cle-publique",
+    auth: "secret",
   });
   return {
     merchantId,

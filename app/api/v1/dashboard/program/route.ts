@@ -13,6 +13,10 @@ const changesSchema = z
     goal: z.number().int().min(2).max(1000), // nouvelles cartes seulement
     pointsPerUnit: z.string().regex(/^\d{1,4}(\.\d{1,2})?$/),
     welcomeStamps: z.number().int().min(0).max(10),
+    // Options du commerçant (coupées par défaut) : parrainage et montant au comptoir (tampons).
+    referralEnabled: z.boolean(),
+    referralBonus: z.number().int().min(1).max(100),
+    askAmount: z.boolean(),
     cooldownMinutes: z.number().int().min(0).max(1440),
     maxPerDay: z.number().int().min(1).max(50),
     rewardLabel: z.string().trim().min(2).max(60),
