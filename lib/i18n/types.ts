@@ -8,6 +8,7 @@ import type editor from "@/messages/fr/editor.json";
 import type errors from "@/messages/fr/errors.json";
 import type fallback from "@/messages/fr/fallback.json";
 import type home from "@/messages/fr/home.json";
+import type legal from "@/messages/fr/legal.json";
 import type notifications from "@/messages/fr/notifications.json";
 import type publicMessages from "@/messages/fr/public.json";
 import type validation from "@/messages/fr/validation.json";
@@ -21,6 +22,7 @@ export type Catalog = {
   errors: typeof errors;
   fallback: typeof fallback;
   home: typeof home;
+  legal: typeof legal;
   notifications: typeof notifications;
   public: typeof publicMessages;
   validation: typeof validation;
@@ -36,6 +38,7 @@ export const NAMESPACES = [
   "errors",
   "fallback",
   "home",
+  "legal",
   "notifications",
   "public",
   "validation",

@@ -435,7 +435,7 @@ Précisions d'implémentation (étape 6) :
 | PATCH | `/api/v1/dashboard/account` | owner — `{ name?, ownerEmail? }` (infos du commerce) |
 | POST | `/api/v1/dashboard/billing/checkout` | owner |
 | POST | `/api/v1/dashboard/billing/portal` | owner |
-| GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent) ; GET : commerce, abonnement, offre en vigueur (`plan`, `features`, `staffLimit`), services de la plateforme branchés sur ce serveur (`integrations` : `apple_wallet`, `google_wallet`, `scheduler`, `email`, `sms`, `payments`, booléens tirés de la seule présence des variables d'environnement, jamais leur valeur) |
+| GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent, `acceptTerms: true` obligatoire) ; GET : commerce, abonnement, offre en vigueur (`plan`, `features`, `staffLimit`), services de la plateforme branchés sur ce serveur (`integrations` : `apple_wallet`, `google_wallet`, `scheduler`, `email`, `sms`, `payments`, booléens tirés de la seule présence des variables d'environnement, jamais leur valeur) |
 | GET | `/auth/callback?code=` | retour du lien magique : session Supabase posée, redirection fixe vers `/dashboard` |
 
 Règles complémentaires :
@@ -525,6 +525,10 @@ Règles complémentaires :
   `findMerchantBySlug`, générer l'`id` du commerce côté serveur (`randomUUID()`), puis
   `withMerchant(id)` pour insérer `merchants` (avec `owner_email` = email de la session Supabase),
   la première boutique et le programme par défaut, dans une seule transaction. La politique RLS de `merchants` exige que l'`id` soit connu avant l'insertion.
+  `acceptTerms: true` est obligatoire (conditions générales + accord de sous-traitance, case non
+  cochée par défaut) : sinon 400 `INVALID_INPUT` sur `acceptTerms`. `merchants.terms_accepted_at` et
+  `terms_version` (`TERMS_VERSION`, `lib/legal/entity.ts`) gardent la preuve de l'acceptation. Les
+  adresses des pages légales (`lib/legal/documents.ts`) sont réservées, comme les préfixes de langue.
 
 ### 6.5 Interne
 | Méthode | Route | Rôle |

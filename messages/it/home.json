@@ -296,22 +296,6 @@
     "cta": "Inizia la prova gratuita",
     "note": "Crea il tuo account con la tua email: niente password, niente carta di credito per la prova."
   },
-  "privacy": {
-    "meta": "Privacy",
-    "title": "I tuoi dati",
-    "subtitle": "Cosa conserva su di te la tua carta fedeltà, e come cancellarlo.",
-    "b1Title": "Chi ne è responsabile",
-    "b1Text": "La tua carta fedeltà è offerta dall'attività presso cui ti sei iscritto, che è titolare del trattamento dei tuoi dati. FidéliPass ospita la carta per suo conto, in Europa.",
-    "b2Title": "Cosa viene conservato",
-    "b2Text": "Il tuo nome, il tuo numero di telefono (per ritrovare la carta) e la cronologia delle tue visite. Questi dati non sono mai condivisi con un'altra attività.",
-    "b3Title": "Le offerte",
-    "b3Text": "Ricevi offerte sulla tua carta solo se lo hai accettato all'iscrizione.",
-    "b4Title": "Cancellare i tuoi dati",
-    "b4Text": "In qualsiasi momento dalla tua carta, con «Elimina i miei dati». Senza visite per 3 anni, vengono cancellati automaticamente.",
-    "b5Title": "La tua lingua",
-    "b5Text": "Se scegli una lingua con il selettore, la scelta viene conservata per un anno in un cookie di preferenza (fp_locale), solo sul tuo dispositivo.",
-    "provisional": "Pagina provvisoria: l'informativa completa sulla privacy (dati del titolare, durate, diritti, responsabili) deve essere redatta con un legale prima della pubblicazione."
-  },
   "marquee": {
     "text": "Barbieri, bar, panetterie, onicotecniche, officine… {count} modelli di carta, con i tuoi colori."
   },

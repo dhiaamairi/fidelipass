@@ -296,22 +296,6 @@
     "cta": "Commencer l'essai gratuit",
     "note": "Créez votre compte avec votre email : pas de mot de passe, pas de carte bancaire pour l'essai."
   },
-  "privacy": {
-    "meta": "Confidentialité",
-    "title": "Vos données",
-    "subtitle": "Ce que votre carte de fidélité garde sur vous, et comment l'effacer.",
-    "b1Title": "Qui en est responsable",
-    "b1Text": "Votre carte de fidélité est proposée par le commerce chez qui vous vous êtes inscrit, qui est responsable du traitement de vos données. FidéliPass héberge la carte pour lui, en Europe.",
-    "b2Title": "Ce qui est conservé",
-    "b2Text": "Votre prénom, votre numéro de téléphone (pour retrouver votre carte) et l'historique de vos passages. Ces données ne sont jamais partagées avec un autre commerce.",
-    "b3Title": "Les offres",
-    "b3Text": "Vous recevez des offres sur votre carte seulement si vous l'avez accepté à l'inscription.",
-    "b4Title": "Effacer vos données",
-    "b4Text": "À tout moment depuis votre carte, avec « Supprimer mes données ». Sans visite pendant 3 ans, elles sont effacées automatiquement.",
-    "b5Title": "Votre langue",
-    "b5Text": "Si vous choisissez une langue avec le sélecteur, ce choix est gardé un an dans un cookie de préférence (fp_locale), sur votre appareil uniquement.",
-    "provisional": "Page provisoire : la politique de confidentialité complète (coordonnées du responsable, durées, droits, sous-traitants) doit être rédigée avec un juriste avant la mise en ligne."
-  },
   "marquee": {
     "text": "Barbiers, cafés, boulangeries, ongleries, garages… {count} modèles de carte, à vos couleurs."
   },

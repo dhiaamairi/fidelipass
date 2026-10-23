@@ -296,22 +296,6 @@
     "cta": "Kostenlosen Test starten",
     "note": "Erstellen Sie Ihr Konto mit Ihrer E-Mail: kein Passwort, keine Kreditkarte für den Test."
   },
-  "privacy": {
-    "meta": "Datenschutz",
-    "title": "Ihre Daten",
-    "subtitle": "Was Ihre Treuekarte über Sie speichert und wie Sie es löschen.",
-    "b1Title": "Wer verantwortlich ist",
-    "b1Text": "Ihre Treuekarte wird von dem Geschäft angeboten, bei dem Sie sich angemeldet haben; es ist für die Verarbeitung Ihrer Daten verantwortlich. FidéliPass hostet die Karte in seinem Auftrag in Europa.",
-    "b2Title": "Was gespeichert wird",
-    "b2Text": "Ihr Vorname, Ihre Telefonnummer (um Ihre Karte wiederzufinden) und der Verlauf Ihrer Besuche. Diese Daten werden nie mit einem anderen Geschäft geteilt.",
-    "b3Title": "Angebote",
-    "b3Text": "Sie erhalten Angebote auf Ihrer Karte nur, wenn Sie bei der Anmeldung zugestimmt haben.",
-    "b4Title": "Ihre Daten löschen",
-    "b4Text": "Jederzeit über Ihre Karte mit „Meine Daten löschen“. Nach 3 Jahren ohne Besuch werden sie automatisch gelöscht.",
-    "b5Title": "Ihre Sprache",
-    "b5Text": "Wenn Sie über die Auswahl eine Sprache wählen, wird diese Wahl ein Jahr lang in einem Präferenz-Cookie (fp_locale) gespeichert, nur auf Ihrem Gerät.",
-    "provisional": "Vorläufige Seite: Die vollständige Datenschutzerklärung (Kontaktdaten des Verantwortlichen, Fristen, Rechte, Auftragsverarbeiter) muss vor dem Start mit einem Juristen verfasst werden."
-  },
   "marquee": {
     "text": "Barbiere, Cafés, Bäckereien, Nagelstudios, Werkstätten… {count} Kartenvorlagen in Ihren Farben."
   },

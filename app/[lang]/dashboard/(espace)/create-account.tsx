@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { Alert, Button, Card, Field, Input } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
@@ -15,6 +16,7 @@ export function CreateAccount({ onCreated }: { onCreated: () => void }) {
   const [address, setAddress] = useState("");
   const [rewardLabel, setRewardLabel] = useState("");
   const [goal, setGoal] = useState("10");
+  const [acceptTerms, setAcceptTerms] = useState(false);
   const [touched, setTouched] = useState(false);
   const [error, setError] = useState<ApiClientError | null>(null);
   const [loading, setLoading] = useState(false);
@@ -27,7 +29,7 @@ export function CreateAccount({ onCreated }: { onCreated: () => void }) {
   async function submit(event: FormEvent) {
     event.preventDefault();
     setTouched(true);
-    if (nameIssue || slugIssue || goalIssue) return;
+    if (nameIssue || slugIssue || goalIssue || !acceptTerms) return;
     setLoading(true);
     setError(null);
     try {
@@ -39,6 +41,7 @@ export function CreateAccount({ onCreated }: { onCreated: () => void }) {
           address: address.trim() || undefined,
           rewardLabel: rewardLabel.trim() || undefined,
           goal: Number(goal),
+          acceptTerms,
         },
       });
       onCreated();
@@ -48,7 +51,16 @@ export function CreateAccount({ onCreated }: { onCreated: () => void }) {
     }
   }
 
-  const fieldPaths = ["merchantName", "slug", "address", "rewardLabel", "goal"];
+  const fieldPaths = ["merchantName", "slug", "address", "rewardLabel", "goal", "acceptTerms"];
+  // Lien vers un document légal, ouvert dans un nouvel onglet pour ne pas perdre la saisie.
+  const legalLink = (href: string) =>
+    function LegalLink(text: string) {
+      return (
+        <Link href={href} target="_blank" className="font-medium text-brand underline underline-offset-2">
+          {text}
+        </Link>
+      );
+    };
   const generalError = error && !error.details.fields?.some((f) => fieldPaths.includes(f.path));
   const host = typeof window === "undefined" ? "" : window.location.host;
   return (
@@ -97,8 +109,18 @@ export function CreateAccount({ onCreated }: { onCreated: () => void }) {
               <Input value={goal} onChange={(e) => setGoal(e.target.value.replace(/\D/g, ""))} invalid={Boolean(goal && goalIssue)} inputMode="numeric" maxLength={2} className="tabular-nums" />
             </Field>
           </div>
+          <label className="flex items-start gap-3 text-sm leading-relaxed text-muted">
+            <input
+              type="checkbox"
+              checked={acceptTerms}
+              onChange={(e) => setAcceptTerms(e.target.checked)}
+              className="mt-0.5 size-5 shrink-0 accent-brand"
+            />
+            <span>{t.rich("create.acceptTerms", { terms: legalLink("/conditions"), dpa: legalLink("/sous-traitance") })}</span>
+          </label>
+          {error?.fieldMessage("acceptTerms") && <Alert>{error.fieldMessage("acceptTerms")}</Alert>}
           {generalError && <Alert>{errorText(error)}</Alert>}
-          <Button type="submit" size="lg" loading={loading} disabled={Boolean(nameIssue || slugIssue || goalIssue)}>
+          <Button type="submit" size="lg" loading={loading} disabled={Boolean(nameIssue || slugIssue || goalIssue || !acceptTerms)}>
             {t("create.submit")}
           </Button>
         </form>

@@ -1,0 +1,77 @@
+name: Sauvegarde de la base
+
+# Sauvegarde chiffrée de la base de production, chaque nuit, gardée 30 jours (artefact GitHub).
+# Gratuite : remplace les sauvegardes du plan Supabase Pro tant que le projet est en plan gratuit.
+# Configuration (docs/RUNBOOK.md §5) :
+#   - secret BACKUP_DATABASE_URL : chaîne « Session pooler » de Supabase (port 5432, rôle postgres) ;
+#   - variable BACKUP_GPG_PUBLIC_KEY : clé publique GPG (la clé privée reste hors de GitHub).
+# Les crons GitHub ne tournent que depuis la branche par défaut (main).
+
+on:
+  schedule:
+    - cron: "17 2 * * *" # chaque nuit, vers 2 h 17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      BACKUP_DATABASE_URL: ${{ secrets.BACKUP_DATABASE_URL }}
+      BACKUP_GPG_PUBLIC_KEY: ${{ vars.BACKUP_GPG_PUBLIC_KEY }}
+    steps:
+      - name: Configuration présente ?
+        id: config
+        run: |
+          if [ -z "$BACKUP_DATABASE_URL" ] || [ -z "$BACKUP_GPG_PUBLIC_KEY" ]; then
+            echo "::warning::Sauvegarde non configurée : secret BACKUP_DATABASE_URL et variable BACKUP_GPG_PUBLIC_KEY (docs/RUNBOOK.md §5)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Client PostgreSQL 17 (même version majeure que Supabase)
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          sudo install -d /usr/share/postgresql-common/pgdg
+          sudo curl -fsSL -o /usr/share/postgresql-common/pgdg/apt.postgresql.org.asc https://www.postgresql.org/media/keys/ACCC4CF8.asc
+          echo "deb [signed-by=/usr/share/postgresql-common/pgdg/apt.postgresql.org.asc] https://apt.postgresql.org/pub/repos/apt noble-pgdg main" \
+            | sudo tee /etc/apt/sources.list.d/pgdg.list > /dev/null
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-17
+
+      - name: Copie de la base, vérifiée puis chiffrée
+        if: steps.config.outputs.ready == 'true'
+        run: |
+          set -euo pipefail
+          umask 077
+          pg=/usr/lib/postgresql/17/bin
+          work=$(mktemp -d)
+          # Application (tables, RLS, journal des migrations) puis comptes des commerçants (auth).
+          "$pg/pg_dump" --format=custom --no-owner --no-privileges --schema=public --schema=drizzle \
+            --file="$work/app.dump" "$BACKUP_DATABASE_URL"
+          "$pg/pg_dump" --format=custom --data-only --table=auth.users --table=auth.identities \
+            --file="$work/auth.dump" "$BACKUP_DATABASE_URL"
+          "$pg/pg_restore" --list "$work/app.dump" > /dev/null
+          "$pg/pg_restore" --list "$work/auth.dump" > /dev/null
+          tar -C "$work" -cf "$work/fidelipass.tar" app.dump auth.dump
+          export GNUPGHOME="$work/gnupg"
+          install -d -m 700 "$GNUPGHOME"
+          printf '%s\n' "$BACKUP_GPG_PUBLIC_KEY" | gpg --batch --quiet --import
+          fingerprint=$(gpg --batch --with-colons --list-keys | awk -F: '/^fpr:/ { print $10; exit }')
+          gpg --batch --yes --trust-model always --recipient "$fingerprint" \
+            --output "fidelipass-$(date -u +%Y-%m-%dT%H%MZ).tar.gpg" --encrypt "$work/fidelipass.tar"
+          rm -rf "$work"
+          ls -l fidelipass-*.tar.gpg
+
+      - name: Conserver 30 jours
+        if: steps.config.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: fidelipass-${{ github.run_id }}
+          path: fidelipass-*.tar.gpg
+          retention-days: 30
+          if-no-files-found: error

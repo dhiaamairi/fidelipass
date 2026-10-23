@@ -11,6 +11,8 @@ import { auditLogs, merchants, programs, stores, subscriptions } from "@/lib/db/
 import { withMerchant } from "@/lib/db/tenant";
 import { translator } from "@/lib/i18n/catalog";
 import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
+import { LEGAL_DOCS } from "@/lib/legal/documents";
+import { TERMS_VERSION } from "@/lib/legal/entity";
 import { notifyProgramChanged } from "@/lib/loyalty/programs";
 
 export function slugify(name: string): string {
@@ -25,7 +27,17 @@ export function slugify(name: string): string {
 }
 
 // Adresses déjà prises par l'application : préfixes de langue (/en, /it…) et pages de FidéliPass.
-const RESERVED_SLUGS = new Set<string>([...LOCALES, "c", "q", "counter", "dashboard", "confidentialite", "desinscription", "api", "auth"]);
+const RESERVED_SLUGS = new Set<string>([
+  ...LOCALES,
+  ...Object.values(LEGAL_DOCS).map((path) => path.slice(1)),
+  "c",
+  "q",
+  "counter",
+  "dashboard",
+  "desinscription",
+  "api",
+  "auth",
+]);
 
 async function slugTaken(slug: string): Promise<boolean> {
   return RESERVED_SLUGS.has(slug) || (await findMerchantBySlug(slug)) !== null;
@@ -48,6 +60,7 @@ export type AccountInput = {
   address?: string;
   rewardLabel?: string; // vide : « Récompense offerte » dans la langue du patron
   goal: number;
+  acceptTerms: boolean; // conditions générales et accord de sous-traitance (case à cocher)
 };
 
 // Idempotent : un propriétaire qui a déjà son commerce le retrouve (status 'existing').
@@ -63,6 +76,7 @@ export async function createMerchantAccount(
     return { merchantId: existing.merchantId, slug, status: "existing" };
   }
   if (!user.email) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "email", message: validationKey("accountEmail") }] });
+  if (!input.acceptTerms) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "acceptTerms", message: validationKey("acceptTerms") }] });
 
   const requested = input.slug ? slugify(input.slug) : slugify(input.merchantName);
   if (input.slug && RESERVED_SLUGS.has(requested)) {
@@ -84,6 +98,8 @@ export async function createMerchantAccount(
         ownerUserId: user.id,
         ownerEmail: user.email ?? "",
         locale,
+        termsAcceptedAt: new Date(),
+        termsVersion: TERMS_VERSION,
       });
       await tx.insert(stores).values({ merchantId, name: input.storeName ?? input.merchantName, address: input.address ?? null });
       const [program] = await tx
