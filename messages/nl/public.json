@@ -55,7 +55,7 @@
     "rewardWaiting": "Je beloning wacht op je: toon je kaart aan de kassa.",
     "messageFrom": "Bericht van {merchant}",
     "walletSoon": "Toevoegen aan Wallet komt binnenkort. Bewaar deze pagina in de tussentijd: dit is je kaart.",
-    "addApple": "Toevoegen aan Apple Wallet",
+    "addApple": "Voeg toe aan Apple Wallet",
     "addGoogle": "Toevoegen aan Google Wallet",
     "nfcButton": "Bezoek registreren met NFC",
     "nfcScanning": "Houd de achterkant van je telefoon tegen de NFC-standaard van {merchant}…",
