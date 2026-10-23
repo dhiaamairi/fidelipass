@@ -138,6 +138,30 @@ function numberNode(n: number, box: { cx: number; cy: number; size: number }, co
   };
 }
 
+// Réduction autour du centre de la case (repère 100 × 100).
+const shrink = (scale: number) => `translate(50 50) scale(${scale}) translate(-50 -50)`;
+
+// Effet d'un tampon rempli, dessiné avec la forme elle-même : cachet (anneau intérieur), ombre
+// portée, pastille (la case réduite dans un contour détaché) ou autocollant (bord blanc).
+function withEffect(effect: CardDesign["stamp"]["effect"], path: string, stamp: CardDesign["stamp"], face: SvgNode[]): SvgNode[] {
+  switch (effect) {
+    case "none":
+      return face;
+    case "ring":
+      return [...face, { tag: "path", attrs: { d: path, fill: "none", stroke: stamp.iconColor, "stroke-width": 3.5, "stroke-opacity": 0.55, transform: shrink(0.82) } }];
+    case "shadow":
+      return [{ tag: "path", attrs: { d: path, fill: "#000000", "fill-opacity": 0.25, transform: "translate(2.5 4.5)" } }, ...face];
+    case "badge":
+      return [{ tag: "path", attrs: { d: path, fill: "none", stroke: stamp.fill, "stroke-width": 4 } }, { tag: "g", attrs: { transform: shrink(0.8) }, children: face }];
+    case "sticker":
+      return [
+        { tag: "path", attrs: { d: path, fill: "#000000", "fill-opacity": 0.18, stroke: "#000000", "stroke-opacity": 0.18, "stroke-width": 9, "stroke-linejoin": "round", transform: "translate(1.5 3)" } },
+        { tag: "path", attrs: { d: path, fill: "#FFFFFF", stroke: "#FFFFFF", "stroke-width": 9, "stroke-linejoin": "round" } },
+        ...face,
+      ];
+  }
+}
+
 // Tampons « penchés » : inclinaisons fixes, pour qu'une carte ne bouge pas d'un affichage à l'autre.
 const TILTS = [-12, 8, -5, 11, -9, 4, -14, 9, -6, 12, -3, 7];
 
@@ -155,12 +179,12 @@ export function stampNode(
   const tilt = options.filled && stamp.tilt ? (TILTS[index % TILTS.length] ?? 0) : 0;
   const children: SvgNode[] = [];
   if (options.filled) {
-    children.push({
-      tag: "path",
-      attrs: stamp.border ? { d: shape.path, fill: stamp.fill, stroke: stamp.border, "stroke-width": 5 } : { d: shape.path, fill: stamp.fill },
-    });
+    const face: SvgNode[] = [
+      { tag: "path", attrs: stamp.border ? { d: shape.path, fill: stamp.fill, stroke: stamp.border, "stroke-width": 5 } : { d: shape.path, fill: stamp.fill } },
+    ];
     const node = iconNode(icon, shape.icon, stamp.iconColor, 1, false, assets, ICON_STROKE[stamp.iconWeight]);
-    if (node) children.push(node);
+    if (node) face.push(node);
+    children.push(...withEffect(stamp.effect, shape.path, stamp, face));
   } else {
     const contour: Record<string, string | number> =
       stamp.empty === "outline"

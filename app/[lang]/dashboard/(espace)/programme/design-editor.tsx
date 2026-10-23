@@ -11,13 +11,25 @@ import { SvgTree } from "@/components/svg-tree";
 import { CARD_FONT_CLASS } from "@/components/card-fonts";
 import { Alert, Button, Field, Input, Select, Slider, Switch, TextArea } from "@/components/ui";
 import { mediaPath } from "@/lib/card-design/banner";
+import { mix } from "@/lib/card-design/color";
 import { FONT_IDS, type FontId } from "@/lib/card-design/fonts";
-import { libraryLabel, paletteName, patternLabel, templateGroupLabel, templateName, templateSector } from "@/lib/card-design/labels";
-import { BANNER_LIBRARY, BANNER_LIBRARY_IDS, bannerLibraryPath, type BannerLibraryId } from "@/lib/card-design/library";
+import { decorLabel, libraryLabel, paletteName, patternLabel, templateGroupLabel, templateName, templateSector } from "@/lib/card-design/labels";
+import { BANNER_DECOR_IDS, BANNER_DECORS, BANNER_LIBRARY, BANNER_LIBRARY_IDS, bannerLibraryPath, type BannerDecorId, type BannerLibraryId } from "@/lib/card-design/library";
 import { applyPalette, PALETTES } from "@/lib/card-design/palettes";
 import { PATTERN_IDS, type PatternId } from "@/lib/card-design/patterns";
 import { stripTree, type CardState } from "@/lib/card-design/render";
-import { FIELD_KINDS, type BackdropDesign, type BannerDesign, type CardDesign, type CardLayout, type FieldKind } from "@/lib/card-design/schema";
+import {
+  CARD_FINISHES,
+  CARD_FRAMES,
+  FIELD_KINDS,
+  GRADIENT_STYLES,
+  type BackdropDesign,
+  type BannerDesign,
+  type CardDesign,
+  type CardLayout,
+  type FieldKind,
+} from "@/lib/card-design/schema";
+import { STAMP_SHAPES } from "@/lib/card-design/shapes";
 import { applyTemplate, CARD_TEMPLATES, TEMPLATE_GROUPS, type TemplateGroup } from "@/lib/card-design/templates";
 import { fieldLabel } from "@/lib/card-design/texts";
 import { useT } from "@/lib/i18n/client";
@@ -25,7 +37,7 @@ import { formatNumber } from "@/lib/i18n/format";
 import { AssistantSection } from "./assistant";
 import { assetsOf, backdropUrlOf, Chips, Group, logoUrlOf, TILE, tileState, type DesignEditorProps } from "./editor-parts";
 import { BackdropUpload, BannerUpload, LogoUpload } from "./image-tools";
-import { ColorField, IconPicker, ShapePicker, StampSwatch } from "./pickers";
+import { ColorField, EffectPicker, IconPicker, ShapePicker, StampSwatch } from "./pickers";
 
 type Section = "assistant" | "templates" | "colors" | "backdrop" | "stamps" | "banner" | "logo" | "texts" | "font" | "layout";
 
@@ -211,6 +223,14 @@ function StampsSection({ design, onChange, type, slug, readOnly }: DesignEditorP
     <div className="flex flex-col gap-5">
       <Group title={stamps ? t("design.shapeStamps") : t("design.shapeBadge")}>
         <ShapePicker design={design} assets={assets} onChange={(shape) => setStamp({ shape })} disabled={readOnly} />
+        {STAMP_SHAPES[stamp.shape].silhouette && stamp.icon !== "none" && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-fill px-3 py-2 text-sm text-muted">
+            <span>{t("design.silhouetteHint")}</span>
+            <Button variant="ghost" className="h-9 px-3" disabled={readOnly} onClick={() => setStamp({ icon: "none" })}>
+              {t("design.removeIcon")}
+            </Button>
+          </div>
+        )}
       </Group>
 
       <Group title={stamps ? t("design.iconStamps") : t("design.iconBadge")} hint={t("design.iconHint")}>
@@ -259,6 +279,10 @@ function StampsSection({ design, onChange, type, slug, readOnly }: DesignEditorP
             disabled={readOnly}
           />
         )}
+      </Group>
+
+      <Group title={t("design.effectTitle")} hint={t("design.effectHint")}>
+        <EffectPicker design={design} assets={assets} onChange={(effect) => setStamp({ effect })} disabled={readOnly} />
       </Group>
 
       <Group title={stamps ? t("design.emptyStamps") : t("design.emptyGauge")}>
@@ -315,19 +339,90 @@ const PHOTO_GROUPS = ["trade", "texture"] as const;
 
 function BannerSection({ design, onChange, type, slug, readOnly, previewState, onOpenBackdrop }: DesignEditorProps & { onOpenBackdrop: () => void }) {
   const t = useT("editor");
+  const decor = <DecorChoices design={design} onChange={onChange} type={type} slug={slug} readOnly={readOnly} previewState={previewState} goal={0} />;
   if (design.backdrop.kind !== "color") {
     return (
-      <div className="flex flex-col gap-3">
-        <Alert tone="info">{t("design.bannerWithBackdrop")}</Alert>
-        <div>
-          <Button variant="secondary" onClick={onOpenBackdrop}>
-            {t("design.openBackdrop")}
-          </Button>
+      <div className="flex flex-col gap-5">
+        <div className="flex flex-col gap-3">
+          <Alert tone="info">{t("design.bannerWithBackdrop")}</Alert>
+          <div>
+            <Button variant="secondary" onClick={onOpenBackdrop}>
+              {t("design.openBackdrop")}
+            </Button>
+          </div>
         </div>
+        {decor}
       </div>
     );
   }
-  return <BannerChoices design={design} onChange={onChange} type={type} slug={slug} readOnly={readOnly} previewState={previewState} goal={0} />;
+  return (
+    <div className="flex flex-col gap-5">
+      <BannerChoices design={design} onChange={onChange} type={type} slug={slug} readOnly={readOnly} previewState={previewState} goal={0} />
+      {decor}
+    </div>
+  );
+}
+
+const DECOR_GROUPS = ["photo", "illustration"] as const;
+type DecorGroup = (typeof DECOR_GROUPS)[number];
+
+// Décor détouré posé sur le bandeau (quel que soit son fond), et sa présence.
+function DecorChoices({ design, onChange, type, slug, readOnly }: DesignEditorProps) {
+  const t = useT("editor");
+  const percent = (value: number) => formatNumber(t.locale, value, { style: "percent", maximumFractionDigits: 0 });
+  const sample: CardState = type === "stamps" ? { type, balance: 2, goal: 6 } : { type, balance: 40, goal: 100 };
+  const [group, setGroup] = useState<DecorGroup>(design.decor ? BANNER_DECORS[design.decor.id].group : "photo");
+  // Présence gardée d'un décor à l'autre du même genre ; les photos de produits, entières.
+  const opacityFor = (id: BannerDecorId) =>
+    design.decor && BANNER_DECORS[design.decor.id].group === BANNER_DECORS[id].group ? design.decor.opacity : BANNER_DECORS[id].group === "photo" ? 1 : 0.85;
+  const setDecor = (decor: CardDesign["decor"]) => onChange({ ...design, decor });
+  const choices: (BannerDecorId | null)[] = [null, ...BANNER_DECOR_IDS.filter((id) => BANNER_DECORS[id].group === group)];
+  const groups = DECOR_GROUPS.map((id) => ({ id, label: t(`design.decorGroups.${id}`) }));
+  return (
+    <Group title={t("design.decorTitle")} hint={t("design.decorHint")}>
+      <Chips label={t("design.decorKind")} options={groups} value={group} onChange={setGroup} />
+      <div role="radiogroup" aria-label={t("design.decors")} className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+        {choices.map((id) => {
+          const selected = (design.decor?.id ?? null) === id;
+          const opacity = id ? opacityFor(id) : 1;
+          return (
+            <button
+              key={id ?? "none"}
+              type="button"
+              role="radio"
+              aria-checked={selected}
+              disabled={readOnly}
+              onClick={() => setDecor(id ? { id, opacity } : null)}
+              className={`flex flex-col gap-1 p-1 text-left ${TILE} ${tileState(selected)}`}
+            >
+              <span className="block overflow-hidden rounded-lg">
+                <CardStrip
+                  design={{ ...design, decor: id ? { id, opacity } : null }}
+                  state={sample}
+                  logoUrl={null}
+                  bannerUrl={design.banner.kind === "image" ? mediaPath(slug, design.banner.mediaId) : null}
+                  backdropUrl={backdropUrlOf(design, slug)}
+                />
+              </span>
+              <span className="truncate px-1 pb-0.5 text-xs font-medium text-ink">{id ? decorLabel(id, t) : t("design.noDecor")}</span>
+            </button>
+          );
+        })}
+      </div>
+      {design.decor && (
+        <Slider
+          label={t("design.decorOpacity")}
+          valueLabel={percent(design.decor.opacity)}
+          min={0.15}
+          max={1}
+          step={0.05}
+          value={design.decor.opacity}
+          disabled={readOnly}
+          onChange={(e) => design.decor && setDecor({ ...design.decor, opacity: Number(e.target.value) })}
+        />
+      )}
+    </Group>
+  );
 }
 
 function BannerChoices({ design, onChange, type, slug, readOnly, previewState }: DesignEditorProps) {
@@ -373,20 +468,36 @@ function BannerChoices({ design, onChange, type, slug, readOnly, previewState }:
 
       {kind === "gradient" && banner.kind === "gradient" && (
         <div className="flex flex-col gap-4">
-          <div className="grid gap-4 sm:grid-cols-2">
-            <ColorField label={t("design.from")} value={banner.from} onChange={(from) => setBanner({ ...banner, from })} disabled={readOnly} />
-            <ColorField label={t("design.to")} value={banner.to} onChange={(to) => setBanner({ ...banner, to })} disabled={readOnly} />
-          </div>
-          <Slider
-            label={t("design.angle")}
-            valueLabel={`${banner.angle}°`}
-            min={0}
-            max={355}
-            step={5}
-            value={banner.angle}
-            disabled={readOnly}
-            onChange={(e) => setBanner({ ...banner, angle: Number(e.target.value) })}
+          <Chips
+            label={t("design.gradientStyle")}
+            options={GRADIENT_STYLES.map((id) => ({ id, label: t(`design.gradientStyles.${id}`) }))}
+            value={banner.style ?? "linear"}
+            onChange={(style) => setBanner({ ...banner, style })}
           />
+          <div className={`grid gap-4 ${banner.via ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+            <ColorField label={banner.style === "radial" ? t("design.center") : t("design.from")} value={banner.from} onChange={(from) => setBanner({ ...banner, from })} disabled={readOnly} />
+            {banner.via && <ColorField label={t("design.middle")} value={banner.via} onChange={(via) => setBanner({ ...banner, via })} disabled={readOnly} />}
+            <ColorField label={banner.style === "radial" ? t("design.edges") : t("design.to")} value={banner.to} onChange={(to) => setBanner({ ...banner, to })} disabled={readOnly} />
+          </div>
+          <Switch
+            label={t("design.threeColors")}
+            hint={t("design.threeColorsHint")}
+            checked={banner.via !== undefined}
+            onChange={(on) => setBanner({ ...banner, via: on ? mix(banner.from, banner.to, 0.5) : undefined })}
+            disabled={readOnly}
+          />
+          {banner.style !== "radial" && (
+            <Slider
+              label={t("design.angle")}
+              valueLabel={`${banner.angle}°`}
+              min={0}
+              max={355}
+              step={5}
+              value={banner.angle}
+              disabled={readOnly}
+              onChange={(e) => setBanner({ ...banner, angle: Number(e.target.value) })}
+            />
+          )}
         </div>
       )}
 
@@ -643,6 +754,8 @@ function LayoutSection({ design, onChange, type, goal }: DesignEditorProps) {
   const sizeOptions = SIZES.map((value) => ({ value, label: t(`design.layoutOptions.size.${value}`) }));
   const cornerOptions = CORNERS.map((value) => ({ value, label: t(`design.layoutOptions.corners.${value}`) }));
   const orderOptions = ORDERS.map((value) => ({ value, label: t(`design.layoutOptions.order.${value}`) }));
+  const frameOptions = CARD_FRAMES.map((value) => ({ value, label: t(`design.layoutOptions.frame.${value}`) }));
+  const finishOptions = CARD_FINISHES.map((value) => ({ value, label: t(`design.layoutOptions.finish.${value}`) }));
   return (
     <div className="flex flex-col gap-5">
       {type === "stamps" && (
@@ -666,6 +779,12 @@ function LayoutSection({ design, onChange, type, goal }: DesignEditorProps) {
           </Labeled>
           <Labeled label={t("design.blockOrder")}>
             <SegmentedControl label={t("design.blockOrder")} options={orderOptions} value={layout.order} onChange={(order) => set({ order })} className="w-full sm:w-[26rem]" />
+          </Labeled>
+          <Labeled label={t("design.frame")}>
+            <SegmentedControl label={t("design.frame")} options={frameOptions} value={layout.frame} onChange={(frame) => set({ frame })} className="w-full sm:w-[26rem]" />
+          </Labeled>
+          <Labeled label={t("design.finish")}>
+            <SegmentedControl label={t("design.finish")} options={finishOptions} value={layout.finish} onChange={(finish) => set({ finish })} className="w-full sm:w-96" />
           </Labeled>
         </div>
       </Group>

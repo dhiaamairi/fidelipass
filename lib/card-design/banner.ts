@@ -1,13 +1,15 @@
 // Fond du bandeau : couleur, dégradé ou photo (bibliothèque ou envoyée par le commerçant), avec
 // le voile sombre éventuel ; et photo de fond de toute la carte. Décrit une fois, dessiné en CSS
 // (carte web) ou en PNG (Wallet).
-import { bannerLibraryPath } from "./library";
+import { bannerDecorPath, bannerLibraryPath } from "./library";
 import type { PatternId } from "./patterns";
 import type { CardDesign } from "./schema";
 
+export type Gradient = { from: string; to: string; angle: number; via?: string; style?: "linear" | "radial" };
+
 export type BannerBackground = {
   color: string;
-  gradient: { from: string; to: string; angle: number } | null;
+  gradient: Gradient | null;
   pattern: { id: PatternId; color: string; strength: number } | null;
   image: string | null;
   // Origine de la photo : fichier de la bibliothèque, ou image envoyée par le commerce (bannière
@@ -24,7 +26,7 @@ export function bannerBackground(design: CardDesign, mediaUrl: (mediaId: string)
     case "color":
       return { ...NONE, color: banner.color };
     case "gradient":
-      return { ...NONE, color: banner.from, gradient: { from: banner.from, to: banner.to, angle: banner.angle } };
+      return { ...NONE, color: banner.from, gradient: { from: banner.from, to: banner.to, angle: banner.angle, via: banner.via, style: banner.style } };
     case "pattern":
       return { ...NONE, color: banner.background, pattern: { id: banner.pattern, color: banner.color, strength: banner.strength } };
     case "library":
@@ -51,9 +53,16 @@ export function walletStripBackground(design: CardDesign, mediaUrl: (mediaId: st
   return bannerBackground(design, mediaUrl);
 }
 
-// Même écriture CSS pour la carte web et pour next/og (qui accepte linear-gradient en degrés).
-export function gradientCss(gradient: { from: string; to: string; angle: number }): string {
-  return `linear-gradient(${gradient.angle}deg, ${gradient.from}, ${gradient.to})`;
+// Même écriture CSS pour la carte web et pour next/og (linear-gradient en degrés, radial-gradient).
+// Radial : la première couleur au centre du bandeau, la dernière dans les coins.
+export function gradientCss(gradient: Gradient): string {
+  const colors = [gradient.from, ...(gradient.via ? [gradient.via] : []), gradient.to].join(", ");
+  return gradient.style === "radial" ? `radial-gradient(circle at 50% 50%, ${colors})` : `linear-gradient(${gradient.angle}deg, ${colors})`;
+}
+
+// Décor détouré du bandeau (chemin public), sur la carte web comme dans les images Wallet.
+export function stripDecor(design: CardDesign): { image: string; opacity: number } | null {
+  return design.decor ? { image: bannerDecorPath(design.decor.id), opacity: design.decor.opacity } : null;
 }
 
 // Adresses des images d'un design pour un commerce : routes publiques, sans donnée personnelle.
