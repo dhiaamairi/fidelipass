@@ -49,7 +49,8 @@
       "one": "{count} handeling in de wachtrij",
       "other": "{count} handelingen in de wachtrij"
     },
-    "scanOnly": "alleen kaart scannen"
+    "scanOnly": "alleen kaart scannen",
+    "phoneToSticker": "Inschrijven of bezoek registreren: houd je telefoon tegen de NFC-sticker hieronder"
   },
   "card": {
     "unknown": "Onbekende of gedeactiveerde kaart.",
@@ -164,7 +165,7 @@
     "deniedHelp": "NFC-toegang geblokkeerd: sta het toe in de site-instellingen (slotje in de adresbalk) en tik dan op „NFC”.",
     "disabledHelp": "NFC staat uit op de tablet: zet het aan in de Android-instellingen en tik dan op „NFC”.",
     "blank": "Lege of onleesbare NFC-tag: houd hem opnieuw stil tegen de tablet.",
-    "stand": "Dit is de NFC-standaard voor klanten: houd liever de NFC-kaart van de klant tegen de tablet.",
+    "phoneToSticker": "Niets leesbaar. Een telefoon houd je tegen de NFC-sticker onder het scherm, niet tegen de tablet; een NFC-kaart: houd hem opnieuw stil tegen de tablet.",
     "notACard": "Deze NFC-tag is geen klantenkaart.",
     "write": "NFC-kaart koppelen",
     "writeHint": "Lege NFC-kaart of sleutelhanger: de klant houdt hem daarna tegen de tablet in plaats van de QR-code te tonen.",
@@ -183,12 +184,12 @@
   },
   "nfcStand": {
     "title": "NFC-standaard",
-    "text": "Klanten kunnen ook hun telefoon tegen de NFC-sticker aan de kassa houden (iPhone of Android, zonder app): hun verzoek komt hier binnen, net als met de QR-code.",
+    "text": "Klanten houden hun telefoon tegen de NFC-sticker (iPhone of Android, zonder app): een nieuwe klant maakt er zijn kaart aan, en elk stempelverzoek komt hier binnen, net als met de QR-code. De tablet kan zelf geen telefoon lezen: plak de sticker op de houder, net onder het scherm.",
     "create": "De NFC-standaard aanmaken",
     "write": "Sticker beschrijven",
     "writeAgain": "Nog een sticker beschrijven",
     "writing": "Houd de NFC-sticker tegen de achterkant van de tablet en beweeg niet…",
-    "written": "Sticker klaar: plak hem op de toonbank en test hem met een telefoon.",
+    "written": "Sticker klaar: plak hem op de houder, net onder het scherm (niet op de achterkant van de tablet, die leest NFC-kaarten dan slecht), en test hem daarna met een telefoon.",
     "noWebNfc": "Deze tablet kan geen NFC schrijven (daarvoor is Chrome op Android nodig): schrijf deze link op de sticker met een NFC-app, bijvoorbeeld NFC Tools.",
     "copy": "Kopiëren",
     "copied": "Gekopieerd",

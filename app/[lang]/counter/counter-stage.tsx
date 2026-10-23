@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { NfcIcon, PersonPlusIcon, PhoneIcon, QrCodeIcon } from "@/components/icons";
+import { ChevronDownIcon, NfcIcon, PersonPlusIcon, PhoneIcon, QrCodeIcon } from "@/components/icons";
 import { Sheet } from "@/components/sheet";
 import { PRESSABLE } from "@/components/ui";
 import { parseCardCode, type CounterMethod, type StaffSession } from "@/lib/client/counter";
 import { haptic } from "@/lib/client/haptics";
-import { nfcWriteInProgress, standPathFromTag } from "@/lib/client/nfc";
+import { counterTagAction, nfcWriteInProgress } from "@/lib/client/nfc";
 import { useT } from "@/lib/i18n/client";
 import { CameraScanner } from "./camera-scanner";
 import { CardPanel } from "./card-panel";
@@ -16,6 +16,7 @@ import { PhoneSearchPanel } from "./phone-search-panel";
 import { RequestsTray } from "./requests-tray";
 import { useCheckinRequests } from "./use-checkin-requests";
 import { useNfcReader, type NfcReaderState } from "./use-nfc-reader";
+import { useNfcStand } from "./use-nfc-stand";
 import { useOfflineSync } from "./use-offline-sync";
 
 type SheetContent =
@@ -45,6 +46,8 @@ export function CounterStage({
   const [toast, setToast] = useState<string | null>(null);
   const offline = useOfflineSync(onAuthError);
   const checkins = useCheckinRequests(offline, onAuthError);
+  const [standVersion, setStandVersion] = useState(0);
+  const hasStand = useNfcStand(standVersion);
 
   // Message bref après une demande traitée ou un envoi hors ligne, puis il s'efface.
   const shownToast = toast ?? offline.notice;
@@ -108,13 +111,15 @@ export function CounterStage({
   }, []);
 
   // Carte ou porte-clés NFC : comme la douchette, une nouvelle carte remplace celle affichée ;
-  // ignorée pendant une recherche, une inscription, ou l'écriture d'une carte NFC.
+  // ignorée pendant une recherche, une inscription, ou l'écriture d'une carte NFC. Un téléphone posé
+  // sur la tablette ne se lit pas (rien de lisible) : il va sur l'autocollant, juste en dessous.
   const nfc = useNfcReader((texts) => {
     if (nfcWriteInProgress() || (sheet && sheet.kind !== "card")) return;
-    const code = texts.find((text) => parseCardCode(text) !== null);
-    if (code) return openCard(code, "nfc");
+    const action = counterTagAction(texts);
+    if (action.kind === "card") return openCard(action.code, "nfc");
+    if (action.kind === "ignore") return;
     haptic("error");
-    setScanError(t(texts.length === 0 ? "nfc.blank" : standPathFromTag(texts) ? "nfc.stand" : "nfc.notACard"));
+    setScanError(t(action.reason === "notACard" ? "nfc.notACard" : action.reason === "unreadable" && hasStand ? "nfc.phoneToSticker" : "nfc.blank"));
   });
   const nfcHelp = nfc.state === "denied" ? t("nfc.deniedHelp") : nfc.state === "disabled" ? t("nfc.disabledHelp") : null;
   const nfcOn = nfc.state === "on";
@@ -192,6 +197,14 @@ export function CounterStage({
             {t("stage.newCustomer")}
           </button>
         </div>
+        {hasStand && offline.online && (
+          <p className="mx-auto mt-3 flex w-fit max-w-xl items-center justify-center gap-2 rounded-full bg-white/15 px-4 py-2 text-center text-sm font-semibold text-balance">
+            <ChevronDownIcon className="size-4 shrink-0 motion-safe:animate-bounce" />
+            <NfcIcon className="size-5 shrink-0" />
+            {t("stage.phoneToSticker")}
+            <ChevronDownIcon className="size-4 shrink-0 motion-safe:animate-bounce" />
+          </p>
+        )}
       </footer>
 
       {sheet && (
@@ -199,6 +212,7 @@ export function CounterStage({
           label={t(`stage.sheets.${sheet.kind}`)}
           onClosed={() => {
             if (sheet.kind === "card") lastClosed.current = { token: sheet.cardToken, at: Date.now() };
+            if (sheet.kind === "qr") setStandVersion((version) => version + 1); // présentoir peut-être créé
             setSheet(null);
           }}
         >

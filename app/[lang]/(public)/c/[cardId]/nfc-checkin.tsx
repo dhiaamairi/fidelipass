@@ -42,7 +42,7 @@ export function NfcCheckin({ merchantName, platform }: { merchantName: string; p
     setPhase({ name: "scanning", wrongTag: false });
     try {
       await startNfcScan((texts) => {
-        const path = standPathFromTag(texts);
+        const path = texts && standPathFromTag(texts);
         if (!path) {
           haptic("error");
           setPhase({ name: "scanning", wrongTag: true });

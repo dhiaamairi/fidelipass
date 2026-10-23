@@ -49,7 +49,8 @@
       "one": "{count} operazione in attesa",
       "other": "{count} operazioni in attesa"
     },
-    "scanOnly": "solo scansione della carta"
+    "scanOnly": "solo scansione della carta",
+    "phoneToSticker": "Iscrizione o visita: appoggia il telefono sull'adesivo NFC qui sotto"
   },
   "card": {
     "unknown": "Carta sconosciuta o disattivata.",
@@ -164,7 +165,7 @@
     "deniedHelp": "Accesso NFC negato: consentilo nelle impostazioni del sito (lucchetto nella barra degli indirizzi), poi tocca «NFC».",
     "disabledHelp": "L'NFC del tablet è spento: attivalo nelle impostazioni di Android, poi tocca «NFC».",
     "blank": "Tag NFC vuoto o illeggibile: riavvicinalo senza muoverlo.",
-    "stand": "Questo è l'espositore per i clienti: avvicina invece la carta NFC del cliente.",
+    "phoneToSticker": "Niente di leggibile. Un telefono va appoggiato sull'adesivo NFC sotto lo schermo, non sul tablet; una carta NFC: riavvicinala senza muoverla.",
     "notACard": "Questo tag NFC non è una carta fedeltà.",
     "write": "Associa una carta NFC",
     "writeHint": "Carta o portachiavi NFC vuoto: il cliente lo avvicina poi al tablet, al posto del codice QR.",
@@ -183,12 +184,12 @@
   },
   "nfcStand": {
     "title": "Espositore NFC",
-    "text": "I clienti possono anche avvicinare il telefono all'adesivo NFC della cassa (iPhone o Android, senza app): la loro richiesta arriva qui, come con il QR code.",
+    "text": "I clienti appoggiano il telefono sull'adesivo NFC (iPhone o Android, senza app): un nuovo cliente ci crea la sua carta e ogni richiesta di timbro arriva qui, come con il QR code. Il tablet non può leggere un telefono da solo: attacca l'adesivo sul suo supporto, appena sotto lo schermo.",
     "create": "Crea l'espositore NFC",
     "write": "Scrivi l'adesivo",
     "writeAgain": "Scrivi un altro adesivo",
     "writing": "Avvicina l'adesivo NFC al retro del tablet e non muoverlo…",
-    "written": "Adesivo pronto: attaccalo sul banco e provalo con un telefono.",
+    "written": "Adesivo pronto: attaccalo sul supporto, appena sotto lo schermo (non sul retro del tablet, leggerebbe male le carte NFC), poi provalo con un telefono.",
     "noWebNfc": "Questo tablet non può scrivere in NFC (serve Chrome su Android): scrivi questo link sull'adesivo con un'app NFC, per esempio NFC Tools.",
     "copy": "Copia",
     "copied": "Copiato",

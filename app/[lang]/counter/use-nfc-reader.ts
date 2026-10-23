@@ -11,12 +11,12 @@ export type NfcReaderState = "off" | "starting" | "on" | "denied" | "disabled" |
 
 const noSubscribe = () => () => {};
 
-export function useNfcReader(onTag: (texts: string[]) => void): { state: NfcReaderState; start: () => void } {
+export function useNfcReader(onTag: (texts: string[] | null) => void): { state: NfcReaderState; start: () => void } {
   const supported = useSyncExternalStore(noSubscribe, nfcSupported, () => false);
   const [wanted, setWanted] = useState(false);
   // Issue de la dernière tentative ; « en cours de démarrage » se déduit de `wanted`.
   const [result, setResult] = useState<"on" | "denied" | "disabled" | "unsupported" | null>(null);
-  const handleTag = useEffectEvent((texts: string[]) => onTag(texts));
+  const handleTag = useEffectEvent((texts: string[] | null) => onTag(texts));
 
   useEffect(() => {
     if (!supported) return;
