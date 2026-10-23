@@ -104,6 +104,36 @@ export async function renderStripPng(design: CardDesign, state: CardState, image
   );
 }
 
+// Logo de repli quand le commerce n'en a pas envoyé : son initiale sur un voile de la couleur du
+// texte, comme la carte web. Carré plein, que Google affiche dans un cercle.
+export async function renderMonogramPng(letter: string, size: Size, colors: { background: string; text: string }): Promise<Buffer> {
+  return toPng(
+    h(
+      "div",
+      { style: { display: "flex", width: size.width, height: size.height, backgroundColor: colors.background } },
+      h(
+        "div",
+        {
+          style: {
+            display: "flex",
+            flexGrow: 1,
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: `${colors.text}26`,
+            color: colors.text,
+            fontSize: Math.round(size.height * 0.46),
+            // Seule la graisse normale de Geist est fournie par next/og : un contour de la même
+            // couleur donne l'initiale en gras, comme sur la carte web.
+            WebkitTextStroke: `${Math.round(size.height * 0.018)}px ${colors.text}`,
+          },
+        },
+        letter,
+      ),
+    ),
+    size,
+  );
+}
+
 // Logo contenu dans le cadre, sans déformation : à gauche et transparent pour Apple (posé sur la
 // carte), centré sur la couleur de la carte pour Google (affiché dans un cercle).
 export async function renderLogoPng(logo: StoredImage, size: Size, options: { background: string | null; align: "left" | "center"; padding: number }): Promise<Buffer> {

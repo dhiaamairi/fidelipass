@@ -6,11 +6,12 @@ import { ApiError, validationKey } from "@/lib/api/errors";
 import { signCardResumeToken, verifyCardResumeToken } from "@/lib/auth/card-link";
 import type { CustomerSession } from "@/lib/auth/customer";
 import { verifyUnsubscribeToken } from "@/lib/auth/email-link";
-import { designHash, parseCardDesign } from "@/lib/card-design/schema";
+import { parseCardDesign } from "@/lib/card-design/schema";
 import { cards, customers, merchants, programs } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { translator } from "@/lib/i18n/catalog";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { walletLogoPath } from "@/lib/wallet/logo-url";
 import { deletePushSubscription, upsertPushSubscription, webPushConfigured, type PushTarget } from "@/lib/notify/web-push";
 
 async function assertOwnActiveCard(tx: Tx, session: CustomerSession, cardId: string): Promise<void> {
@@ -38,9 +39,7 @@ export async function cardManifest(session: CustomerSession, cardId: string, loc
   });
   const design = parseCardDesign(row.design);
   const token = await signCardResumeToken({ ...session, cardId });
-  const icon = design.logo.mediaId
-    ? { src: `/api/v1/public/merchants/${encodeURIComponent(row.slug)}/wallet/logo?v=${designHash(design)}`, sizes: "660x660", type: "image/png" }
-    : { src: "/wallet/logo.png", sizes: "660x660", type: "image/png" };
+  const icon = { src: walletLogoPath(row.slug, design, row.name), sizes: "660x660", type: "image/png" };
   const t = translator(locale, "public");
   return {
     id: `/c/${cardId}`,
