@@ -6,7 +6,8 @@ import { CardView } from "./card-view";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT("public");
-  return { title: t("card.title") };
+  // Carte personnelle d'un client : jamais dans les moteurs de recherche.
+  return { title: t("card.title"), robots: { index: false } };
 }
 
 // Carte web du client (cookie fp_customer) : QR code à présenter, ajout au Wallet.
