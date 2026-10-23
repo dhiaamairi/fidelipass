@@ -146,6 +146,19 @@ describe("identifiants et contenu", () => {
     });
   });
 
+  it("classe : face avant = compteur et objectif, puis les deux champs du design de l'objet", async () => {
+    const card = await loadCard();
+    const field = (item: { firstValue: { fields: { fieldPath: string }[] } }) => item.firstValue.fields.map((f) => f.fieldPath);
+    const rows = buildLoyaltyClass(card.program).classTemplateInfo.cardTemplateOverride.cardRowTemplateInfos;
+    expect(rows.map((row) => [field(row.twoItems.startItem), field(row.twoItems.endItem)])).toEqual([
+      [["object.loyaltyPoints.balance"], ["object.secondaryLoyaltyPoints.balance"]],
+      [["object.textModulesData['field1']"], ["object.textModulesData['field2']"]],
+    ]);
+    // Les champs visés existent bien dans l'objet (identifiants des modules de texte).
+    const ids = buildLoyaltyObject(card).textModulesData.map((m) => m.id);
+    expect(ids).toEqual(expect.arrayContaining(["field1", "field2"]));
+  });
+
   it("classe : l'ancien logo HTTPS du commerce reste utilisé tant qu'aucun logo n'est envoyé", async () => {
     await superDb.update(merchants).set({ logoUrl: "https://exemple.test/logo.png" }).where(eq(merchants.id, f.merchantId));
     expect(buildLoyaltyClass((await loadCard()).program).programLogo.sourceUri.uri).toBe("https://exemple.test/logo.png");

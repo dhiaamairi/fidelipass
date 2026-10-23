@@ -143,6 +143,14 @@ function logoUri(program: GoogleProgramData): string {
 }
 
 const text = (value: string, language: Locale) => ({ defaultValue: { language, value } });
+const cardItem = (fieldPath: string) => ({ firstValue: { fields: [{ fieldPath }] } });
+
+// Face avant, comme la carte web et Apple : compteur et objectif, puis les deux champs du design
+// (« Prénom », « Récompense »…). Google masque un champ absent (« Aucun ») et une ligne vide.
+const CARD_ROWS = [
+  { twoItems: { startItem: cardItem("object.loyaltyPoints.balance"), endItem: cardItem("object.secondaryLoyaltyPoints.balance") } },
+  { twoItems: { startItem: cardItem("object.textModulesData['field1']"), endItem: cardItem("object.textModulesData['field2']") } },
+];
 
 export function buildLoyaltyClass(program: GoogleProgramData) {
   return {
@@ -152,6 +160,7 @@ export function buildLoyaltyClass(program: GoogleProgramData) {
     programLogo: { sourceUri: { uri: logoUri(program) }, contentDescription: text(program.merchant.name, program.merchant.locale) },
     hexBackgroundColor: program.design.colors.background,
     countryCode: program.merchant.country,
+    classTemplateInfo: { cardTemplateOverride: { cardRowTemplateInfos: CARD_ROWS } },
     reviewStatus: "UNDER_REVIEW",
   };
 }
