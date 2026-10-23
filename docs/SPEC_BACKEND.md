@@ -693,6 +693,22 @@ de l'offre (300/jour) ; sans clé : rien en production, affiché dans le termina
   `sealed`) si le client a une adresse, sinon SMS ; le client peut demander le SMS.
 - Tableau de bord : adresse visible dans la fiche client (avec « désinscrit ») et dans l'export CSV.
 
+### 8.3 Lecture NFC des cartes Wallet au comptoir (facultative)
+Le NFC de la tablette lu par le navigateur (Web NFC) ne parle pas les protocoles des Wallet, et une
+carte web ne peut jamais être lue en NFC. Les cartes Apple et Google se lisent avec un **lecteur
+externe compatible** (Apple VAS et Google Smart Tap, par exemple Dot Origin VTAP100), branché en
+USB et réglé en clavier : il tape le message de la carte suivi d'Entrée, comme une douchette, et le
+comptoir l'ouvre (méthode `scanner_usb`). Message = contenu du QR, `fp:<qr_token>`.
+- Apple : `APPLE_NFC_PUBLIC_KEY` (clé publique du lecteur, X.509 SubjectPublicKeyInfo ECDH P-256 en
+  base64) → `nfc { message, encryptionPublicKey }` sur chaque carte active. Exige un certificat de
+  carte avec le droit NFC, accordé par Apple sur demande : sans lui, l'iPhone refuse la carte. Les
+  cartes déjà installées le reçoivent à leur prochaine mise à jour.
+- Google : `GOOGLE_SMART_TAP_ENABLED=1` quand Google a activé Smart Tap pour le compte émetteur
+  (identifiant de collecteur, clé du lecteur déposée dans la console) → classe `enableSmartTap`,
+  `redemptionIssuers = [GOOGLE_WALLET_ISSUER_ID]`, objet `smartTapRedemptionValue`. Les classes
+  existantes se mettent à jour à la prochaine modification du programme, les objets à leur prochain
+  `PATCH`.
+
 ---
 
 ## 9. RGPD — anonymisation d'un client

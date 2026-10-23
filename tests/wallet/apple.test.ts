@@ -1,5 +1,5 @@
 // Apple Wallet (SPEC §6.3, §8.1) : .pkpass, web service Apple, APNs, branchement à l'outbox.
-import { createHash } from "node:crypto";
+import { createHash, generateKeyPairSync } from "node:crypto";
 import { readFileSync } from "node:fs";
 import http2 from "node:http2";
 import type { AddressInfo } from "node:net";
@@ -179,6 +179,16 @@ describe("carte .pkpass", () => {
   it("carte expirée (client anonymisé) : voided", async () => {
     await superDb.update(cards).set({ status: "expired" }).where(eq(cards.id, f.cardId));
     expect((await passJson(Buffer.from(await (await fetchPass()).arrayBuffer()))).voided).toBe(true);
+  });
+
+  it("NFC (lecteur Apple VAS) : seulement avec la clé du lecteur, même contenu que le QR, jamais sur une carte expirée", async () => {
+    const pass = async () => passJson(Buffer.from(await (await fetchPass()).arrayBuffer()));
+    expect(await pass()).not.toHaveProperty("nfc"); // sans certificat NFC d'Apple : carte sans NFC
+    const readerKey = generateKeyPairSync("ec", { namedCurve: "prime256v1" }).publicKey.export({ type: "spki", format: "der" }).toString("base64");
+    vi.stubEnv("APPLE_NFC_PUBLIC_KEY", `${readerKey.slice(0, 40)}\n${readerKey.slice(40)}`); // retour à la ligne collé par erreur : ignoré
+    expect((await pass()).nfc).toEqual({ message: `fp:${f.cardToken}`, encryptionPublicKey: readerKey });
+    await superDb.update(cards).set({ status: "expired" }).where(eq(cards.id, f.cardId));
+    expect(await pass()).not.toHaveProperty("nfc");
   });
 });
 
