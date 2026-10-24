@@ -15,15 +15,19 @@ export const POST = dashboardHandler(
   { permission: "staff:manage" },
 );
 
+// Permis même abonnement suspendu ou essai terminé : désactiver un employé parti ou changer un PIN
+// connu de trop de monde ne doit jamais être bloqué par un impayé.
 export const PATCH = dashboardHandler(
-  z.object({
-    id: z.uuid(),
-    name: z.string().trim().min(1).max(60).optional(),
-    role: role.optional(),
-    storeId: z.uuid().nullable().optional(),
-    active: z.boolean().optional(),
-    pin: pin.optional(),
-  }),
+  z
+    .object({
+      id: z.uuid(),
+      name: z.string().trim().min(1).max(60).optional(),
+      role: role.optional(),
+      storeId: z.uuid().nullable().optional(),
+      active: z.boolean().optional(),
+      pin: pin.optional(),
+    })
+    .refine((v) => Object.keys(v).some((key) => key !== "id"), validationKey("noChanges")),
   async (ctx, input) => updateStaff(ctx.merchantId, input, ctx.userId),
-  { permission: "staff:manage" },
+  { permission: "staff:manage", allowWhenInactive: true },
 );

@@ -5,7 +5,19 @@ import { runBirthdayForMerchant } from "@/lib/jobs/birthday";
 import { runWinbackForMerchant } from "@/lib/jobs/winback";
 import { sendWeeklyReport } from "@/lib/jobs/weekly-report";
 import { anonymizeInactiveCustomers, reconcileMerchant } from "@/lib/jobs/maintenance";
+import { reportError } from "@/lib/monitoring";
 import { inngest } from "../client";
+
+// Un commerce dont l'étape échoue encore après ses nouveaux essais (StepError) est signalé, puis
+// on passe au suivant : les commerces inscrits après lui ne sont pas privés de la tâche.
+async function perMerchant<T>(task: string, merchantId: string, run: () => Promise<T>, fallback: T): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    reportError(error, "scheduled_task_failed", { task, merchantId });
+    return fallback;
+  }
+}
 
 export const winback30d = inngest.createFunction(
   { id: "winback-30d", triggers: [{ cron: "TZ=Europe/Paris 0 10 * * *" }] },
@@ -13,7 +25,7 @@ export const winback30d = inngest.createFunction(
     const merchantIds = await step.run("liste-des-commerces", () => listMerchantIds());
     let cards = 0;
     for (const merchantId of merchantIds) {
-      cards += (await step.run(`commerce-${merchantId}`, () => runWinbackForMerchant(merchantId))).cards;
+      cards += (await perMerchant("winback", merchantId, () => step.run(`commerce-${merchantId}`, () => runWinbackForMerchant(merchantId)), { campaignId: null, cards: 0 })).cards;
     }
     return { merchants: merchantIds.length, cards };
   },
@@ -25,7 +37,7 @@ export const birthday = inngest.createFunction(
     const merchantIds = await step.run("liste-des-commerces", () => listMerchantIds());
     let cards = 0;
     for (const merchantId of merchantIds) {
-      cards += (await step.run(`commerce-${merchantId}`, () => runBirthdayForMerchant(merchantId))).cards;
+      cards += (await perMerchant("birthday", merchantId, () => step.run(`commerce-${merchantId}`, () => runBirthdayForMerchant(merchantId)), { campaignId: null, cards: 0 })).cards;
     }
     return { merchants: merchantIds.length, cards };
   },
@@ -36,9 +48,15 @@ export const weeklyReport = inngest.createFunction(
   async ({ step }) => {
     const merchantIds = await step.run("liste-des-commerces", () => listMerchantIds());
     for (const merchantId of merchantIds) {
-      await step.run(`commerce-${merchantId}`, async () => {
-        await sendWeeklyReport(merchantId);
-      });
+      await perMerchant(
+        "weekly-report",
+        merchantId,
+        () =>
+          step.run(`commerce-${merchantId}`, async () => {
+            await sendWeeklyReport(merchantId);
+          }),
+        undefined,
+      );
     }
     return { merchants: merchantIds.length };
   },
@@ -50,7 +68,7 @@ export const balanceReconcile = inngest.createFunction(
     const merchantIds = await step.run("liste-des-commerces", () => listMerchantIds());
     let discrepancies = 0;
     for (const merchantId of merchantIds) {
-      discrepancies += await step.run(`commerce-${merchantId}`, () => reconcileMerchant(merchantId));
+      discrepancies += await perMerchant("reconcile", merchantId, () => step.run(`commerce-${merchantId}`, () => reconcileMerchant(merchantId)), 0);
     }
     return { merchants: merchantIds.length, discrepancies };
   },
@@ -67,7 +85,7 @@ export const anonymizeInactive = inngest.createFunction(
     const merchantIds = await step.run("liste-des-commerces", () => listMerchantIds());
     let erased = 0;
     for (const merchantId of merchantIds) {
-      erased += await step.run(`commerce-${merchantId}`, () => anonymizeInactiveCustomers(merchantId));
+      erased += await perMerchant("anonymize", merchantId, () => step.run(`commerce-${merchantId}`, () => anonymizeInactiveCustomers(merchantId)), 0);
     }
     return { merchants: merchantIds.length, erased };
   },

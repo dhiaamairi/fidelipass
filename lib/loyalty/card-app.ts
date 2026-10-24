@@ -7,7 +7,7 @@ import { signCardResumeToken, verifyCardResumeToken } from "@/lib/auth/card-link
 import type { CustomerSession } from "@/lib/auth/customer";
 import { verifyUnsubscribeToken } from "@/lib/auth/email-link";
 import { parseCardDesign } from "@/lib/card-design/schema";
-import { cards, customers, merchants, programs } from "@/lib/db/schema";
+import { auditLogs, cards, customers, merchants, programs } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { translator } from "@/lib/i18n/catalog";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
@@ -108,6 +108,27 @@ export async function setCustomerEmail(session: CustomerSession, email: string |
     if (updated.length === 0) throw new ApiError(404, "CUSTOMER_NOT_FOUND");
   });
   return { email: email === null ? null : maskEmail(email) };
+}
+
+// Accord aux offres (relances, anniversaire, campagnes) donné ou retiré depuis la carte : aussi
+// simple à retirer qu'à donner (RGPD, art. 7.3). La date du premier accord est gardée tant qu'il
+// n'est pas retiré ; chaque changement est inscrit au journal (preuve du consentement).
+export async function setMarketingConsent(session: CustomerSession, marketing: boolean): Promise<{ marketing: boolean }> {
+  await withMerchant(session.merchantId, async (tx) => {
+    const updated = await tx
+      .update(customers)
+      .set({ consentMarketingAt: marketing ? sql`COALESCE(${customers.consentMarketingAt}, now())` : null })
+      .where(and(eq(customers.id, session.customerId), isNull(customers.deletedAt)))
+      .returning({ id: customers.id });
+    if (updated.length === 0) throw new ApiError(404, "CUSTOMER_NOT_FOUND");
+    await tx.insert(auditLogs).values({
+      merchantId: session.merchantId,
+      actor: `customer:${session.customerId}`,
+      action: marketing ? "consent.given" : "consent.withdrawn",
+      target: `customer:${session.customerId}`,
+    });
+  });
+  return { marketing };
 }
 
 // Lien « Ne plus recevoir d'e-mails » : plus aucun message, seul le code de récupération demandé

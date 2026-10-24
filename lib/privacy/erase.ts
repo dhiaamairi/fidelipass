@@ -12,7 +12,7 @@ export const ERASED_FIRST_NAME = "Client supprimé";
 export async function eraseCustomer(merchantId: string, customerId: string, actor: string): Promise<{ erased: boolean }> {
   return withMerchant(merchantId, async (tx) => {
     const [customer] = await tx
-      .select({ phoneE164: customers.phoneE164, deletedAt: customers.deletedAt })
+      .select({ phoneE164: customers.phoneE164, email: customers.email, deletedAt: customers.deletedAt })
       .from(customers)
       .where(eq(customers.id, customerId))
       .for("update");
@@ -37,7 +37,7 @@ export async function eraseCustomer(merchantId: string, customerId: string, acto
     // signal APNs : les supprimer ici empêcherait l'iPhone d'apprendre l'expiration.
     const expired = await tx
       .update(cards)
-      .set({ status: "expired", updatedAt: sql`now()` })
+      .set({ status: "expired", lastMessage: null, updatedAt: sql`now()` }) // le dernier message peut contenir le prénom
       .where(eq(cards.customerId, customerId))
       .returning({ id: cards.id });
     for (const card of expired) await enqueueOutbox(tx, "wallet.update", { cardId: card.id, reason: "expire" });
@@ -55,6 +55,18 @@ export async function eraseCustomer(merchantId: string, customerId: string, acto
           sql`${outboxEvents.payload}->>'phone' = ${customer.phoneE164}`,
         ),
       );
+    // De même pour les e-mails pas encore partis vers son adresse (bienvenue, récompense, code).
+    if (customer.email) {
+      await tx
+        .delete(outboxEvents)
+        .where(
+          and(
+            eq(outboxEvents.kind, "email.send"),
+            inArray(outboxEvents.status, ["pending"]),
+            sql`${outboxEvents.payload}->>'to' = ${customer.email}`,
+          ),
+        );
+    }
     await tx.insert(auditLogs).values({ merchantId, actor, action: "customer.erase", target: `customer:${customerId}` });
     return { erased: true };
   });

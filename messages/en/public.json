@@ -99,6 +99,11 @@
       "saved": "Messages sent to {address}",
       "remove": "Remove"
     },
+    "consent": {
+      "label": "Receive offers from {merchant}",
+      "on": "Reminders, birthday wishes and promotions arrive on your card. You can stop at any time.",
+      "off": "You receive no offers. Messages about your card (reward ready) continue."
+    },
     "referral": {
       "title": "Refer a friend",
       "body": "+{count} {unit} for you and your friend, at their first visit.",

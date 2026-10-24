@@ -78,6 +78,7 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
         firstName: customers.firstName,
         email: customers.email,
         emailOptOutAt: customers.emailOptOutAt,
+        consentMarketingAt: customers.consentMarketingAt,
         merchantName: merchants.name,
         merchantSlug: merchants.slug,
         logoUrl: merchants.logoUrl,
@@ -132,6 +133,7 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
       // E-mail du client, masqué ; `optedOut` : désinscrit des messages par e-mail.
       email: row.email === null ? null : { address: maskEmail(row.email), optedOut: row.emailOptOutAt !== null },
       emailEnabled: customerEmailConfigured(), // e-mails aux clients branchés sur ce serveur
+      marketing: row.consentMarketingAt !== null, // accord aux offres, retirable depuis la carte
       // Lien de parrainage /{slug}?ref={code} ; null si le commerce ne propose pas de parrainage.
       referral:
         row.referralEnabled && row.referralBonus > 0 && row.referralCode ? { bonus: row.referralBonus, slug: row.merchantSlug, code: row.referralCode } : null,

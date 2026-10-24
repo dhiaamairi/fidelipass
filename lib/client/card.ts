@@ -45,6 +45,7 @@ export type CustomerCard = {
   push: { publicKey: string } | null; // notifications web branchées sur ce serveur
   email: { address: string; optedOut: boolean } | null; // adresse masquée
   emailEnabled: boolean;
+  marketing: boolean; // accord aux offres du commerce (relances, anniversaire, campagnes)
   referral: { bonus: number; slug: string; code: string } | null; // lien de parrainage
   nfcStand: boolean; // le commerce a un présentoir NFC actif
 };

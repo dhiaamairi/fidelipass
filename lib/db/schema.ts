@@ -410,6 +410,9 @@ export const subscriptions = pgTable("subscriptions", {
   storesCount: integer("stores_count").notNull().default(1),
   currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }),
   trialEnd: timestamp("trial_end", { withTimezone: true }),
+  // Date (côté Stripe) du dernier événement appliqué : un événement plus ancien, arrivé en retard
+  // ou rejoué, n'écrase pas un état plus récent.
+  stripeEventAt: timestamp("stripe_event_at", { withTimezone: true }),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

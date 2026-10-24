@@ -257,6 +257,7 @@ CREATE TABLE subscriptions (
   stores_count        integer NOT NULL DEFAULT 1,
   current_period_end  timestamptz,
   trial_end           timestamptz,
+  stripe_event_at     timestamptz,                       -- dernier événement Stripe appliqué (ordre)
   updated_at          timestamptz NOT NULL DEFAULT now()
 );
 

@@ -123,7 +123,14 @@ export type ClaimedOutboxEvent = {
 
 // Réserve jusqu'à `limit` événements dus. SKIP LOCKED : deux traitements simultanés ne prennent
 // jamais la même ligne. Le bail de 2 minutes fait réessayer un événement dont le traitement a planté.
-export async function claimOutboxEvents(limit: number): Promise<ClaimedOutboxEvent[]> {
+// Un événement qui fait planter la fonction à chaque essai (délai dépassé, mémoire) ne passe jamais
+// par le chemin d'erreur : après `maxAttempts` réservations, il est abandonné (`failed`) ici.
+export async function claimOutboxEvents(limit: number, maxAttempts: number): Promise<{ events: ClaimedOutboxEvent[]; abandoned: number }> {
+  const abandoned = await adminDb().execute(sql`
+    UPDATE outbox_events
+       SET status = 'failed', last_error = 'abandonné : le traitement s''est interrompu à chaque essai'
+     WHERE status = 'pending' AND attempts >= ${maxAttempts} AND next_run_at <= now()
+    RETURNING id`);
   const rows = await adminDb().execute<{
     id: string | number;
     merchant_id: string;
@@ -134,18 +141,19 @@ export async function claimOutboxEvents(limit: number): Promise<ClaimedOutboxEve
     UPDATE outbox_events
        SET attempts = attempts + 1, next_run_at = now() + interval '2 minutes'
      WHERE id IN (SELECT id FROM outbox_events
-                   WHERE status = 'pending' AND next_run_at <= now()
+                   WHERE status = 'pending' AND next_run_at <= now() AND attempts < ${maxAttempts}
                    ORDER BY next_run_at
                    LIMIT ${limit}
                    FOR UPDATE SKIP LOCKED)
     RETURNING id, merchant_id, kind, payload, attempts`);
-  return rows.map((r) => ({
+  const events = rows.map((r) => ({
     id: Number(r.id),
     merchantId: r.merchant_id,
     kind: r.kind,
     payload: r.payload,
     attempts: r.attempts,
   }));
+  return { events, abandoned: abandoned.length };
 }
 
 // `scrubPayload` : ne garder que le gabarit (SMS, email) pour ne pas conserver téléphone ou adresse.

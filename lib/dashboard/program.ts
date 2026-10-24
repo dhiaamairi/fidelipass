@@ -1,7 +1,7 @@
 // Programme de fidélité du commerce (SPEC §6.4). Modifier `goal` ne touche JAMAIS cards.goal :
 // seules les nouvelles cartes prennent le nouvel objectif (CLAUDE.md règle 7).
 import { asc, eq } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
 import { assertDesignMedia } from "@/lib/dashboard/media";
 import { auditLogs, programs } from "@/lib/db/schema";
@@ -71,6 +71,11 @@ export async function updateProgram(merchantId: string, changes: ProgramChanges,
     const id = await activeProgramId(tx);
     if (changes.design) await assertDesignMedia(tx, changes.design);
     const [program] = await tx.update(programs).set(changes).where(eq(programs.id, id)).returning(programColumns);
+    // Tampons de bienvenue au moins égaux à l'objectif : la récompense serait acquise dès l'inscription.
+    // Vérifié après la mise à jour (l'un des deux peut changer seul) ; l'erreur annule la transaction.
+    if (program && program.welcomeStamps >= program.goal) {
+      throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "welcomeStamps", message: validationKey("welcomeBelowGoal") }] });
+    }
     // Nom, design, récompense ou bonus : visibles sur les cartes déjà installées, toutes rafraîchies.
     const visible = changes.design !== undefined || changes.name !== undefined || changes.rewardLabel !== undefined || changes.bonusRules !== undefined;
     await notifyProgramChanged(tx, id, { refreshCards: visible });

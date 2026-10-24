@@ -99,6 +99,11 @@
       "saved": "Nachrichten an {address}",
       "remove": "Entfernen"
     },
+    "consent": {
+      "label": "Angebote von {merchant} erhalten",
+      "on": "Erinnerungen, Geburtstagsgrüße und Aktionen kommen auf Ihre Karte. Sie können jederzeit aufhören.",
+      "off": "Sie erhalten keine Angebote. Nachrichten zu Ihrer Karte (Prämie bereit) gehen weiter."
+    },
     "referral": {
       "title": "Freunde werben",
       "body": "+{count} {unit} für Sie und Ihren Freund, bei seinem ersten Besuch.",

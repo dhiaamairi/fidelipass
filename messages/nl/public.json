@@ -99,6 +99,11 @@
       "saved": "Berichten gestuurd naar {address}",
       "remove": "Verwijderen"
     },
+    "consent": {
+      "label": "Aanbiedingen van {merchant} ontvangen",
+      "on": "Herinneringen, verjaardagswensen en acties komen op je kaart. Je kunt altijd stoppen.",
+      "off": "Je ontvangt geen aanbiedingen. Berichten over je kaart (beloning klaar) gaan door."
+    },
     "referral": {
       "title": "Nodig een vriend uit",
       "body": "+{count} {unit} voor jou en je vriend, bij zijn eerste bezoek.",

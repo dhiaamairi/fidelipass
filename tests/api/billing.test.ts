@@ -238,3 +238,84 @@ describe("retour du lien magique", () => {
     expect(noCode.headers.get("location")).toBe("https://fidelipass.test/dashboard/connexion?erreur=lien");
   });
 });
+
+// Corrections après l'audit de logique du 2026-10-24.
+describe("webhook Stripe : offre, ordre et unicité de l'abonnement", () => {
+  type Overrides = { subId?: string; status?: string; created?: number; priceId?: string; metadata?: Record<string, string> };
+  function event(id: string, type: string, o: Overrides = {}) {
+    return {
+      id,
+      object: "event",
+      type,
+      created: o.created ?? 1_791_000_000,
+      data: {
+        object: {
+          id: o.subId ?? "sub_test",
+          object: "subscription",
+          customer: "cus_test",
+          status: o.status ?? "active",
+          metadata: o.metadata ?? {},
+          trial_end: null,
+          items: { data: [{ current_period_end: 1_795_000_000, price: { id: o.priceId ?? "price_pro_year", recurring: { interval: "year" } } }] },
+        },
+      },
+    };
+  }
+  async function send(payloadEvent: unknown) {
+    const payload = JSON.stringify(payloadEvent);
+    const signature = signer.webhooks.generateTestHeaderString({ payload, secret: WEBHOOK_SECRET });
+    return call(webhook, { method: "POST", body: payload, headers: { "stripe-signature": signature } });
+  }
+  const row = async () => (await superDb.select().from(subscriptions).where(eq(subscriptions.merchantId, f.merchantId)))[0];
+
+  beforeEach(async () => {
+    await superDb.update(merchants).set({ stripeCustomerId: "cus_test" }).where(eq(merchants.id, f.merchantId));
+  });
+
+  it("changement d'offre dans le portail : l'offre suit le prix facturé, pas le metadata du Checkout", async () => {
+    await send(event("evt_1", "customer.subscription.created", { metadata: { plan: "pro" } }));
+    expect((await row())?.plan).toBe("pro");
+    await send(event("evt_2", "customer.subscription.updated", { priceId: "price_ess_month", metadata: { plan: "pro" }, created: 1_791_000_100 }));
+    expect((await row())?.plan).toBe("essential");
+  });
+
+  it("un ancien abonnement résilié arrivé en retard n'écrase pas l'abonnement en cours", async () => {
+    await send(event("evt_1", "customer.subscription.created", { subId: "sub_nouveau", status: "active" }));
+    await send(event("evt_2", "customer.subscription.deleted", { subId: "sub_ancien", status: "canceled", created: 1_791_000_100 }));
+    expect(await row()).toMatchObject({ stripeSubId: "sub_nouveau", status: "active" });
+  });
+
+  it("un événement plus ancien que le dernier appliqué est ignoré", async () => {
+    await send(event("evt_2", "customer.subscription.updated", { status: "active", created: 1_791_000_100 }));
+    await send(event("evt_1", "customer.subscription.created", { status: "trialing", created: 1_791_000_000 }));
+    expect((await row())?.status).toBe("active");
+  });
+
+  it("après une résiliation, un nouvel abonnement remplace l'ancien", async () => {
+    await send(event("evt_1", "customer.subscription.deleted", { subId: "sub_ancien", status: "canceled" }));
+    await send(event("evt_2", "customer.subscription.created", { subId: "sub_nouveau", status: "active", created: 1_791_000_100 }));
+    expect(await row()).toMatchObject({ stripeSubId: "sub_nouveau", status: "active" });
+  });
+
+  it("secret du webhook absent : 503 (configuration), pas une signature invalide", async () => {
+    vi.stubEnv("STRIPE_WEBHOOK_SECRET", "");
+    const res = await send(event("evt_1", "customer.subscription.created"));
+    expect(res.status).toBe(503);
+    expect(res.body).toMatchObject({ error: { code: "BILLING_UNAVAILABLE" } });
+  });
+});
+
+describe("Checkout avec un abonnement déjà en cours", () => {
+  it.each(["trialing", "active", "past_due"] as const)("%s : 409 SUBSCRIPTION_ACTIVE, aucune session Stripe", async (status) => {
+    await superDb.insert(subscriptions).values({ merchantId: f.merchantId, plan: "essential", status });
+    const res = await call(checkout, { method: "POST", body: { plan: "pro", interval: "year" } });
+    expect(res.status).toBe(409);
+    expect(res.body).toMatchObject({ error: { code: "SUBSCRIPTION_ACTIVE" } });
+    expect(stripeApi.checkoutCreate).not.toHaveBeenCalled();
+  });
+
+  it("en pause : un nouveau Checkout est permis (essai Stripe fini sans moyen de paiement)", async () => {
+    await superDb.insert(subscriptions).values({ merchantId: f.merchantId, plan: "essential", status: "paused" });
+    expect((await call(checkout, { method: "POST", body: { plan: "pro", interval: "year" } })).status).toBe(200);
+  });
+});

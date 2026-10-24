@@ -32,9 +32,9 @@ const RULES: Record<MediaKind, { maxBytes: number; check: (i: ImageInfo) => stri
     maxBytes: 1024 * 1024,
     check: (i) => {
       const ratio = i.width / i.height;
-      if (i.width < 540 || i.height < 810) return "Photo trop petite (540 × 810 px minimum)";
-      if (i.width > 1600 || i.height > 2400) return "Photo trop grande (1600 × 2400 px maximum)";
-      return ratio < 0.55 || ratio > 0.8 ? "Photo au format portrait 2:3 attendue" : null;
+      if (i.width < 540 || i.height < 810) return validationKey("backdropTooSmall");
+      if (i.width > 1600 || i.height > 2400) return validationKey("backdropTooBig");
+      return ratio < 0.55 || ratio > 0.8 ? validationKey("backdropRatio") : null;
     },
   },
 };

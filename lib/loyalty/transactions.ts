@@ -188,6 +188,9 @@ export async function earnWithinTx(tx: Tx, actor: TransactionActor, input: EarnI
     { ...program, bonusRules: parseBonusRules(program.bonusRules) },
     { amount: input.amount, at: new Date(), timezone: program.timezone },
   );
+  // Points arrondis à l'entier inférieur : un petit achat (0,50 € à 1 point/€) ne donnerait rien
+  // mais consommerait le délai entre deux passages et la limite du jour.
+  if (delta <= 0) throw new ApiError(400, "AMOUNT_TOO_LOW");
   if (input.method !== "enroll") await assertEarnAllowed(tx, card.id, program);
   if (input.amount !== undefined && input.amount > HIGH_AMOUNT_ALERT) {
     await tx.insert(auditLogs).values({

@@ -99,6 +99,11 @@
       "saved": "Messages envoyés à {address}",
       "remove": "Retirer"
     },
+    "consent": {
+      "label": "Recevoir les offres de {merchant}",
+      "on": "Relances, anniversaire et promotions arrivent sur votre carte. Vous pouvez arrêter à tout moment.",
+      "off": "Vous ne recevez aucune offre. Les messages de votre carte (récompense prête) continuent."
+    },
     "referral": {
       "title": "Parrainez un ami",
       "body": "+{count} {unit} pour vous et pour votre ami, à son premier passage.",

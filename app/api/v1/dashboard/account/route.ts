@@ -37,5 +37,6 @@ export const PATCH = dashboardHandler(
     after(dispatchOutboxSoon);
     return result;
   },
-  { permission: "merchant:update" },
+  // Même suspendu : l'e-mail du patron reçoit les relances de paiement, il doit rester modifiable.
+  { permission: "merchant:update", allowWhenInactive: true },
 );
