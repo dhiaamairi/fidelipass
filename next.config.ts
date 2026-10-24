@@ -9,8 +9,9 @@ const SECURITY_HEADERS = [
   { key: "X-Frame-Options", value: "DENY" }, // anciens navigateurs
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  // Caméra : lecture des QR au comptoir, sur le site lui-même uniquement.
-  { key: "Permissions-Policy", value: "camera=(self), microphone=(), geolocation=(), payment=()" },
+  // Caméra (QR au comptoir) et position (placer sa boutique depuis le tableau de bord) : sur le site
+  // lui-même uniquement, jamais pour une page tierce.
+  { key: "Permissions-Policy", value: "camera=(self), geolocation=(self), microphone=(), payment=()" },
 ];
 
 const nextConfig: NextConfig = {
