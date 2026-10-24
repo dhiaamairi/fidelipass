@@ -1,23 +1,27 @@
 // Serveur de connexion local qui imite Supabase Auth, pour essayer le tableau de bord sur son
-// ordinateur sans compte Supabase. Il ne couvre que ce que l'application appelle : lien magique
-// (PKCE), échange du code contre une session, lecture de l'utilisateur, rafraîchissement,
-// déconnexion. Le lien magique n'est pas envoyé par email : il est remis à `onMagicLink` (le
-// terminal l'affiche). Aucune vérification de signature : outil de développement uniquement,
-// jamais à exposer sur Internet (il n'écoute que sur 127.0.0.1).
-import { createHash, randomUUID } from "node:crypto";
+// ordinateur sans compte Supabase. Il ne couvre que ce que l'application appelle : demande d'un
+// email de connexion, vérification du code à 6 chiffres ou du lien (token_hash, comme le modèle
+// d'email de docs/supabase), lecture de l'utilisateur, rafraîchissement, déconnexion. Rien n'est
+// envoyé par email : le lien et le code sont remis à `onMagicLink` (le terminal les affiche).
+// Aucune vérification de signature : outil de développement uniquement, jamais à exposer sur
+// Internet (il n'écoute que sur 127.0.0.1).
+import { createHash, randomInt, randomUUID } from "node:crypto";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { z } from "zod";
 
 export type DevAuthOptions = {
   users: Record<string, string>; // email → identifiant fixe (ex. patron de démonstration)
   appOrigin: string; // seule origine autorisée à appeler le serveur depuis le navigateur
-  onMagicLink: (email: string, link: string) => void;
+  onMagicLink: (email: string, link: string, code: string) => void;
 };
 
 type User = ReturnType<typeof userRecord>;
 
-const otpBody = z.object({ email: z.string().email(), code_challenge: z.string().min(1), code_challenge_method: z.string().default("s256") });
-const pkceBody = z.object({ auth_code: z.string().min(1), code_verifier: z.string().min(1) });
+const otpBody = z.object({ email: z.string().email() });
+const verifyBody = z.union([
+  z.object({ type: z.enum(["email", "magiclink", "signup"]), email: z.string().email(), token: z.string().min(1) }),
+  z.object({ type: z.enum(["email", "magiclink", "signup"]), token_hash: z.string().min(1) }),
+]);
 const refreshBody = z.object({ refresh_token: z.string().min(1) });
 
 const b64url = (data: string | Buffer) => Buffer.from(data).toString("base64url");
@@ -44,7 +48,7 @@ function userRecord(id: string, email: string) {
 
 export function createDevAuthServer({ users, appOrigin, onMagicLink }: DevAuthOptions): Server {
   const ids = new Map(Object.entries(users));
-  const codes = new Map<string, { email: string; challenge: string; method: string }>();
+  const otps = new Map<string, { code: string; tokenHash: string }>(); // email → dernier email envoyé (un seul valable)
   const sessions = new Map<string, string>(); // jeton d'accès → email
   const refreshTokens = new Map<string, string>(); // jeton de rafraîchissement → email
 
@@ -103,25 +107,29 @@ export function createDevAuthServer({ users, appOrigin, onMagicLink }: DevAuthOp
 
     if (req.method === "POST" && url.pathname === "/auth/v1/otp") {
       const input = otpBody.safeParse(body);
-      if (!input.success) return error(res, 400, "validation_failed", "email et code_challenge requis (flux PKCE)");
-      const code = randomUUID();
-      codes.set(code, { email: input.data.email, challenge: input.data.code_challenge, method: input.data.code_challenge_method.toLowerCase() });
-      const redirect = url.searchParams.get("redirect_to") ?? `${appOrigin}/auth/callback`;
-      onMagicLink(input.data.email, `${redirect}${redirect.includes("?") ? "&" : "?"}code=${code}`);
+      if (!input.success) return error(res, 400, "validation_failed", "email requis");
+      const email = input.data.email.toLowerCase();
+      const code = String(randomInt(0, 1_000_000)).padStart(6, "0");
+      const tokenHash = createHash("sha256").update(`${email}:${code}:${randomUUID()}`).digest("hex");
+      otps.set(email, { code, tokenHash });
+      onMagicLink(email, `${appOrigin}/auth/confirm?token_hash=${tokenHash}&type=email`, code);
       return send(res, 200, {});
+    }
+
+    if (req.method === "POST" && url.pathname === "/auth/v1/verify") {
+      const input = verifyBody.safeParse(body);
+      if (!input.success) return error(res, 400, "validation_failed", "code ou lien requis");
+      const data = input.data;
+      const match = [...otps].find(([email, otp]) =>
+        "token_hash" in data ? otp.tokenHash === data.token_hash : email === data.email.toLowerCase() && otp.code === data.token,
+      );
+      if (!match) return error(res, 403, "otp_expired", "Token has expired or is invalid");
+      otps.delete(match[0]); // un code ne sert qu'une fois
+      return send(res, 200, sessionFor(match[0]));
     }
 
     if (req.method === "POST" && url.pathname === "/auth/v1/token") {
       const grant = url.searchParams.get("grant_type");
-      if (grant === "pkce") {
-        const input = pkceBody.safeParse(body);
-        const entry = input.success ? codes.get(input.data.auth_code) : undefined;
-        if (!input.success || !entry) return error(res, 403, "flow_state_not_found", "lien de connexion inconnu ou déjà utilisé");
-        codes.delete(input.data.auth_code);
-        const expected = entry.method === "s256" ? b64url(createHash("sha256").update(input.data.code_verifier).digest()) : input.data.code_verifier;
-        if (expected !== entry.challenge) return error(res, 403, "bad_code_verifier", "lien ouvert dans un autre navigateur");
-        return send(res, 200, sessionFor(entry.email));
-      }
       if (grant === "refresh_token") {
         const input = refreshBody.safeParse(body);
         const email = input.success ? refreshTokens.get(input.data.refresh_token) : undefined;

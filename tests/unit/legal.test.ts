@@ -51,7 +51,7 @@ describe("documents légaux", () => {
 describe("durée de l'essai gratuit", () => {
   const TRIAL_TEXTS = {
     home: ["nav.try", "footer.tryLabel", "hero.perk1", "pricing.included1", "pricing.tryPro", "final.trialValue"],
-    dashboard: ["login.newHere"],
+    dashboard: ["login.signupLink", "signup.subtitle"],
   } as const;
 
   it("15 jours, au plus", () => {

@@ -2,7 +2,7 @@
 // Connexion du patron en local sans compte Supabase. Dans .env.local :
 //   NEXT_PUBLIC_SUPABASE_URL=http://localhost:54321
 //   NEXT_PUBLIC_SUPABASE_ANON_KEY=cle-locale        (valeur quelconque)
-// Le lien magique s'affiche ici au lieu d'arriver par email : ouvrez-le dans le même navigateur.
+// Le code et le lien de connexion s'affichent ici au lieu d'arriver par email.
 import { createDevAuthServer } from "./dev-auth/server";
 import { DEMO } from "./seed/demo-account";
 
@@ -17,7 +17,7 @@ const appOrigin = new URL(process.env.APP_URL || "http://localhost:3000").origin
 const server = createDevAuthServer({
   users: { [DEMO.ownerEmail]: DEMO.ownerUserId },
   appOrigin,
-  onMagicLink: (email, link) => console.log(`\nLien de connexion pour ${email} :\n${link}\n`),
+  onMagicLink: (email, link, code) => console.log(`\nConnexion de ${email} : code ${code}\nou lien : ${link}\n`),
 });
 
 server.listen(PORT, "127.0.0.1", () => {

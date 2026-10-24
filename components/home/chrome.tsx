@@ -85,7 +85,7 @@ export async function HomeHeader() {
             {t("nav.login")}
           </Link>
           <div className="hidden sm:block">
-            <CtaLink href="/dashboard" small>
+            <CtaLink href="/dashboard/inscription" small>
               {t("nav.try", trial)}
             </CtaLink>
           </div>
@@ -132,7 +132,7 @@ export async function HomeFooter() {
               {t("footer.tagline2")}
             </p>
             <Link
-              href="/dashboard"
+              href="/dashboard/inscription"
               aria-label={t("footer.tryLabel", trial)}
               className={`flex h-12 w-16 shrink-0 items-center justify-center rounded-xl bg-white text-black hover:bg-zinc-200 ${PRESSABLE}`}
             >
@@ -157,7 +157,7 @@ export async function HomeFooter() {
           <div className="flex flex-col items-start gap-5">
             <Logo inverted />
             <p className="max-w-xs text-sm text-zinc-400">{t("footer.description")}</p>
-            <CtaLink href="/dashboard" onDark>
+            <CtaLink href="/dashboard/inscription" onDark>
               {t("nav.try", trial)}
             </CtaLink>
             <LanguageSwitcher variant="dark" />

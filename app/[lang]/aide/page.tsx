@@ -67,7 +67,7 @@ export default async function HelpPage() {
             ))}
           </ol>
           <div className="mt-5 flex flex-wrap gap-3">
-            <Link href="/dashboard" className={`${buttonClass("primary")} rounded-full px-5`}>
+            <Link href="/dashboard/inscription" className={`${buttonClass("primary")} rounded-full px-5`}>
               {t("cta")}
             </Link>
             <Link href="/tarifs" className={`${buttonClass("secondary")} rounded-full px-5`}>

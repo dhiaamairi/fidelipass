@@ -18,7 +18,8 @@
     "campaigns": "Campagnes",
     "offers": "Tijdelijke aanbiedingen",
     "history": "Geschiedenis",
-    "settings": "Instellingen"
+    "settings": "Instellingen",
+    "signup": "Account aanmaken"
   },
   "nav": {
     "activity": "Activiteit",
@@ -58,17 +59,42 @@
   },
   "login": {
     "title": "Ondernemersruimte",
-    "subtitle": "Geen wachtwoord: ontvang een inloglink per e-mail.",
-    "tooMany": "Te veel aanvragen: wacht een minuut voordat je een nieuwe link vraagt.",
+    "subtitle": "Geen wachtwoord: ontvang een inlogcode per e-mail.",
+    "tooMany": "Te veel aanvragen: wacht een minuut voordat je een nieuwe code vraagt.",
     "sendFailed": "Versturen niet gelukt. Controleer het adres en probeer het opnieuw.",
-    "linkExpired": "Deze inloglink is verlopen of al gebruikt. Vraag een nieuwe aan.",
+    "linkExpired": "Deze inloglink is verlopen of al gebruikt. Vraag hieronder een nieuwe code aan.",
     "notConfigured": "Inloggen niet beschikbaar: Supabase is niet geconfigureerd ({url} en {key}).",
     "checkInbox": "Controleer je mailbox",
-    "sentTo": "Er is zojuist een inloglink gestuurd naar <b>{email}</b>. Open hem op dit apparaat, in deze browser.",
+    "sentTo": "Code verstuurd naar <b>{email}</b>. Typ hem hieronder, of tik op de knop in de e-mail.",
     "otherAddress": "Een ander adres gebruiken",
     "email": "E-mailadres",
-    "submit": "Mijn inloglink ontvangen",
-    "newHere": "Nieuw bij FidéliPass? Dezelfde link maakt je account aan, met {days} dagen gratis proefperiode."
+    "submit": "Mijn code ontvangen",
+    "notAuthorized": "E-mails naar dit adres kunnen nog niet worden verstuurd. Probeer het later opnieuw.",
+    "emailRejected": "Dit e-mailadres wordt geweigerd. Controleer het of gebruik een ander.",
+    "code": "Inlogcode",
+    "codeHint": "Een uur geldig. Alleen de laatst ontvangen code werkt.",
+    "verify": "Inloggen",
+    "codeInvalid": "Verkeerde of verlopen code. Controleer de cijfers of vraag een nieuwe code aan.",
+    "verifyFailed": "Inloggen niet gelukt. Probeer het opnieuw.",
+    "tooManyTries": "Te veel pogingen: wacht een paar minuten voordat je het opnieuw probeert.",
+    "resend": "Nieuwe code versturen",
+    "resendIn": "Nieuwe code versturen over {seconds} s",
+    "resent": "Nieuwe code verstuurd.",
+    "openMail": "{app} openen",
+    "spamHint": "Na een minuut niets ontvangen? Kijk in je spammap.",
+    "noAccount": "Nog geen account?",
+    "signupLink": "{days} dagen gratis proberen"
+  },
+  "signup": {
+    "title": "Maak je account aan",
+    "subtitle": "{days} dagen gratis proberen, zonder creditcard en zonder wachtwoord.",
+    "step": "Stap {current} van {total}",
+    "perk1": "Je klanten installeren geen app: hun kaart zit in hun telefoon.",
+    "perk2": "Een stempel in één gebaar, vanaf een tablet of telefoon aan de toonbank.",
+    "perk3": "Je ziet wie terugkomt en haalt terug wie wegblijft.",
+    "submit": "Mijn account aanmaken",
+    "haveAccount": "Al een account?",
+    "loginLink": "Inloggen"
   },
   "create": {
     "welcome": "Welkom bij FidéliPass",
@@ -79,7 +105,6 @@
     "merchantName": "Naam van de zaak",
     "merchantNamePlaceholder": "Kapper in het Centrum",
     "slug": "Adres van je pagina",
-    "slugHint": "Je klanten schrijven zich in op {url}. Laat leeg om het uit de naam te maken.",
     "slugExample": "naam-van-de-zaak",
     "slugPlaceholder": "kapper-in-het-centrum",
     "address": "Adres van de winkel",
@@ -88,7 +113,60 @@
     "rewardPlaceholder": "Een gratis knipbeurt",
     "stamps": "Stempels",
     "acceptTerms": "Ik aanvaard de <terms>voorwaarden</terms> en de <dpa>verwerkersovereenkomst</dpa> van FidéliPass.",
-    "submit": "Mijn zaak aanmaken"
+    "submit": "Mijn zaak aanmaken",
+    "kind": "Je vak",
+    "kindHint": "We maken een passende kaart klaar. Alles blijft aanpasbaar.",
+    "slugPreview": "Je klanten schrijven zich in op",
+    "slugChecking": "Controleren…",
+    "slugAvailable": "Beschikbaar",
+    "slugTakenAuto": "Adres al in gebruik: je pagina wordt {slug}.",
+    "slugTaken": "Adres al in gebruik.",
+    "slugReserved": "Gereserveerd adres.",
+    "useSuggestion": "{slug} nemen",
+    "slugEdit": "Adres wijzigen",
+    "preview": "Voorbeeld van de kaart van je klanten",
+    "previewNote": "Logo, kleuren en foto's pas je later aan in ‘Programma’.",
+    "kinds": {
+      "barber": {
+        "label": "Barbier",
+        "reward": "Een gratis knipbeurt"
+      },
+      "hair": {
+        "label": "Kapper",
+        "reward": "Een gratis föhnbeurt"
+      },
+      "beauty": {
+        "label": "Schoonheidssalon",
+        "reward": "Een gratis behandeling"
+      },
+      "cafe": {
+        "label": "Café",
+        "reward": "Een gratis koffie"
+      },
+      "bakery": {
+        "label": "Bakkerij",
+        "reward": "Een gratis koffiekoek"
+      },
+      "snack": {
+        "label": "Snackbar",
+        "reward": "Een gratis menu"
+      },
+      "pizzeria": {
+        "label": "Pizzeria",
+        "reward": "Een gratis pizza"
+      },
+      "restaurant": {
+        "label": "Restaurant",
+        "reward": "Een gratis dessert"
+      },
+      "shop": {
+        "label": "Winkel",
+        "reward": "Een gratis cadeau"
+      },
+      "generic": {
+        "label": "Andere"
+      }
+    }
   },
   "overview": {
     "periods": {

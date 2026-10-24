@@ -50,7 +50,7 @@ export default async function PricingPage() {
                   <p className="mt-1 text-sm text-muted">{t("pricing.yearly", { year: plan.year, month: Math.round(plan.year / 12) })}</p>
                   <p className="mt-1 text-sm font-semibold text-success">{t("pricing.yearlySaving", { amount: yearlySaving(plan) })}</p>
                 </div>
-                <Link href="/dashboard" className={`${buttonClass(plan.id === "pro" ? "primary" : "secondary")} h-11 self-start rounded-full px-5`}>
+                <Link href="/dashboard/inscription" className={`${buttonClass(plan.id === "pro" ? "primary" : "secondary")} h-11 self-start rounded-full px-5`}>
                   {plan.id === "pro" ? t("pricing.tryPro", trial) : t("nav.try", trial)}
                 </Link>
                 <div className="flex flex-col gap-2 border-t border-line pt-4">
