@@ -1,4 +1,7 @@
-// Vérification Cloudflare Turnstile côté serveur (inscription publique, SPEC §6.2).
+// Vérification Cloudflare Turnstile côté serveur (inscription publique et envoi d'un code de
+// récupération, SPEC §6.2).
+import { ApiError, validationKey } from "@/lib/api/errors";
+
 const VERIFY_URL = "https://challenges.cloudflare.com/turnstile/v0/siteverify";
 
 // Sans TURNSTILE_SECRET_KEY : vérification désactivée hors production (tests, développement local),
@@ -20,4 +23,10 @@ export async function verifyTurnstile(token: string | undefined, ip: string): Pr
   } catch {
     return false; // Cloudflare injoignable : on refuse plutôt que d'ouvrir la porte aux robots
   }
+}
+
+// Contrôle anti-robot refusé : 400 sur le champ turnstileToken (le formulaire affiche un nouveau défi).
+export async function assertHuman(token: string | undefined, ip: string): Promise<void> {
+  if (await verifyTurnstile(token, ip)) return;
+  throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "turnstileToken", message: validationKey("turnstile") }] });
 }

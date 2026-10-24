@@ -10,7 +10,8 @@ import { seal } from "@/lib/crypto/seal";
 import { findMerchantBySlug } from "@/lib/db/admin";
 import { cards, customers, merchants, otpCodes } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
-import { assertRateLimit, rateLimitKeys } from "@/lib/fraud/rateLimit";
+import { assertRateLimit, consumeRateLimit, rateLimitKeys } from "@/lib/fraud/rateLimit";
+import { reportMessage } from "@/lib/monitoring";
 import { isLocale, type Locale } from "@/lib/i18n/config";
 import { customerEmailConfigured } from "@/lib/notify/card-email";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
@@ -66,10 +67,20 @@ export async function assertOtpPhoneLimits(phoneE164: string): Promise<void> {
 // par le client (pas accès à sa boîte mail).
 export type OtpChannel = "auto" | "sms";
 
+// Plafond par commerce et par jour, toutes demandes comptées (clients ou non) : quelqu'un qui
+// connaît des numéros ne peut pas faire envoyer des SMS sans fin aux frais du commerce. Au-delà,
+// rien n'est envoyé, sans le dire (une erreur révélerait quels numéros sont clients) ; signalé.
+export const OTP_MERCHANT_DAILY_LIMIT = 100;
+
 // N'envoie un code qu'à un client existant du commerce, sans jamais révéler s'il existe ni par
 // quel moyen. Message dans la langue de la page qui le demande, sinon dans celle du client.
 export async function requestOtp(merchantId: string, phoneE164: string, locale?: Locale, channel: OtpChannel = "auto"): Promise<void> {
   await assertOtpPhoneLimits(phoneE164);
+  const daily = await consumeRateLimit({ key: rateLimitKeys.merchant("otp-day", merchantId), limit: OTP_MERCHANT_DAILY_LIMIT, windowSeconds: 86_400 });
+  if (!daily.allowed) {
+    reportMessage("otp_merchant_limit_reached", { merchantId });
+    return;
+  }
   await withMerchant(merchantId, async (tx) => {
     const [customer] = await tx
       .select({ id: customers.id, locale: customers.locale, email: customers.email, merchant: merchants.name })

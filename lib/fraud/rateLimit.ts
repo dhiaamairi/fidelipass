@@ -12,6 +12,7 @@ export const rateLimitKeys = {
   device: (deviceId: string) => `device:${deviceId}`,
   ip: (scope: string, ip: string) => `${scope}:ip:${sha256Hex(ip)}`,
   phone: (scope: string, e164: string) => `${scope}:phone:${sha256Hex(e164)}`,
+  merchant: (scope: string, merchantId: string) => `${scope}:merchant:${merchantId}`, // identifiant technique, pas une donnée personnelle
 };
 
 export async function consumeRateLimit(rule: RateLimitRule): Promise<{ allowed: boolean; retryAfter: number }> {
