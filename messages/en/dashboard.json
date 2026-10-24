@@ -16,6 +16,7 @@
     "alerts": "Alerts",
     "automations": "Automations",
     "campaigns": "Campaigns",
+    "offers": "Limited offers",
     "history": "History",
     "settings": "Settings"
   },
@@ -28,6 +29,7 @@
     "billing": "Subscription",
     "label": "Dashboard navigation",
     "campaigns": "Campaigns",
+    "offers": "Offers",
     "automations": "Automations",
     "history": "History",
     "alerts": "Alerts",
@@ -626,6 +628,16 @@
     "save": "Save",
     "signupTitle": "My sign-up page",
     "signupText": "The address printed on your QR poster. It does not change when you rename the business.",
+    "reviews": {
+      "title": "Google reviews",
+      "text": "Customers who have come back at least twice see a \"Leave a review\" button on their card. No message is sent to them.",
+      "label": "\"Ask for reviews\" link of your Google profile",
+      "hint": "In Google Business Profile: \"Ask for reviews\", then copy the link.",
+      "save": "Save the link",
+      "remove": "Remove",
+      "saved": "Link saved.",
+      "pro": "Available with the Pro plan."
+    },
     "poster": "Printable QR poster",
     "stores": "Shops and addresses",
     "dataTitle": "Your customers' data",
@@ -676,5 +688,34 @@
         "provider": "Stripe (keys, prices of both plans, webhook)"
       }
     }
+  },
+  "offers": {
+    "title": "Limited offers",
+    "intro": "An offer for a period: it appears on your customers' cards and staff validate it at the counter.",
+    "proTitle": "Limited offers are in the Pro plan",
+    "proText": "Create \"10% off this weekend\" or \"a free coffee on the first visit\": your customers see it on their card, staff validate it at the counter.",
+    "new": "New offer",
+    "titleLabel": "Title",
+    "titlePlaceholder": "10% off everything this weekend",
+    "details": "Conditions (optional)",
+    "detailsPlaceholder": "From €10 spent, excluding promotions",
+    "starts": "Start",
+    "ends": "End",
+    "once": "Only once per customer",
+    "create": "Create the offer",
+    "created": "Offer created: it appears on your customers' cards.",
+    "running": "Running",
+    "upcoming": "Upcoming",
+    "ended": "Ended",
+    "until": "Until {date}",
+    "from": "From {start} to {end}",
+    "uses": {
+      "one": "{count} use",
+      "other": "{count} uses"
+    },
+    "onceBadge": "Once per customer",
+    "stop": "Stop",
+    "empty": "No offers yet.",
+    "tip": "To let your customers know, also send a campaign."
   }
 }

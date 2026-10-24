@@ -104,6 +104,18 @@
       "on": "Erinnerungen, Geburtstagsgrüße und Aktionen kommen auf Ihre Karte. Sie können jederzeit aufhören.",
       "off": "Sie erhalten keine Angebote. Nachrichten zu Ihrer Karte (Prämie bereit) gehen weiter."
     },
+    "review": {
+      "title": "Ihre Meinung zählt",
+      "text": "Eine Minute, um {merchant} zu helfen: Hinterlassen Sie eine Bewertung bei Google.",
+      "button": "Bewertung abgeben"
+    },
+    "offers": {
+      "title": "Aktuelle Angebote",
+      "until": "Bis {date}",
+      "show": "Zeigen Sie Ihre Karte an der Kasse, um es zu nutzen.",
+      "used": "Bereits eingelöst",
+      "once": "Einmal pro Kunde"
+    },
     "referral": {
       "title": "Freunde werben",
       "body": "+{count} {unit} für Sie und Ihren Freund, bei seinem ersten Besuch.",

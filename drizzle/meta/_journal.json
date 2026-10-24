@@ -113,6 +113,20 @@
       "when": 1792844339829,
       "tag": "0015_subscription_event_order",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1792860868528,
+      "tag": "0016_offers_reviews",
+      "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1792860876571,
+      "tag": "0017_offers_rls",
+      "breakpoints": true
     }
   ]
 }

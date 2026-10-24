@@ -5,6 +5,8 @@
   "twoDecimals": "Höchstens zwei Nachkommastellen",
   "pointsPositive": "Geben Sie eine Punktzahl größer als 0 an",
   "welcomeBelowGoal": "Bei der Anmeldung geschenkte Stempel müssen unter dem Kartenziel bleiben",
+  "offerEndAfterStart": "Das Ende muss nach dem Beginn und in der Zukunft liegen",
+  "googleReviewUrl": "Fügen Sie einen Google-Link ein (https://g.page/… oder https://search.google.com/…)",
   "slug": "Ungültige Geschäftsadresse",
   "slugTaken": "Adresse bereits vergeben",
   "slugReserved": "Reservierte Adresse, bitte wählen Sie eine andere",

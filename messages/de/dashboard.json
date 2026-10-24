@@ -16,6 +16,7 @@
     "alerts": "Warnungen",
     "automations": "Automatisierungen",
     "campaigns": "Kampagnen",
+    "offers": "Begrenzte Angebote",
     "history": "Verlauf",
     "settings": "Einstellungen"
   },
@@ -28,6 +29,7 @@
     "billing": "Abonnement",
     "label": "Dashboard-Navigation",
     "campaigns": "Kampagnen",
+    "offers": "Angebote",
     "automations": "Automatisierungen",
     "history": "Verlauf",
     "alerts": "Warnungen",
@@ -626,6 +628,16 @@
     "save": "Speichern",
     "signupTitle": "Meine Anmeldeseite",
     "signupText": "Die Adresse auf Ihrem QR-Plakat. Sie ändert sich nicht, wenn Sie das Geschäft umbenennen.",
+    "reviews": {
+      "title": "Google-Bewertungen",
+      "text": "Kunden, die mindestens zweimal wiedergekommen sind, sehen auf ihrer Karte eine Schaltfläche „Bewertung abgeben“. Es wird ihnen keine Nachricht gesendet.",
+      "label": "Link „Nach Rezensionen fragen“ Ihres Google-Profils",
+      "hint": "In Google Business Profile: „Nach Rezensionen fragen“, dann den Link kopieren.",
+      "save": "Link speichern",
+      "remove": "Entfernen",
+      "saved": "Link gespeichert.",
+      "pro": "Mit dem Pro-Tarif verfügbar."
+    },
     "poster": "QR-Plakat zum Ausdrucken",
     "stores": "Filialen und Adressen",
     "dataTitle": "Daten Ihrer Kunden",
@@ -676,5 +688,34 @@
         "provider": "Stripe (Schlüssel, Preise beider Tarife, Webhook)"
       }
     }
+  },
+  "offers": {
+    "title": "Begrenzte Angebote",
+    "intro": "Ein Angebot für einen Zeitraum: Es erscheint auf der Karte Ihrer Kunden und wird an der Kasse vom Personal bestätigt.",
+    "proTitle": "Begrenzte Angebote gehören zum Pro-Tarif",
+    "proText": "Erstellen Sie „-10 % dieses Wochenende“ oder „ein Kaffee gratis beim ersten Besuch“: Ihre Kunden sehen es auf ihrer Karte, das Personal bestätigt es an der Kasse.",
+    "new": "Neues Angebot",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "-10 % auf alles an diesem Wochenende",
+    "details": "Bedingungen (optional)",
+    "detailsPlaceholder": "Ab 10 € Einkauf, ausgenommen Aktionen",
+    "starts": "Beginn",
+    "ends": "Ende",
+    "once": "Nur einmal pro Kunde",
+    "create": "Angebot erstellen",
+    "created": "Angebot erstellt: Es erscheint auf den Karten Ihrer Kunden.",
+    "running": "Läuft",
+    "upcoming": "Geplant",
+    "ended": "Beendet",
+    "until": "Bis {date}",
+    "from": "Vom {start} bis {end}",
+    "uses": {
+      "one": "{count} Einlösung",
+      "other": "{count} Einlösungen"
+    },
+    "onceBadge": "1-mal pro Kunde",
+    "stop": "Beenden",
+    "empty": "Noch keine Angebote.",
+    "tip": "Um Ihre Kunden zu informieren, senden Sie zusätzlich eine Kampagne."
   }
 }

@@ -136,6 +136,8 @@
       "campaigns": "Kampagnen (2 pro Woche)",
       "referral": "Empfehlung: Werbende und Geworbene erhalten einen Bonus",
       "revenue": "Umsatz und Durchschnittsbon (an der Kasse erfasster Betrag)",
+      "reviews": "Google-Bewertungsanfrage auf der Karte treuer Kunden",
+      "offers": "Zeitlich begrenzte Angebote (-10 % dieses Wochenende…)",
       "alerts": "Sicherheitswarnungen",
       "checkin": "QR-Code oder NFC-Aufsteller an der Kasse: Der Kunde scannt oder tippt, der Mitarbeiter bestätigt"
     },
@@ -157,8 +159,10 @@
         "intro": "Alles aus Essenziell, dazu:",
         "items": {
           "campaigns": "Kampagnen: 2 Nachrichten pro Woche auf der Karte Ihrer Kunden",
+          "offers": "Begrenzte Angebote: „-10 % dieses Wochenende“, auf der Karte sichtbar und an der Kasse eingelöst",
           "segments": "Kundengruppen: treu, gefährdet, kurz vor einer Prämie…",
           "referral": "Empfehlung: Ihre Kunden bringen Freunde mit, jeder erhält einen Bonus",
+          "reviews": "Google-Bewertungsanfrage: eine Schaltfläche auf der Karte Ihrer Stammkunden",
           "revenue": "Umsatz und Durchschnittsbon Ihrer Stammkunden",
           "alerts": "Sicherheitswarnungen: Stempel am laufenden Band, auffälliger Mitarbeiter, gesperrtes Tablet",
           "checkin": "QR-Code an der Kasse, der alle 30 s wechselt, oder NFC-Aufsteller: Der Kunde scannt oder tippt, der Mitarbeiter bestätigt",

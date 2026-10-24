@@ -13,6 +13,8 @@
   "SUBSCRIPTION_INACTIVE": "Subscription inactive: dashboard is read-only",
   "TRIAL_EXPIRED": "Free trial ended: choose a plan to make changes in the dashboard",
   "SUBSCRIPTION_ACTIVE": "A subscription is already running: change plan with \"Manage my subscription\"",
+  "OFFER_NOT_AVAILABLE": "This offer is no longer running",
+  "OFFER_ALREADY_USED": "Offer already used by this customer",
   "FORBIDDEN": "Only the owner or a manager can do this",
   "PIN_ALREADY_USED": "This PIN is already used by another employee",
   "MERCHANT_NOT_FOUND": "Business not found",

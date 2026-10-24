@@ -46,6 +46,8 @@ export type CustomerCard = {
   email: { address: string; optedOut: boolean } | null; // adresse masquée
   emailEnabled: boolean;
   marketing: boolean; // accord aux offres du commerce (relances, anniversaire, campagnes)
+  review: { url: string } | null; // lien d'avis Google (offre Pro), après quelques visites
+  offers: { id: string; title: string; details: string | null; endsAt: string; oncePerCustomer: boolean; used: boolean }[]; // offres en cours
   referral: { bonus: number; slug: string; code: string } | null; // lien de parrainage
   nfcStand: boolean; // le commerce a un présentoir NFC actif
 };

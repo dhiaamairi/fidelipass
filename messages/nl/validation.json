@@ -5,6 +5,8 @@
   "twoDecimals": "Maximaal twee decimalen",
   "pointsPositive": "Geef een aantal punten groter dan 0 op",
   "welcomeBelowGoal": "Stempels bij inschrijving moeten onder het doel van de kaart blijven",
+  "offerEndAfterStart": "Het einde moet na het begin liggen, en in de toekomst",
+  "googleReviewUrl": "Plak een Google-link (https://g.page/… of https://search.google.com/…)",
   "slug": "Ongeldig zaakadres",
   "slugTaken": "Adres al in gebruik",
   "slugReserved": "Gereserveerd adres, kies een ander",

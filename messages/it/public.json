@@ -104,6 +104,18 @@
       "on": "Promemoria, auguri di compleanno e promozioni arrivano sulla tua carta. Puoi smettere in qualsiasi momento.",
       "off": "Non ricevi nessuna offerta. I messaggi della tua carta (premio pronto) continuano."
     },
+    "review": {
+      "title": "La tua opinione conta",
+      "text": "Un minuto per aiutare {merchant}: lascia una recensione su Google.",
+      "button": "Lascia una recensione"
+    },
+    "offers": {
+      "title": "Offerte del momento",
+      "until": "Fino al {date}",
+      "show": "Mostra la tua carta alla cassa per approfittarne.",
+      "used": "Già usata",
+      "once": "Una volta per cliente"
+    },
     "referral": {
       "title": "Invita un amico",
       "body": "+{count} {unit} per te e per il tuo amico, alla sua prima visita.",

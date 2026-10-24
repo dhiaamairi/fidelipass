@@ -76,6 +76,9 @@ export const merchants = pgTable("merchants", {
   // Fin de l'essai gratuit : TRIAL_DAYS après l'inscription, posée par la base. Prolongeable à la main
   // pour un commerce du pilote (docs/RUNBOOK.md). Sans abonnement passé cette date : tableau de bord
   // en lecture seule et relances arrêtées ; le comptoir et les cartes continuent (règle 8).
+  // Lien « Demander des avis » de la fiche Google du commerce (offre Pro) : bouton sur la carte des
+  // clients revenus au moins deux fois (lib/dashboard/reviews.ts).
+  googleReviewUrl: text("google_review_url"),
   trialEndsAt: timestamp("trial_ends_at", { withTimezone: true })
     .notNull()
     .default(sql.raw(`now() + interval '${TRIAL_DAYS} days'`)),
@@ -397,6 +400,47 @@ export const campaignDeliveries = pgTable(
     sentAt: timestamp("sent_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [primaryKey({ columns: [t.campaignId, t.cardId] })],
+);
+
+// Offres limitées dans le temps (offre Pro) : « -10 % ce week-end », « un café offert à la première
+// visite »… Affichées sur la carte des clients pendant leur période, utilisées au comptoir.
+export const offers = pgTable(
+  "offers",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    details: text("details"),
+    startsAt: timestamp("starts_at", { withTimezone: true }).notNull().defaultNow(),
+    endsAt: timestamp("ends_at", { withTimezone: true }).notNull(),
+    oncePerCustomer: boolean("once_per_customer").notNull().default(true),
+    stoppedAt: timestamp("stopped_at", { withTimezone: true }), // arrêtée avant la fin par le patron
+    createdAt: createdAt(),
+  },
+  (t) => [index("offers_merchant_ends").on(t.merchantId, t.endsAt)],
+);
+
+// Chaque utilisation au comptoir (journal, jamais modifié) : une seule par client si l'offre le dit.
+export const offerUses = pgTable(
+  "offer_uses",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    offerId: uuid("offer_id")
+      .notNull()
+      .references(() => offers.id, { onDelete: "cascade" }),
+    cardId: uuid("card_id")
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    staffId: uuid("staff_id").references(() => staff.id),
+    idempotencyKey: text("idempotency_key").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [unique("offer_uses_idempotency").on(t.merchantId, t.idempotencyKey), index("offer_uses_offer_card").on(t.offerId, t.cardId)],
 );
 
 export const subscriptions = pgTable("subscriptions", {

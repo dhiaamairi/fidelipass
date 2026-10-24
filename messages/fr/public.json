@@ -104,6 +104,18 @@
       "on": "Relances, anniversaire et promotions arrivent sur votre carte. Vous pouvez arrêter à tout moment.",
       "off": "Vous ne recevez aucune offre. Les messages de votre carte (récompense prête) continuent."
     },
+    "review": {
+      "title": "Votre avis compte",
+      "text": "Une minute pour aider {merchant} : laissez un avis sur Google.",
+      "button": "Laisser un avis"
+    },
+    "offers": {
+      "title": "Offres du moment",
+      "until": "Jusqu'au {date}",
+      "show": "Montrez votre carte au comptoir pour en profiter.",
+      "used": "Déjà utilisée",
+      "once": "Une fois par client"
+    },
     "referral": {
       "title": "Parrainez un ami",
       "body": "+{count} {unit} pour vous et pour votre ami, à son premier passage.",

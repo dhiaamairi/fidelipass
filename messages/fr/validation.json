@@ -5,6 +5,8 @@
   "twoDecimals": "Deux décimales maximum",
   "pointsPositive": "Indiquez un nombre de points supérieur à 0",
   "welcomeBelowGoal": "Les tampons offerts à l'inscription doivent rester inférieurs à l'objectif de la carte",
+  "offerEndAfterStart": "La fin doit être après le début, et dans le futur",
+  "googleReviewUrl": "Collez un lien Google (https://g.page/… ou https://search.google.com/…)",
   "slug": "Adresse de commerce invalide",
   "slugTaken": "Adresse déjà prise",
   "slugReserved": "Adresse réservée, choisissez-en une autre",

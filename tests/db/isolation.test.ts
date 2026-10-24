@@ -39,6 +39,10 @@ const UNSEEDED = new Set([
   "otp_codes",
   "pairing_codes",
   "feature_flags",
+  // Offres limitées : l'utilisation d'une offre d'un autre commerce est testée dans
+  // tests/api/offers-reviews.test.ts (OFFER_NOT_AVAILABLE).
+  "offers",
+  "offer_uses",
 ]);
 
 async function countRows(tx: Tx, table: string, column: string, merchantId?: string): Promise<number> {

@@ -16,6 +16,7 @@
     "alerts": "Meldingen",
     "automations": "Automatiseringen",
     "campaigns": "Campagnes",
+    "offers": "Tijdelijke aanbiedingen",
     "history": "Geschiedenis",
     "settings": "Instellingen"
   },
@@ -28,6 +29,7 @@
     "billing": "Abonnement",
     "label": "Dashboardnavigatie",
     "campaigns": "Campagnes",
+    "offers": "Aanbiedingen",
     "automations": "Automatiseringen",
     "history": "Geschiedenis",
     "alerts": "Meldingen",
@@ -626,6 +628,16 @@
     "save": "Opslaan",
     "signupTitle": "Mijn aanmeldpagina",
     "signupText": "Het adres op je QR-poster. Het verandert niet als je de zaak een andere naam geeft.",
+    "reviews": {
+      "title": "Google-reviews",
+      "text": "Klanten die minstens twee keer terugkwamen, zien een knop 'Review schrijven' op hun kaart. Er wordt hun geen bericht gestuurd.",
+      "label": "Link 'Vraag om reviews' van je Google-profiel",
+      "hint": "In Google Bedrijfsprofiel: 'Vraag om reviews', kopieer dan de link.",
+      "save": "Link bewaren",
+      "remove": "Verwijderen",
+      "saved": "Link bewaard.",
+      "pro": "Beschikbaar met het Pro-abonnement."
+    },
     "poster": "QR-poster om af te drukken",
     "stores": "Winkels en adressen",
     "dataTitle": "Gegevens van je klanten",
@@ -676,5 +688,34 @@
         "provider": "Stripe (sleutels, prijzen van beide abonnementen, webhook)"
       }
     }
+  },
+  "offers": {
+    "title": "Tijdelijke aanbiedingen",
+    "intro": "Een aanbieding voor een periode: ze verschijnt op de kaart van je klanten en de medewerker valideert ze aan de kassa.",
+    "proTitle": "Tijdelijke aanbiedingen zitten in het Pro-abonnement",
+    "proText": "Maak '-10 % dit weekend' of 'een gratis koffie bij het eerste bezoek': je klanten zien ze op hun kaart, de medewerker valideert ze aan de kassa.",
+    "new": "Nieuwe aanbieding",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "-10 % op alles dit weekend",
+    "details": "Voorwaarden (optioneel)",
+    "detailsPlaceholder": "Vanaf € 10 aankoop, behalve acties",
+    "starts": "Begin",
+    "ends": "Einde",
+    "once": "Maar één keer per klant",
+    "create": "Aanbieding maken",
+    "created": "Aanbieding gemaakt: ze verschijnt op de kaarten van je klanten.",
+    "running": "Loopt",
+    "upcoming": "Gepland",
+    "ended": "Afgelopen",
+    "until": "Tot {date}",
+    "from": "Van {start} tot {end}",
+    "uses": {
+      "one": "{count} keer gebruikt",
+      "other": "{count} keer gebruikt"
+    },
+    "onceBadge": "1 keer per klant",
+    "stop": "Stoppen",
+    "empty": "Nog geen aanbiedingen.",
+    "tip": "Stuur ook een campagne om je klanten te verwittigen."
   }
 }

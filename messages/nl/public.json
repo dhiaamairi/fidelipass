@@ -104,6 +104,18 @@
       "on": "Herinneringen, verjaardagswensen en acties komen op je kaart. Je kunt altijd stoppen.",
       "off": "Je ontvangt geen aanbiedingen. Berichten over je kaart (beloning klaar) gaan door."
     },
+    "review": {
+      "title": "Jouw mening telt",
+      "text": "Eén minuut om {merchant} te helpen: laat een review achter op Google.",
+      "button": "Review schrijven"
+    },
+    "offers": {
+      "title": "Aanbiedingen van het moment",
+      "until": "Tot {date}",
+      "show": "Toon je kaart aan de kassa om ervan te genieten.",
+      "used": "Al gebruikt",
+      "once": "Eén keer per klant"
+    },
     "referral": {
       "title": "Nodig een vriend uit",
       "body": "+{count} {unit} voor jou en je vriend, bij zijn eerste bezoek.",

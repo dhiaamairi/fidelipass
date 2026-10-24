@@ -201,5 +201,13 @@
       "io": "Adesivo allontanato troppo presto: riavvicinalo e non muoverlo.",
       "failed": "Scrittura impossibile: l'adesivo potrebbe essere bloccato o troppo piccolo."
     }
+  },
+  "offers": {
+    "title": "Offerte in corso",
+    "use": "Usa",
+    "used": "Già usata",
+    "done": "Offerta convalidata",
+    "until": "fino al {date}",
+    "offline": "Le offerte si convalidano con internet."
   }
 }

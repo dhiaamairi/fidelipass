@@ -136,6 +136,8 @@
       "campaigns": "Campagnes (2 per week)",
       "referral": "Doorverwijzing: de aanbrenger en de vriend krijgen allebei een bonus",
       "revenue": "Omzet en gemiddelde besteding (bedrag ingevoerd aan de kassa)",
+      "reviews": "Vraag om Google-review op de kaart van vaste klanten",
+      "offers": "Tijdelijke aanbiedingen (-10 % dit weekend…)",
       "alerts": "Beveiligingsmeldingen",
       "checkin": "QR-code of NFC-standaard aan de kassa: de klant scant of tikt, de medewerker keurt goed"
     },
@@ -157,8 +159,10 @@
         "intro": "Alles van Essentieel, plus:",
         "items": {
           "campaigns": "Campagnes: 2 berichten per week op de kaart van je klanten",
+          "offers": "Tijdelijke aanbiedingen: '-10 % dit weekend', zichtbaar op de kaart en gebruikt aan de kassa",
           "segments": "Klantgroepen: trouw, risico, bijna een beloning…",
           "referral": "Doorverwijzing: je klanten brengen hun vrienden mee, iedereen krijgt een bonus",
+          "reviews": "Vraag om Google-review: een knop op de kaart van je vaste klanten",
           "revenue": "Omzet en gemiddelde besteding van je vaste klanten",
           "alerts": "Beveiligingsmeldingen: stempels aan de lopende band, afwijkende medewerker, geblokkeerde tablet",
           "checkin": "QR-code aan de kassa die elke 30 s verandert, of NFC-standaard: de klant scant of tikt, de medewerker keurt goed",

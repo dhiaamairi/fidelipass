@@ -284,7 +284,7 @@
     "q7": "Und wenn an der Kasse das Internet ausfällt?",
     "a7": "Das Tablet stempelt weiter: Die Stempel werden darauf gespeichert (höchstens 50) und automatisch gesendet, sobald das Netz zurück ist, ohne je doppelt zu zählen. Prämien warten dagegen, bis das Internet wieder da ist.",
     "q8": "Was ist der Unterschied zwischen Essenziell und Pro?",
-    "a8": "Essenziell umfasst die Karte, die Kasse, den Doppelstempel, alle automatischen Nachrichten (Willkommen, fast geschafft, Prämie, Geburtstag, Erinnerung an Abwesende), die Statistiken und den Montagsbericht, bis zu 3 Mitarbeitende. Pro bietet zusätzlich Kampagnen, Kundengruppen, Empfehlungen, Umsatz, Sicherheitswarnungen, den QR-Code der Kasse und unbegrenzt viele Mitarbeitende."
+    "a8": "Essenziell umfasst die Karte, die Kasse, den Doppelstempel, alle automatischen Nachrichten (Willkommen, fast geschafft, Prämie, Geburtstag, Erinnerung an Abwesende), die Statistiken und den Montagsbericht, bis zu 3 Mitarbeitende. Pro bietet zusätzlich Kampagnen, begrenzte Angebote, Kundengruppen, Empfehlungen, Google-Bewertungsanfragen, Umsatz, Sicherheitswarnungen, den QR-Code der Kasse und unbegrenzt viele Mitarbeitende."
   },
   "final": {
     "trialValue": "{days} Tage",

@@ -104,6 +104,18 @@
       "on": "Reminders, birthday wishes and promotions arrive on your card. You can stop at any time.",
       "off": "You receive no offers. Messages about your card (reward ready) continue."
     },
+    "review": {
+      "title": "Your opinion matters",
+      "text": "One minute to help {merchant}: leave a review on Google.",
+      "button": "Leave a review"
+    },
+    "offers": {
+      "title": "Current offers",
+      "until": "Until {date}",
+      "show": "Show your card at the counter to use it.",
+      "used": "Already used",
+      "once": "Once per customer"
+    },
     "referral": {
       "title": "Refer a friend",
       "body": "+{count} {unit} for you and your friend, at their first visit.",

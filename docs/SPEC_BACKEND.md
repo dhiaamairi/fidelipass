@@ -454,13 +454,27 @@ Règles complémentaires :
   nombre, rien de personnel). « Revenus » : cartes livrées avec un `earn` non annulé dans les 7 jours
   suivant la livraison (calculé à la lecture). Abonnement suspendu ou résilié : 402 (écriture
   bloquée), et les relances automatiques ne partent pas non plus (règle 8).
-- **Offres (`lib/billing/plans.ts`).** Essentiel : carte, comptoir, affiche, éditeur, règles bonus,
-  messages de bienvenue et de récompense, statistiques et historique, **3 employés actifs**
+- **Offres (`lib/billing/plans.ts`, rééquilibrées le 2026-10-24).** Essentiel : carte, comptoir,
+  affiche, éditeur, règles bonus, **tous les messages automatiques** (`automations` : bienvenue,
+  presque là, récompense, anniversaire, relance), statistiques et historique, **3 employés actifs**
   (création ou réactivation au-delà → 403 `PLAN_LIMIT_REACHED`, vérifié sous le verrou des
-  employés). Pro : en plus `campaigns`, `segments`, `automations` (« presque là », anniversaire,
-  relance), `alerts`, employés illimités ; refus → 403 `PLAN_UPGRADE_REQUIRED`. L'offre choisie
-  s'applique aussi pendant l'essai ; **sans abonnement** (Checkout pas encore fait) : offre Pro.
-  Le comptoir et les cartes ne dépendent jamais de l'offre (règle 8).
+  employés). Pro : en plus `campaigns`, `segments`, `alerts`, `counter_qr`, `referral`
+  (parrainage), `revenue` (montant au comptoir pour les tampons, CA et panier moyen ; `revenue: null`
+  sinon), `reviews` (avis Google), `offers` (offres limitées), employés illimités ; refus →
+  403 `PLAN_UPGRADE_REQUIRED`. Couper une option Pro reste toujours possible. L'offre choisie
+  s'applique aussi pendant l'essai ; **sans abonnement** : offre Pro jusqu'à `trial_ends_at`.
+  Le comptoir et les cartes ne dépendent jamais de l'offre (règle 8) : hors Pro, le parrainage n'est
+  simplement plus accordé, et une offre limitée déjà créée reste utilisable jusqu'à sa fin.
+- **Avis Google (`lib/dashboard/reviews.ts`, Pro).** `GET/PUT /api/v1/dashboard/reviews` `{ url | null }` :
+  lien `https` d'un domaine Google uniquement (affiché sur les cartes). Sur la carte web, bouton
+  « Laisser un avis » après 2 passages (hors bienvenue et parrainage). Aucun message envoyé : rien à
+  voir avec la prospection, pas de consentement à demander.
+- **Offres limitées (`lib/loyalty/offers.ts`, Pro).** Tables `offers` et `offer_uses` (RLS ;
+  `offer_uses` sans UPDATE ni DELETE pour le rôle applicatif). `GET/POST/PATCH /api/v1/dashboard/offers`
+  (création Pro, 366 jours au plus, arrêt toujours permis) ; `POST /api/v1/counter/offers/use`
+  `{ cardToken, offerId }` avec Idempotency-Key, carte verrouillée (`FOR UPDATE`) : 409
+  `OFFER_NOT_AVAILABLE` (hors période, arrêtée, autre commerce) ou `OFFER_ALREADY_USED` (usage
+  unique). Offres en cours sur la fiche du comptoir et la carte web, avec « déjà utilisée ».
 - **Groupes de clients.** Mêmes définitions que les campagnes, plus `lapsed` (absent depuis 60 j).
   Dans la liste des clients, le groupe ne demande pas l'accord marketing (c'est une liste, pas un
   envoi) ; la recherche porte toujours sur tous les clients.

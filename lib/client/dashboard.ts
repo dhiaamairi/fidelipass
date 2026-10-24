@@ -107,6 +107,18 @@ export type Program = {
 export type { BonusRule };
 
 export type StaffMember = { id: string; name: string; role: StaffRole; storeId: string | null; active: boolean; createdAt: string };
+// Offre limitée (lib/loyalty/offers.ts), dates en ISO.
+export type DashboardOffer = {
+  id: string;
+  title: string;
+  details: string | null;
+  startsAt: string;
+  endsAt: string;
+  oncePerCustomer: boolean;
+  stoppedAt: string | null;
+  uses: number;
+};
+
 // lat/lng : position de la boutique (rappel près de la boutique sur la carte Apple Wallet).
 export type Store = { id: string; name: string; address: string | null; lat: number | null; lng: number | null; createdAt: string };
 export type Device = {
@@ -245,6 +257,8 @@ export const PLAN_FEATURES: { id: string; essential: boolean | number | "unlimit
   { id: "campaigns", essential: false, pro: true },
   { id: "referral", essential: false, pro: true },
   { id: "revenue", essential: false, pro: true },
+  { id: "reviews", essential: false, pro: true },
+  { id: "offers", essential: false, pro: true },
   { id: "alerts", essential: false, pro: true },
   { id: "checkin", essential: false, pro: true },
 ];
@@ -257,7 +271,7 @@ export function planFeatureLabel(id: string, t: Translator<"common">): string {
 // découpage que lib/billing/plans.ts ; le tableau PLAN_FEATURES détaille la comparaison.
 export const PLAN_HIGHLIGHTS: Record<Plan, readonly string[]> = {
   essential: ["customers", "wallet", "counter", "editor", "bonus", "messages", "stats", "staff"],
-  pro: ["campaigns", "segments", "referral", "revenue", "alerts", "checkin", "staff"],
+  pro: ["campaigns", "offers", "segments", "referral", "reviews", "revenue", "alerts", "checkin", "staff"],
 };
 
 export function planHighlights(plan: Plan, t: Translator<"common">): { intro: string; items: string[] } {

@@ -4,7 +4,8 @@ import Link from "next/link";
 import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { Alert, Badge, Button, Card, Field, Input } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { INTEGRATIONS, type Account } from "@/lib/client/dashboard";
+import { hasFeature, INTEGRATIONS, type Account } from "@/lib/client/dashboard";
+import { useApiData } from "@/lib/client/use-api-data";
 import { useT } from "@/lib/i18n/client";
 import { useDashboard } from "../dashboard-context";
 
@@ -81,6 +82,8 @@ export function SettingsView() {
         </div>
       </Card>
 
+      <ReviewsCard />
+
       <Card className="flex max-w-2xl flex-col gap-3">
         <h2 className="text-xl font-semibold">{t("settings.dataTitle")}</h2>
         <ul className="flex list-disc flex-col gap-1.5 pl-5 text-sm text-muted">
@@ -107,6 +110,84 @@ export function SettingsView() {
 }
 
 // Services extérieurs de la plateforme : ce qui est branché sur ce serveur, ce que chacun permet.
+// Avis Google (offre Pro) : le lien « Demander des avis » de la fiche Google du commerce.
+function ReviewsCard() {
+  const t = useT("dashboard");
+  const { account, readOnly, onAuthError } = useDashboard();
+  const settings = useApiData<{ url: string | null; allowed: boolean }>("/api/v1/dashboard/reviews", onAuthError);
+  const allowed = hasFeature(account, "reviews");
+  const [draft, setDraft] = useState<string | null>(null); // null : pas encore modifié, on montre le lien enregistré
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<ApiClientError | null>(null);
+  const [saved, setSaved] = useState(false);
+  const stored = settings.data?.url ?? "";
+  const value = draft ?? stored;
+
+  async function save(url: string | null) {
+    setLoading(true);
+    setError(null);
+    setSaved(false);
+    try {
+      await api("/api/v1/dashboard/reviews", { method: "PUT", body: { url } });
+      setDraft(null);
+      setSaved(true);
+      settings.reload();
+    } catch (caught) {
+      if (onAuthError(caught)) return;
+      setError(caught instanceof ApiClientError ? caught : new ApiClientError(0, "UNKNOWN", errorText(caught)));
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <Card className="flex max-w-2xl flex-col gap-3">
+      <h2 className="text-xl font-semibold">{t("settings.reviews.title")}</h2>
+      <p className="text-sm text-muted">{t("settings.reviews.text")}</p>
+      {!allowed && !stored ? (
+        <p className="text-sm font-medium text-brand">
+          <Link href="/dashboard/abonnement" className="hover:underline">
+            {t("settings.reviews.pro")}
+          </Link>
+        </p>
+      ) : (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            void save(value.trim() || null);
+          }}
+          className="flex flex-col gap-3"
+          noValidate
+        >
+          <Field label={t("settings.reviews.label")} hint={t("settings.reviews.hint")} error={error?.fieldMessage("url")}>
+            <Input
+              type="url"
+              inputMode="url"
+              value={value}
+              onChange={(e) => setDraft(e.target.value)}
+              placeholder="https://g.page/r/…/review"
+              maxLength={500}
+              disabled={readOnly || !allowed}
+            />
+          </Field>
+          {error && !error.fieldMessage("url") && <Alert>{errorText(error)}</Alert>}
+          {saved && <Alert tone="success">{t("settings.reviews.saved")}</Alert>}
+          <div className="flex flex-wrap gap-2">
+            <Button type="submit" loading={loading} disabled={readOnly || !allowed || value.trim() === stored}>
+              {t("settings.reviews.save")}
+            </Button>
+            {stored && (
+              <Button variant="ghost" onClick={() => void save(null)} disabled={loading}>
+                {t("settings.reviews.remove")}
+              </Button>
+            )}
+          </div>
+        </form>
+      )}
+    </Card>
+  );
+}
+
 function IntegrationsCard({ integrations }: { integrations: Account["integrations"] }) {
   const t = useT("dashboard");
   const missing = INTEGRATIONS.filter((id) => !integrations[id]);

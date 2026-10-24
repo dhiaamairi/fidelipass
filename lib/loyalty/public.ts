@@ -1,12 +1,13 @@
 // Lectures publiques : page d'inscription d'un commerce, carte web du client (cookie obligatoire).
-import { and, asc, eq, isNull } from "drizzle-orm";
+import { and, asc, eq, isNull, notInArray, sql } from "drizzle-orm";
 import { ApiError } from "@/lib/api/errors";
 import type { CustomerSession } from "@/lib/auth/customer";
 import { designAssetUrls } from "@/lib/card-design/banner";
 import { parseCardDesign } from "@/lib/card-design/schema";
 import { merchantPlanWithinTx, planHas } from "@/lib/billing/plans";
 import { findMerchantBySlug } from "@/lib/db/admin";
-import { cards, customers, devices, merchants, programs } from "@/lib/db/schema";
+import { REVIEW_MIN_VISITS } from "@/lib/dashboard/reviews";
+import { cards, customers, devices, merchants, programs, transactions } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { appleWalletConfigured } from "@/lib/wallet/apple";
 import { googleWalletPublished } from "@/lib/wallet/google-http";
@@ -17,6 +18,7 @@ import { translator } from "@/lib/i18n/catalog";
 import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
 import { describeBonusRule, parseBonusRules } from "./bonus";
 import { progress, rewardAvailable } from "./engine";
+import { cardOffersWithinTx } from "./offers";
 
 export async function getPublicMerchant(slug: string, locale: Locale = DEFAULT_LOCALE) {
   const found = await findMerchantBySlug(slug);
@@ -80,6 +82,7 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
         email: customers.email,
         emailOptOutAt: customers.emailOptOutAt,
         consentMarketingAt: customers.consentMarketingAt,
+        googleReviewUrl: merchants.googleReviewUrl,
         merchantName: merchants.name,
         merchantSlug: merchants.slug,
         logoUrl: merchants.logoUrl,
@@ -108,6 +111,16 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
       .limit(1);
     const plan = await merchantPlanWithinTx(tx);
     const nfcStand = stand !== undefined && planHas(plan, "counter_qr");
+    // Avis Google (Pro) : proposé aux clients revenus au moins REVIEW_MIN_VISITS fois.
+    let review: { url: string } | null = null;
+    if (row.googleReviewUrl && planHas(plan, "reviews")) {
+      const [visits] = await tx
+        .select({ count: sql<number>`count(*)::int` })
+        .from(transactions)
+        .where(and(eq(transactions.cardId, row.cardId), eq(transactions.type, "earn"), isNull(transactions.voidedAt), notInArray(transactions.method, ["enroll", "referral"])));
+      if ((visits?.count ?? 0) >= REVIEW_MIN_VISITS) review = { url: row.googleReviewUrl };
+    }
+    const offers = await cardOffersWithinTx(tx, row.cardId);
     const pushKey = webPushPublicKey();
     return {
       cardId: row.cardId,
@@ -136,6 +149,8 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
       email: row.email === null ? null : { address: maskEmail(row.email), optedOut: row.emailOptOutAt !== null },
       emailEnabled: customerEmailConfigured(), // e-mails aux clients branchés sur ce serveur
       marketing: row.consentMarketingAt !== null, // accord aux offres, retirable depuis la carte
+      review, // lien d'avis Google (Pro), après quelques visites
+      offers: offers.map((offer) => ({ ...offer, endsAt: offer.endsAt.toISOString() })), // offres limitées en cours
       // Lien de parrainage /{slug}?ref={code} ; null si le commerce ne propose pas de parrainage.
       referral:
         row.referralEnabled && planHas(plan, "referral") && row.referralBonus > 0 && row.referralCode

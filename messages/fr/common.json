@@ -136,6 +136,8 @@
       "campaigns": "Campagnes (2 par semaine)",
       "referral": "Parrainage : le parrain et le filleul gagnent un bonus",
       "revenue": "Chiffre d'affaires et panier moyen (montant saisi au comptoir)",
+      "reviews": "Demande d'avis Google sur la carte des clients fidèles",
+      "offers": "Offres limitées dans le temps (-10 % ce week-end…)",
       "alerts": "Alertes de sécurité",
       "checkin": "QR code ou présentoir NFC du comptoir : le client scanne ou touche, l'employé valide"
     },
@@ -157,8 +159,10 @@
         "intro": "Tout Essentiel, plus :",
         "items": {
           "campaigns": "Campagnes : 2 messages par semaine sur la carte de vos clients",
+          "offers": "Offres limitées : « -10 % ce week-end », visibles sur la carte et utilisées au comptoir",
           "segments": "Groupes de clients : fidèles, à risque, proches d'une récompense…",
           "referral": "Parrainage : vos clients font venir leurs amis, chacun gagne un bonus",
+          "reviews": "Demande d'avis Google : un bouton sur la carte de vos habitués",
           "revenue": "Chiffre d'affaires et panier moyen de vos clients fidèles",
           "alerts": "Alertes de sécurité : tampons en boucle, employé atypique, tablette bloquée",
           "checkin": "QR code du comptoir qui change toutes les 30 s, ou présentoir NFC : le client scanne ou touche, l'employé valide",

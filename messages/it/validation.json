@@ -5,6 +5,8 @@
   "twoDecimals": "Massimo due decimali",
   "pointsPositive": "Indica un numero di punti maggiore di 0",
   "welcomeBelowGoal": "I timbri regalati all'iscrizione devono restare sotto l'obiettivo della carta",
+  "offerEndAfterStart": "La fine deve essere dopo l'inizio, e nel futuro",
+  "googleReviewUrl": "Incolla un link Google (https://g.page/… o https://search.google.com/…)",
   "slug": "Indirizzo dell'attività non valido",
   "slugTaken": "Indirizzo già in uso",
   "slugReserved": "Indirizzo riservato, scegline un altro",

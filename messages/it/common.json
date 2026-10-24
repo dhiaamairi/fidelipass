@@ -136,6 +136,8 @@
       "campaigns": "Campagne (2 a settimana)",
       "referral": "Passaparola: chi invita e l'amico ricevono un bonus",
       "revenue": "Fatturato e scontrino medio (importo inserito alla cassa)",
+      "reviews": "Richiesta di recensione Google sulla carta dei clienti fedeli",
+      "offers": "Offerte a tempo limitato (-10 % questo weekend…)",
       "alerts": "Avvisi di sicurezza",
       "checkin": "QR code o espositore NFC della cassa: il cliente scansiona o avvicina il telefono, il dipendente conferma"
     },
@@ -157,8 +159,10 @@
         "intro": "Tutto Essenziale, più:",
         "items": {
           "campaigns": "Campagne: 2 messaggi a settimana sulla carta dei tuoi clienti",
+          "offers": "Offerte limitate: «-10 % questo weekend», visibili sulla carta e usate alla cassa",
           "segments": "Gruppi di clienti: fedeli, a rischio, vicini a un premio…",
           "referral": "Passaparola: i tuoi clienti portano i loro amici, ognuno riceve un bonus",
+          "reviews": "Richiesta di recensione Google: un pulsante sulla carta dei tuoi habitué",
           "revenue": "Fatturato e scontrino medio dei tuoi clienti fedeli",
           "alerts": "Avvisi di sicurezza: timbri a ripetizione, dipendente anomalo, tablet bloccato",
           "checkin": "QR code della cassa che cambia ogni 30 s, o espositore NFC: il cliente scansiona o avvicina il telefono, il dipendente conferma",

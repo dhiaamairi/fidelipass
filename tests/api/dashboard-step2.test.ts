@@ -63,7 +63,7 @@ describe("offre en vigueur", () => {
     const account = await call(getAccount);
     expect(account.body).toMatchObject({
       plan: "pro",
-      features: ["campaigns", "automations", "segments", "alerts", "counter_qr", "referral", "revenue"],
+      features: ["campaigns", "automations", "segments", "alerts", "counter_qr", "referral", "revenue", "reviews", "offers"],
       staffLimit: null,
     });
     // État des services : des booléens seulement, jamais une valeur de variable d'environnement.

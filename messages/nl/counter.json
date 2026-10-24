@@ -201,5 +201,13 @@
       "io": "Sticker te vroeg weggehaald: houd hem opnieuw stil tegen de tablet.",
       "failed": "Schrijven mislukt: de sticker is misschien vergrendeld of te klein."
     }
+  },
+  "offers": {
+    "title": "Lopende aanbiedingen",
+    "use": "Gebruiken",
+    "used": "Al gebruikt",
+    "done": "Aanbieding gevalideerd",
+    "until": "tot {date}",
+    "offline": "Aanbiedingen worden met internet gevalideerd."
   }
 }

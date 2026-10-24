@@ -284,7 +284,7 @@
     "q7": "What if the internet goes down at the counter?",
     "a7": "The tablet keeps stamping: stamps are kept on it (50 at most) and go out on their own when the network is back, never counted twice. Rewards, however, wait for the internet to return.",
     "q8": "What is the difference between Essential and Pro?",
-    "a8": "Essential covers the card, the counter, double stamps, all automatic messages (welcome, almost there, reward, birthday, win-back), statistics and the Monday report, up to 3 staff members. Pro adds campaigns, customer groups, referral, revenue, security alerts, the counter QR code and unlimited staff."
+    "a8": "Essential covers the card, the counter, double stamps, all automatic messages (welcome, almost there, reward, birthday, win-back), statistics and the Monday report, up to 3 staff members. Pro adds campaigns, limited offers, customer groups, referral, Google review requests, revenue, security alerts, the counter QR code and unlimited staff."
   },
   "final": {
     "trialValue": "{days} days",

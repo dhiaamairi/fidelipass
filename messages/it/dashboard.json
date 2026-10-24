@@ -16,6 +16,7 @@
     "alerts": "Avvisi",
     "automations": "Automazioni",
     "campaigns": "Campagne",
+    "offers": "Offerte limitate",
     "history": "Cronologia",
     "settings": "Impostazioni"
   },
@@ -28,6 +29,7 @@
     "billing": "Abbonamento",
     "label": "Navigazione della dashboard",
     "campaigns": "Campagne",
+    "offers": "Offerte",
     "automations": "Automazioni",
     "history": "Cronologia",
     "alerts": "Avvisi",
@@ -626,6 +628,16 @@
     "save": "Salva",
     "signupTitle": "La mia pagina di iscrizione",
     "signupText": "L'indirizzo stampato sulla tua locandina QR. Non cambia quando rinomini l'attività.",
+    "reviews": {
+      "title": "Recensioni Google",
+      "text": "I clienti tornati almeno due volte vedono un pulsante «Lascia una recensione» sulla loro carta. Nessun messaggio viene loro inviato.",
+      "label": "Link «Chiedi recensioni» del tuo profilo Google",
+      "hint": "In Google Business Profile: «Chiedi recensioni», poi copia il link.",
+      "save": "Salva il link",
+      "remove": "Rimuovi",
+      "saved": "Link salvato.",
+      "pro": "Disponibile con il piano Pro."
+    },
     "poster": "Locandina QR da stampare",
     "stores": "Punti vendita e indirizzi",
     "dataTitle": "Dati dei tuoi clienti",
@@ -676,5 +688,34 @@
         "provider": "Stripe (chiavi, prezzi dei due piani, webhook)"
       }
     }
+  },
+  "offers": {
+    "title": "Offerte limitate",
+    "intro": "Un'offerta per un periodo: compare sulla carta dei tuoi clienti e il dipendente la convalida alla cassa.",
+    "proTitle": "Le offerte limitate sono nel piano Pro",
+    "proText": "Crea «-10 % questo weekend» o «un caffè offerto alla prima visita»: i tuoi clienti la vedono sulla carta, il dipendente la convalida alla cassa.",
+    "new": "Nuova offerta",
+    "titleLabel": "Titolo",
+    "titlePlaceholder": "-10 % su tutto questo weekend",
+    "details": "Condizioni (facoltativo)",
+    "detailsPlaceholder": "Da 10 € di spesa, escluse le promozioni",
+    "starts": "Inizio",
+    "ends": "Fine",
+    "once": "Una sola volta per cliente",
+    "create": "Crea l'offerta",
+    "created": "Offerta creata: compare sulle carte dei tuoi clienti.",
+    "running": "In corso",
+    "upcoming": "In arrivo",
+    "ended": "Terminata",
+    "until": "Fino al {date}",
+    "from": "Dal {start} al {end}",
+    "uses": {
+      "one": "{count} utilizzo",
+      "other": "{count} utilizzi"
+    },
+    "onceBadge": "1 volta per cliente",
+    "stop": "Interrompi",
+    "empty": "Nessuna offerta per ora.",
+    "tip": "Per avvisare i tuoi clienti, invia anche una campagna."
   }
 }

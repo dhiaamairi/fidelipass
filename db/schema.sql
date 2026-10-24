@@ -37,6 +37,7 @@ CREATE TABLE merchants (
   automations         jsonb NOT NULL DEFAULT '{}',       -- messages automatiques (lib/dashboard/automations.ts)
   terms_accepted_at   timestamptz,                       -- conditions générales + sous-traitance acceptées
   terms_version       text,                              -- version acceptée (lib/legal/entity.ts)
+  google_review_url   text,                              -- lien « Demander des avis » de la fiche Google (Pro)
   trial_ends_at       timestamptz NOT NULL DEFAULT now() + interval '15 days', -- fin de l'essai (TRIAL_DAYS), prolongeable
   created_at          timestamptz NOT NULL DEFAULT now()
 );
@@ -248,6 +249,31 @@ CREATE TABLE campaign_deliveries (
   PRIMARY KEY (campaign_id, card_id)                     -- jamais deux fois le même message
 );
 
+CREATE TABLE offers (                                     -- offres limitées dans le temps (Pro)
+  id                uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  merchant_id       uuid NOT NULL REFERENCES merchants(id) ON DELETE CASCADE,
+  title             text NOT NULL,                       -- « -10 % ce week-end »
+  details           text,                                -- conditions
+  starts_at         timestamptz NOT NULL DEFAULT now(),
+  ends_at           timestamptz NOT NULL,
+  once_per_customer boolean NOT NULL DEFAULT true,
+  stopped_at        timestamptz,                         -- arrêtée avant la fin
+  created_at        timestamptz NOT NULL DEFAULT now()
+);
+CREATE INDEX offers_merchant_ends ON offers (merchant_id, ends_at);
+
+CREATE TABLE offer_uses (                                 -- journal des utilisations (jamais modifié)
+  id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  merchant_id     uuid NOT NULL REFERENCES merchants(id) ON DELETE CASCADE,
+  offer_id        uuid NOT NULL REFERENCES offers(id) ON DELETE CASCADE,
+  card_id         uuid NOT NULL REFERENCES cards(id) ON DELETE CASCADE,
+  staff_id        uuid REFERENCES staff(id),
+  idempotency_key text NOT NULL,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  UNIQUE (merchant_id, idempotency_key)
+);
+CREATE INDEX offer_uses_offer_card ON offer_uses (offer_id, card_id);
+
 CREATE TABLE subscriptions (
   merchant_id         uuid PRIMARY KEY REFERENCES merchants(id) ON DELETE CASCADE,
   stripe_sub_id       text UNIQUE,
@@ -359,7 +385,7 @@ BEGIN
     'stores','staff','devices','staff_sessions','programs','customers','cards','rewards',
     'transactions','checkin_requests','wallet_registrations','notification_quota',
     'campaigns','campaign_deliveries','otp_codes','pairing_codes','feature_flags',
-    'outbox_events','audit_logs','subscriptions','media','push_subscriptions'
+    'outbox_events','audit_logs','subscriptions','media','push_subscriptions','offers','offer_uses'
   ] LOOP
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', t);

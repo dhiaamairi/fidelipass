@@ -201,5 +201,13 @@
       "io": "Autocollant éloigné trop tôt : approchez-le à nouveau et ne bougez plus.",
       "failed": "Écriture impossible : l'autocollant est peut-être verrouillé ou trop petit."
     }
+  },
+  "offers": {
+    "title": "Offres en cours",
+    "use": "Utiliser",
+    "used": "Déjà utilisée",
+    "done": "Offre validée",
+    "until": "jusqu'au {date}",
+    "offline": "Les offres se valident avec internet."
   }
 }

@@ -13,6 +13,8 @@
   "SUBSCRIPTION_INACTIVE": "Abbonamento non attivo: dashboard in sola lettura",
   "TRIAL_EXPIRED": "Prova gratuita terminata: scegli un piano per modificare la dashboard",
   "SUBSCRIPTION_ACTIVE": "Un abbonamento è già attivo: cambia piano con « Gestisci il mio abbonamento »",
+  "OFFER_NOT_AVAILABLE": "Questa offerta non è più in corso",
+  "OFFER_ALREADY_USED": "Offerta già usata da questo cliente",
   "FORBIDDEN": "Azione riservata al titolare o al responsabile",
   "PIN_ALREADY_USED": "Questo PIN è già usato da un altro dipendente",
   "MERCHANT_NOT_FOUND": "Attività non trovata",

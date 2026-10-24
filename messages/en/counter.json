@@ -201,5 +201,13 @@
       "io": "Sticker moved away too soon: hold it against the tablet again and keep still.",
       "failed": "Couldn't write: the sticker may be locked or too small."
     }
+  },
+  "offers": {
+    "title": "Current offers",
+    "use": "Use",
+    "used": "Already used",
+    "done": "Offer validated",
+    "until": "until {date}",
+    "offline": "Offers are validated with an internet connection."
   }
 }

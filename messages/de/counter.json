@@ -201,5 +201,13 @@
       "io": "Aufkleber zu früh entfernt: Halten Sie ihn erneut ruhig an das Tablet.",
       "failed": "Schreiben nicht möglich: Der Aufkleber ist vielleicht gesperrt oder zu klein."
     }
+  },
+  "offers": {
+    "title": "Laufende Angebote",
+    "use": "Einlösen",
+    "used": "Bereits eingelöst",
+    "done": "Angebot bestätigt",
+    "until": "bis {date}",
+    "offline": "Angebote werden mit Internet bestätigt."
   }
 }

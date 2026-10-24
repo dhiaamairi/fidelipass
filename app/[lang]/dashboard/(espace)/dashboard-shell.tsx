@@ -17,6 +17,7 @@ import {
   PeopleIcon,
   QrCodeIcon,
   ShieldIcon,
+  SparklesIcon,
   TabletIcon,
   TicketIcon,
 } from "@/components/icons";
@@ -36,6 +37,7 @@ const NAV = [
   { href: "/dashboard", label: "nav.activity", Icon: ChartIcon },
   { href: "/dashboard/clients", label: "nav.customers", Icon: PeopleIcon },
   { href: "/dashboard/campagnes", label: "nav.campaigns", Icon: MegaphoneIcon },
+  { href: "/dashboard/offres", label: "nav.offers", Icon: SparklesIcon },
   { href: "/dashboard/automatisations", label: "nav.automations", Icon: BoltIcon },
   { href: "/dashboard/historique", label: "nav.history", Icon: ClockIcon },
   { href: "/dashboard/alertes", label: "nav.alerts", Icon: ShieldIcon },

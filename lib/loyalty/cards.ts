@@ -2,6 +2,7 @@
 import { and, desc, eq, isNull } from "drizzle-orm";
 import { ApiError, validationKey } from "@/lib/api/errors";
 import { merchantPlanWithinTx, planHas } from "@/lib/billing/plans";
+import { cardOffersWithinTx, type CardOffer } from "./offers";
 import { cards, customers, merchants, programs, staff, transactions } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { translator } from "@/lib/i18n/catalog";
@@ -21,6 +22,7 @@ export type CounterCardSheet = {
   programType: "stamps" | "points"; // points : le comptoir demande le montant
   askAmount: boolean; // tampons : champ « montant de l'achat » (option du commerçant)
   bonus: { multiplier: number; until: string | null; label: string } | null; // règle bonus en cours
+  offers: CardOffer[]; // offres limitées en cours, « déjà utilisée » pour les offres à usage unique
   recent: {
     transactionId: string;
     type: "earn" | "redeem" | "adjust";
@@ -91,6 +93,7 @@ export async function getCounterCard(merchantId: string, cardToken: string, loca
       // Points : montant indispensable. Tampons : montant facultatif pour le chiffre d'affaires (Pro).
       askAmount: card.programType === "points" || (card.askAmount && planHas(await merchantPlanWithinTx(tx), "revenue")),
       bonus: counterBonus(parseBonusRules(card.bonusRules), card.programType, card.timezone, locale),
+      offers: await cardOffersWithinTx(tx, card.id),
       recent: recent.map(({ voidedAt, ...op }) => ({ ...op, voided: voidedAt !== null })),
     };
   });

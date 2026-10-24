@@ -136,6 +136,8 @@
       "campaigns": "Campaigns (2 per week)",
       "referral": "Referral: the referrer and the friend both earn a bonus",
       "revenue": "Revenue and average basket (amount entered at the counter)",
+      "reviews": "Google review request on loyal customers' cards",
+      "offers": "Time-limited offers (10% off this weekend…)",
       "alerts": "Security alerts",
       "checkin": "Counter QR code or NFC stand: the customer scans or taps, the employee approves"
     },
@@ -157,8 +159,10 @@
         "intro": "Everything in Essential, plus:",
         "items": {
           "campaigns": "Campaigns: 2 messages a week on your customers' cards",
+          "offers": "Limited offers: \"10% off this weekend\", shown on the card and used at the counter",
           "segments": "Customer groups: loyal, at risk, close to a reward…",
           "referral": "Referral: your customers bring their friends, each one earns a bonus",
+          "reviews": "Google review request: a button on your regulars' cards",
           "revenue": "Revenue and average basket of your loyal customers",
           "alerts": "Security alerts: repeated stamps, unusual employee, locked tablet",
           "checkin": "Counter QR code that changes every 30 s, or NFC stand: the customer scans or taps, the employee approves",

@@ -13,6 +13,8 @@
   "SUBSCRIPTION_INACTIVE": "Abonnement niet actief: dashboard alleen-lezen",
   "TRIAL_EXPIRED": "Gratis proefperiode afgelopen: kies een formule om het dashboard te wijzigen",
   "SUBSCRIPTION_ACTIVE": "Er loopt al een abonnement: wijzig je formule via 'Mijn abonnement beheren'",
+  "OFFER_NOT_AVAILABLE": "Deze aanbieding loopt niet meer",
+  "OFFER_ALREADY_USED": "Aanbieding al gebruikt door deze klant",
   "FORBIDDEN": "Alleen de eigenaar of een manager mag dit doen",
   "PIN_ALREADY_USED": "Deze pincode wordt al door een andere medewerker gebruikt",
   "MERCHANT_NOT_FOUND": "Zaak niet gevonden",
