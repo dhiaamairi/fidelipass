@@ -37,6 +37,7 @@ CREATE TABLE merchants (
   automations         jsonb NOT NULL DEFAULT '{}',       -- messages automatiques (lib/dashboard/automations.ts)
   terms_accepted_at   timestamptz,                       -- conditions générales + sous-traitance acceptées
   terms_version       text,                              -- version acceptée (lib/legal/entity.ts)
+  trial_ends_at       timestamptz NOT NULL DEFAULT now() + interval '15 days', -- fin de l'essai (TRIAL_DAYS), prolongeable
   created_at          timestamptz NOT NULL DEFAULT now()
 );
 

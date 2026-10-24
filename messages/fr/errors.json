@@ -10,6 +10,7 @@
   "INVALID_PIN": "Code PIN incorrect",
   "DEVICE_LOCKED": "Trop d'essais : appareil bloqué quelques minutes",
   "SUBSCRIPTION_INACTIVE": "Abonnement inactif : tableau de bord en lecture seule",
+  "TRIAL_EXPIRED": "Essai gratuit terminé : choisissez une offre pour modifier le tableau de bord",
   "FORBIDDEN": "Action réservée au patron ou au manager",
   "PIN_ALREADY_USED": "Ce code PIN est déjà utilisé par un autre employé",
   "MERCHANT_NOT_FOUND": "Commerce introuvable",

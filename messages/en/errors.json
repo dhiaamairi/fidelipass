@@ -10,6 +10,7 @@
   "INVALID_PIN": "Incorrect PIN",
   "DEVICE_LOCKED": "Too many attempts: device locked for a few minutes",
   "SUBSCRIPTION_INACTIVE": "Subscription inactive: dashboard is read-only",
+  "TRIAL_EXPIRED": "Free trial ended: choose a plan to make changes in the dashboard",
   "FORBIDDEN": "Only the owner or a manager can do this",
   "PIN_ALREADY_USED": "This PIN is already used by another employee",
   "MERCHANT_NOT_FOUND": "Business not found",

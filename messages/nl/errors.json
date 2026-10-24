@@ -10,6 +10,7 @@
   "INVALID_PIN": "Onjuiste pincode",
   "DEVICE_LOCKED": "Te veel pogingen: apparaat enkele minuten geblokkeerd",
   "SUBSCRIPTION_INACTIVE": "Abonnement niet actief: dashboard alleen-lezen",
+  "TRIAL_EXPIRED": "Gratis proefperiode afgelopen: kies een formule om het dashboard te wijzigen",
   "FORBIDDEN": "Alleen de eigenaar of een manager mag dit doen",
   "PIN_ALREADY_USED": "Deze pincode wordt al door een andere medewerker gebruikt",
   "MERCHANT_NOT_FOUND": "Zaak niet gevonden",

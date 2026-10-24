@@ -151,3 +151,16 @@ Alerte Sentry « Écart de solde détecté » (tâche `balance-reconcile`, 3 h d
    - **le journal lui-même est faux** (passage manquant ou en trop) : ajustement depuis le tableau
      de bord, avec une raison explicite. Jamais de DELETE ni d'UPDATE dans `transactions`.
 4. Relancer `npm run db:reconcile` : 0 écart attendu.
+
+## 9. Prolonger l'essai d'un commerce (pilote gratuit)
+
+L'essai gratuit (15 jours, `TRIAL_DAYS`) commence à l'inscription ; passé `merchants.trial_ends_at`
+sans offre choisie, le tableau de bord passe en lecture seule (le comptoir et les cartes continuent).
+Pour un commerce du pilote, repousser la date, avec la connexion administrateur :
+
+```sql
+UPDATE merchants SET trial_ends_at = '2027-01-31 23:59:59+01' WHERE slug = 'nom-du-commerce';
+```
+
+Le commerçant voit la nouvelle date au prochain chargement du tableau de bord. S'il choisit une
+offre avant cette date, Stripe ne le fait payer qu'à partir d'elle (au moins 48 h plus tard).

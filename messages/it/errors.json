@@ -10,6 +10,7 @@
   "INVALID_PIN": "PIN errato",
   "DEVICE_LOCKED": "Troppi tentativi: dispositivo bloccato per qualche minuto",
   "SUBSCRIPTION_INACTIVE": "Abbonamento non attivo: dashboard in sola lettura",
+  "TRIAL_EXPIRED": "Prova gratuita terminata: scegli un piano per modificare la dashboard",
   "FORBIDDEN": "Azione riservata al titolare o al responsabile",
   "PIN_ALREADY_USED": "Questo PIN è già usato da un altro dipendente",
   "MERCHANT_NOT_FOUND": "Attività non trovata",

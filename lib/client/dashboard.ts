@@ -23,6 +23,8 @@ export type Account = {
     currentPeriodEnd: string | null;
     trialEnd: string | null;
   } | null;
+  // Essai gratuit commencé à l'inscription ; null dès qu'une offre est choisie (abonnement Stripe).
+  trial: { endsAt: string; expired: boolean } | null;
   // Offre en vigueur (sans abonnement : Pro) et ce qu'elle comprend.
   plan: Plan;
   features: Feature[];
@@ -272,15 +274,25 @@ export function hasFeature(account: Pick<Account, "features">, feature: Feature)
   return account.features.includes(feature);
 }
 
-export function subscriptionLabel(subscription: Account["subscription"], t: Translator<"common">): string {
-  if (!subscription) return t("labels.noSubscription");
+export function subscriptionLabel(subscription: Account["subscription"], t: Translator<"common">, trial: Account["trial"] = null): string {
+  if (!subscription) {
+    if (!trial) return t("labels.noSubscription");
+    return trial.expired ? t("labels.trialEnded") : t("labels.trialUntil", { date: formatDate(trial.endsAt, t.locale) });
+  }
   const status: SubscriptionStatus = subscription.status;
   return t("labels.planStatus", { plan: planName(subscription.plan, t), status: t(`labels.subscriptionStatus.${status}`) });
 }
 
-// SPEC §10 : paused/canceled → tableau de bord en lecture seule (comptoir et cartes toujours actifs).
-export function isReadOnly(subscription: Account["subscription"]): boolean {
-  return subscription?.status === "paused" || subscription?.status === "canceled";
+// SPEC §10 : paused/canceled, ou essai terminé sans offre choisie → tableau de bord en lecture
+// seule (comptoir et cartes toujours actifs).
+export function isReadOnly(subscription: Account["subscription"], trial: Account["trial"] = null): boolean {
+  if (!subscription) return trial?.expired ?? false;
+  return subscription.status === "paused" || subscription.status === "canceled";
+}
+
+// Jours d'essai restants, arrondis au jour supérieur (« plus qu'un jour » jusqu'à la dernière heure).
+export function trialDaysLeft(trial: NonNullable<Account["trial"]>, now: number = Date.now()): number {
+  return Math.max(0, Math.ceil((new Date(trial.endsAt).getTime() - now) / 86_400_000));
 }
 
 // ---------------------------------------------------------------------

@@ -25,6 +25,7 @@ import {
   unique,
   uuid,
 } from "drizzle-orm/pg-core";
+import { TRIAL_DAYS } from "../billing/offer";
 
 // ---------------------------------------------------------------------
 // 1. Types
@@ -72,6 +73,12 @@ export const merchants = pgTable("merchants", {
   // Acceptation des conditions générales et de l'accord de sous-traitance à la création du compte.
   termsAcceptedAt: timestamp("terms_accepted_at", { withTimezone: true }),
   termsVersion: text("terms_version"),
+  // Fin de l'essai gratuit : TRIAL_DAYS après l'inscription, posée par la base. Prolongeable à la main
+  // pour un commerce du pilote (docs/RUNBOOK.md). Sans abonnement passé cette date : tableau de bord
+  // en lecture seule et relances arrêtées ; le comptoir et les cartes continuent (règle 8).
+  trialEndsAt: timestamp("trial_ends_at", { withTimezone: true })
+    .notNull()
+    .default(sql.raw(`now() + interval '${TRIAL_DAYS} days'`)),
   createdAt: createdAt(),
 });
 

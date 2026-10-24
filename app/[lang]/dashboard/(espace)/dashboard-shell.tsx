@@ -23,7 +23,7 @@ import {
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Button, EmptyState, PageSpinner, PRESSABLE } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { isReadOnly, subscriptionLabel, type Account } from "@/lib/client/dashboard";
+import { formatDate, isReadOnly, subscriptionLabel, trialDaysLeft, type Account } from "@/lib/client/dashboard";
 import { supabaseBrowser } from "@/lib/client/supabase";
 import { useApiData } from "@/lib/client/use-api-data";
 import { useT } from "@/lib/i18n/client";
@@ -86,7 +86,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }
 
   const data = account.data;
-  const readOnly = isReadOnly(data.subscription);
+  const readOnly = isReadOnly(data.subscription, data.trial);
   const onAuthError = (error: unknown) => {
     if (error instanceof ApiClientError && error.status === 401) {
       account.reload();
@@ -98,13 +98,27 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <DashboardContext value={{ account: data, readOnly, reloadAccount: account.reload, onAuthError }}>
       <div className="flex flex-1 flex-col md:flex-row">
-        <Navigation merchantName={data.merchant.name} slug={data.merchant.slug} footer={subscriptionLabel(data.subscription, common)} />
+        <Navigation merchantName={data.merchant.name} slug={data.merchant.slug} footer={subscriptionLabel(data.subscription, common, data.trial)} />
         <div className="flex min-w-0 flex-1 flex-col">
           {readOnly && (
             <div className="bg-warning-soft px-4 py-3 text-sm text-warning print:hidden md:px-8">
-              {data.subscription?.status === "paused" ? t("shell.readOnlyPaused") : t("shell.readOnlyCanceled")}{" "}
+              {data.trial?.expired
+                ? t("shell.trialEnded")
+                : data.subscription?.status === "paused"
+                  ? t("shell.readOnlyPaused")
+                  : t("shell.readOnlyCanceled")}{" "}
               <Link href="/dashboard/abonnement" className="font-semibold underline underline-offset-2">
-                {t("shell.reactivate")}
+                {data.trial?.expired ? t("shell.chooseOffer") : t("shell.reactivate")}
+              </Link>
+            </div>
+          )}
+          {data.trial && !data.trial.expired && (
+            <div
+              className={`px-4 py-3 text-sm print:hidden md:px-8 ${trialDaysLeft(data.trial) <= 3 ? "bg-warning-soft text-warning" : "bg-fill text-ink"}`}
+            >
+              {t("shell.trialLeft", { count: trialDaysLeft(data.trial), date: formatDate(data.trial.endsAt, t.locale) })}{" "}
+              <Link href="/dashboard/abonnement" className="font-semibold underline underline-offset-2">
+                {t("shell.chooseOffer")}
               </Link>
             </div>
           )}

@@ -12,7 +12,6 @@ import { reportMessage } from "@/lib/monitoring";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
 import { formatDate } from "@/lib/i18n/format";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
-import { TRIAL_DAYS } from "./offer";
 import { stripeClient } from "./stripe-client";
 
 export type Plan = "essential" | "pro";
@@ -26,16 +25,19 @@ const PRICE_ENV: Record<Plan, Record<BillingInterval, string>> = {
 
 // Client Stripe du commerce : réutilisé s'il existe, sinon créé (clé d'idempotence Stripe :
 // deux clics simultanés ne créent pas deux clients) et enregistré AVANT d'ouvrir une session.
-async function ensureStripeCustomer(merchantId: string): Promise<{ customerId: string; hadSubscription: boolean }> {
+type BillingCustomer = { customerId: string; hadSubscription: boolean; trialEndsAt: Date };
+
+async function ensureStripeCustomer(merchantId: string): Promise<BillingCustomer> {
   const merchant = await withMerchant(merchantId, async (tx) => {
     const [row] = await tx
-      .select({ name: merchants.name, email: merchants.ownerEmail, customerId: merchants.stripeCustomerId })
+      .select({ name: merchants.name, email: merchants.ownerEmail, customerId: merchants.stripeCustomerId, trialEndsAt: merchants.trialEndsAt })
       .from(merchants);
     const [subscription] = await tx.select({ id: subscriptions.merchantId }).from(subscriptions);
     return row ? { ...row, hadSubscription: Boolean(subscription) } : null;
   });
   if (!merchant) throw new ApiError(401, "UNAUTHENTICATED");
-  if (merchant.customerId) return { customerId: merchant.customerId, hadSubscription: merchant.hadSubscription };
+  const { hadSubscription, trialEndsAt } = merchant;
+  if (merchant.customerId) return { customerId: merchant.customerId, hadSubscription, trialEndsAt };
   const customer = await stripeClient().customers.create(
     { email: merchant.email, name: merchant.name, metadata: { merchant_id: merchantId } },
     { idempotencyKey: `customer-${merchantId}` },
@@ -43,7 +45,17 @@ async function ensureStripeCustomer(merchantId: string): Promise<{ customerId: s
   await withMerchant(merchantId, (tx) =>
     tx.update(merchants).set({ stripeCustomerId: customer.id }).where(eq(merchants.id, merchantId)),
   );
-  return { customerId: customer.id, hadSubscription: merchant.hadSubscription };
+  return { customerId: customer.id, hadSubscription, trialEndsAt };
+}
+
+// L'essai commence à l'inscription (merchants.trial_ends_at) : l'abonnement choisi pendant l'essai
+// le termine à la même date, sans nouveaux TRIAL_DAYS. Stripe exige au moins 48 h d'essai restant ;
+// en deçà, ou si le commerce a déjà eu un abonnement, le premier paiement a lieu tout de suite.
+const STRIPE_MIN_TRIAL_MS = 48 * 3600 * 1000;
+
+export function stripeTrialEnd(trialEndsAt: Date, hadSubscription: boolean, now: number = Date.now()): number | null {
+  if (hadSubscription || trialEndsAt.getTime() - now < STRIPE_MIN_TRIAL_MS) return null;
+  return Math.floor(trialEndsAt.getTime() / 1000);
 }
 
 // Stripe non configuré (développement local, ou oubli en production) : refus clair plutôt
@@ -62,7 +74,8 @@ export async function createCheckoutSession(
 ): Promise<{ url: string }> {
   requireBilling(PRICE_ENV[input.plan][input.interval]);
   const price = requireEnv(PRICE_ENV[input.plan][input.interval]);
-  const { customerId, hadSubscription } = await ensureStripeCustomer(merchantId);
+  const { customerId, hadSubscription, trialEndsAt } = await ensureStripeCustomer(merchantId);
+  const trialEnd = stripeTrialEnd(trialEndsAt, hadSubscription);
   const appUrl = requireEnv("APP_URL");
   const session = await stripeClient().checkout.sessions.create({
     mode: "subscription",
@@ -71,11 +84,11 @@ export async function createCheckoutSession(
     payment_method_collection: "if_required", // essai sans carte bancaire
     locale,
     subscription_data: {
-      // L'essai (TRIAL_DAYS) n'est offert qu'une fois par commerce. Sans moyen de paiement à la
+      // Reste de l'essai gratuit, offert une seule fois par commerce. Sans moyen de paiement à la
       // fin de l'essai, l'abonnement passe en pause (comptoir et cartes restent actifs).
-      ...(hadSubscription
+      ...(trialEnd === null
         ? {}
-        : { trial_period_days: TRIAL_DAYS, trial_settings: { end_behavior: { missing_payment_method: "pause" as const } } }),
+        : { trial_end: trialEnd, trial_settings: { end_behavior: { missing_payment_method: "pause" as const } } }),
       // Le metadata de la session n'est PAS recopié sur l'abonnement : celui-ci l'est.
       metadata: { merchant_id: merchantId, plan: input.plan, interval: input.interval },
     },

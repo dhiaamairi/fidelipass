@@ -65,7 +65,7 @@
     },
     "s4": {
       "title": "4. Preise, Testphase und Zahlung",
-      "p1": "Die geltenden Preise sind auf der Website und im Bereich Abonnement in Euro ohne Steuern angegeben. Eine kostenlose {trialDays}-tägige Testphase wird einmal pro Geschäft angeboten. Während einer schriftlich angekündigten kostenlosen Pilotphase ist keine Zahlung fällig.",
+      "p1": "Die geltenden Preise sind auf der Website und im Bereich Abonnement in Euro ohne Steuern angegeben. Eine kostenlose {trialDays}-tägige Testphase ohne Kreditkarte beginnt mit der Erstellung des Kontos; sie wird einmal pro Geschäft angeboten. Ist am Ende der Testphase kein Tarif gewählt, ist das Dashboard nur noch lesbar; die Theke und die Karten der Kunden funktionieren weiter. Ein während der Testphase gewählter Tarif wird erst ab ihrem Ende berechnet. Während einer schriftlich angekündigten kostenlosen Pilotphase ist keine Zahlung fällig.",
       "p2": "Das Abonnement ist monatlich oder jährlich und im Voraus per Karte oder SEPA-Lastschrift über unseren Zahlungsdienstleister Stripe zu zahlen; FidéliPass sieht niemals Kartendaten. Es verlängert sich automatisch zu jedem Fälligkeitstermin. Rechnungen sind über den Bereich Abonnement abrufbar.",
       "p3": "Bei Zahlungsverzug fallen von Rechts wegen Verzugszinsen in Höhe des Dreifachen des französischen gesetzlichen Zinssatzes sowie eine Pauschale von 40 € für Beitreibungskosten an (Artikel L. 441-10 des französischen Handelsgesetzbuchs). Bei Nichtzahlung werden Änderungen im Dashboard und Kampagnen bis zur Begleichung ausgesetzt; die Theke und die Karten der Kunden funktionieren weiter."
     },

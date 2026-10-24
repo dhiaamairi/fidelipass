@@ -100,6 +100,8 @@
       "pro": "Pro"
     },
     "noSubscription": "Nessun abbonamento per ora",
+    "trialUntil": "Prova gratuita · fino al {date}",
+    "trialEnded": "Prova gratuita terminata",
     "subscriptionStatus": {
       "trialing": "prova gratuita",
       "active": "attivo",

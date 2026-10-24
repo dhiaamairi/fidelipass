@@ -65,7 +65,7 @@
     },
     "s4": {
       "title": "4. Prices, trial and payment",
-      "p1": "Current prices are shown on the website and in the Subscription area, in euros excluding taxes. A free {trialDays}-day trial is offered once per business. During a free pilot phase announced in writing, no payment is due.",
+      "p1": "Current prices are shown on the website and in the Subscription area, in euros excluding taxes. A free {trialDays}-day trial, with no bank card, starts when the account is created; it is offered once per business. At the end of the trial, if no plan has been chosen, the dashboard becomes read-only; the counter and Customers' cards keep working. A plan chosen during the trial is only billed from its end. During a free pilot phase announced in writing, no payment is due.",
       "p2": "The subscription is monthly or yearly, payable in advance by card or SEPA direct debit through our payment provider Stripe; FidéliPass never sees card details. It renews automatically at each due date. Invoices are available from the Subscription area.",
       "p3": "Any late payment automatically incurs penalties equal to three times the French statutory interest rate and a fixed recovery fee of €40 (article L. 441-10 of the French Commercial Code). If a payment remains unpaid, writing in the dashboard and campaigns are suspended until it is settled; the counter and Customers' cards keep working."
     },

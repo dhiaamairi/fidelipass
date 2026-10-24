@@ -10,6 +10,7 @@
   "INVALID_PIN": "Falsche PIN",
   "DEVICE_LOCKED": "Zu viele Versuche: Gerät für einige Minuten gesperrt",
   "SUBSCRIPTION_INACTIVE": "Abo inaktiv: Dashboard nur lesbar",
+  "TRIAL_EXPIRED": "Kostenloser Test beendet: Wählen Sie einen Tarif, um das Dashboard zu bearbeiten",
   "FORBIDDEN": "Nur der Inhaber oder ein Manager darf das",
   "PIN_ALREADY_USED": "Diese PIN wird bereits von einem anderen Mitarbeiter verwendet",
   "MERCHANT_NOT_FOUND": "Geschäft nicht gefunden",

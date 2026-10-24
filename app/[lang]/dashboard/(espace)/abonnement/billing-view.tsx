@@ -4,7 +4,6 @@ import { useEffect, useEffectEvent, useState } from "react";
 import { CheckIcon, XMarkIcon } from "@/components/icons";
 import { SegmentedControl } from "@/components/segmented-control";
 import { Alert, Button, Card } from "@/components/ui";
-import { TRIAL_DAYS } from "@/lib/billing/offer";
 import { api, errorText } from "@/lib/client/api";
 import {
   formatDate,
@@ -59,8 +58,12 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
     }
   }
 
-  // Sans abonnement ou résilié : choix d'une offre. Sinon : portail Stripe (carte, factures, offre).
-  const choosing = !subscription || subscription.status === "canceled";
+  // Sans abonnement, résilié ou en pause (essai Stripe fini sans moyen de paiement) : choix d'une
+  // offre. Portail Stripe (carte, factures, offre) dès qu'un abonnement existe et n'est pas résilié.
+  const choosing = !subscription || subscription.status === "canceled" || subscription.status === "paused";
+  const portal = subscription !== null && subscription.status !== "canceled";
+  const trial = account.trial;
+  const inTrial = trial !== null && !trial.expired; // l'offre choisie maintenant démarre à la fin de l'essai
   return (
     <>
       <div>
@@ -73,15 +76,19 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
 
       <Card className="flex flex-col gap-2">
         <p className="text-sm font-medium text-muted">{t("billing.current")}</p>
-        <p className="text-2xl font-semibold">{subscriptionLabel(subscription, common)}</p>
-        {!subscription && <p className="text-sm">{t("billing.allProOpen")}</p>}
+        <p className="text-2xl font-semibold">{subscriptionLabel(subscription, common, trial)}</p>
+        {trial && (
+          <p className="text-sm">
+            {trial.expired ? t("billing.trialOver") : t("billing.trialRunning", { date: formatDate(trial.endsAt, t.locale) })}
+          </p>
+        )}
         {subscription?.status === "trialing" && subscription.trialEnd && <p className="text-sm">{t("billing.trialUntil", { date: formatDate(subscription.trialEnd, t.locale) })}</p>}
         {subscription && subscription.status !== "trialing" && subscription.currentPeriodEnd && (
           <p className="text-sm">
             {t(subscription.status === "canceled" ? "billing.accessEnds" : "billing.nextPayment", { date: formatDate(subscription.currentPeriodEnd, t.locale) })}
           </p>
         )}
-        {!choosing && (
+        {portal && (
           <Button variant="secondary" className="mt-2 self-start" onClick={() => go("portal")} loading={pending === "portal"}>
             {t("billing.manage")}
           </Button>
@@ -116,10 +123,10 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
                     </p>
                   )}
                 </div>
-                {!subscription && (
+                {trial && !trial.expired && (
                   <p className="flex items-center gap-2 text-sm text-muted">
                     <CheckIcon className="size-4 text-success" strokeWidth={2.5} />
-                    {t("billing.trialNoCard", { days: TRIAL_DAYS })}
+                    {t("billing.trialKeeps", { date: formatDate(trial.endsAt, t.locale) })}
                   </p>
                 )}
                 <div className="flex flex-col gap-2 border-t border-line pt-4">
@@ -134,13 +141,13 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
                   </ul>
                 </div>
                 <Button size="lg" onClick={() => go(plan.id)} loading={pending === plan.id} disabled={pending !== null} className="mt-auto">
-                  {subscription ? t("billing.pick") : t("billing.tryFree")}
+                  {inTrial ? t("billing.tryFree") : t("billing.pick")}
                 </Button>
               </Card>
             ))}
           </div>
           <p className="text-xs text-muted">
-            {subscription ? t("billing.paymentInfo") : t("billing.paymentInfoTrial")}
+            {inTrial ? t("billing.paymentInfoTrial") : t("billing.paymentInfo")}
           </p>
         </>
       )}

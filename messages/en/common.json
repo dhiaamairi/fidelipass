@@ -100,6 +100,8 @@
       "pro": "Pro"
     },
     "noSubscription": "No subscription yet",
+    "trialUntil": "Free trial · until {date}",
+    "trialEnded": "Free trial ended",
     "subscriptionStatus": {
       "trialing": "free trial",
       "active": "active",

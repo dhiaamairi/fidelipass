@@ -65,7 +65,7 @@
     },
     "s4": {
       "title": "4. Prijzen, proefperiode en betaling",
-      "p1": "De geldende prijzen staan op de website en in de omgeving Abonnement, in euro exclusief belastingen. Een gratis proefperiode van {trialDays} dagen wordt één keer per zaak aangeboden. Tijdens een schriftelijk aangekondigde gratis pilotfase is geen betaling verschuldigd.",
+      "p1": "De geldende prijzen staan op de website en in de omgeving Abonnement, in euro exclusief belastingen. Een gratis proefperiode van {trialDays} dagen, zonder bankkaart, begint bij het aanmaken van het account; ze wordt één keer per zaak aangeboden. Is er aan het einde van de proefperiode geen formule gekozen, dan wordt het dashboard alleen-lezen; de toonbank en de kaarten van de Klanten blijven werken. Een formule die tijdens de proefperiode wordt gekozen, wordt pas vanaf het einde ervan gefactureerd. Tijdens een schriftelijk aangekondigde gratis pilotfase is geen betaling verschuldigd.",
       "p2": "Het abonnement is maandelijks of jaarlijks, vooraf te betalen met kaart of SEPA-incasso via onze betaaldienstverlener Stripe; FidéliPass ziet nooit kaartgegevens. Het wordt bij elke vervaldag automatisch verlengd. Facturen zijn beschikbaar via de omgeving Abonnement.",
       "p3": "Bij te late betaling zijn van rechtswege boetes verschuldigd gelijk aan drie keer de Franse wettelijke rente en een forfaitaire vergoeding van € 40 voor invorderingskosten (artikel L. 441-10 van het Franse Wetboek van Koophandel). Bij een onbetaalde factuur worden wijzigingen in het dashboard en campagnes opgeschort tot betaling; de toonbank en de kaarten van de Klanten blijven werken."
     },

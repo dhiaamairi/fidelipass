@@ -749,13 +749,18 @@ Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.
   `customer.subscription.trial_will_end` (outbox email à `merchants.owner_email`).
 - Statuts Stripe → `sub_status` : `incomplete` → `past_due`, `unpaid` → `paused`,
   `incomplete_expired` → `canceled`. Fin de période lue sur la ligne d'abonnement (API Stripe récente).
-- Essai de 15 jours (`TRIAL_DAYS` dans `lib/billing/offer.ts`, décision du 2026-10-24 : pas plus)
-  offert une seule fois (pas d'essai si le commerce a déjà eu un abonnement). Les textes affichés
-  reçoivent la durée en variable (`{days}`, `{trialDays}` dans les conditions).
+- Essai de 15 jours (`TRIAL_DAYS` dans `lib/billing/offer.ts`, décision du 2026-10-24 : pas plus),
+  **commencé à l'inscription** : `merchants.trial_ends_at` (défaut base `now() + 15 days`, prolongeable
+  à la main pour un commerce du pilote, docs/RUNBOOK.md §9). Une offre choisie pendant l'essai le
+  termine à la même date (`subscription_data.trial_end`, s'il reste au moins 48 h, minimum Stripe) ;
+  sinon, ou si le commerce a déjà eu un abonnement, le premier paiement a lieu tout de suite. Les
+  textes affichés reçoivent la durée en variable (`{days}`, `{trialDays}` dans les conditions).
 - Webhook : marquage `processed_webhooks` et traitement dans la **même transaction** ; événement d'un
   client Stripe inconnu ou non géré → ignoré (200), pour que Stripe ne réessaie pas indéfiniment.
 - Emails au patron : Brevo `POST /v3/smtp/email` (`EMAIL_PROVIDER_API_KEY`, expéditeur `EMAIL_FROM`).
-- Commerce **sans abonnement** (Checkout pas encore fait) : écritures autorisées (à confirmer).
+- Commerce **sans abonnement** (Checkout pas encore fait) : tout est permis jusqu'à `trial_ends_at` ;
+  ensuite dashboard en lecture seule (402 `TRIAL_EXPIRED`) et relances arrêtées, comme `paused`.
+  `GET /dashboard/account` renvoie `trial: { endsAt, expired }` (null dès qu'un abonnement existe).
 - Écritures toujours permises même `paused|canceled` : facturation (pour régulariser) et
   suppression d'un client (obligation RGPD).
 - Droits : `trialing|active|past_due` → tout ; `paused|canceled` → dashboard en lecture seule,

@@ -4,6 +4,7 @@ import { asc, eq } from "drizzle-orm";
 import { ApiError, validationKey } from "@/lib/api/errors";
 import type { OwnerUser } from "@/lib/auth/owner";
 import { effectivePlan, planFeatures, STAFF_LIMIT } from "@/lib/billing/plans";
+import { merchantAccessWithinTx } from "@/lib/billing/subscription";
 import { integrationStatus } from "@/lib/system/integrations";
 import { findMerchantByOwnerUserId, findMerchantBySlug } from "@/lib/db/admin";
 import { isUniqueViolation } from "@/lib/db/errors";
@@ -148,9 +149,12 @@ export async function getAccount(merchantId: string) {
       .from(subscriptions);
     // Offre en vigueur et ce qu'elle comprend : le tableau de bord affiche les fonctions Pro verrouillées.
     const plan = effectivePlan(subscription);
+    // Essai gratuit posé à l'inscription : affiché tant qu'aucune offre n'est choisie.
+    const access = await merchantAccessWithinTx(tx);
     return {
       merchant,
       subscription: subscription ?? null,
+      trial: subscription ? null : { endsAt: access.trialEndsAt, expired: access.trialExpired },
       plan,
       features: planFeatures(plan),
       staffLimit: STAFF_LIMIT[plan],
