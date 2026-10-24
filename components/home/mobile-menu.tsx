@@ -7,7 +7,13 @@ import { useEffect, useRef } from "react";
 import { MenuIcon, XMarkIcon } from "@/components/icons";
 import { PRESSABLE } from "@/components/ui";
 
-export function MobileMenu({ links }: { links: { href: string; label: string }[] }) {
+export function MobileMenu({
+  links,
+  labels,
+}: {
+  links: { href: string; label: string }[];
+  labels: { menu: string; sections: string; merchantArea: string };
+}) {
   const menu = useRef<HTMLDetailsElement>(null);
   const close = () => menu.current?.removeAttribute("open");
 
@@ -27,14 +33,14 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
   return (
     <details ref={menu} className="group relative lg:hidden">
       <summary
-        aria-label="Menu"
+        aria-label={labels.menu}
         className={`flex size-10 cursor-pointer list-none items-center justify-center rounded-[10px] text-ink hover:bg-fill [&::-webkit-details-marker]:hidden ${PRESSABLE}`}
       >
         <MenuIcon className="size-6 group-open:hidden" />
         <XMarkIcon className="hidden size-6 group-open:block" />
       </summary>
       <nav
-        aria-label="Sections de la page"
+        aria-label={labels.sections}
         className="animate-fade-up absolute top-12 right-0 flex w-64 flex-col rounded-2xl bg-surface p-2 shadow-[var(--elevation-raised)] ring-1 ring-line"
       >
         {links.map((link) => (
@@ -43,7 +49,7 @@ export function MobileMenu({ links }: { links: { href: string; label: string }[]
           </a>
         ))}
         <Link href="/dashboard" onClick={close} className="mt-1 rounded-xl bg-ink px-3 py-2.5 text-center text-[15px] font-semibold text-surface">
-          Espace commerçant
+          {labels.merchantArea}
         </Link>
       </nav>
     </details>

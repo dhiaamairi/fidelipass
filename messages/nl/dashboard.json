@@ -1,0 +1,663 @@
+{
+  "defaults": {
+    "rewardLabel": "Gratis beloning",
+    "programName": "Klantenkaart"
+  },
+  "meta": {
+    "title": "Dashboard",
+    "login": "Inloggen",
+    "billing": "Abonnement",
+    "poster": "QR-affiche",
+    "devices": "Apparaten en winkels",
+    "customers": "Klanten",
+    "team": "Team",
+    "program": "Spaarprogramma",
+    "customer": "Klantfiche",
+    "alerts": "Meldingen",
+    "automations": "Automatiseringen",
+    "campaigns": "Campagnes",
+    "history": "Geschiedenis",
+    "settings": "Instellingen"
+  },
+  "nav": {
+    "activity": "Activiteit",
+    "customers": "Klanten",
+    "program": "Programma",
+    "team": "Team",
+    "devices": "Apparaten",
+    "billing": "Abonnement",
+    "label": "Dashboardnavigatie",
+    "campaigns": "Campagnes",
+    "automations": "Automatiseringen",
+    "history": "Geschiedenis",
+    "alerts": "Meldingen",
+    "settings": "Instellingen"
+  },
+  "shell": {
+    "redirecting": "Doorsturen naar inloggen…",
+    "unavailable": "Dashboard niet beschikbaar",
+    "readOnlyPaused": "Abonnement gepauzeerd: het dashboard is alleen-lezen. De kassa en de kaarten van je klanten blijven werken.",
+    "readOnlyCanceled": "Abonnement opgezegd: het dashboard is alleen-lezen. De kassa en de kaarten van je klanten blijven werken.",
+    "reactivate": "Heractiveren",
+    "paymentFailed": "De laatste betaling is mislukt.",
+    "updatePayment": "Betaalmethode bijwerken",
+    "signOut": "Uitloggen",
+    "myPage": "Mijn inschrijfpagina",
+    "poster": "QR-affiche om te printen"
+  },
+  "login": {
+    "title": "Ondernemersruimte",
+    "subtitle": "Geen wachtwoord: ontvang een inloglink per e-mail.",
+    "tooMany": "Te veel aanvragen: wacht een minuut voordat je een nieuwe link vraagt.",
+    "sendFailed": "Versturen niet gelukt. Controleer het adres en probeer het opnieuw.",
+    "linkExpired": "Deze inloglink is verlopen of al gebruikt. Vraag een nieuwe aan.",
+    "notConfigured": "Inloggen niet beschikbaar: Supabase is niet geconfigureerd ({url} en {key}).",
+    "checkInbox": "Controleer je mailbox",
+    "sentTo": "Er is zojuist een inloglink gestuurd naar <b>{email}</b>. Open hem op dit apparaat, in deze browser.",
+    "otherAddress": "Een ander adres gebruiken",
+    "email": "E-mailadres",
+    "submit": "Mijn inloglink ontvangen",
+    "newHere": "Nieuw bij FidéliPass? Dezelfde link maakt je account aan, met 30 dagen gratis proefperiode."
+  },
+  "create": {
+    "welcome": "Welkom bij FidéliPass",
+    "title": "Maak je klantenkaart",
+    "subtitle": "Twee minuten volstaan. Alles blijft later aanpasbaar.",
+    "nameMin": "Minimaal 2 tekens",
+    "slugChars": "Kleine letters, cijfers en koppeltekens",
+    "merchantName": "Naam van de zaak",
+    "merchantNamePlaceholder": "Kapper in het Centrum",
+    "slug": "Adres van je pagina",
+    "slugHint": "Je klanten schrijven zich in op {url}. Laat leeg om het uit de naam te maken.",
+    "slugExample": "naam-van-de-zaak",
+    "slugPlaceholder": "kapper-in-het-centrum",
+    "address": "Adres van de winkel",
+    "optional": "Optioneel.",
+    "reward": "Beloning",
+    "rewardPlaceholder": "Een gratis knipbeurt",
+    "stamps": "Stempels",
+    "acceptTerms": "Ik aanvaard de <terms>voorwaarden</terms> en de <dpa>verwerkersovereenkomst</dpa> van FidéliPass.",
+    "submit": "Mijn zaak aanmaken"
+  },
+  "overview": {
+    "periods": {
+      "7": "7 dagen",
+      "30": "30 dagen",
+      "90": "90 dagen"
+    },
+    "period": "Periode",
+    "title": "Activiteit",
+    "subtitle": "Wat er gebeurt bij {merchant}.",
+    "visits": "Bezoeken",
+    "overDays": "over {days} dagen",
+    "newCustomers": "Nieuwe klanten",
+    "total": "{count} in totaal",
+    "rewards": "Gegeven beloningen",
+    "returnRate": "Terugkeerpercentage",
+    "returnRateHint": "teruggekomen klanten, 30 dagen",
+    "revenue": "Omzet",
+    "revenueHint": "{count} bezoeken met bedrag van {visits}",
+    "revenueEmpty": "Vul het bedrag in aan de kassa om het te volgen",
+    "averageBasket": "Gemiddelde besteding",
+    "atRisk": "Klanten om te herinneren",
+    "seeAll": "Alles bekijken",
+    "atRiskHint": "Al meer dan 30 dagen niet teruggekomen.",
+    "nobodyAtRisk": "Voorlopig niemand: je klanten komen terug.",
+    "team": "Activiteit van het team",
+    "teamHint": "Gegeven stempels over 7 dagen (zonder welkomststempels).",
+    "noStaff": "Geen actieve medewerker.",
+    "addStaff": "Een medewerker toevoegen",
+    "earns": {
+      "one": "{count} stempel",
+      "other": "{count} stempels"
+    },
+    "voids": {
+      "one": "{count} annulering",
+      "other": "{count} annuleringen"
+    },
+    "unusual": "ongewoon",
+    "unusualAlert": "Ongewone activiteit: meer dan 3 keer het gemiddelde van de andere medewerkers. Controleer de laatste handelingen."
+  },
+  "billing": {
+    "monthly": "Maandelijks",
+    "yearly": "Jaarlijks",
+    "title": "Abonnement",
+    "subtitle": "De kassa en de kaarten van je klanten werken altijd, ook bij een mislukte betaling.",
+    "thanks": "Bedankt! Je abonnement is geregistreerd; de status wordt binnen enkele seconden bijgewerkt.",
+    "current": "Huidig abonnement",
+    "trialUntil": "Gratis proefperiode tot {date}.",
+    "accessEnds": "Einde van de toegang: {date}",
+    "nextPayment": "Volgende betaling: {date}",
+    "manage": "Mijn abonnement beheren (betaling, facturen, formule)",
+    "resubscribe": "Opnieuw abonneren",
+    "choose": "Een formule kiezen",
+    "interval": "Facturatie",
+    "price": "€ {price}",
+    "perMonth": "excl. btw / maand",
+    "perYear": "excl. btw / jaar",
+    "monthlyEquivalent": "Dat is € {price} excl. btw per maand,",
+    "trialNoCard": "30 dagen proefperiode, zonder bankkaart",
+    "pick": "Kiezen",
+    "tryFree": "Gratis proberen",
+    "paymentInfo": "Betaling per kaart of SEPA-domiciliëring, op de beveiligde pagina van Stripe.",
+    "paymentInfoTrial": "Betaling per kaart of SEPA-domiciliëring na de proefperiode, op de beveiligde pagina van Stripe. Zonder betaalmethode aan het einde van de proefperiode wordt het dashboard alleen-lezen (de kassa blijft werken).",
+    "yearlySaving": "€ {amount} bespaard per jaar",
+    "paymentsMissing": "Online betalen (Stripe) is nog niet gekoppeld op deze server: een abonnement kiezen lukt voorlopig niet.",
+    "allProOpen": "Tot je een keuze maakt, staan alle functies van het Pro-abonnement open.",
+    "recommended": "Aanbevolen",
+    "included": "Inbegrepen",
+    "notIncluded": "Niet inbegrepen",
+    "compareTitle": "Wat elk abonnement omvat",
+    "feature": "Functie",
+    "yourPlan": "jouw abonnement",
+    "currentPlanNote": "Huidig abonnement: {plan}. De kassa en de kaarten van je klanten werken met beide abonnementen."
+  },
+  "poster": {
+    "title": "QR-affiche",
+    "subtitle": "Om te printen en bij de kassa te zetten.",
+    "print": "Printen",
+    "kicker": "Klantenkaart",
+    "offer": "{goal} {unit} = <b>{reward}</b>",
+    "qrLabel": "Inschrijf-QR-code voor de klantenkaart van {merchant}",
+    "scan": "Scan hem, het is je kaart!",
+    "noApp": "In je telefoon, zonder app",
+    "welcome": {
+      "one": "{count} {unit} cadeau bij inschrijving",
+      "other": "{count} {unit} cadeau bij inschrijving"
+    }
+  },
+  "actions": {
+    "save": "Opslaan",
+    "cancel": "Annuleren",
+    "edit": "Bewerken",
+    "rename": "Hernoemen",
+    "delete": "Verwijderen",
+    "close": "Sluiten",
+    "back": "Terug"
+  },
+  "devices": {
+    "title": "Apparaten en winkels",
+    "subtitle": "De tablets of telefoons aan de kassa, en je verkooppunten.",
+    "pairTitle": "Een tablet of telefoon toevoegen",
+    "pairInstructions": "Open op het kassa-apparaat <b>{url}</b> en voer in:",
+    "validFor": "Nog {min} min {sec} s geldig, één keer bruikbaar.",
+    "done": "Klaar",
+    "store": "Winkel",
+    "codeExpired": "Code verlopen: maak een nieuwe aan",
+    "createCode": "Een koppelcode aanmaken",
+    "active": "Actieve apparaten",
+    "none": "Nog geen apparaten.",
+    "revokedList": "Uitgeschakelde apparaten ({count})",
+    "unnamed": "Zonder naam",
+    "revokedOn": "{name} · uitgeschakeld op {date}",
+    "unnamedDevice": "Apparaat zonder naam",
+    "lastActivity": "Laatste activiteit: {when}",
+    "never": "nooit",
+    "revoke": "Uitschakelen",
+    "revokeConfirm": "Dit apparaat uitschakelen? Het kan dan geen stempels meer geven (verlies, diefstal, vertrek van een medewerker).",
+    "stores": "Winkels",
+    "addStore": "Een winkel toevoegen",
+    "noAddress": "Geen adres opgegeven",
+    "name": "Naam",
+    "address": "Adres",
+    "nfcUnnamed": "NFC-standaard",
+    "nfcRevokeConfirm": "Deze standaard uitschakelen? Zijn sticker werkt dan niet meer: de tablet stelt voor een nieuwe te schrijven (knop QR / NFC)."
+  },
+  "customers": {
+    "tabs": {
+      "all": "Alle klanten",
+      "at-risk": "Om te herinneren"
+    },
+    "view": "Weergave",
+    "title": "Klanten",
+    "export": "Exporteren (CSV)",
+    "searchPlaceholder": "Voornaam of telefoonnummer",
+    "searchLabel": "Een klant zoeken",
+    "clearSearch": "Zoekopdracht wissen",
+    "noMatch": "Geen klant komt overeen met deze zoekopdracht.",
+    "empty": "Nog geen klanten. Toon je QR-code aan de kassa voor de eerste inschrijvingen.",
+    "phone": "Telefoon",
+    "balance": "Saldo",
+    "lastVisit": "Laatste bezoek",
+    "more": "Meer tonen",
+    "days": {
+      "30": "30 dagen",
+      "60": "60 dagen",
+      "90": "90 dagen"
+    },
+    "awayFor": "Niet teruggekomen sinds meer dan",
+    "absence": "Afwezigheid",
+    "noneAway": "Geen klant afwezig sinds {days} dagen.",
+    "winbackInfo": "Automatische herinnering: elke dag om 10 uur krijgen afwezige klanten die de aanbiedingen hebben aanvaard een bericht op hun kaart (één keer per afwezigheid). Termijn en tekst in <link>Automatiseringen</link>.",
+    "customer": "Klant",
+    "offers": "Aanbiedingen",
+    "yes": "Ja",
+    "no": "Nee",
+    "csv": {
+      "filename": "klanten.csv",
+      "separator": ";",
+      "columns": {
+        "firstName": "Voornaam",
+        "phone": "Telefoon",
+        "email": "E-mail",
+        "balance": "Saldo",
+        "goal": "Doel",
+        "lastVisit": "Laatste bezoek",
+        "createdAt": "Ingeschreven op",
+        "consent": "Marketingtoestemming"
+      }
+    },
+    "emptySegment": "Nog geen klanten in deze groep.",
+    "segmentLabel": "Klantgroep",
+    "segmentsPro": "Klantgroepen (trouw, risico, bijna een beloning…) met het <link>Pro-abonnement</link>"
+  },
+  "customer": {
+    "methods": {
+      "scan": "scan",
+      "phone": "telefoon",
+      "scanner_usb": "handscanner",
+      "counter_qr": "kassa-QR",
+      "nfc": "NFC",
+      "enroll": "welkom",
+      "dashboard": "dashboard",
+      "referral": "doorverwijzing"
+    },
+    "notFound": "Klant niet gevonden of verwijderd.",
+    "since": "Klant sinds {date}",
+    "phone": "Telefoon",
+    "email": "E-mail",
+    "emailOptedOut": "afgemeld voor e-mails",
+    "lastVisit": "Laatste bezoek",
+    "offers": "Aanbiedingen op de kaart",
+    "offersAccepted": "Aanvaard op {date}",
+    "offersRefused": "Geweigerd",
+    "birthday": "Verjaardag",
+    "history": "Geschiedenis",
+    "noHistory": "Geen handelingen.",
+    "opRedeem": "Beloning gebruikt",
+    "opAdjust": "Correctie",
+    "opEarn": "Bezoek",
+    "reason": "\"{reason}\"",
+    "voided": "geannuleerd",
+    "back": "Klanten",
+    "deltaIssue": "Geheel getal verschillend van nul (negatief om af te trekken)",
+    "reasonIssue": "Minimaal 5 tekens",
+    "adjustDone": "Correctie van {delta} opgeslagen.",
+    "adjustTitle": "Saldo corrigeren",
+    "delta": "Toe te voegen stempels of punten",
+    "deltaHint": "Negatief om af te trekken, bijvoorbeeld -1.",
+    "reasonLabel": "Reden",
+    "reasonPlaceholder": "Papieren kaart overgenomen, vergeten aan de kassa…",
+    "adjustSubmit": "Correctie opslaan",
+    "eraseTitle": "Persoonsgegevens",
+    "eraseBody": "Op verzoek van de klant: voornaam en nummer worden gewist en de kaart wordt gedeactiveerd. De statistieken blijven juist.",
+    "eraseConfirm": "De gegevens van {name} definitief verwijderen?",
+    "erase": "Gegevens van de klant verwijderen"
+  },
+  "team": {
+    "roleHints": {
+      "staff": "Geeft stempels, annuleert eigen fouten binnen 5 minuten.",
+      "manager": "Kan ook elke handeling annuleren.",
+      "owner": "Je eigen pincode, om aan de kassa te helpen."
+    },
+    "title": "Team",
+    "subtitle": "Elke medewerker heeft een pincode van 4 cijfers: zijn handelingen aan de kassa staan op zijn naam.",
+    "empty": "Nog geen medewerkers.",
+    "deletedStore": "Verwijderde winkel",
+    "allStores": "Alle winkels",
+    "inactive": "Uitgeschakeld",
+    "name": "Naam",
+    "newPin": "Nieuwe pincode",
+    "keepPin": "Laat leeg om de huidige te behouden.",
+    "pinRequired": "Verplicht om te heractiveren.",
+    "deactivate": "Uitschakelen",
+    "reactivate": "Heractiveren met deze pincode",
+    "addTitle": "Een medewerker toevoegen",
+    "namePlaceholder": "Lina",
+    "pin": "Pincode (4 cijfers)",
+    "pinHint": "Geef hem mondeling door aan de medewerker.",
+    "added": "{name} kan nu inloggen aan de kassa met zijn pincode.",
+    "add": "Toevoegen",
+    "role": "Rol",
+    "store": "Winkel",
+    "limitTitle": "{count} actieve medewerkers: de limiet van het Essentieel-abonnement",
+    "limitText": "Deactiveer een medewerker om er een andere toe te voegen, of stap over op Pro: onbeperkt medewerkers.",
+    "limitInfo": "Essentieel-abonnement: hooguit {max} actieve medewerkers ({count} vandaag)."
+  },
+  "segments": {
+    "all": {
+      "label": "Iedereen",
+      "hint": "Al je klanten."
+    },
+    "new": {
+      "label": "Nieuw",
+      "hint": "Minder dan 30 dagen geleden aangemeld."
+    },
+    "loyal": {
+      "label": "Trouw",
+      "hint": "Op minstens 3 verschillende dagen langsgekomen in de laatste 90 dagen."
+    },
+    "near_reward": {
+      "label": "Bijna een beloning",
+      "hint": "Ze missen nog maar een paar stempels: een klein duwtje."
+    },
+    "reward_ready": {
+      "label": "Beloning op te halen",
+      "hint": "Hun beloning wacht: herinner ze eraan."
+    },
+    "at_risk": {
+      "label": "Risico",
+      "hint": "Al 30 dagen niet geweest: geef ze een reden om terug te komen."
+    },
+    "lapsed": {
+      "label": "Uit het oog verloren",
+      "hint": "Al 60 dagen of langer niet geweest."
+    }
+  },
+  "alerts": {
+    "someCustomer": "een klant",
+    "someStaff": "Een medewerker",
+    "kinds": {
+      "card_volume": {
+        "title": "Kaart van {customer}: {count} handelingen in 24 u",
+        "advice": "Bekijk de geschiedenis van deze klant: een kaart die steeds opnieuw wordt gecrediteerd, is vaak een fout of misbruik."
+      },
+      "staff_volume": {
+        "title": "{staff} gaf {count} stempels in 7 dagen",
+        "advice": "Meer dan 3 keer het gemiddelde van de andere medewerkers ({average}). Kijk aan wie ze zijn gegeven."
+      },
+      "voids": {
+        "title": "{staff} annuleerde {count} handelingen in 7 dagen",
+        "advice": "Herhaalde annuleringen verdienen een verklaring."
+      },
+      "pin_locks": {
+        "title": {
+          "one": "Een tablet werd één keer geblokkeerd (verkeerde pincode)",
+          "other": "Een tablet werd {count} keer geblokkeerd (verkeerde pincode)"
+        },
+        "titleNamed": {
+          "one": "De tablet „{label}” werd één keer geblokkeerd (verkeerde pincode)",
+          "other": "De tablet „{label}” werd {count} keer geblokkeerd (verkeerde pincode)"
+        },
+        "advice": "Vijf verkeerde pincodes blokkeren de tablet 15 minuten. Was het geen vergissing, wijzig dan de pincodes van het team."
+      },
+      "revoked_device": {
+        "title": "Een ingetrokken tablet probeert nog verbinding te maken",
+        "titleNamed": "De ingetrokken tablet „{label}” probeert nog verbinding te maken",
+        "advice": "Hij kan niets meer doen. Als hij gestolen is, laat hem dan ingetrokken."
+      },
+      "high_amount": {
+        "title": "Aankoop van € {amount} op de kaart van {customer}",
+        "advice": "Ongebruikelijk bedrag: controleer of het geen tikfout is."
+      },
+      "checkin_rejects": {
+        "title": "{count} verzoeken via de kassa-QR geweigerd in 24 u",
+        "advice": "Een gefotografeerde en gedeelde QR-code? Hij verandert elke 30 seconden: weiger verzoeken van klanten die er niet zijn."
+      },
+      "otp_spike": {
+        "title": "{count} sms-codes verstuurd in 24 u",
+        "advice": "Normaal: {average} per dag. Veel verzoeken tegelijk kunnen misbruik zijn."
+      }
+    },
+    "title": "Meldingen",
+    "intro": "Wat de afgelopen 7 dagen opviel: een kaart die steeds opnieuw wordt gecrediteerd, een medewerker die veel meer stempels geeft dan de anderen, een geblokkeerde tablet… Niets wordt geblokkeerd: je wordt verwittigd, jij beslist.",
+    "proTitle": "Beveiligingsmeldingen: Pro-abonnement",
+    "proText": "Spoor misbruik op voordat het je geld kost: stempels aan de lopende band, afwijkende medewerker, geforceerde pincode, hoge bedragen.",
+    "none": "Niets ongewoons de afgelopen 7 dagen.",
+    "seeCustomer": "Klant bekijken",
+    "seeTeam": "Team bekijken",
+    "seeDevices": "Apparaten bekijken"
+  },
+  "pro": {
+    "see": "Pro-abonnement bekijken"
+  },
+  "messages": {
+    "now": "nu",
+    "headerPlaceholder": "Titel van je bericht",
+    "bodyPlaceholder": "Je bericht verschijnt hier.",
+    "insertLabel": "Klantgegeven invoegen",
+    "insert": "Invoegen:",
+    "tokens": {
+      "firstName": "Voornaam",
+      "reward": "Beloning",
+      "remaining": "Wat er nog rest",
+      "progress": "Saldo (4 / 10)",
+      "target": "Doel",
+      "merchant": "Zaak"
+    }
+  },
+  "automations": {
+    "title": "Automatiseringen",
+    "intro": "Berichten die vanzelf, op het juiste moment, op de kaart van je klanten verschijnen. Gratis, zonder sms. Zet uit wat je niet wilt en schrijf je eigen berichten.",
+    "proTitle": "„Bijna zover”, verjaardag en herinnering: Pro-abonnement",
+    "proText": "Welkomst- en beloningsberichten zitten in je abonnement. De andere drie laten je klanten terugkomen zonder dat je eraan hoeft te denken.",
+    "kinds": {
+      "welcome": {
+        "title": "Welkom",
+        "when": "Bij de aanmelding, op de kaart van de nieuwe klant."
+      },
+      "near_reward": {
+        "title": "Bijna zover",
+        "when": "Als er nog maar één stempel tot de beloning ontbreekt (puntenprogramma: 10% van het doel)."
+      },
+      "reward": {
+        "title": "Beloning beschikbaar",
+        "when": "Bij het bezoek dat de beloning vrijspeelt."
+      },
+      "birthday": {
+        "title": "Verjaardag",
+        "when": "Op de verjaardag van de klant, om 9 uur, één keer per jaar."
+      },
+      "winback": {
+        "title": "Herinnering voor afwezigen",
+        "when": "Elke dag om 10 uur, aan klanten die sinds de gekozen termijn niet meer zijn geweest, één keer per afwezigheid."
+      }
+    },
+    "marketingBadge": "Klanten die je aanbiedingen aanvaarden",
+    "on": "Aan",
+    "off": "Uit",
+    "onHint": "Het bericht wordt automatisch verstuurd.",
+    "offHint": "Er wordt geen bericht verstuurd.",
+    "absentFor": "Afwezig sinds",
+    "days": {
+      "one": "{count} dag",
+      "other": "{count} dagen"
+    },
+    "header": "Titel",
+    "body": "Bericht",
+    "saved": "Opgeslagen.",
+    "save": "Opslaan",
+    "original": "Oorspronkelijke tekst",
+    "preview": "Voorbeeld",
+    "previewHint": "Voorbeeld met {name}; elke klant ziet zijn eigen voornaam en saldo.",
+    "schedulerMissing": "Wordt nog niet verstuurd: geplande taken zijn niet gekoppeld op deze server (Instellingen, Diensten van het platform).",
+    "walletMissing": "Apple en Google Wallet zijn nog niet gekoppeld: het bericht verschijnt op de webkaart van de klant, zonder melding."
+  },
+  "campaigns": {
+    "title": "Campagnes",
+    "intro": "Een bericht op de kaart van je klanten: het verschijnt op het vergrendelscherm van de iPhone en als melding op Android. Gratis, zonder sms. Hooguit twee campagnes per week, zodat je klanten er nooit genoeg van krijgen.",
+    "proTitle": "Campagnes: Pro-abonnement",
+    "proText": "Een bericht aan je trouwe klanten, aan wie al lang niet meer is geweest of aan iedereen: ideaal voor iets nieuws of een rustige dag.",
+    "segmentNames": {
+      "all": "Alle klanten",
+      "new": "Nieuwe klanten",
+      "loyal": "Trouwe klanten",
+      "near_reward": "Bijna een beloning",
+      "reward_ready": "Beloning op te halen",
+      "at_risk": "Klanten met risico",
+      "lapsed": "Uit het oog verloren klanten",
+      "birthday": "Verjaardagen van vandaag"
+    },
+    "absentFor": {
+      "one": "{count} dag afwezig",
+      "other": "{count} dagen afwezig"
+    },
+    "kinds": {
+      "broadcast": "Campagne",
+      "winback": "Automatische herinnering",
+      "birthday": "Verjaardag"
+    },
+    "ideas": {
+      "double": {
+        "label": "Dubbele stempel",
+        "header": "Dubbele stempels dit weekend",
+        "body": "{firstname}, op zaterdag en zondag telt elk bezoek dubbel op je kaart ({progress})."
+      },
+      "news": {
+        "label": "Nieuwigheid",
+        "header": "Nieuw bij ons",
+        "body": "Kom deze week onze nieuwigheid ontdekken: we verwachten je!"
+      },
+      "reward": {
+        "label": "Herinnering beloning",
+        "header": "Je beloning wacht op je",
+        "body": "Nog {remaining} tot: {reward}. We verwachten je!"
+      },
+      "closed": {
+        "label": "Sluiting",
+        "header": "Uitzonderlijk gesloten",
+        "body": "Maandag zijn we gesloten. Bedankt voor je trouw, tot heel snel!"
+      }
+    },
+    "exampleReward": "je beloning",
+    "who": "Aan wie?",
+    "consentOnly": "Alleen klanten die je aanbiedingen willen ontvangen, worden meegeteld.",
+    "yourMessage": "Je bericht",
+    "ideasLabel": "Ideeën voor berichten",
+    "header": "Titel",
+    "headerPlaceholder": "Dubbele stempels dit weekend",
+    "body": "Bericht",
+    "bodyHint": "De voornaam, het saldo… worden voor elke klant ingevuld.",
+    "bodyPlaceholder": "Op zaterdag en zondag telt elk bezoek dubbel.",
+    "sent": {
+      "one": "Campagne verstuurd naar {count} klant. De kaarten krijgen het bericht in de komende minuten.",
+      "other": "Campagne verstuurd naar {count} klanten. De kaarten krijgen het bericht in de komende minuten."
+    },
+    "confirm": {
+      "one": "Nu versturen naar {count} klant? Een verstuurd bericht kan niet worden ingetrokken.",
+      "other": "Nu versturen naar {count} klanten? Een verstuurd bericht kan niet worden ingetrokken."
+    },
+    "confirmYes": "Ja, versturen",
+    "sendTo": {
+      "one": "Versturen naar {count} klant",
+      "other": "Versturen naar {count} klanten"
+    },
+    "cancel": "Annuleren",
+    "left": {
+      "one": "Nog {count} campagne mogelijk deze week.",
+      "other": "Nog {count} campagnes mogelijk deze week."
+    },
+    "quotaReached": "Al twee campagnes verstuurd: de volgende kan op {date}.",
+    "previewLabel": "Voorbeeld",
+    "previewTitle": "Voorbeeld op het vergrendelscherm",
+    "walletMissing": "Apple en Google Wallet zijn nog niet gekoppeld op deze server: het bericht verschijnt op de webkaart van je klanten, zonder melding.",
+    "walletNote": "Op iPhone blijft het bericht ook op de achterkant van de kaart staan („Nieuws”). Op Android beperkt Google het aantal meldingen per kaart per dag: extra berichten gaan de volgende dag weg.",
+    "empty": "Nog geen berichten verstuurd. Automatische herinneringen en verjaardagen verschijnen hier ook.",
+    "historyTitle": "Verstuurde berichten",
+    "recipients": {
+      "one": "{count} ontvanger",
+      "other": "{count} ontvangers"
+    },
+    "returned": {
+      "one": "{count} teruggekomen binnen {days} dagen",
+      "other": "{count} teruggekomen binnen {days} dagen"
+    }
+  },
+  "history": {
+    "title": "Geschiedenis",
+    "intro": "Alle handelingen van de kassa en het dashboard, annuleringen inbegrepen. Er wordt nooit iets gewist.",
+    "operations": "Handelingen",
+    "types": {
+      "all": "Alle handelingen",
+      "earn": "Stempels en punten",
+      "redeem": "Beloningen",
+      "adjust": "Correcties"
+    },
+    "staff": "Medewerker",
+    "allStaff": "Het hele team",
+    "store": "Winkel",
+    "allStores": "Alle winkels",
+    "empty": "Geen handelingen voor deze filters.",
+    "redeem": "Beloning gebruikt",
+    "adjust": "Correctie {delta}",
+    "welcome": "Welkom {delta}",
+    "referral": "Doorverwijzing {delta}",
+    "earnAmount": "{delta} ({amount})",
+    "voided": "Geannuleerd",
+    "deletedCustomer": "Verwijderde klant",
+    "more": "Meer tonen",
+    "methods": {
+      "scan": "Kaartscan",
+      "phone": "Zoeken op telefoon",
+      "counter_qr": "Kassa-QR",
+      "nfc": "NFC (kaart of standaard)",
+      "scanner_usb": "Handscanner",
+      "dashboard": "Dashboard",
+      "enroll": "Aanmelding",
+      "referral": "Doorverwijzing"
+    }
+  },
+  "settings": {
+    "title": "Instellingen",
+    "intro": "De gegevens van je zaak en je data.",
+    "myBusiness": "Mijn zaak",
+    "name": "Naam van de zaak",
+    "nameHint": "Staat bovenaan de kaarten van je klanten. Een wijziging werkt de al geïnstalleerde kaarten bij.",
+    "email": "E-mail van de eigenaar",
+    "emailHint": "Ontvangt het maandagrapport en de berichten over het abonnement. Je aanmelding houdt het e-mailadres van je account.",
+    "saved": "Opgeslagen. Geïnstalleerde kaarten worden binnen enkele minuten bijgewerkt.",
+    "save": "Opslaan",
+    "signupTitle": "Mijn aanmeldpagina",
+    "signupText": "Het adres op je QR-poster. Het verandert niet als je de zaak een andere naam geeft.",
+    "poster": "QR-poster om af te drukken",
+    "stores": "Winkels en adressen",
+    "dataTitle": "Gegevens van je klanten",
+    "dataExport": "<link>Exporteer je klanten</link> (CSV) vanaf de pagina Klanten; elke export wordt in het logboek genoteerd.",
+    "dataErase": "Een klant die vraagt om zijn gegevens te wissen, verwijder je vanaf zijn fiche: hij wordt geanonimiseerd, je statistieken blijven juist.",
+    "dataPurge": "Klanten die al 3 jaar niet zijn geweest, worden automatisch geanonimiseerd.",
+    "privacy": "Privacybeleid",
+    "servicesTitle": "Diensten van het platform",
+    "servicesAll": "Alle diensten zijn gekoppeld: alle functies van je abonnement werken.",
+    "servicesSome": "Sommige functies hebben een externe dienst nodig. Zolang die niet gekoppeld is, werken ze niet (de rest wel).",
+    "toConnectWith": "Te koppelen: {provider}",
+    "connected": "Gekoppeld",
+    "notConnected": "Niet gekoppeld",
+    "integrations": {
+      "apple_wallet": {
+        "name": "Apple Wallet",
+        "enables": "Kaart in de iPhone, meldingen op het vergrendelscherm",
+        "provider": "Apple Developer-account (pascertificaat)"
+      },
+      "google_wallet": {
+        "name": "Google Wallet",
+        "enables": "Kaart in Android, meldingen",
+        "provider": "Google Wallet-account (uitgever) en Google Cloud-serviceaccount"
+      },
+      "web_push": {
+        "name": "Webmeldingen",
+        "enables": "Meldingen van de webkaart zonder Wallet (Android, en iPhone als de kaart op het beginscherm staat), gratis",
+        "provider": "VAPID-sleutels (npm run push:keys)"
+      },
+      "scheduler": {
+        "name": "Geplande taken",
+        "enables": "Verjaardag, herinnering voor afwezigen, maandagrapport, controle van de saldi",
+        "provider": "Inngest (gratis abonnement), gekoppeld aan de site"
+      },
+      "email": {
+        "name": "E-mails",
+        "enables": "Maandagrapport, berichten over het abonnement, e-mails aan klanten (kaartlink, beloningen, gratis herstelcode)",
+        "provider": "Brevo (API-sleutel)"
+      },
+      "sms": {
+        "name": "Sms",
+        "enables": "Code om je kaart terug te vinden („Ik heb al een kaart”)",
+        "provider": "Brevo (sms-API-sleutel en tegoed)"
+      },
+      "payments": {
+        "name": "Online betalen",
+        "enables": "Proefperiode van 30 dagen, maandelijks of jaarlijks abonnement, facturen",
+        "provider": "Stripe (sleutels, prijzen van beide abonnementen, webhook)"
+      }
+    }
+  }
+}

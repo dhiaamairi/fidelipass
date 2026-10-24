@@ -1,0 +1,263 @@
+{
+  "common": {
+    "missing": "to be completed",
+    "updated": "Last updated: {date}",
+    "nav": "Legal documents"
+  },
+  "nav": {
+    "notice": "Legal notice",
+    "terms": "Terms",
+    "privacy": "Privacy",
+    "dpa": "Data processing"
+  },
+  "notice": {
+    "meta": "Legal notice",
+    "title": "Legal notice",
+    "subtitle": "Who publishes FidéliPass, who hosts it, and how to reach us.",
+    "publisherTitle": "Publisher of the service",
+    "fields": {
+      "name": "Company or name",
+      "form": "Legal form",
+      "registration": "Registration",
+      "vat": "VAT",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "publisher": "Publication director"
+    },
+    "s1": {
+      "title": "Hosting",
+      "p1": "Application and pages: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, United States (vercel.com). The servers that handle requests are located in Paris (France).",
+      "p2": "Database and merchant sign-in: Supabase, Inc. (supabase.com), on Amazon Web Services infrastructure in London (United Kingdom)."
+    },
+    "s2": {
+      "title": "Intellectual property",
+      "p1": "The website, the FidéliPass software, their texts, graphics and logos are protected by copyright and trademark law. Any reproduction without the written permission of {company} is prohibited.",
+      "p2": "The names, logos and images of each business belong to that business, which provides them under its own responsibility."
+    },
+    "s3": {
+      "title": "Personal data and cookies",
+      "p1": "The processing of personal data is described in the privacy policy. FidéliPass uses no advertising or audience-measurement cookies: only cookies needed for the service are set (access to your card or your account, chosen language), which does not require consent."
+    },
+    "s4": {
+      "title": "Contact",
+      "p1": "For any question, complaint or report of unlawful content: {email}, or by post to the publisher's address."
+    }
+  },
+  "terms": {
+    "meta": "Terms",
+    "title": "Terms of use and sale",
+    "subtitle": "The contract between FidéliPass and businesses, and the card rules for their customers.",
+    "s1": {
+      "title": "1. Purpose and acceptance",
+      "p1": "These terms govern access to the FidéliPass service, published by {company} (\"FidéliPass\", \"we\"), by the professionals who use it for their loyalty programme (\"the Merchant\"), as well as the use of loyalty cards by the customers of those businesses (\"the Customer\").",
+      "p2": "The Merchant accepts these terms, and the data processing agreement that forms part of them, by ticking the box provided when creating their account; the accepted version and its date are recorded. Articles 1 to 12 form a contract between professionals; article 13 is addressed to Customers."
+    },
+    "s2": {
+      "title": "2. The service",
+      "p1": "FidéliPass provides digital loyalty cards (web card, and Apple Wallet or Google Wallet cards when that option is available), a counter app for staff, a dashboard for the Merchant and the sending of messages to Customers who have agreed to receive them.",
+      "p2": "The content of each plan is described on the website and in the Subscription area. The service evolves: we may add, change or remove features, without significantly reducing an essential feature already paid for the current period."
+    },
+    "s3": {
+      "title": "3. Account, access and staff",
+      "p1": "The Merchant signs in with a link sent to their email address. They keep access to that address, their staff's PIN codes and the paired counter devices confidential, and notify us without delay of any unauthorised use.",
+      "p2": "The Merchant is responsible for operations carried out with their access and by their staff (stamps, rewards, corrections, messages). They can revoke a device or a staff member at any time from their dashboard."
+    },
+    "s4": {
+      "title": "4. Prices, trial and payment",
+      "p1": "Current prices are shown on the website and in the Subscription area, in euros excluding taxes. A free 30-day trial is offered once per business. During a free pilot phase announced in writing, no payment is due.",
+      "p2": "The subscription is monthly or yearly, payable in advance by card or SEPA direct debit through our payment provider Stripe; FidéliPass never sees card details. It renews automatically at each due date. Invoices are available from the Subscription area.",
+      "p3": "Any late payment automatically incurs penalties equal to three times the French statutory interest rate and a fixed recovery fee of €40 (article L. 441-10 of the French Commercial Code). If a payment remains unpaid, writing in the dashboard and campaigns are suspended until it is settled; the counter and Customers' cards keep working."
+    },
+    "s5": {
+      "title": "5. Term and termination",
+      "p1": "The subscription has no commitment beyond the current period. The Merchant can cancel it at any time from the Subscription area: cancellation takes effect at the end of the period already paid, with no refund for the period started.",
+      "p2": "We may suspend or close an account in the event of a serious breach of these terms (fraud, unlawful use, harm to the security of the service), after a formal notice that has remained without effect for 15 days, or immediately in an emergency.",
+      "p3": "Before the end of the contract, the Merchant can export their customer list from their dashboard. The data is then erased or anonymised under the conditions of the data processing agreement."
+    },
+    "s6": {
+      "title": "6. Merchant's commitments",
+      "p1": "The Merchant undertakes to:",
+      "l1": "define the rules of their programme (stamps, points, rewards, bonuses) and honour the rewards earned by their Customers under those rules;",
+      "l2": "comply with the rules that apply to their business and loyalty programme, in particular consumer law and data protection;",
+      "l3": "send offers only to Customers who have accepted them, and only for their own business;",
+      "l4": "inform their Customers about the programme and their rights, for example with the poster provided by FidéliPass and the sign-up page;",
+      "l5": "publish no unlawful content and hold the rights to the names, logos and images they add."
+    },
+    "s7": {
+      "title": "7. Personal data",
+      "p1": "For the data of their Customers and staff, the Merchant is the controller and FidéliPass acts as processor, under the data processing agreement (article 28 GDPR), which forms part of these terms.",
+      "p2": "For the data of the Merchant's account (email, billing, activity log), FidéliPass is the controller, as described in the privacy policy."
+    },
+    "s8": {
+      "title": "8. Availability and support",
+      "p1": "We make our best efforts to keep the service available at all times, without being able to guarantee it: maintenance and outages of our providers or networks may interrupt it. The counter app keeps operations pending while the connection is down and sends them once it is back.",
+      "p2": "Support is provided by email at {email}, on working days."
+    },
+    "s9": {
+      "title": "9. Liability",
+      "p1": "FidéliPass has an obligation of means. Its liability can only be engaged in the event of proven fault and covers only direct damage; it is limited, for all damage combined, to the amounts paid by the Merchant during the 12 months preceding the event giving rise to it.",
+      "p2": "We are not responsible for third-party services (Apple, Google, carriers, browsers, payment or delivery providers), nor for the Merchant's decisions about their programme and rewards. These limits do not apply in the event of gross negligence or wilful misconduct."
+    },
+    "s10": {
+      "title": "10. Intellectual property",
+      "p1": "FidéliPass remains the sole owner of the software, the website and their content; the Merchant receives a personal, non-transferable right of use for the duration of their subscription. The Merchant remains the owner of their trademarks, logos and images, and authorises us to use them only to provide the service (cards, sign-up pages, messages)."
+    },
+    "s11": {
+      "title": "11. Changes to the terms",
+      "p1": "We may change these terms. The Merchant is notified by email or in their dashboard at least 30 days before a significant change takes effect; if they refuse it, they can cancel their subscription before that date. Using the service after that date constitutes acceptance."
+    },
+    "s12": {
+      "title": "12. Governing law and disputes",
+      "p1": "These terms are governed by French law. In the event of a dispute, the parties first seek an amicable solution; failing that, the dispute is brought before the competent courts for the place of the publisher's registered office."
+    },
+    "s13": {
+      "title": "13. For the businesses' Customers",
+      "p1": "The loyalty card is free. The programme (number of stamps or points, rewards, bonuses, referrals) is set by the business, which alone grants the rewards; FidéliPass only provides the tool.",
+      "p2": "Stamps, points and rewards have no monetary value: they cannot be exchanged for cash, transferred or used at another business. The business may change or end its programme; a card in progress keeps the goal set when it was created. Fraudulent use may lead to the cancellation of the stamps concerned.",
+      "p3": "You can delete your data at any time from your card (\"Delete my data\"); any unused stamps are then lost. Your data is processed as described in the privacy policy."
+    }
+  },
+  "privacy": {
+    "meta": "Privacy",
+    "title": "Privacy policy",
+    "subtitle": "What data we process, why, for how long, and how to exercise your rights.",
+    "s1": {
+      "title": "In short",
+      "l1": "Your loyalty card belongs to the programme of the business where you signed up: that business decides how your data is used; FidéliPass hosts and processes it on its behalf.",
+      "l2": "We sell no data, show no advertising and use no advertising trackers or audience measurement.",
+      "l3": "You receive offers only if you have agreed to, and you can delete your data at any time from your card."
+    },
+    "s2": {
+      "title": "Who is responsible",
+      "p1": "For the data of a business's customers (loyalty card), the controller is that business, whose name appears on your card. FidéliPass, published by {company}, acts as its processor (article 28 GDPR).",
+      "p2": "For the data of the merchants who use FidéliPass (account, billing), the controller is {company}, {address}. Contact: {email}."
+    },
+    "s3": {
+      "title": "Businesses' customers: data processed",
+      "l1": "Your first name and phone number, to identify you and find your card.",
+      "l2": "Your email and your birthday (day and month, without the year), only if you provide them.",
+      "l3": "Your card history: visits, stamps or points, rewards, referrals, and the amount of your purchases if the business records it.",
+      "l4": "Your agreement to receive offers, with its date, and your language.",
+      "l5": "The technical data needed for notifications if you turn them on (technical address provided by your browser), or for the Wallet card if you add it.",
+      "l6": "Security data: your IP address, irreversibly turned into a fingerprint to limit abuse, and an anti-bot check at sign-up."
+    },
+    "s4": {
+      "title": "Businesses' customers: why and on what basis",
+      "l1": "Keeping your card, adding your stamps and giving you your rewards: performance of the loyalty programme you joined.",
+      "l2": "Sending you messages about your card (reward available, code to find it again): performance of the programme.",
+      "l3": "Sending you offers, reminders or a birthday message: your consent, which you can withdraw at any time.",
+      "l4": "Preventing fraud and protecting the service: legitimate interest of the business and of FidéliPass.",
+      "l5": "Giving the business statistics about its programme (visits, revenue, return rate): legitimate interest of the business."
+    },
+    "s5": {
+      "title": "Merchants: data processed",
+      "p1": "Account email address, business name and address, logo and images, staff names (their PIN codes are only stored as a fingerprint), counter devices, activity log, language, and subscription data sent by Stripe (FidéliPass never sees card numbers).",
+      "p2": "Purposes: providing the service and support (performance of the contract), invoicing (legal obligation), securing accounts (legitimate interest), sending service emails such as the Monday report (performance of the contract)."
+    },
+    "s6": {
+      "title": "Recipients and processors",
+      "p1": "A customer's data is only accessible to the business concerned, its staff and, for maintenance, FidéliPass; it is never shared with another business. We use the following providers:",
+      "l1": "Vercel Inc.: application hosting (servers in Paris, company in the United States).",
+      "l2": "Supabase, Inc.: database and merchant sign-in (London, United Kingdom).",
+      "l3": "Cloudflare, Inc.: anti-bot check at sign-up (Turnstile).",
+      "l4": "Brevo (Sendinblue SAS, France): sending emails and, if that option is turned on, text messages.",
+      "l5": "Inngest, Inc.: triggering scheduled tasks (receives technical identifiers only).",
+      "l6": "Stripe: payment of merchants' subscriptions.",
+      "l7": "Functional Software, Inc. (Sentry): tracking technical errors, without first names or phone numbers.",
+      "l8": "Browser notification services (Google, Apple, Mozilla, Microsoft) to deliver encrypted notifications, if you turn them on; Apple and Google for Wallet cards, if you add one."
+    },
+    "s7": {
+      "title": "Transfers outside the European Union",
+      "p1": "The database is hosted in the United Kingdom, which benefits from an adequacy decision of the European Commission. Some providers are US companies: these transfers are governed by the EU–US Data Privacy Framework or by the European Commission's standard contractual clauses."
+    },
+    "s8": {
+      "title": "Retention periods",
+      "l1": "A customer's data: as long as their card is used. It is anonymised automatically after 3 years without a visit, or immediately on request; the visit history is then kept without any identity data, for the business's accounts.",
+      "l2": "Verification codes and anti-abuse limits: deleted within a day after they expire.",
+      "l3": "A merchant's account: for the whole term of the contract, then erased or anonymised, except invoices and accounting records kept for 10 years (article L. 123-22 of the French Commercial Code).",
+      "l4": "Encrypted database backups: kept for 30 days at most."
+    },
+    "s9": {
+      "title": "Cookies and storage on your device",
+      "p1": "FidéliPass only uses cookies and local storage needed for the service, which do not require consent: a signed cookie that gives you access to your card, session cookies for the merchant area and the counter, a cookie that keeps your chosen language (1 year), and local storage that lets the counter work offline. No advertising or audience-measurement cookies."
+    },
+    "s10": {
+      "title": "Your rights",
+      "p1": "You have the right to access, rectify, erase, restrict, object to and port your data, and you can withdraw your agreement to offers at any time. From your card, \"Delete my data\" erases your identity immediately.",
+      "p2": "To exercise your rights, contact the business where you have your card, or write to us at {email}: we will forward your request to the business and help it answer within one month.",
+      "p3": "If you believe your rights are not respected, you can lodge a complaint with the CNIL (www.cnil.fr) or with the data protection authority of your country."
+    },
+    "s11": {
+      "title": "Security",
+      "p1": "Encrypted connections (HTTPS), strict isolation of each business's data in the database, PIN codes, device tokens and verification codes stored only as fingerprints, a tamper-proof operations log, limited technical access and encrypted backups."
+    }
+  },
+  "dpa": {
+    "meta": "Data processing",
+    "title": "Data processing agreement",
+    "subtitle": "FidéliPass's commitments to each business for its customers' data (article 28 GDPR).",
+    "s1": {
+      "title": "1. Parties and purpose",
+      "p1": "This agreement forms part of the terms accepted by the Merchant (the \"controller\"). It sets out the conditions under which {company}, publisher of FidéliPass (the \"processor\"), processes personal data on its behalf."
+    },
+    "s2": {
+      "title": "2. Description of the processing",
+      "l1": "Purpose: running the Merchant's loyalty programme (cards, stamps or points, rewards, messages, statistics).",
+      "l2": "Duration: that of the subscription, then the time needed to return and erase the data (article 10).",
+      "l3": "Data subjects: the Merchant's customers who joined its programme, and its staff who use the counter.",
+      "l4": "Data: first name, phone, optional email and birthday, card history, optional purchase amounts, agreement to offers, language, technical notification data; for staff, name and PIN code fingerprint. No sensitive data within the meaning of article 9 GDPR.",
+      "l5": "Operations: collection at sign-up, recording, storage, consultation, sending messages, statistics, anonymisation and erasure."
+    },
+    "s3": {
+      "title": "3. Merchant's instructions",
+      "p1": "The processor only processes the data on the Merchant's documented instructions: the terms, this agreement and the settings chosen by the Merchant in its dashboard. It immediately informs the Merchant if it considers that an instruction infringes the regulations. It never uses the data for its own purposes or for another business."
+    },
+    "s4": {
+      "title": "4. Confidentiality",
+      "p1": "The people authorised to access the data are bound by a confidentiality obligation and only access it when necessary (maintenance, support requested by the Merchant)."
+    },
+    "s5": {
+      "title": "5. Security (article 32 GDPR)",
+      "p1": "The processor implements in particular the following measures:",
+      "l1": "encryption of communications (HTTPS);",
+      "l2": "isolation of each business's data at database level;",
+      "l3": "PIN codes, device tokens and verification codes stored only as fingerprints;",
+      "l4": "tamper-proof operations log and log of sensitive actions;",
+      "l5": "no first names or phone numbers in technical logs, IP addresses turned into fingerprints;",
+      "l6": "encrypted backups and limited administrative access."
+    },
+    "s6": {
+      "title": "6. Sub-processors",
+      "p1": "The Merchant authorises the use of the sub-processors listed in the privacy policy. The processor informs it of any addition or replacement at least 30 days in advance, by email or in the dashboard; the Merchant may object by cancelling its subscription. Each sub-processor is bound by the same data protection obligations."
+    },
+    "s7": {
+      "title": "7. Data subjects' rights",
+      "p1": "The dashboard lets the Merchant search for a customer, view and export their data and anonymise it; each customer can also delete their data from their card. The processor forwards to the Merchant without delay any request received directly and helps it answer."
+    },
+    "s8": {
+      "title": "8. Data breach",
+      "p1": "The processor notifies the Merchant of any personal data breach within 48 hours at most after becoming aware of it, with the information available (nature, categories and approximate number of people concerned, likely consequences, measures taken), so that the Merchant can, where appropriate, notify the supervisory authority and the people concerned."
+    },
+    "s9": {
+      "title": "9. Assistance",
+      "p1": "The processor helps the Merchant, as far as it is able, to carry out an impact assessment or consult the supervisory authority where necessary, and provides it with the information needed to demonstrate compliance with this agreement."
+    },
+    "s10": {
+      "title": "10. End of the contract",
+      "p1": "Before the end of its subscription, the Merchant can export its customers' data from its dashboard. Within 30 days after the end of the contract, the processor erases or anonymises this data, unless required by law to keep it; backup copies disappear at most 30 days later."
+    },
+    "s11": {
+      "title": "11. Audit",
+      "p1": "The Merchant can request the information needed to check compliance with this agreement. An audit may be carried out, at most once a year except after a data breach, by the Merchant or by an independent auditor bound by confidentiality, at its own expense and with 30 days' notice."
+    },
+    "s12": {
+      "title": "12. Transfers",
+      "p1": "The data is hosted in the European Union or the United Kingdom (adequacy decision). Any transfer to another country is governed by an adequacy decision, the Data Privacy Framework or the European Commission's standard contractual clauses."
+    },
+    "s13": {
+      "title": "13. Merchant's obligations",
+      "p1": "The Merchant provides data collected fairly, informs its customers (poster, sign-up page, privacy policy), sends offers only to customers who have accepted them and ensures the security of its own and its staff's access."
+    }
+  }
+}

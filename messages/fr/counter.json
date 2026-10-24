@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "title": "Comptoir"
+  },
+  "brand": "FidéliPass · Comptoir",
+  "activate": {
+    "title": "Activer cet appareil",
+    "body": "Dans votre tableau de bord, ouvrez « Appareils » et créez un code d'appairage, puis saisissez-le ici.",
+    "code": "Code d'appairage",
+    "deviceName": "Nom de l'appareil",
+    "deviceNameHint": "Facultatif, par exemple « Caisse » ou « Tablette du fond ».",
+    "submit": "Activer"
+  },
+  "camera": {
+    "unavailable": "Caméra indisponible : autorisez l'accès à la caméra, ou retrouvez le client par son téléphone."
+  },
+  "pin": {
+    "title": "Entrez votre code",
+    "typed": "{n} chiffres saisis sur 4",
+    "delete": "Effacer",
+    "refused": "{message}. {attempts}.",
+    "attemptsLeft": {
+      "one": "{count} essai restant",
+      "other": "{count} essais restants"
+    },
+    "lastAttempt": "Dernier essai avant blocage"
+  },
+  "stage": {
+    "label": "Comptoir",
+    "switch": "Changer",
+    "switchStaff": "Changer d'employé",
+    "notACard": "Ce QR code n'est pas une carte de fidélité.",
+    "hintCameraOff": "Douchette, ou recherche par téléphone",
+    "hint": "Présentez le QR code de la carte devant la caméra",
+    "byPhone": "Par téléphone",
+    "newCustomer": "Nouveau client",
+    "sheets": {
+      "phone": "Retrouver un client",
+      "enroll": "Nouveau client",
+      "card": "Carte du client",
+      "qr": "QR code et NFC client"
+    },
+    "qrButton": "QR / NFC",
+    "hintOffline": "Hors ligne : scannez la carte (caméra ou douchette), le tampon partira au retour du réseau",
+    "hintOfflineCameraOff": "Hors ligne : scannez la carte (douchette), le tampon partira au retour du réseau",
+    "statusSending": "Envoi en cours",
+    "statusOffline": "Hors ligne",
+    "pending": {
+      "one": "{count} opération en attente",
+      "other": "{count} opérations en attente"
+    },
+    "scanOnly": "scan de la carte seulement",
+    "phoneToSticker": "Inscription ou passage : posez votre téléphone sur l'autocollant NFC juste en dessous"
+  },
+  "card": {
+    "unknown": "Carte inconnue ou désactivée.",
+    "stampAdded": {
+      "one": "Tampon ajouté",
+      "other": "{count} tampons ajoutés"
+    },
+    "pointsAdded": "+{count} {unit}",
+    "flash": "{added} · {balance} / {goal}",
+    "unlocked": "Récompense débloquée !",
+    "referral": "dont {count} de parrainage, offert aussi au parrain",
+    "rewardGiven": "Récompense remise : {reward}",
+    "voided": "Opération annulée · {balance} / {goal}",
+    "fallbackTitle": "Carte",
+    "backToScan": "Retour au scan",
+    "loading": "Chargement de la carte",
+    "rewardAvailable": "Récompense disponible : {reward}",
+    "notNow": "Pas maintenant",
+    "confirmRedeem": "Confirmer la remise",
+    "useReward": "Utiliser la récompense",
+    "undo": "Annuler",
+    "amount": "Montant du passage (€)",
+    "amountOptional": "Montant de l'achat (facultatif)",
+    "amountPlaceholder": "12,50",
+    "addPoints": "Ajouter les points",
+    "addStamp": {
+      "one": "+ {count} tampon",
+      "other": "+ {count} tampons"
+    },
+    "recent": "Dernières opérations",
+    "voidedTag": "annulée",
+    "voidConfirm": "Annuler cette opération ?",
+    "no": "Non",
+    "yes": "Oui",
+    "offlineNeverOpened": "Hors ligne, et cette carte n'a jamais été ouverte sur cette tablette : réessayez au retour du réseau.",
+    "queueFull": "{max} opérations déjà en attente : reconnectez la tablette avant de continuer.",
+    "storageUnavailable": "Stockage de la tablette indisponible : opération non gardée.",
+    "queuedStamp": "Hors ligne : tampon gardé sur la tablette, envoyé dès le retour du réseau.",
+    "queuedPoints": "Hors ligne : points gardés sur la tablette, envoyés dès le retour du réseau.",
+    "queuedRemoved": "Opération en attente retirée.",
+    "staleTag": "non à jour (hors ligne)",
+    "staleNotice": "Hors ligne : solde de la dernière visite. La récompense ne peut pas être remise sans réseau.",
+    "staleNoticeQueued": {
+      "one": "Hors ligne : solde de la dernière visite, plus {count} opération en attente d'envoi. La récompense ne peut pas être remise sans réseau.",
+      "other": "Hors ligne : solde de la dernière visite, plus {count} opérations en attente d'envoi. La récompense ne peut pas être remise sans réseau."
+    }
+  },
+  "enroll": {
+    "title": "Nouveau client",
+    "subtitle": "Inscription au comptoir.",
+    "firstName": "Prénom",
+    "phone": "Téléphone",
+    "consent": "Le client accepte de recevoir les offres du commerce sur sa carte (demandez-lui).",
+    "submit": "Créer la carte",
+    "existing": "{name} avait déjà une carte : la voici.",
+    "created": "Carte créée pour {name}. Pour l'avoir dans son téléphone : scanner l'affiche du commerce, puis « J'ai déjà une carte »."
+  },
+  "search": {
+    "title": "Retrouver un client",
+    "subtitle": "Pour un client venu sans son téléphone.",
+    "phone": "Numéro de téléphone du client",
+    "enroll": "Inscrire",
+    "notFound": "Aucun client avec ce numéro.",
+    "submit": "Rechercher"
+  },
+  "offline": {
+    "sent": {
+      "one": "{count} opération hors ligne envoyée",
+      "other": "{count} opérations hors ligne envoyées"
+    },
+    "rejected": {
+      "one": "{count} refusée par les règles (délai ou plafond du jour)",
+      "other": "{count} refusées par les règles (délai ou plafond du jour)"
+    },
+    "expired": {
+      "one": "{count} perdue : session de l'employé expirée",
+      "other": "{count} perdues : session de l'employé expirée"
+    }
+  },
+  "qr": {
+    "title": "QR code et NFC client",
+    "proOnly": "Le QR code client est compris dans l'offre Pro. Le patron peut la choisir dans son tableau de bord, rubrique Abonnement.",
+    "offline": "Hors ligne : le QR code client a besoin du réseau. Les tampons par scan de la carte restent possibles.",
+    "label": "QR code à scanner pour demander un tampon",
+    "scan": "Scannez avec l'appareil photo de votre téléphone",
+    "help": "Votre demande de tampon apparaît ici ; l'employé la valide. Le code change toutes les 30 secondes (encore {seconds} s)."
+  },
+  "requests": {
+    "label": "Demandes de tampon",
+    "count": {
+      "one": "{count} demande de tampon",
+      "other": "{count} demandes de tampon"
+    },
+    "stampAdded": "Tampon ajouté pour {name} · {balance} / {goal}",
+    "pointsAdded": "Points ajoutés pour {name} · {balance} / {goal}",
+    "rejected": "Demande de {name} refusée",
+    "reject": "Refuser",
+    "confirm": "Valider",
+    "amountPlaceholder": "Montant (€)",
+    "amountLabel": "Montant du passage de {name}"
+  },
+  "nfc": {
+    "pill": {
+      "off": "NFC",
+      "starting": "NFC…",
+      "on": "NFC prêt",
+      "denied": "NFC refusé",
+      "disabled": "NFC coupé"
+    },
+    "hint": "Présentez le QR code de la carte devant la caméra ou approchez la carte NFC du dos de la tablette",
+    "hintCameraOff": "Carte NFC, douchette, ou recherche par téléphone",
+    "deniedHelp": "Accès au NFC refusé : autorisez-le dans les réglages du site (cadenas de la barre d'adresse), puis touchez « NFC ».",
+    "disabledHelp": "Le NFC de la tablette est coupé : activez-le dans les réglages d'Android, puis touchez « NFC ».",
+    "blank": "Étiquette NFC vierge ou illisible : approchez-la à nouveau, sans bouger.",
+    "phoneToSticker": "Rien de lisible. Un téléphone se pose sur l'autocollant NFC sous l'écran, pas sur la tablette ; une carte NFC : approchez-la à nouveau, sans bouger.",
+    "notACard": "Cette étiquette NFC n'est pas une carte de fidélité.",
+    "write": "Associer une carte NFC",
+    "writeHint": "Carte ou porte-clés NFC vierge : le client l'approche ensuite de la tablette, à la place du QR code.",
+    "writing": "Approchez la carte NFC du dos de la tablette et ne bougez plus…",
+    "written": "Carte NFC prête : {name} peut l'approcher de la tablette à chaque passage.",
+    "writeAnother": "Écrire une autre carte NFC",
+    "cancel": "Annuler",
+    "retry": "Réessayer",
+    "errors": {
+      "denied": "Accès au NFC refusé : autorisez-le dans les réglages du site.",
+      "disabled": "Le NFC de la tablette est coupé : activez-le dans les réglages d'Android.",
+      "unsupported": "Cette tablette n'a pas de NFC.",
+      "io": "Carte retirée trop tôt : approchez-la à nouveau et ne bougez plus.",
+      "failed": "Écriture impossible : l'étiquette est peut-être verrouillée ou trop petite."
+    }
+  },
+  "nfcStand": {
+    "title": "Présentoir NFC",
+    "text": "Les clients posent leur téléphone sur l'autocollant NFC (iPhone ou Android, sans application) : un nouveau client y crée sa carte, et chaque demande de tampon arrive ici, comme avec le QR code. La tablette ne peut pas lire un téléphone elle-même : collez l'autocollant sur son support, juste sous l'écran.",
+    "create": "Créer le présentoir NFC",
+    "write": "Écrire l'autocollant",
+    "writeAgain": "Écrire un autre autocollant",
+    "writing": "Approchez l'autocollant NFC du dos de la tablette et ne bougez plus…",
+    "written": "Autocollant prêt : collez-le sur le support, juste sous l'écran (pas au dos de la tablette, elle lirait mal les cartes NFC), puis testez-le avec un téléphone.",
+    "noWebNfc": "Cette tablette ne sait pas écrire en NFC (il faut Chrome sur Android) : écrivez ce lien sur l'autocollant avec une application NFC, par exemple NFC Tools.",
+    "copy": "Copier",
+    "copied": "Copié",
+    "tagHint": "Autocollant NFC vierge (NTAG213 ou plus grand). Toujours le même lien : un autocollant abîmé se réécrit à l'identique.",
+    "errors": {
+      "denied": "Accès au NFC refusé : autorisez-le dans les réglages du site.",
+      "disabled": "Le NFC de la tablette est coupé : activez-le dans les réglages d'Android.",
+      "unsupported": "Cette tablette n'a pas de NFC : écrivez le lien avec une application NFC sur un téléphone.",
+      "io": "Autocollant éloigné trop tôt : approchez-le à nouveau et ne bougez plus.",
+      "failed": "Écriture impossible : l'autocollant est peut-être verrouillé ou trop petit."
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "card": {
+    "stamps": "Stempel",
+    "points": "Punkte",
+    "units": {
+      "stamps": {
+        "one": "Stempel",
+        "other": "Stempel"
+      },
+      "points": {
+        "one": "Punkt",
+        "other": "Punkte"
+      }
+    },
+    "countUnit": "{count} {unit}",
+    "rewardReady": "Prämie bereit",
+    "noneYet": "Noch keine",
+    "available": {
+      "one": "{count} verfügbar",
+      "other": "{count} verfügbar"
+    },
+    "fields": {
+      "firstName": "Vorname",
+      "reward": "Prämie",
+      "remaining": "Bis zur Prämie",
+      "rewardsAvailable": "Prämien",
+      "custom": "Info"
+    },
+    "progress": "{balance} {unit} von {goal}",
+    "qrLabel": "QR-Code Ihrer Karte, an der Kasse vorzeigen",
+    "showAtCounter": "An der Kasse vorzeigen"
+  },
+  "api": {
+    "network": "Keine Verbindung. Prüfen Sie Ihr Netzwerk und versuchen Sie es erneut.",
+    "unexpected": "Unerwarteter Fehler, bitte erneut versuchen.",
+    "retryIn": "{message} (erneut versuchen in {delay})."
+  },
+  "delay": {
+    "seconds": "{n} Sek.",
+    "minutes": "{n} Min.",
+    "hours": "{h} Std.",
+    "hoursMinutes": "{h} Std. {m} Min."
+  },
+  "language": {
+    "label": "Sprache",
+    "current": "Sprache: {name}"
+  },
+  "meta": {
+    "description": "Die Treuekarte im Handy Ihrer Kunden, ohne App-Installation."
+  },
+  "site": {
+    "merchantArea": "Händlerbereich",
+    "tagline": "FidéliPass · Treuekarten, gehostet in Europa",
+    "usefulLinks": "Nützliche Links",
+    "privacy": "Datenschutz",
+    "counter": "Kasse",
+    "close": "Schließen"
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "home": "FidéliPass-Startseite",
+    "body": "Der Link ist vielleicht unvollständig. Um Ihre Treuekarte wiederzufinden, scannen Sie den QR-Code des Geschäfts erneut."
+  },
+  "error": {
+    "title": "Ein Problem ist aufgetreten",
+    "retry": "Erneut versuchen",
+    "home": "FidéliPass-Startseite",
+    "body": "Versuchen Sie es gleich noch einmal.",
+    "reference": "Referenz für den Support:"
+  },
+  "loading": "Wird geladen…",
+  "validation": {
+    "firstNameRequired": "Vorname erforderlich",
+    "max50": "Höchstens 50 Zeichen",
+    "firstNameChars": "Nur Buchstaben, Leerzeichen, Apostrophe und Bindestriche",
+    "phoneRequired": "Nummer erforderlich",
+    "digitsOnly": "Nur Ziffern",
+    "phoneIncomplete": "Nummer unvollständig",
+    "phoneTooLong": "Nummer zu lang",
+    "emailRequired": "Adresse erforderlich",
+    "emailIncomplete": "E-Mail-Adresse unvollständig",
+    "pin": "4 Ziffern",
+    "range": "Zwischen {min} und {max}"
+  },
+  "labels": {
+    "remaining": "Nur noch {count} {unit} bis: {reward}",
+    "rewardNow": "{reward}: Jetzt einlösen!",
+    "opRedeem": "Prämie eingelöst",
+    "opEarn": "{sign}{count} {unit}",
+    "opAdjust": "Korrektur {sign}{count} {unit}",
+    "justNow": "gerade eben",
+    "minutesAgo": "vor {n} Min.",
+    "roles": {
+      "owner": "Inhaber",
+      "manager": "Manager",
+      "staff": "Mitarbeiter"
+    },
+    "plans": {
+      "essential": "Essenziell",
+      "pro": "Pro"
+    },
+    "noSubscription": "Noch kein Abo",
+    "subscriptionStatus": {
+      "trialing": "kostenloser Test",
+      "active": "aktiv",
+      "past_due": "Zahlung fehlgeschlagen",
+      "paused": "pausiert",
+      "canceled": "gekündigt"
+    },
+    "planStatus": "{plan} · {status}",
+    "neverVisited": "Noch nie da",
+    "today": "Heute",
+    "yesterday": "Gestern",
+    "daysAgo": {
+      "one": "Vor {count} Tag",
+      "other": "Vor {count} Tagen"
+    }
+  },
+  "offers": {
+    "pitch": {
+      "essential": "Die digitale Treuekarte, ganz einfach.",
+      "pro": "Damit Ihre Kunden wiederkommen, ganz automatisch."
+    },
+    "unlimited": "Unbegrenzt",
+    "features": {
+      "wallet": "Karte in Apple Wallet, Google Wallet und im Web",
+      "counter": "Kasse: Scan, Suche per Telefonnummer, PIN pro Mitarbeiter",
+      "poster": "QR-Plakat zur Anmeldung, Karteneditor",
+      "bonus": "Bonusregeln (doppelter Stempel)",
+      "messages": "Willkommens- und Prämiennachrichten",
+      "stats": "Statistiken und Verlauf",
+      "staff": "Mitarbeiter",
+      "segments": "Kundengruppen (treu, gefährdet…)",
+      "campaigns": "Kampagnen (2 pro Woche)",
+      "automations": "Automatisierungen: fast geschafft, Geburtstag, Erinnerung",
+      "alerts": "Sicherheitswarnungen",
+      "checkin": "QR-Code oder NFC-Aufsteller an der Kasse: Der Kunde scannt oder tippt, der Mitarbeiter bestätigt"
+    },
+    "highlights": {
+      "essential": {
+        "intro": "Enthalten:",
+        "items": {
+          "customers": "Unbegrenzt viele Kunden und Karten",
+          "wallet": "Karte in Apple Wallet, Google Wallet oder im Web, ohne App",
+          "counter": "Kasse auf Tablet oder Handy, eine PIN pro Mitarbeiter, auch ohne Internet",
+          "editor": "Karteneditor und QR-Plakat zum Ausdrucken",
+          "bonus": "Doppelter Stempel an bestimmten Tagen oder zu bestimmten Zeiten",
+          "messages": "Willkommens- und Prämiennachrichten",
+          "stats": "Statistiken, Verlauf und ein Bericht jeden Montag",
+          "staff": "Bis zu {count} Mitarbeiter"
+        }
+      },
+      "pro": {
+        "intro": "Alles aus Essenziell, dazu:",
+        "items": {
+          "campaigns": "Kampagnen: 2 Nachrichten pro Woche auf der Karte Ihrer Kunden",
+          "automations": "Automatisierungen: „fast geschafft“, Geburtstag, Erinnerung an Abwesende",
+          "segments": "Kundengruppen: treu, gefährdet, kurz vor einer Prämie…",
+          "alerts": "Sicherheitswarnungen: Stempel am laufenden Band, auffälliger Mitarbeiter, gesperrtes Tablet",
+          "checkin": "QR-Code an der Kasse, der alle 30 s wechselt, oder NFC-Aufsteller: Der Kunde scannt oder tippt, der Mitarbeiter bestätigt",
+          "staff": "Unbegrenzt viele Mitarbeiter"
+        }
+      }
+    }
+  },
+  "bonus": {
+    "double": "Doppelter Stempel",
+    "triple": "Dreifacher Stempel",
+    "points": "Punkte × {multiplier}",
+    "everyDay": "jeden Tag",
+    "days": "am {days}",
+    "rule": "{name} {days}",
+    "ruleHours": "{name} {days} von {from} bis {to}",
+    "hour": "{h} Uhr",
+    "hourMinutes": "{h}:{m} Uhr",
+    "activeUntil": "{name} bis {until}",
+    "activeToday": "{name} heute"
+  }
+}

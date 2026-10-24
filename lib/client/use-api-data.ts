@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useEffectEvent, useState } from "react";
+import { clientTranslator } from "@/lib/i18n/client";
 import { api, ApiClientError } from "./api";
 
 type State<T> = { data: T | null; error: ApiClientError | null; loading: boolean };
@@ -12,7 +13,7 @@ export function useApiData<T>(path: string | null, onAuthError?: (error: unknown
   const [version, setVersion] = useState(0);
   const handleError = useEffectEvent((error: unknown) => {
     if (onAuthError?.(error)) return;
-    const apiError = error instanceof ApiClientError ? error : new ApiClientError(0, "UNKNOWN", "Erreur inattendue, réessayez.");
+    const apiError = error instanceof ApiClientError ? error : new ApiClientError(0, "UNKNOWN", clientTranslator("common")("api.unexpected"));
     setState((prev) => ({ ...prev, error: apiError, loading: false }));
   });
 

@@ -1,0 +1,2626 @@
+{
+  "data": {
+    "iconCategories": {
+      "general": "Algemeen en symbolen",
+      "cafe": "Café, bakkerij, zoetigheid",
+      "food": "Horeca",
+      "drinks": "Dranken",
+      "beauty": "Beauty en wellness",
+      "health": "Gezondheid",
+      "sport": "Sport",
+      "leisure": "Vrije tijd en cultuur",
+      "shops": "Winkels en technologie",
+      "home": "Huis en tuin",
+      "mobility": "Auto en vervoer",
+      "animals": "Dieren",
+      "travel": "Reizen en natuur",
+      "services": "Diensten"
+    },
+    "icons": {
+      "check": {
+        "label": "Vinkje",
+        "keywords": "geldig ok"
+      },
+      "star": {
+        "label": "Ster",
+        "keywords": "favoriet"
+      },
+      "heart": {
+        "label": "Hart",
+        "keywords": "liefde"
+      },
+      "sparkles": {
+        "label": "Glinstering",
+        "keywords": "magie glanzend"
+      },
+      "crown": {
+        "label": "Kroon",
+        "keywords": "vip koning"
+      },
+      "gift": {
+        "label": "Cadeau",
+        "keywords": "gratis beloning"
+      },
+      "smile": {
+        "label": "Glimlach",
+        "keywords": "tevreden tandarts"
+      },
+      "award": {
+        "label": "Medaille",
+        "keywords": "prijs lint"
+      },
+      "zap": {
+        "label": "Bliksem",
+        "keywords": "energie"
+      },
+      "gem": {
+        "label": "Diamant",
+        "keywords": "juweel luxe juwelier"
+      },
+      "flame": {
+        "label": "Vlam",
+        "keywords": "vuur grill"
+      },
+      "party-popper": {
+        "label": "Feest",
+        "keywords": "verjaardag"
+      },
+      "rocket": {
+        "label": "Raket",
+        "keywords": "snel"
+      },
+      "badge-check": {
+        "label": "Goedgekeurd",
+        "keywords": "gecertificeerd"
+      },
+      "thumbs-up": {
+        "label": "Duim omhoog",
+        "keywords": "leuk super top"
+      },
+      "hand-heart": {
+        "label": "Hand en hart",
+        "keywords": "bedankt solidair"
+      },
+      "handshake": {
+        "label": "Handdruk",
+        "keywords": "akkoord partner"
+      },
+      "badge-percent": {
+        "label": "Promo",
+        "keywords": "korting percentage solden"
+      },
+      "percent": {
+        "label": "Percentage",
+        "keywords": "korting promo"
+      },
+      "tag": {
+        "label": "Etiket",
+        "keywords": "prijs promo"
+      },
+      "coins": {
+        "label": "Munten",
+        "keywords": "geld spaarpot wisselgeld"
+      },
+      "piggy-bank": {
+        "label": "Spaarvarken",
+        "keywords": "spaargeld"
+      },
+      "euro": {
+        "label": "Euro",
+        "keywords": "geld prijs"
+      },
+      "target": {
+        "label": "Doelwit",
+        "keywords": "doel"
+      },
+      "flag": {
+        "label": "Vlag",
+        "keywords": "aankomst doel"
+      },
+      "bell": {
+        "label": "Bel",
+        "keywords": "melding"
+      },
+      "clover": {
+        "label": "Klaver",
+        "keywords": "geluk"
+      },
+      "moon-star": {
+        "label": "Maan",
+        "keywords": "nacht avond"
+      },
+      "snowflake": {
+        "label": "Sneeuwvlok",
+        "keywords": "winter sneeuw kerst"
+      },
+      "rainbow": {
+        "label": "Regenboog",
+        "keywords": "kleuren"
+      },
+      "umbrella": {
+        "label": "Paraplu",
+        "keywords": "regen"
+      },
+      "infinity": {
+        "label": "Oneindig",
+        "keywords": "onbeperkt"
+      },
+      "sparkle": {
+        "label": "Glinster",
+        "keywords": "glanzend"
+      },
+      "shield-check": {
+        "label": "Schild",
+        "keywords": "veiligheid garantie vertrouwen"
+      },
+      "coffee": {
+        "label": "Koffie",
+        "keywords": "kopje espresso bar"
+      },
+      "cup-soda": {
+        "label": "Drankje",
+        "keywords": "frisdrank beker"
+      },
+      "milk": {
+        "label": "Melk",
+        "keywords": "zuivel"
+      },
+      "croissant": {
+        "label": "Croissant",
+        "keywords": "bakkerij koffiekoeken"
+      },
+      "wheat": {
+        "label": "Tarwe",
+        "keywords": "brood bakkerij"
+      },
+      "cake-slice": {
+        "label": "Stuk taart",
+        "keywords": "patisserie"
+      },
+      "cake": {
+        "label": "Taart",
+        "keywords": "patisserie verjaardag"
+      },
+      "cookie": {
+        "label": "Koekje",
+        "keywords": "cookie"
+      },
+      "donut": {
+        "label": "Donut",
+        "keywords": "oliebol"
+      },
+      "ice-cream-cone": {
+        "label": "IJsje",
+        "keywords": "ijssalon hoorntje"
+      },
+      "ice-cream-bowl": {
+        "label": "IJscoupe",
+        "keywords": "ijssalon dessert"
+      },
+      "lollipop": {
+        "label": "Lolly",
+        "keywords": "snoep"
+      },
+      "candy": {
+        "label": "Snoepje",
+        "keywords": "snoep"
+      },
+      "bean": {
+        "label": "Boon",
+        "keywords": "koffie branderij"
+      },
+      "dessert": {
+        "label": "Dessert",
+        "keywords": "room patisserie"
+      },
+      "candy-cane": {
+        "label": "Zuurstok",
+        "keywords": "kerst snoep"
+      },
+      "egg": {
+        "label": "Vers ei",
+        "keywords": "brunch boerderij"
+      },
+      "pizza": {
+        "label": "Pizza",
+        "keywords": "pizzeria italiaans"
+      },
+      "sandwich": {
+        "label": "Broodje",
+        "keywords": "snack kebab tacos"
+      },
+      "beef": {
+        "label": "Vlees",
+        "keywords": "burger slagerij steak"
+      },
+      "ham": {
+        "label": "Ham",
+        "keywords": "charcuterie"
+      },
+      "fish": {
+        "label": "Vis",
+        "keywords": "sushi viswinkel"
+      },
+      "shell": {
+        "label": "Schelp",
+        "keywords": "zeevruchten"
+      },
+      "soup": {
+        "label": "Soep",
+        "keywords": "kom ramen"
+      },
+      "salad": {
+        "label": "Salade",
+        "keywords": "healthy bowl"
+      },
+      "drumstick": {
+        "label": "Kip",
+        "keywords": "gevogelte fried chicken"
+      },
+      "egg-fried": {
+        "label": "Spiegelei",
+        "keywords": "brunch"
+      },
+      "chef-hat": {
+        "label": "Koksmuts",
+        "keywords": "chef restaurant traiteur"
+      },
+      "cooking-pot": {
+        "label": "Kookpot",
+        "keywords": "keuken gerecht"
+      },
+      "hand-platter": {
+        "label": "Opgediend gerecht",
+        "keywords": "restaurant bediening"
+      },
+      "utensils": {
+        "label": "Bestek",
+        "keywords": "restaurant maaltijd"
+      },
+      "carrot": {
+        "label": "Wortel",
+        "keywords": "groente groenteboer"
+      },
+      "apple": {
+        "label": "Appel",
+        "keywords": "fruit groenteboer"
+      },
+      "cherry": {
+        "label": "Kersen",
+        "keywords": "fruit"
+      },
+      "citrus": {
+        "label": "Citrusvrucht",
+        "keywords": "sap fruit"
+      },
+      "grape": {
+        "label": "Druiven",
+        "keywords": "fruit wijn"
+      },
+      "banana": {
+        "label": "Banaan",
+        "keywords": "fruit"
+      },
+      "utensils-crossed": {
+        "label": "Gekruist bestek",
+        "keywords": "restaurant menu"
+      },
+      "leafy-green": {
+        "label": "Groene sla",
+        "keywords": "groente bio"
+      },
+      "vegan": {
+        "label": "Plantaardig",
+        "keywords": "vegan vegetarisch"
+      },
+      "nut": {
+        "label": "Hazelnoot",
+        "keywords": "noten gedroogd fruit"
+      },
+      "fish-symbol": {
+        "label": "Gestileerde vis",
+        "keywords": "viswinkel"
+      },
+      "popsicle": {
+        "label": "Waterijsje",
+        "keywords": "ijssalon zomer"
+      },
+      "wine": {
+        "label": "Wijn",
+        "keywords": "wijnkelder glas"
+      },
+      "beer": {
+        "label": "Bier",
+        "keywords": "bar pint"
+      },
+      "martini": {
+        "label": "Cocktail",
+        "keywords": "bar"
+      },
+      "glass-water": {
+        "label": "Glas",
+        "keywords": "water drank"
+      },
+      "amphora": {
+        "label": "Amfoor",
+        "keywords": "olie wijn delicatessen"
+      },
+      "scissors": {
+        "label": "Schaar",
+        "keywords": "kapper barbier knippen"
+      },
+      "paintbrush": {
+        "label": "Penseel",
+        "keywords": "nagels manicure make-up"
+      },
+      "hand": {
+        "label": "Hand",
+        "keywords": "massage nagels"
+      },
+      "flower": {
+        "label": "Bloem",
+        "keywords": "bloemist spa"
+      },
+      "flower-2": {
+        "label": "Madeliefje",
+        "keywords": "bloemist"
+      },
+      "leaf": {
+        "label": "Blad",
+        "keywords": "natuur bio"
+      },
+      "droplet": {
+        "label": "Druppel",
+        "keywords": "verzorging spa water"
+      },
+      "droplets": {
+        "label": "Druppels",
+        "keywords": "wassen verzorging"
+      },
+      "bath": {
+        "label": "Bad",
+        "keywords": "spa hammam"
+      },
+      "waves": {
+        "label": "Golven",
+        "keywords": "zwembad spa"
+      },
+      "sun": {
+        "label": "Zon",
+        "keywords": "zonnen zomer"
+      },
+      "spray-can": {
+        "label": "Spray",
+        "keywords": "parfum"
+      },
+      "palette": {
+        "label": "Palet",
+        "keywords": "kleur kunst"
+      },
+      "brush": {
+        "label": "Borstel",
+        "keywords": "kapsel make-up"
+      },
+      "feather": {
+        "label": "Veer",
+        "keywords": "lichtheid zachtheid"
+      },
+      "eye": {
+        "label": "Oog",
+        "keywords": "blik make-up wimpers"
+      },
+      "shower-head": {
+        "label": "Douche",
+        "keywords": "spa verzorging"
+      },
+      "stethoscope": {
+        "label": "Stethoscoop",
+        "keywords": "dokter praktijk"
+      },
+      "pill": {
+        "label": "Capsule",
+        "keywords": "apotheek medicijn"
+      },
+      "syringe": {
+        "label": "Spuit",
+        "keywords": "vaccin verpleging"
+      },
+      "cross": {
+        "label": "Kruis",
+        "keywords": "apotheek gezondheid"
+      },
+      "glasses": {
+        "label": "Bril",
+        "keywords": "opticien zicht"
+      },
+      "bandage": {
+        "label": "Pleister",
+        "keywords": "verzorging"
+      },
+      "thermometer": {
+        "label": "Thermometer",
+        "keywords": "gezondheid koorts"
+      },
+      "hospital": {
+        "label": "Ziekenhuis",
+        "keywords": "kliniek"
+      },
+      "ear": {
+        "label": "Oor",
+        "keywords": "gehoor audioloog"
+      },
+      "brain": {
+        "label": "Brein",
+        "keywords": "mentaal welzijn psycholoog"
+      },
+      "hand-helping": {
+        "label": "Hulp",
+        "keywords": "zorg dienst thuishulp"
+      },
+      "briefcase-medical": {
+        "label": "EHBO-koffer",
+        "keywords": "eerste hulp apotheek"
+      },
+      "dumbbell": {
+        "label": "Halter",
+        "keywords": "fitnesszaal krachttraining fitness"
+      },
+      "bike": {
+        "label": "Fiets",
+        "keywords": "rijwiel"
+      },
+      "footprints": {
+        "label": "Voetstappen",
+        "keywords": "wandelen lopen"
+      },
+      "heart-pulse": {
+        "label": "Cardio",
+        "keywords": "gezondheid"
+      },
+      "trophy": {
+        "label": "Trofee",
+        "keywords": "overwinning"
+      },
+      "medal": {
+        "label": "Sportmedaille",
+        "keywords": "wedstrijd"
+      },
+      "volleyball": {
+        "label": "Bal",
+        "keywords": "volleybal sport strand"
+      },
+      "goal": {
+        "label": "Doel",
+        "keywords": "voetbal"
+      },
+      "timer": {
+        "label": "Stopwatch",
+        "keywords": "lopen tijd"
+      },
+      "activity": {
+        "label": "Activiteit",
+        "keywords": "cardio ritme"
+      },
+      "biceps-flexed": {
+        "label": "Biceps",
+        "keywords": "krachttraining kracht"
+      },
+      "person-standing": {
+        "label": "Silhouet",
+        "keywords": "coach yoga pilates"
+      },
+      "mountain-snow": {
+        "label": "Besneeuwde berg",
+        "keywords": "ski"
+      },
+      "sailboat": {
+        "label": "Zeilboot",
+        "keywords": "zeilen watersport"
+      },
+      "popcorn": {
+        "label": "Popcorn",
+        "keywords": "bioscoop"
+      },
+      "book": {
+        "label": "Boek",
+        "keywords": "boekhandel"
+      },
+      "music": {
+        "label": "Muziek",
+        "keywords": "plaat concert"
+      },
+      "gamepad-2": {
+        "label": "Controller",
+        "keywords": "videogames"
+      },
+      "film": {
+        "label": "Film",
+        "keywords": "bioscoop video"
+      },
+      "ticket": {
+        "label": "Ticket",
+        "keywords": "toegang voorstelling"
+      },
+      "camera": {
+        "label": "Fototoestel",
+        "keywords": "fotograaf"
+      },
+      "headphones": {
+        "label": "Koptelefoon",
+        "keywords": "muziek audio"
+      },
+      "mic": {
+        "label": "Microfoon",
+        "keywords": "karaoke concert"
+      },
+      "guitar": {
+        "label": "Gitaar",
+        "keywords": "muziek les"
+      },
+      "piano": {
+        "label": "Piano",
+        "keywords": "muziek les"
+      },
+      "drum": {
+        "label": "Trommel",
+        "keywords": "muziek drums"
+      },
+      "clapperboard": {
+        "label": "Klapbord",
+        "keywords": "bioscoop opnames"
+      },
+      "dice-5": {
+        "label": "Dobbelsteen",
+        "keywords": "gezelschapsspellen"
+      },
+      "puzzle": {
+        "label": "Puzzel",
+        "keywords": "spellen kinderen"
+      },
+      "book-open": {
+        "label": "Open boek",
+        "keywords": "lezen boekhandel"
+      },
+      "library": {
+        "label": "Bibliotheek",
+        "keywords": "boeken"
+      },
+      "newspaper": {
+        "label": "Krant",
+        "keywords": "pers dagbladhandel"
+      },
+      "drama": {
+        "label": "Theater",
+        "keywords": "voorstelling maskers"
+      },
+      "ferris-wheel": {
+        "label": "Reuzenrad",
+        "keywords": "pretpark kermis"
+      },
+      "spade": {
+        "label": "Schoppen",
+        "keywords": "kaarten spellen"
+      },
+      "shopping-bag": {
+        "label": "Tas",
+        "keywords": "winkel aankoop mode"
+      },
+      "shopping-basket": {
+        "label": "Mand",
+        "keywords": "kruidenier boodschappen"
+      },
+      "store": {
+        "label": "Winkel",
+        "keywords": "zaak"
+      },
+      "baby": {
+        "label": "Baby",
+        "keywords": "babyspullen"
+      },
+      "shopping-cart": {
+        "label": "Winkelkar",
+        "keywords": "supermarkt kruidenier"
+      },
+      "watch": {
+        "label": "Horloge",
+        "keywords": "horlogemaker juwelier"
+      },
+      "backpack": {
+        "label": "Rugzak",
+        "keywords": "school reis lederwaren"
+      },
+      "briefcase": {
+        "label": "Aktetas",
+        "keywords": "kantoor lederwaren"
+      },
+      "package": {
+        "label": "Pakket",
+        "keywords": "levering"
+      },
+      "receipt": {
+        "label": "Kassabon",
+        "keywords": "aankoop"
+      },
+      "scale": {
+        "label": "Weegschaal",
+        "keywords": "kruidenier los"
+      },
+      "printer": {
+        "label": "Printer",
+        "keywords": "drukkerij kopie"
+      },
+      "smartphone": {
+        "label": "Smartphone",
+        "keywords": "telefonie herstelling"
+      },
+      "laptop": {
+        "label": "Laptop",
+        "keywords": "informatica computer"
+      },
+      "tv": {
+        "label": "Televisie",
+        "keywords": "elektro"
+      },
+      "hammer": {
+        "label": "Hamer",
+        "keywords": "doe-het-zelf"
+      },
+      "house": {
+        "label": "Huis",
+        "keywords": "vastgoed makelaar"
+      },
+      "sofa": {
+        "label": "Sofa",
+        "keywords": "meubels deco"
+      },
+      "lamp": {
+        "label": "Lamp",
+        "keywords": "deco verlichting"
+      },
+      "armchair": {
+        "label": "Fauteuil",
+        "keywords": "meubels stoffeerder"
+      },
+      "lightbulb": {
+        "label": "Gloeilamp",
+        "keywords": "idee elektricien"
+      },
+      "sprout": {
+        "label": "Kiem",
+        "keywords": "tuincentrum bio zaad"
+      },
+      "tree-deciduous": {
+        "label": "Boom",
+        "keywords": "tuin natuur tuinaannemer"
+      },
+      "trees": {
+        "label": "Bos",
+        "keywords": "natuur"
+      },
+      "shovel": {
+        "label": "Schop",
+        "keywords": "tuinieren"
+      },
+      "paint-roller": {
+        "label": "Verfroller",
+        "keywords": "schilderen doe-het-zelf"
+      },
+      "drill": {
+        "label": "Boormachine",
+        "keywords": "doe-het-zelf"
+      },
+      "plug": {
+        "label": "Stekker",
+        "keywords": "elektricien"
+      },
+      "ruler": {
+        "label": "Liniaal",
+        "keywords": "naaien maat herstellingen"
+      },
+      "car": {
+        "label": "Auto",
+        "keywords": "garage carwash"
+      },
+      "car-front": {
+        "label": "Auto van voren",
+        "keywords": "garage rijschool"
+      },
+      "bus": {
+        "label": "Bus",
+        "keywords": "vervoer"
+      },
+      "truck": {
+        "label": "Vrachtwagen",
+        "keywords": "levering verhuizing"
+      },
+      "fuel": {
+        "label": "Brandstof",
+        "keywords": "tankstation"
+      },
+      "gauge": {
+        "label": "Teller",
+        "keywords": "snelheid keuring"
+      },
+      "ship": {
+        "label": "Schip",
+        "keywords": "cruise"
+      },
+      "train-front": {
+        "label": "Trein",
+        "keywords": "reis"
+      },
+      "circle-parking": {
+        "label": "Parking",
+        "keywords": "parkeren"
+      },
+      "plug-zap": {
+        "label": "Opladen",
+        "keywords": "elektrische auto laadpaal"
+      },
+      "battery-charging": {
+        "label": "Batterij",
+        "keywords": "opladen"
+      },
+      "cog": {
+        "label": "Tandwiel",
+        "keywords": "mechaniek herstelling"
+      },
+      "map-pin": {
+        "label": "Markering",
+        "keywords": "adres plaats"
+      },
+      "navigation": {
+        "label": "Navigatie",
+        "keywords": "route taxi chauffeursdienst"
+      },
+      "caravan": {
+        "label": "Caravan",
+        "keywords": "camping"
+      },
+      "paw-print": {
+        "label": "Poot",
+        "keywords": "dierenwinkel trimsalon dierenarts"
+      },
+      "dog": {
+        "label": "Hond",
+        "keywords": "trimsalon"
+      },
+      "cat": {
+        "label": "Kat",
+        "keywords": "dierenwinkel"
+      },
+      "bird": {
+        "label": "Vogel",
+        "keywords": "natuur"
+      },
+      "rabbit": {
+        "label": "Konijn",
+        "keywords": "knaagdier dierenwinkel"
+      },
+      "turtle": {
+        "label": "Schildpad",
+        "keywords": "dierenwinkel"
+      },
+      "squirrel": {
+        "label": "Eekhoorn",
+        "keywords": "natuur"
+      },
+      "bone": {
+        "label": "Bot",
+        "keywords": "hond snack"
+      },
+      "snail": {
+        "label": "Slak",
+        "keywords": "natuur"
+      },
+      "bug": {
+        "label": "Insect",
+        "keywords": "natuur lieveheersbeestje"
+      },
+      "plane": {
+        "label": "Vliegtuig",
+        "keywords": "reisbureau"
+      },
+      "bed": {
+        "label": "Bed",
+        "keywords": "hotel kamer"
+      },
+      "tree-palm": {
+        "label": "Palmboom",
+        "keywords": "vakantie"
+      },
+      "mountain": {
+        "label": "Berg",
+        "keywords": "wandelen"
+      },
+      "anchor": {
+        "label": "Anker",
+        "keywords": "marine"
+      },
+      "tent": {
+        "label": "Tent",
+        "keywords": "camping"
+      },
+      "luggage": {
+        "label": "Koffer",
+        "keywords": "reis bagage"
+      },
+      "map": {
+        "label": "Kaart",
+        "keywords": "reis plattegrond"
+      },
+      "compass": {
+        "label": "Kompas",
+        "keywords": "oriëntatie"
+      },
+      "globe": {
+        "label": "Wereldbol",
+        "keywords": "wereld reis"
+      },
+      "sunset": {
+        "label": "Zonsondergang",
+        "keywords": "vakantie"
+      },
+      "hotel": {
+        "label": "Hotel",
+        "keywords": "verblijf"
+      },
+      "binoculars": {
+        "label": "Verrekijker",
+        "keywords": "observatie"
+      },
+      "shirt": {
+        "label": "Kleding",
+        "keywords": "droogkuis mode"
+      },
+      "washing-machine": {
+        "label": "Wasmachine",
+        "keywords": "wassalon droogkuis"
+      },
+      "key": {
+        "label": "Sleutel",
+        "keywords": "slotenmaker verhuur"
+      },
+      "wrench": {
+        "label": "Moersleutel",
+        "keywords": "herstelling garage"
+      },
+      "key-round": {
+        "label": "Ronde sleutel",
+        "keywords": "slotenmaker dubbel"
+      },
+      "hand-coins": {
+        "label": "Betaling",
+        "keywords": "geld dienst"
+      },
+      "tooth": {
+        "label": "Tand",
+        "keywords": "tandarts tandheelkunde glimlach"
+      },
+      "comb": {
+        "label": "Kam",
+        "keywords": "kapper kapsel barbier"
+      },
+      "razor": {
+        "label": "Scheermes",
+        "keywords": "barbier scheren baard"
+      },
+      "nail-polish": {
+        "label": "Nagellak",
+        "keywords": "nagelstudio nagels manicure"
+      },
+      "lipstick": {
+        "label": "Lippenstift",
+        "keywords": "make-up beauty"
+      },
+      "hair-dryer": {
+        "label": "Haardroger",
+        "keywords": "kapsel brushing salon"
+      },
+      "burger": {
+        "label": "Burger",
+        "keywords": "snack hamburger fastfood"
+      },
+      "fries": {
+        "label": "Frietjes",
+        "keywords": "snack frituur"
+      },
+      "taco": {
+        "label": "Taco's",
+        "keywords": "mexicaans streetfood"
+      },
+      "sushi": {
+        "label": "Maki",
+        "keywords": "sushi japans"
+      },
+      "ramen": {
+        "label": "Kom ramen",
+        "keywords": "aziatisch noedels soep japans"
+      },
+      "kebab": {
+        "label": "Kebab",
+        "keywords": "döner snack grieks"
+      },
+      "hot-dog": {
+        "label": "Hotdog",
+        "keywords": "snack streetfood"
+      },
+      "cupcake": {
+        "label": "Cupcake",
+        "keywords": "patisserie taart verjaardag"
+      },
+      "baguette": {
+        "label": "Stokbrood",
+        "keywords": "bakkerij brood"
+      },
+      "cheese": {
+        "label": "Kaas",
+        "keywords": "kaaswinkel zuivel"
+      },
+      "wine-bottle": {
+        "label": "Wijnfles",
+        "keywords": "wijnkelder wijnhandel wijn"
+      },
+      "teapot": {
+        "label": "Theepot",
+        "keywords": "thee theesalon kruidenthee"
+      },
+      "bubble-tea": {
+        "label": "Bubble tea",
+        "keywords": "drank thee parels"
+      },
+      "shoe": {
+        "label": "Schoen",
+        "keywords": "schoenmaker schoenwinkel sneakers"
+      },
+      "spool": {
+        "label": "Klosje garen",
+        "keywords": "naaien herstellingen fournituren"
+      },
+      "steering-wheel": {
+        "label": "Stuur",
+        "keywords": "rijschool rijden rijbewijs"
+      },
+      "lotus": {
+        "label": "Lotus",
+        "keywords": "yoga spa zen massage"
+      },
+      "stones": {
+        "label": "Kiezels",
+        "keywords": "spa massage welzijn zen"
+      },
+      "mortar-pestle": {
+        "label": "Vijzel",
+        "keywords": "apotheek herboristerie bereiding"
+      },
+      "car-wash": {
+        "label": "Carwash",
+        "keywords": "autowasstraat station"
+      },
+      "mustache": {
+        "label": "Snor",
+        "keywords": "barbier baard retro"
+      },
+      "beard": {
+        "label": "Baard",
+        "keywords": "barbier baard trimmen"
+      },
+      "barber-pole": {
+        "label": "Kapperspaal",
+        "keywords": "barbier kapper salon"
+      },
+      "hair-clipper": {
+        "label": "Tondeuse",
+        "keywords": "barbier knippen fade"
+      },
+      "shaving-brush": {
+        "label": "Scheerkwast",
+        "keywords": "barbier scheren schuim"
+      },
+      "eyelash": {
+        "label": "Wimpers",
+        "keywords": "wimperextensions blik make-up"
+      },
+      "mirror": {
+        "label": "Spiegel",
+        "keywords": "salon kapper make-up"
+      },
+      "perfume": {
+        "label": "Parfum",
+        "keywords": "parfumerie flesje geur"
+      },
+      "takeaway-cup": {
+        "label": "Koffiebeker",
+        "keywords": "koffie to go coffeeshop"
+      },
+      "moka-pot": {
+        "label": "Mokapot",
+        "keywords": "koffie moka espresso"
+      },
+      "espresso-machine": {
+        "label": "Espressomachine",
+        "keywords": "koffie bar barista"
+      },
+      "bread": {
+        "label": "Boerenbrood",
+        "keywords": "bakkerij landbrood"
+      },
+      "muffin": {
+        "label": "Muffin",
+        "keywords": "gebak tussendoortje brunch"
+      },
+      "pretzel": {
+        "label": "Pretzel",
+        "keywords": "bakkerij elzas snack"
+      },
+      "wrap": {
+        "label": "Wrap",
+        "keywords": "snack tortilla burrito"
+      },
+      "soda-can": {
+        "label": "Blikje",
+        "keywords": "frisdrank koud drankje snack"
+      },
+      "smoothie": {
+        "label": "Smoothie",
+        "keywords": "sapbar milkshake fruit"
+      },
+      "bouquet": {
+        "label": "Boeket",
+        "keywords": "bloemist bloemen cadeau"
+      },
+      "potted-plant": {
+        "label": "Potplant",
+        "keywords": "bloemist tuincentrum decoratie"
+      }
+    },
+    "art": {
+      "sushi": {
+        "label": "Sushi",
+        "keywords": "japans vis"
+      },
+      "pizza": {
+        "label": "Pizza",
+        "keywords": "pizzeria italiaans"
+      },
+      "burger": {
+        "label": "Burger",
+        "keywords": "snack fastfood"
+      },
+      "kebab": {
+        "label": "Kebab",
+        "keywords": "snack broodje tacos"
+      },
+      "frites": {
+        "label": "Frietjes",
+        "keywords": "snack frituur"
+      },
+      "croissant": {
+        "label": "Croissant",
+        "keywords": "bakkerij koffiekoeken"
+      },
+      "baguette": {
+        "label": "Stokbrood",
+        "keywords": "bakkerij brood"
+      },
+      "macaron": {
+        "label": "Macarons",
+        "keywords": "patisserie"
+      },
+      "donut": {
+        "label": "Donut",
+        "keywords": "oliebol zoetigheid"
+      },
+      "glace": {
+        "label": "IJsje",
+        "keywords": "ijssalon dessert"
+      },
+      "cafe": {
+        "label": "Cappuccino",
+        "keywords": "koffie bar"
+      },
+      "bubble-tea": {
+        "label": "Bubble tea",
+        "keywords": "drank thee"
+      },
+      "cocktail": {
+        "label": "Cocktail",
+        "keywords": "bar drank"
+      },
+      "barbier": {
+        "label": "Schaar en kam",
+        "keywords": "barbier kapper"
+      },
+      "vernis": {
+        "label": "Nagellak",
+        "keywords": "nagelstudio manicure"
+      },
+      "soin": {
+        "label": "Verzorging",
+        "keywords": "beauty schoonheid crème"
+      },
+      "tulipe": {
+        "label": "Tulp",
+        "keywords": "bloemist bloem"
+      },
+      "haltere": {
+        "label": "Halter",
+        "keywords": "sport fitness zaal"
+      },
+      "patte": {
+        "label": "Poot",
+        "keywords": "dierenwinkel trimsalon"
+      },
+      "cadeau": {
+        "label": "Cadeau",
+        "keywords": "beloning gratis"
+      },
+      "tacos": {
+        "label": "Taco's",
+        "keywords": "mexicaans streetfood"
+      },
+      "poulet": {
+        "label": "Gefrituurde kip",
+        "keywords": "fried chicken snack"
+      },
+      "ramen": {
+        "label": "Ramen",
+        "keywords": "japans noedels kom"
+      },
+      "poke": {
+        "label": "Pokébowl",
+        "keywords": "healthy hawaïaans zalm"
+      },
+      "crepe": {
+        "label": "Pannenkoek",
+        "keywords": "crêperie flensje"
+      },
+      "gaufre": {
+        "label": "Wafel",
+        "keywords": "dessert vieruurtje"
+      },
+      "cupcake": {
+        "label": "Cupcake",
+        "keywords": "patisserie taart"
+      },
+      "gateau": {
+        "label": "Stuk taart",
+        "keywords": "patisserie verjaardag"
+      },
+      "cookie": {
+        "label": "Koekje",
+        "keywords": "cookie vieruurtje"
+      },
+      "chocolat": {
+        "label": "Chocolade",
+        "keywords": "chocolatier snoep"
+      },
+      "the": {
+        "label": "Thee",
+        "keywords": "theesalon kopje"
+      },
+      "jus": {
+        "label": "Sinaasappelsap",
+        "keywords": "sapbar smoothie fruit"
+      },
+      "biere": {
+        "label": "Bier",
+        "keywords": "bar brouwerij pint"
+      },
+      "vin": {
+        "label": "Wijn",
+        "keywords": "wijnkelder wijnbar druiven"
+      },
+      "hotdog": {
+        "label": "Hotdog",
+        "keywords": "snack streetfood"
+      },
+      "fromage": {
+        "label": "Kaas",
+        "keywords": "kaaswinkel zuivel"
+      },
+      "viande": {
+        "label": "Vlees",
+        "keywords": "slagerij steak"
+      },
+      "poisson": {
+        "label": "Vis",
+        "keywords": "viswinkel"
+      },
+      "rasoir": {
+        "label": "Scheermes",
+        "keywords": "barbier scheren baard"
+      },
+      "rouge": {
+        "label": "Lippenstift",
+        "keywords": "make-up beauty"
+      },
+      "seche-cheveux": {
+        "label": "Haardroger",
+        "keywords": "kapsel brushing"
+      },
+      "lotus": {
+        "label": "Lotus",
+        "keywords": "yoga spa zen massage"
+      },
+      "livre": {
+        "label": "Boeken",
+        "keywords": "boekhandel lezen"
+      },
+      "lunettes": {
+        "label": "Bril",
+        "keywords": "opticien zicht"
+      },
+      "dent": {
+        "label": "Tand",
+        "keywords": "tandarts glimlach"
+      },
+      "voiture": {
+        "label": "Auto",
+        "keywords": "garage carwash"
+      },
+      "etoile": {
+        "label": "Ster",
+        "keywords": "beloning favoriet"
+      },
+      "couronne": {
+        "label": "Kroon",
+        "keywords": "vip koning beloning"
+      },
+      "diamant": {
+        "label": "Diamant",
+        "keywords": "juwelier luxe"
+      },
+      "coeur": {
+        "label": "Hart",
+        "keywords": "liefde trouw"
+      },
+      "moustache": {
+        "label": "Snor",
+        "keywords": "barbier baard retro"
+      },
+      "blaireau": {
+        "label": "Scheerkwast",
+        "keywords": "barbier scheren schuim"
+      },
+      "tondeuse": {
+        "label": "Tondeuse",
+        "keywords": "barbier knippen fade"
+      },
+      "enseigne": {
+        "label": "Kapperspaal",
+        "keywords": "barbier kapper salon"
+      },
+      "gobelet": {
+        "label": "Koffie to go",
+        "keywords": "coffeeshop beker"
+      },
+      "grains": {
+        "label": "Koffiebonen",
+        "keywords": "branderij koffie"
+      },
+      "sandwich": {
+        "label": "Panini",
+        "keywords": "snack broodje tosti"
+      },
+      "wrap": {
+        "label": "Wrap",
+        "keywords": "snack tortilla kip"
+      },
+      "nuggets": {
+        "label": "Nuggets",
+        "keywords": "kip snack fastfood"
+      },
+      "canette": {
+        "label": "Blikje",
+        "keywords": "frisdrank drankje snack"
+      },
+      "smoothie": {
+        "label": "Smoothie",
+        "keywords": "sapbar milkshake fruit"
+      },
+      "pain": {
+        "label": "Boerenbrood",
+        "keywords": "bakkerij brood"
+      },
+      "bouquet": {
+        "label": "Boeket",
+        "keywords": "bloemist bloemen"
+      },
+      "plante": {
+        "label": "Plant",
+        "keywords": "bloemist tuincentrum decoratie"
+      },
+      "parfum": {
+        "label": "Parfum",
+        "keywords": "parfumerie schoonheid geur"
+      }
+    },
+    "library": {
+      "boutique": "Winkel",
+      "barbier": "Barbier",
+      "coiffure": "Kapsalon",
+      "cafe": "Café",
+      "boulangerie": "Bakkerij",
+      "patisserie": "Patisserie",
+      "chocolaterie": "Chocolaterie",
+      "creperie": "Pannenkoekenhuis",
+      "glacier": "IJssalon",
+      "sushi": "Sushi",
+      "pizzeria": "Pizzeria",
+      "snack": "Snackbar",
+      "streetfood": "Streetfood",
+      "healthy": "Healthy",
+      "boucherie": "Slagerij",
+      "poissonnerie": "Viswinkel",
+      "fromagerie": "Kaaswinkel",
+      "primeur": "Groenteboer",
+      "cave": "Wijnkelder",
+      "bar": "Nachtbar",
+      "beaute": "Beauty",
+      "onglerie": "Nagelstudio",
+      "spa": "Spa",
+      "sport": "Sport",
+      "librairie": "Boekhandel",
+      "fleuriste": "Bloemist",
+      "pressing": "Droogkuis",
+      "garage": "Garage",
+      "lavage": "Carwash",
+      "animalerie": "Dierenwinkel",
+      "marbre": "Marmer",
+      "bois": "Licht hout",
+      "kraft": "Kraftpapier",
+      "terrazzo": "Terrazzo",
+      "aquarelle": "Aquarel",
+      "tropical": "Gebladerte",
+      "neon": "Neon",
+      "confettis": "Confetti"
+    },
+    "shapes": {
+      "circle": "Rond",
+      "squircle": "Zacht afgerond",
+      "rounded": "Afgerond vierkant",
+      "square": "Vierkant",
+      "arch": "Boog",
+      "blob": "Kiezel",
+      "hexagon": "Zeshoek",
+      "pentagon": "Vijfhoek",
+      "octagon": "Achthoek",
+      "diamond": "Ruit",
+      "rosette": "Zegel",
+      "burst": "Ster-explosie",
+      "scallop": "Bloem",
+      "quatrefoil": "Vierpas",
+      "star": "Ster",
+      "shield": "Wapenschild",
+      "heart": "Hart",
+      "drop": "Druppel",
+      "leaf": "Blad",
+      "cloud": "Wolk",
+      "bubble": "Bel",
+      "ticket": "Ticket",
+      "postage": "Postzegel",
+      "cup": "Kopje",
+      "bean": "Koffieboon",
+      "scissors": "Schaar",
+      "mustache": "Snor",
+      "cone": "IJshoorntje",
+      "pizza": "Pizzapunt",
+      "crown": "Kroon",
+      "paw": "Poot",
+      "tag": "Label",
+      "capsule": "Capsule",
+      "house": "Huis",
+      "daisy": "Madeliefje",
+      "gear": "Tandwiel"
+    },
+    "styles": {
+      "sober": "Sober en professioneel",
+      "warm": "Warm",
+      "luxe": "Luxe",
+      "fun": "Kleurrijk",
+      "nature": "Natuur",
+      "modern": "Modern"
+    },
+    "themes": {
+      "signature": "Signature",
+      "epure": "Strak",
+      "monochrome": "Monochroom",
+      "vitrine": "Etalage",
+      "luxe": "Zwart en goud",
+      "vif": "Felle kleur",
+      "chaleureux": "Handgemaakt",
+      "nature": "Natuur",
+      "decor": "Decoratie"
+    },
+    "palettes": {
+      "nuit": "Nachtblauw",
+      "encre": "Zwart en goud",
+      "creme": "Crème en koffie",
+      "bordeaux": "Bordeaux",
+      "foret": "Bosgroen",
+      "menthe": "Munt",
+      "corail": "Koraal",
+      "peche": "Perzik",
+      "lavande": "Lavendel",
+      "violet": "Elektrisch violet",
+      "rose": "Poederroze",
+      "fuchsia": "Fuchsia",
+      "ocean": "Oceaan",
+      "ciel": "Hemel",
+      "soleil": "Zon",
+      "terracotta": "Terracotta",
+      "olive": "Olijf",
+      "sable": "Zand",
+      "ardoise": "Leisteen",
+      "blanc": "Minimalistisch wit",
+      "noir": "Diepzwart",
+      "cerise": "Kers",
+      "emeraude": "Smaragd en goud",
+      "pastel": "Pastel"
+    },
+    "patterns": {
+      "dots": "Stippen",
+      "stripes": "Strepen",
+      "grid": "Ruitjes",
+      "waves": "Golven",
+      "zigzag": "Zigzag",
+      "checks": "Dambord",
+      "confetti": "Confetti",
+      "stars": "Sterren",
+      "hearts": "Harten",
+      "crosses": "Kruisjes",
+      "chevrons": "Chevrons",
+      "triangles": "Driehoeken",
+      "rings": "Ringen",
+      "diamonds": "Ruiten",
+      "scales": "Schubben",
+      "sunburst": "Zonnestralen",
+      "halftone": "Raster",
+      "beans": "Koffiebonen",
+      "leaves": "Bladeren",
+      "sparkles": "Sterretjes",
+      "tartan": "Schotse ruit"
+    },
+    "templateGroups": {
+      "pro": "Professioneel en sober",
+      "food": "Horeca",
+      "sweet": "Zoetigheid",
+      "drinks": "Cafés en bars",
+      "beauty": "Beauty",
+      "shops": "Winkels",
+      "services": "Diensten",
+      "styles": "Stijlen"
+    },
+    "templates": {
+      "corporate": {
+        "name": "Corporate",
+        "sector": "Institutioneel blauw"
+      },
+      "graphite": {
+        "name": "Grafiet",
+        "sector": "Antracietgrijs"
+      },
+      "ivoire": {
+        "name": "Ivoor",
+        "sector": "Licht en verfijnd"
+      },
+      "marine-or": {
+        "name": "Marine en goud",
+        "sector": "Elegant"
+      },
+      "sauge": {
+        "name": "Salie",
+        "sector": "Zacht en natuurlijk"
+      },
+      "bordeaux-pro": {
+        "name": "Bordeaux",
+        "sector": "Chic en warm"
+      },
+      "cabinet": {
+        "name": "Praktijk",
+        "sector": "Gezondheid, vrije beroepen"
+      },
+      "atelier": {
+        "name": "Atelier",
+        "sector": "Vakmensen, herstellingen"
+      },
+      "studio": {
+        "name": "Studio",
+        "sector": "Beauty, mode"
+      },
+      "signature": {
+        "name": "Signature",
+        "sector": "Diepzwart"
+      },
+      "sushi": {
+        "name": "Sushi",
+        "sector": "Japans restaurant"
+      },
+      "ramen": {
+        "name": "Ramen",
+        "sector": "Aziatische keuken"
+      },
+      "pizzeria": {
+        "name": "Pizzeria",
+        "sector": "Pizzeria"
+      },
+      "snack": {
+        "name": "Snackbar",
+        "sector": "Burger, kebab"
+      },
+      "tacos": {
+        "name": "Taco's",
+        "sector": "Mexicaans streetfood"
+      },
+      "poulet": {
+        "name": "Gefrituurde kip",
+        "sector": "Fried chicken, snack"
+      },
+      "poke": {
+        "name": "Poké en healthy",
+        "sector": "Bowls, salades"
+      },
+      "boulangerie": {
+        "name": "Bakkerij",
+        "sector": "Bakkerij, koffiekoeken"
+      },
+      "patisserie": {
+        "name": "Patisserie",
+        "sector": "Fijne patisserie"
+      },
+      "chocolaterie": {
+        "name": "Chocolaterie",
+        "sector": "Pralines, snoep"
+      },
+      "creperie": {
+        "name": "Pannenkoekenhuis",
+        "sector": "Pannenkoeken, galettes"
+      },
+      "glacier": {
+        "name": "IJssalon",
+        "sector": "IJs, desserts"
+      },
+      "gouter": {
+        "name": "Vieruurtje",
+        "sector": "Cookies, koekjes"
+      },
+      "cupcakes": {
+        "name": "Cupcakes",
+        "sector": "Taarten, verjaardagen"
+      },
+      "cafe": {
+        "name": "Café",
+        "sector": "Coffeeshop"
+      },
+      "salon-the": {
+        "name": "Theesalon",
+        "sector": "Thee, kruidenthee"
+      },
+      "bubble-tea": {
+        "name": "Bubble tea",
+        "sector": "Dranken, ijsthee"
+      },
+      "bar-jus": {
+        "name": "Sapbar",
+        "sector": "Sappen, smoothies"
+      },
+      "bar": {
+        "name": "Cocktailbar",
+        "sector": "Bar, lounge"
+      },
+      "brasserie": {
+        "name": "Brasserie",
+        "sector": "Bieren, pub"
+      },
+      "cave": {
+        "name": "Wijnkelder",
+        "sector": "Wijnen, wijnbar"
+      },
+      "barbier": {
+        "name": "Barbier",
+        "sector": "Herenkapper"
+      },
+      "barbier-vintage": {
+        "name": "Vintage barbier",
+        "sector": "Scheren, baard"
+      },
+      "coiffure": {
+        "name": "Kapsalon",
+        "sector": "Kapsels, kleur"
+      },
+      "beaute": {
+        "name": "Schoonheidsinstituut",
+        "sector": "Beauty, schoonheidszorg"
+      },
+      "maquillage": {
+        "name": "Make-up",
+        "sector": "Make-up, wimpers"
+      },
+      "onglerie": {
+        "name": "Nagelstudio",
+        "sector": "Nagels, manicure"
+      },
+      "spa": {
+        "name": "Spa en massage",
+        "sector": "Welzijn, yoga"
+      },
+      "primeur": {
+        "name": "Groenteboer",
+        "sector": "Groenten en fruit"
+      },
+      "boucherie": {
+        "name": "Slagerij",
+        "sector": "Slagerij, charcuterie"
+      },
+      "poissonnerie": {
+        "name": "Viswinkel",
+        "sector": "Vis, zeevruchten"
+      },
+      "fromagerie": {
+        "name": "Kaaswinkel",
+        "sector": "Kazen, zuivel"
+      },
+      "fleuriste": {
+        "name": "Bloemist",
+        "sector": "Bloemen, decoratie"
+      },
+      "librairie": {
+        "name": "Boekhandel",
+        "sector": "Boeken, papierwaren"
+      },
+      "opticien": {
+        "name": "Opticien",
+        "sector": "Brillen, zicht"
+      },
+      "bijouterie": {
+        "name": "Juwelier",
+        "sector": "Juwelen, horloges"
+      },
+      "animalerie": {
+        "name": "Dierenwinkel",
+        "sector": "Dieren, trimsalon"
+      },
+      "lavage": {
+        "name": "Carwash",
+        "sector": "Wassen, detailing"
+      },
+      "garage": {
+        "name": "Garage",
+        "sector": "Mechaniek, onderhoud"
+      },
+      "pressing": {
+        "name": "Droogkuis",
+        "sector": "Droogkuis, wassalon"
+      },
+      "dentiste": {
+        "name": "Tandartspraktijk",
+        "sector": "Gezondheid, zorg"
+      },
+      "sport": {
+        "name": "Fitnesszaal",
+        "sector": "Sport, fitness"
+      },
+      "classique": {
+        "name": "Klassiek",
+        "sector": "Alle zaken"
+      },
+      "minimal": {
+        "name": "Minimal",
+        "sector": "Sober en elegant"
+      },
+      "nuit": {
+        "name": "Sterrennacht",
+        "sector": "Premium service"
+      },
+      "noir-or": {
+        "name": "Zwart en goud",
+        "sector": "Luxe"
+      },
+      "tampon-encreur": {
+        "name": "Inktstempel",
+        "sector": "Handgemaakt, ambacht"
+      },
+      "neon": {
+        "name": "Neon",
+        "sector": "Avond, gaming"
+      },
+      "pastel": {
+        "name": "Pastel",
+        "sector": "Zacht en kleurrijk"
+      },
+      "retro": {
+        "name": "Retro",
+        "sector": "Jaren 70"
+      },
+      "fete": {
+        "name": "Feest",
+        "sector": "Evenementen, kinderen"
+      },
+      "tropical": {
+        "name": "Tropisch",
+        "sector": "Zomer, vakantie"
+      },
+      "terrazzo": {
+        "name": "Terrazzo",
+        "sector": "Deco, conceptstore"
+      },
+      "aquarelle": {
+        "name": "Aquarel",
+        "sector": "Zacht, artistiek"
+      },
+      "pizza-vichy": {
+        "name": "Geruit tafelkleed",
+        "sector": "Pizzeria, trattoria"
+      },
+      "snack-pop": {
+        "name": "Snack pop",
+        "sector": "Burgers, friet"
+      },
+      "wrap-street": {
+        "name": "Street wrap",
+        "sector": "Wraps, broodjes"
+      },
+      "agrumes": {
+        "name": "Citrus",
+        "sector": "Sappen, gezond"
+      },
+      "fournil": {
+        "name": "Bakhuis",
+        "sector": "Ambachtelijke bakkerij"
+      },
+      "cornet": {
+        "name": "Hoorntje",
+        "sector": "IJssalon, desserts"
+      },
+      "bonbons": {
+        "name": "Snoep",
+        "sector": "Snoepwinkel, tussendoortjes"
+      },
+      "torrefacteur": {
+        "name": "Branderij",
+        "sector": "Speciaalkoffie"
+      },
+      "tasse": {
+        "name": "Dampend kopje",
+        "sector": "Coffeeshop"
+      },
+      "smoothie-bar": {
+        "name": "Smoothiebar",
+        "sector": "Sappen, smoothies"
+      },
+      "a-emporter": {
+        "name": "To go",
+        "sector": "Koffie to go"
+      },
+      "gentleman": {
+        "name": "Gentleman",
+        "sector": "Barbier, baard"
+      },
+      "ciseaux": {
+        "name": "Schaar",
+        "sector": "Barbier, kapper"
+      },
+      "barber-shop": {
+        "name": "Barbershop",
+        "sector": "Amerikaanse barbier"
+      },
+      "parfumerie": {
+        "name": "Parfumerie",
+        "sector": "Parfums, cosmetica"
+      },
+      "marguerite": {
+        "name": "Madeliefje",
+        "sector": "Bloemist, tuincentrum"
+      },
+      "patte": {
+        "name": "Pootje",
+        "sector": "Dierenwinkel, trimsalon"
+      },
+      "etiquette": {
+        "name": "Prijskaartje",
+        "sector": "Boetiek, confectie"
+      },
+      "engrenage": {
+        "name": "Tandwiel",
+        "sector": "Garage, reparatie"
+      },
+      "gelule": {
+        "name": "Capsule",
+        "sector": "Apotheek, drogisterij"
+      },
+      "maison": {
+        "name": "Huis",
+        "sector": "Vastgoed, conciërge"
+      },
+      "royal": {
+        "name": "Koninklijk",
+        "sector": "VIP, premium"
+      },
+      "pop-art": {
+        "name": "Pop-art",
+        "sector": "Kleurrijk, speels"
+      },
+      "confettis": {
+        "name": "Confetti",
+        "sector": "Feest, verjaardagen"
+      },
+      "jungle": {
+        "name": "Jungle",
+        "sector": "Zomer, natuur"
+      },
+      "rayons": {
+        "name": "Zonnestralen",
+        "sector": "Retro, zon"
+      }
+    },
+    "sectors": {
+      "restauration": {
+        "label": "Horeca",
+        "specialties": {
+          "pizzeria": {
+            "label": "Pizzeria",
+            "keywords": "pizza italiaans"
+          },
+          "japonais": {
+            "label": "Sushi en Japans",
+            "keywords": "sushi maki japans"
+          },
+          "asiatique": {
+            "label": "Aziatische keuken",
+            "keywords": "wok ramen thais vietnamees chinees"
+          },
+          "burger": {
+            "label": "Burger",
+            "keywords": "burger snack fastfood"
+          },
+          "kebab": {
+            "label": "Kebab",
+            "keywords": "kebab grieks döner snack"
+          },
+          "tacos": {
+            "label": "Taco's",
+            "keywords": "tacos mexicaans streetfood"
+          },
+          "poulet": {
+            "label": "Gefrituurde kip",
+            "keywords": "fried chicken kip"
+          },
+          "street-food": {
+            "label": "Hotdog en streetfood",
+            "keywords": "hotdog foodtruck"
+          },
+          "healthy": {
+            "label": "Healthy en poké",
+            "keywords": "poké salade bowl healthy"
+          },
+          "restaurant": {
+            "label": "Traditioneel restaurant",
+            "keywords": "restaurant brasserie bistro"
+          },
+          "traiteur": {
+            "label": "Traiteur",
+            "keywords": "traiteur afhaalgerechten"
+          }
+        }
+      },
+      "douceurs": {
+        "label": "Bakkerij en zoetigheid",
+        "specialties": {
+          "boulangerie": {
+            "label": "Bakkerij",
+            "keywords": "brood koffiekoeken"
+          },
+          "patisserie": {
+            "label": "Patisserie",
+            "keywords": "taarten fijne patisserie"
+          },
+          "chocolaterie": {
+            "label": "Chocolaterie",
+            "keywords": "chocolade pralines"
+          },
+          "glacier": {
+            "label": "IJssalon",
+            "keywords": "ijs sorbets"
+          },
+          "creperie": {
+            "label": "Pannenkoekenhuis",
+            "keywords": "pannenkoeken galettes wafels"
+          },
+          "confiserie": {
+            "label": "Snoep, vieruurtje",
+            "keywords": "snoepjes cookies donuts"
+          }
+        }
+      },
+      "cafes": {
+        "label": "Cafés en bars",
+        "specialties": {
+          "cafe": {
+            "label": "Café, coffeeshop",
+            "keywords": "koffie espresso brunch"
+          },
+          "the": {
+            "label": "Theesalon",
+            "keywords": "thee kruidenthee"
+          },
+          "bubble-tea": {
+            "label": "Bubble tea",
+            "keywords": "thee parels dranken"
+          },
+          "jus": {
+            "label": "Sapbar",
+            "keywords": "sappen smoothies fruit"
+          },
+          "cocktail": {
+            "label": "Cocktailbar",
+            "keywords": "bar lounge avond"
+          },
+          "brasserie": {
+            "label": "Brasserie, pub",
+            "keywords": "bieren pub"
+          },
+          "cave": {
+            "label": "Wijnkelder en wijnbar",
+            "keywords": "wijnen wijnhandel"
+          }
+        }
+      },
+      "beaute": {
+        "label": "Beauty en wellness",
+        "specialties": {
+          "barbier": {
+            "label": "Barbier",
+            "keywords": "baard scheren herenkapper"
+          },
+          "coiffure": {
+            "label": "Kapsalon",
+            "keywords": "kapper kleur brushing"
+          },
+          "onglerie": {
+            "label": "Nagelstudio",
+            "keywords": "nagels manicure"
+          },
+          "institut": {
+            "label": "Schoonheidsinstituut",
+            "keywords": "behandelingen schoonheidszorg"
+          },
+          "maquillage": {
+            "label": "Make-up, wimpers",
+            "keywords": "make-up wimpers wenkbrauwen"
+          },
+          "spa": {
+            "label": "Spa en massage",
+            "keywords": "massage hammam"
+          },
+          "yoga": {
+            "label": "Yoga, pilates",
+            "keywords": "yoga pilates meditatie"
+          },
+          "tatouage": {
+            "label": "Tatoeage, piercing",
+            "keywords": "tattoo piercing"
+          }
+        }
+      },
+      "sante": {
+        "label": "Gezondheid",
+        "specialties": {
+          "pharmacie": {
+            "label": "Apotheek",
+            "keywords": "apotheek parafarmacie"
+          },
+          "opticien": {
+            "label": "Opticien",
+            "keywords": "bril zicht lenzen"
+          },
+          "dentiste": {
+            "label": "Tandartspraktijk",
+            "keywords": "tandarts glimlach"
+          },
+          "kine": {
+            "label": "Kine, osteopaat",
+            "keywords": "kinesitherapeut osteopaat"
+          },
+          "audition": {
+            "label": "Audioloog",
+            "keywords": "gehoor hoorapparaten"
+          },
+          "veterinaire": {
+            "label": "Dierenarts",
+            "keywords": "dierenarts dieren"
+          }
+        }
+      },
+      "alimentation": {
+        "label": "Voedingswinkels",
+        "specialties": {
+          "boucherie": {
+            "label": "Slagerij, charcuterie",
+            "keywords": "vlees traiteur"
+          },
+          "poissonnerie": {
+            "label": "Viswinkel",
+            "keywords": "vis zeevruchten"
+          },
+          "fromagerie": {
+            "label": "Kaaswinkel",
+            "keywords": "kazen zuivel"
+          },
+          "primeur": {
+            "label": "Groenteboer",
+            "keywords": "fruit groenten"
+          },
+          "epicerie": {
+            "label": "Delicatessenzaak",
+            "keywords": "kruidenier fijne producten"
+          },
+          "bio": {
+            "label": "Bio en los",
+            "keywords": "bio los zero waste"
+          }
+        }
+      },
+      "boutiques": {
+        "label": "Winkels",
+        "specialties": {
+          "fleuriste": {
+            "label": "Bloemist",
+            "keywords": "bloemen boeketten"
+          },
+          "librairie": {
+            "label": "Boekhandel, papierwaren",
+            "keywords": "boeken papierwaren"
+          },
+          "bijouterie": {
+            "label": "Juwelier, horlogemaker",
+            "keywords": "juwelen horloges"
+          },
+          "mode": {
+            "label": "Mode",
+            "keywords": "kleding mode boetiek"
+          },
+          "chaussures": {
+            "label": "Schoenen",
+            "keywords": "schoenen sneakers"
+          },
+          "deco": {
+            "label": "Deco, conceptstore",
+            "keywords": "decoratie cadeaus"
+          },
+          "animalerie": {
+            "label": "Dierenwinkel, trimsalon",
+            "keywords": "dieren trimsalon"
+          },
+          "jouets": {
+            "label": "Speelgoed en spellen",
+            "keywords": "speelgoed spellen kinderen"
+          }
+        }
+      },
+      "services": {
+        "label": "Diensten",
+        "specialties": {
+          "pressing": {
+            "label": "Droogkuis, wassalon",
+            "keywords": "droogkuis wassalon wasserij"
+          },
+          "cordonnerie": {
+            "label": "Schoenmaker, sleutels",
+            "keywords": "schoenmaker sleutels slotenmaker"
+          },
+          "couture": {
+            "label": "Herstellingen, naaiwerk",
+            "keywords": "herstellingen naaiwerk fournituren"
+          },
+          "telephonie": {
+            "label": "Telefoonherstelling",
+            "keywords": "telefoon informatica herstelling"
+          },
+          "imprimerie": {
+            "label": "Drukkerij, foto",
+            "keywords": "drukwerk foto kopieën"
+          }
+        }
+      },
+      "auto": {
+        "label": "Auto en mobiliteit",
+        "specialties": {
+          "garage": {
+            "label": "Garage",
+            "keywords": "garage mechaniek onderhoud"
+          },
+          "lavage": {
+            "label": "Carwash",
+            "keywords": "carwash detailing"
+          },
+          "auto-ecole": {
+            "label": "Rijschool",
+            "keywords": "rijschool rijbewijs rijden"
+          },
+          "velo": {
+            "label": "Fietsen",
+            "keywords": "fiets rijwielen herstelling"
+          },
+          "taxi": {
+            "label": "Taxi, chauffeursdienst",
+            "keywords": "taxi chauffeursdienst chauffeur"
+          }
+        }
+      },
+      "loisirs": {
+        "label": "Sport en vrije tijd",
+        "specialties": {
+          "salle": {
+            "label": "Fitnesszaal",
+            "keywords": "fitness krachttraining"
+          },
+          "danse": {
+            "label": "Dans, muziek",
+            "keywords": "dans muziek les"
+          },
+          "jeux": {
+            "label": "Spellen, escaperoom",
+            "keywords": "escaperoom bowling spellen"
+          },
+          "cinema": {
+            "label": "Bioscoop, voorstellingen",
+            "keywords": "bioscoop theater voorstelling"
+          },
+          "hotel": {
+            "label": "Hotel, vakantiewoning",
+            "keywords": "hotel b&b vakantiewoning"
+          }
+        }
+      }
+    },
+    "decors": {
+      "cafe": "Koffiebonen",
+      "barbier": "Barbiersgereedschap",
+      "snack": "Snack",
+      "boulangerie": "Bakkerij",
+      "douceurs": "Snoepjes",
+      "agrumes": "Citrusvruchten",
+      "fleurs": "Bloemen",
+      "feuillage": "Tropische bladeren",
+      "fete": "Feest",
+      "photo-sushi": "Sushischotel",
+      "photo-epicerie": "Boodschappen",
+      "photo-burger": "Burger en friet",
+      "photo-pizza": "Pizza",
+      "photo-cafe": "Koffie en croissants",
+      "photo-boulangerie": "Broden",
+      "photo-patisserie": "Gebak",
+      "photo-barbier": "Barbier",
+      "photo-beaute": "Cosmetica",
+      "photo-fleurs": "Boeketten",
+      "photo-streetfood": "Streetfood",
+      "photo-jus": "Verse sappen"
+    }
+  },
+  "program": {
+    "title": "Spaarprogramma",
+    "subtitle": "Maak je kaart: sjabloon, kleuren, vorm van de stempels, foto, logo en teksten. Daarna de regels van het programma.",
+    "min2": "Minimaal 2 tekens",
+    "pointsFormat": "Getal, maximaal twee decimalen",
+    "savedGoal": "Opgeslagen. Het nieuwe doel geldt voor nieuwe kaarten; lopende kaarten houden het hunne.",
+    "saved": "Opgeslagen. Kaarten die je klanten al hebben geïnstalleerd, worden binnen enkele minuten bijgewerkt.",
+    "livePreview": "Live voorbeeld",
+    "rewardFallback": "Beloning",
+    "sampleFirstName": "Emma",
+    "previewStamps": "Stempels in het voorbeeld",
+    "previewPoints": "Punten in het voorbeeld",
+    "appearance": "Uiterlijk van de kaart",
+    "appearanceHint": "Hetzelfde op de webkaart, in Apple Wallet en in Google Wallet.",
+    "rules": "Regels",
+    "programName": "Naam van het programma",
+    "programNameHint": "Getoond op de Google-kaart.",
+    "reward": "Beloning",
+    "goalStamps": "Stempels voor de beloning",
+    "goalPoints": "Punten voor de beloning",
+    "goalHint": "Alleen nieuwe kaarten: lopende kaarten houden hun doel.",
+    "welcomeStamps": "Stempels cadeau bij inschrijving",
+    "welcomePoints": "Punten cadeau bij inschrijving",
+    "referralStamps": "Doorverwijzing (gratis stempels)",
+    "referralPoints": "Doorverwijzing (gratis punten)",
+    "referralHint": "Voor de klant ÉN de vriend die hij aanbrengt, bij het eerste bezoek van de vriend.",
+    "cooldown": "Tijd tussen twee stempels (minuten)",
+    "cooldownHint": "Voorkomt dubbele stempels. 0 = geen wachttijd.",
+    "maxPerDay": "Maximum per dag en per kaart",
+    "pointsPerEuro": "Punten per uitgegeven euro",
+    "typeStamps": "Type programma: stempels (niet aanpasbaar, zodat lopende kaarten kloppen).",
+    "typePoints": "Type programma: punten (niet aanpasbaar, zodat lopende kaarten kloppen).",
+    "unsaved": "Niet-opgeslagen wijzigingen",
+    "fixErrors": "Verbeter de rode velden om op te slaan"
+  },
+  "previews": {
+    "label": "Voorbeeld",
+    "web": "Webkaart",
+    "apple": "Apple",
+    "google": "Google",
+    "webHint": "De kaart die de klant zonder app in zijn browser bewaart.",
+    "appleHint": "De teller staat rechtsboven, de stempels in de strook en de voorwaarden op de achterkant van de kaart. Apple houdt zijn eigen lettertype en opmaak; een achtergrondfoto wordt de strook.",
+    "googleHint": "Google kiest zelf de tekstkleur op basis van de achtergrond. De velden en voorwaarden staan in de details van de kaart; een achtergrondfoto wordt de banner.",
+    "sampleQr": "QR-code van de kaart (voorbeeld)",
+    "goal": "Doel"
+  },
+  "design": {
+    "fieldChoices": {
+      "firstName": "Voornaam van de klant",
+      "reward": "Beloning",
+      "remaining": "Resterende stempels tot de beloning",
+      "remainingPoints": "Resterende punten tot de beloning",
+      "rewardsAvailable": "Beschikbare beloningen",
+      "custom": "Vrije tekst (aanbieding, openingsuren, sociale media…)",
+      "none": "Niets"
+    },
+    "tabs": {
+      "assistant": "Assistent",
+      "templates": "Sjablonen",
+      "colors": "Kleuren",
+      "stamps": "Stempels",
+      "gauge": "Balk",
+      "banner": "Banner",
+      "logo": "Logo",
+      "texts": "Teksten",
+      "backdrop": "Achtergrond",
+      "font": "Lettertype",
+      "layout": "Indeling"
+    },
+    "tablist": "Instellingen van de kaart",
+    "templatesTitle": "Begin met een sjabloon ({count})",
+    "templatesHint": "Kleuren, stempels en banner in één keer; je logo, foto en teksten blijven behouden. Alles blijft daarna aanpasbaar.",
+    "families": "Sjabloonfamilies",
+    "all": "Alle",
+    "cards": "Kaartsjablonen",
+    "palettes": "Paletten",
+    "palettesHint": "{count} kant-en-klare, leesbare kleurcombinaties: kaart, stempels en achtergrond van de strook (behalve foto).",
+    "cardColors": "Kleuren van de kaart",
+    "cardColorsHint": "De achtergrond, de tekst en de kleine labels (boven de waarden).",
+    "background": "Achtergrond",
+    "text": "Tekst",
+    "labels": "Labels",
+    "theBackground": "de achtergrond",
+    "weights": {
+      "thin": "Dunne lijn",
+      "regular": "Normaal",
+      "bold": "Dik"
+    },
+    "empty": {
+      "outline": "Omtrek",
+      "dashed": "Stippellijn",
+      "faded": "Transparant",
+      "solid": "Vol"
+    },
+    "shapeStamps": "Vorm van de stempels",
+    "shapeBadge": "Vorm van de beloningsbadge",
+    "iconStamps": "Icoon van de stempels",
+    "iconBadge": "Icoon van de badge",
+    "iconHint": "Meer dan 230 lijniconen per thema, 65 kleurenillustraties, of je logo.",
+    "noIcon": "Zonder icoon (alleen vorm)",
+    "weight": "Lijndikte van de iconen",
+    "colorsStamp": "Kleuren van de stempel",
+    "colorsGauge": "Kleuren van de balk",
+    "stamp": "Stempel",
+    "gaugeFilled": "Gevulde balk",
+    "icon": "Icoon",
+    "theStamp": "de stempel",
+    "border": "Rand rond de stempel",
+    "borderColor": "Rand",
+    "tilt": "Schuine stempels",
+    "tiltHint": "Elke stempel staat licht schuin, alsof hij met de hand met een inktstempel is gezet.",
+    "emptyStamps": "Nog lege vakjes",
+    "emptyGauge": "Leeg deel van de balk",
+    "emptyStyle": "Stijl van de lege vakjes",
+    "emptySlot": "Leeg vakje",
+    "filledSlot": "Gevuld vakje",
+    "emptyColor": "Kleur van de lege vakjes",
+    "numbers": "Lege vakjes nummeren",
+    "numbersHint": "1, 2, 3…: de klant ziet in één oogopslag hoe ver hij is.",
+    "emptyIcon": "Icoon transparant zichtbaar op lege vakjes",
+    "emptyIconHint": "De nummers vervangen het icoon op lege vakjes.",
+    "rewardStamps": "Laatste vakje: de beloning",
+    "rewardGauge": "Beloning aan het einde van de balk",
+    "rewardHint": "Het icoon blijft zichtbaar, ook leeg: de klant weet wat hem te wachten staat.",
+    "rewardIcon": "Icoon van de beloning",
+    "rewardNone": "Zoals de andere vakjes",
+    "bannerKinds": {
+      "color": "Kleur",
+      "gradient": "Kleurverloop",
+      "pattern": "Motief",
+      "library": "Foto's",
+      "image": "Mijn foto"
+    },
+    "photoGroups": {
+      "trade": "Beroepen",
+      "texture": "Texturen"
+    },
+    "bannerTitle": "Achtergrond van de strook",
+    "bannerHint": "De zone van de stempels, in het midden van de kaart (banner onderaan de Google-kaart).",
+    "bannerKind": "Type banner",
+    "bannerColor": "Kleur van de strook",
+    "from": "Eerste kleur",
+    "to": "Tweede kleur",
+    "angle": "Richting van het kleurverloop",
+    "patterns": "Motieven",
+    "patternColor": "Motief",
+    "strength": "Intensiteit van het motief",
+    "libraryTitle": "Foto's uit de bibliotheek",
+    "libraryHint": "Gemaakt voor FidéliPass, vrij te gebruiken op je kaarten.",
+    "photoOrTexture": "Foto's of texturen",
+    "yourPhoto": "Je foto",
+    "yourPhotoHint": "Een foto van je etalage, je producten of je team. Daarna kadreer je hem in het formaat van de strook (3:1).",
+    "currentPhoto": "Je huidige foto",
+    "changePhoto": "Andere foto",
+    "choosePhoto": "Een foto kiezen",
+    "dim": "Foto donkerder maken",
+    "logoTitle": "Logo van de zaak",
+    "logoHint": "Bovenaan de kaart (en in de cirkel van de Google-kaart). PNG met transparante achtergrond aanbevolen.",
+    "yourLogo": "Je logo",
+    "noLogo": "Geen logo",
+    "replaceLogo": "Logo vervangen",
+    "uploadLogo": "Een logo uploaden",
+    "remove": "Verwijderen",
+    "showName": "De naam van de zaak naast het logo tonen",
+    "showNameHint": "Schakel dit uit als je logo de naam al bevat.",
+    "showNameNoLogo": "Zonder logo wordt de naam altijd getoond.",
+    "counter": "Label van de teller",
+    "counterHint": "Rechtsboven op de kaart. Leeg: \"{label}\".",
+    "counterPlaceholderStamps": "Stempels, Knipbeurten, Koffies…",
+    "counterPlaceholderPoints": "Punten",
+    "fieldLabel": "Het label",
+    "fieldLabelHint": "Leeg: \"{label}\".",
+    "customText": "Getoonde tekst",
+    "customHint": "Maximaal 30 tekens, hetzelfde voor al je klanten.",
+    "customPlaceholder": "-10% op dinsdag, @mijnzaak…",
+    "conditions": "Voorwaarden (op de achterkant van de kaart)",
+    "conditionsHint": "Optioneel, maximaal 500 tekens.",
+    "conditionsPlaceholder": "Je beloning na {goal} {unit}. Toon je kaart aan de kassa.",
+    "fieldPlaces": {
+      "0": "Veld 1 (onder de strook, links)",
+      "1": "Veld 2 (rechts)",
+      "2": "Veld 3 (tweede regel, links)",
+      "3": "Veld 4 (tweede regel, rechts)"
+    },
+    "fieldsHint": "Tot vier velden, op twee regels. Apple Wallet toont ze op één regel onder de strook; Google in de details van de kaart.",
+    "bannerWithBackdrop": "Je kaart heeft een achtergrondfoto: op de webkaart staan de stempels er direct op, en Apple en Google maken er hun strook van. Om een banner te kiezen, zet je de achtergrond terug op een effen kleur.",
+    "openBackdrop": "Tabblad Achtergrond openen",
+    "backdropKinds": {
+      "color": "Effen kleur",
+      "library": "Foto's",
+      "image": "Mijn foto"
+    },
+    "backdropTitle": "Achtergrond van de kaart",
+    "backdropHint": "Een kleur, of een foto over de hele webkaart: de stempels staan erop. Apple en Google tonen geen achtergrondfoto: die wordt de strook van hun kaarten.",
+    "backdropKind": "Soort achtergrond",
+    "backdropColorHint": "De achtergrondkleur stel je in op het tabblad Kleuren; de stempelzone op het tabblad Banner.",
+    "backdropPhotos": "Achtergrondfoto's",
+    "yourBackdropHint": "Je etalage, je producten, je team… Daarna snijd je hem bij in staand formaat, op maat van de kaart.",
+    "currentBackdrop": "Je huidige achtergrondfoto",
+    "blur": "Foto vervagen",
+    "blurHint": "Een zachte vervaging laat de stempels en de tekst uitkomen (webkaart).",
+    "fontTitle": "Lettertype",
+    "fontHint": "Voor de naam van de zaak, de teller en de velden van de webkaart. Apple Wallet en Google Wallet houden hun eigen lettertype.",
+    "fonts": "Lettertypen",
+    "rowsTitle": "Rijen stempels",
+    "rowsHint": "Je {goal} stempels op één, twee of drie rijen. „Auto” kiest de grootste vakjes. Ook bij Apple en Google.",
+    "layoutOptions": {
+      "rows": {
+        "1": "1 rij",
+        "2": "2 rijen",
+        "3": "3 rijen",
+        "auto": "Auto"
+      },
+      "header": {
+        "left": "Links",
+        "center": "Gecentreerd"
+      },
+      "size": {
+        "small": "Klein",
+        "medium": "Middel",
+        "large": "Groot"
+      },
+      "corners": {
+        "square": "Recht",
+        "rounded": "Afgerond",
+        "round": "Sterk afgerond"
+      },
+      "order": {
+        "stamps-first": "Stempels, dan velden",
+        "fields-first": "Velden, dan stempels"
+      },
+      "frame": {
+        "none": "Geen",
+        "thin": "Dun",
+        "double": "Dubbel",
+        "dashed": "Stippellijn"
+      },
+      "finish": {
+        "flat": "Mat",
+        "gloss": "Glanzend",
+        "grain": "Papierstructuur"
+      }
+    },
+    "webCard": "Webkaart",
+    "webCardHint": "Apple Wallet en Google Wallet leggen hun eigen opmaak op: deze instellingen veranderen alleen de webkaart.",
+    "headerAlign": "Logo en naam",
+    "logoSize": "Grootte van het logo",
+    "qrSize": "Grootte van de QR-code",
+    "corners": "Hoeken van de kaart",
+    "blockOrder": "Volgorde van de blokken",
+    "silhouetteHint": "Objectvorm: beter leesbaar zonder icoon erin.",
+    "removeIcon": "Icoon verwijderen",
+    "effectTitle": "Stempeleffect",
+    "effectHint": "Voor gevulde vakjes, op de webkaart en in Apple Wallet en Google Wallet.",
+    "gradientStyle": "Soort verloop",
+    "center": "Midden",
+    "edges": "Randen",
+    "middle": "Middenkleur",
+    "threeColors": "Verloop met drie kleuren",
+    "threeColorsHint": "Voegt een kleur toe in het midden van het verloop.",
+    "decorTitle": "Vrijstaande decoratie",
+    "decorHint": "Afbeeldingen zonder achtergrond op de strook, achter de stempels: productfoto's of illustraties. Hetzelfde op de webkaart, in Apple Wallet en Google Wallet.",
+    "decorKind": "Soort decoratie",
+    "decors": "Decoraties",
+    "noDecor": "Geen decoratie",
+    "decorOpacity": "Sterkte van de decoratie",
+    "frame": "Rand",
+    "finish": "Afwerking",
+    "effects": {
+      "none": "Geen",
+      "ring": "Zegel",
+      "shadow": "Schaduw",
+      "badge": "Badge",
+      "sticker": "Sticker"
+    },
+    "gradientStyles": {
+      "linear": "Lineair",
+      "radial": "Radiaal"
+    },
+    "decorGroups": {
+      "photo": "Vrijstaande foto's",
+      "illustration": "Illustraties"
+    }
+  },
+  "pickers": {
+    "lowContrast": "Slecht leesbaar op {against} (contrast {ratio}:1).",
+    "pickColor": "{label}: een kleur kiezen",
+    "colorCode": "{label}: kleurcode",
+    "shapes": "Vorm van de stempels",
+    "library": "{label} — bibliotheek",
+    "modes": {
+      "icons": "Iconen",
+      "art": "Illustraties",
+      "more": "Overig"
+    },
+    "searchIcons": "Zoeken: koffie, schaar, pizza…",
+    "searchArt": "Zoeken: sushi, ijs, bloem…",
+    "search": "{label}: zoeken",
+    "themes": "Thema's",
+    "allIcons": "Alle",
+    "noIcon": "Geen icoon voor \"{query}\". Probeer de illustraties.",
+    "noArt": "Geen illustratie voor \"{query}\".",
+    "myLogo": "Mijn logo",
+    "myLogoHint": "Je logo in elke stempel",
+    "uploadLogoFirst": "Upload eerst je logo (tabblad Logo)"
+  },
+  "assistant": {
+    "weights": {
+      "thin": "Dun",
+      "regular": "Normaal",
+      "bold": "Dik"
+    },
+    "noLogoColor": "Geen duidelijke kleur in je logo: kies hem hieronder.",
+    "logoUnreadable": "Logo onleesbaar: kies de kleur hieronder.",
+    "activity": "Je activiteit",
+    "activityHint": "Daarna stellen we thema's, iconen en sjablonen voor die bij je beroep passen.",
+    "domain": "Sector",
+    "specialty": "Je specialiteit",
+    "specialtyLabel": "Specialiteit",
+    "brand": "Je merk",
+    "brandHint": "De kleur van je uithangbord en de stijl die je je kaart wilt geven.",
+    "brandColor": "Merkkleur",
+    "logoColor": "Kleur van mijn logo overnemen",
+    "style": "Stijl",
+    "allStyles": "Alle stijlen",
+    "themesFor": "Pro-thema's voor \"{specialty}\"",
+    "themesForBrand": "Pro-thema's voor je merk",
+    "themesHint": "Berekend op basis van je kleur: teksten altijd leesbaar. Je logo, foto en teksten blijven behouden.",
+    "themes": "Pro-thema's",
+    "yourBusiness": "Je zaak",
+    "tradeIcons": "Eenvoudige iconen van je beroep",
+    "tradeIconsHint": "Lijniconen, sober en leesbaar. Tik er een aan om hem in je stempels te gebruiken.",
+    "tradeIconsLabel": "Iconen van het beroep",
+    "illustration": "Illustratie: {label}",
+    "tradeTemplates": "Sjablonen van je beroep",
+    "tradeTemplatesHint": "Kant-en-klare kaarten, met foto en illustraties.",
+    "tradeTemplatesLabel": "Sjablonen van het beroep"
+  },
+  "images": {
+    "unreadableChoose": "Onleesbare afbeelding. Kies een JPEG- of PNG-foto.",
+    "noCanvas": "Je browser kan de afbeelding niet voorbereiden.",
+    "tooDetailed": "Foto te gedetailleerd: probeer een andere afbeelding.",
+    "logoTooSmall": "Logo te klein: minimaal 64 pixels per zijde.",
+    "logoTooHeavy": "Logo te zwaar: probeer een eenvoudigere versie (PNG).",
+    "unreadable": "Onleesbare afbeelding.",
+    "crop": "Foto kadreren",
+    "cropHint": "Sleep de foto om het zichtbare deel te kiezen; de stempels komen erbovenop.",
+    "bannerPhoto": "Foto van de banner",
+    "zoom": "Zoom",
+    "usePhoto": "Deze foto gebruiken",
+    "cropBackdrop": "Achtergrondfoto bijsnijden",
+    "cropBackdropHint": "Sleep de foto om het zichtbare deel achter de kaart te kiezen.",
+    "backdropPhoto": "Achtergrondfoto van de kaart"
+  },
+  "fonts": {
+    "system": {
+      "label": "Standaard",
+      "hint": "Het lettertype van de telefoon, sober en goed leesbaar"
+    },
+    "modern": {
+      "label": "Modern",
+      "hint": "Geometrisch, voor een eigentijds merk"
+    },
+    "rounded": {
+      "label": "Afgerond",
+      "hint": "Zacht en warm"
+    },
+    "elegant": {
+      "label": "Elegant",
+      "hint": "Met schreef, voor luxe en mode"
+    },
+    "classic": {
+      "label": "Klassiek",
+      "hint": "Literair, voor traditionele zaken"
+    },
+    "poster": {
+      "label": "Affiche",
+      "hint": "Smal en uitgesproken, als een uithangbord"
+    },
+    "handwritten": {
+      "label": "Handgeschreven",
+      "hint": "Met de hand geschreven, voor ambachtelijke zaken"
+    },
+    "typewriter": {
+      "label": "Typemachine",
+      "hint": "Retro, voor ateliers en wijnhandels"
+    },
+    "script": {
+      "label": "Retro",
+      "hint": "Schrijfletter uit de jaren 50, voor cafés en ijssalons"
+    }
+  },
+  "bonus": {
+    "title": "Bonusregels",
+    "introStamps": "Dubbele of driedubbele stempels op bepaalde dagen, op bepaalde uren. De kassa kondigt het aan en past het zelf toe; je klanten zien het op hun kaart. De wachttijd en het maximum per dag veranderen niet.",
+    "introPoints": "Vermenigvuldigde punten op bepaalde dagen, op bepaalde uren. De kassa kondigt het aan en past het zelf toe; je klanten zien het op hun kaart. De wachttijd en het maximum per dag veranderen niet.",
+    "noneStamps": "Geen regel: elk bezoek is één stempel waard. Ideaal om een rustige dag te vullen.",
+    "nonePoints": "Geen regel: elk bezoek is zijn punten waard. Ideaal om een rustige dag te vullen.",
+    "double": "Dubbel",
+    "triple": "Driedubbel",
+    "label": "Bonus",
+    "days": "Dagen",
+    "remove": "Deze regel verwijderen",
+    "hoursOnly": "Alleen op bepaalde uren",
+    "hoursHint": "Bijvoorbeeld 's middags, als het rustig is.",
+    "allDay": "De hele dag.",
+    "from": "Van",
+    "to": "tot",
+    "start": "Begin",
+    "end": "Einde",
+    "add": "Bonusregel toevoegen",
+    "needDay": "Kies minstens één dag",
+    "needBoth": "Geef het begin en het einde op",
+    "endAfterStart": "Het einde moet na het begin komen",
+    "incomplete": "Onvolledige regel"
+  },
+  "options": {
+    "title": "Opties",
+    "intro": "Zet alleen aan wat je wilt aanbieden. Zolang een optie uit staat, verandert er niets voor je klanten of aan de kassa.",
+    "referral": "Doorverwijzing",
+    "referralHint": "Je klanten delen een link; bij het eerste bezoek van de vriend krijgen hij en de doorverwijzer een bonus.",
+    "amount": "Aankoopbedrag aan de kassa",
+    "amountHint": "Een optioneel veld onder de stempelknop, om je omzet en gemiddelde besteding te volgen.",
+    "amountPoints": "Altijd gevraagd: de punten hangen ervan af."
+  }
+}

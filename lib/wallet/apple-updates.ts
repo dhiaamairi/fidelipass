@@ -1,9 +1,8 @@
-// Côté outbox : prévenir les iPhone qu'une carte a changé, et le message de bienvenue.
-import { and, eq, inArray, sql } from "drizzle-orm";
-import { cards, merchants, programs, walletRegistrations } from "@/lib/db/schema";
+// Côté outbox : prévenir les iPhone qu'une carte a changé (messages : lib/wallet/card-messages.ts).
+import { and, eq, inArray } from "drizzle-orm";
+import { walletRegistrations } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { logInfo } from "@/lib/log";
-import { renderMessage } from "@/lib/messaging/templates";
 import { createApnsTransport, type ApnsTransport } from "./apns";
 
 // Aucun appel APNs dans une transaction : lecture, envoi, puis nettoyage dans une autre transaction.
@@ -45,24 +44,4 @@ export async function pushAppleUpdate(
     throw new Error(`APNs : ${failed.length} envoi(s) en échec (statuts ${[...new Set(failed.map((f) => f.status))].join(", ")})`);
   }
   return { sent: results.length - gone.length, removed };
-}
-
-// Message de bienvenue affiché au dos de la carte (champ « Actualité »). Rejouable : même texte.
-export async function setWelcomeMessage(merchantId: string, cardId: string): Promise<string | null> {
-  return withMerchant(merchantId, async (tx) => {
-    const [row] = await tx
-      .select({ merchant: merchants.name, reward: programs.rewardLabel, goal: cards.goal, type: programs.type })
-      .from(cards)
-      .innerJoin(programs, eq(programs.id, cards.programId))
-      .innerJoin(merchants, eq(merchants.id, cards.merchantId))
-      .where(eq(cards.id, cardId));
-    if (!row) return null;
-    const text = renderMessage("welcomeBody", {
-      reward: row.reward,
-      goal: String(row.goal),
-      unit: row.type === "stamps" ? "tampons" : "points",
-    });
-    await tx.update(cards).set({ lastMessage: text, updatedAt: sql`now()` }).where(eq(cards.id, cardId));
-    return text;
-  });
 }

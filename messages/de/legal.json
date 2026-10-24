@@ -1,0 +1,263 @@
+{
+  "common": {
+    "missing": "noch zu ergänzen",
+    "updated": "Zuletzt aktualisiert: {date}",
+    "nav": "Rechtliche Dokumente"
+  },
+  "nav": {
+    "notice": "Impressum",
+    "terms": "AGB",
+    "privacy": "Datenschutz",
+    "dpa": "Auftragsverarbeitung"
+  },
+  "notice": {
+    "meta": "Impressum",
+    "title": "Impressum",
+    "subtitle": "Wer FidéliPass herausgibt, wer es hostet und wie Sie uns erreichen.",
+    "publisherTitle": "Anbieter des Dienstes",
+    "fields": {
+      "name": "Firma oder Name",
+      "form": "Rechtsform",
+      "registration": "Registereintrag",
+      "vat": "USt.",
+      "address": "Anschrift",
+      "phone": "Telefon",
+      "email": "E-Mail",
+      "publisher": "Verantwortlich für den Inhalt"
+    },
+    "s1": {
+      "title": "Hosting",
+      "p1": "Anwendung und Seiten: Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, USA (vercel.com). Die Server, die Anfragen bearbeiten, stehen in Paris (Frankreich).",
+      "p2": "Datenbank und Anmeldung der Händler: Supabase, Inc. (supabase.com), auf der Infrastruktur von Amazon Web Services in London (Vereinigtes Königreich)."
+    },
+    "s2": {
+      "title": "Geistiges Eigentum",
+      "p1": "Die Website, die Software FidéliPass sowie ihre Texte, Grafiken und Logos sind urheber- und markenrechtlich geschützt. Jede Vervielfältigung ohne schriftliche Genehmigung von {company} ist untersagt.",
+      "p2": "Namen, Logos und Bilder der Geschäfte gehören dem jeweiligen Geschäft, das sie in eigener Verantwortung bereitstellt."
+    },
+    "s3": {
+      "title": "Personenbezogene Daten und Cookies",
+      "p1": "Die Verarbeitung personenbezogener Daten ist in der Datenschutzerklärung beschrieben. FidéliPass verwendet keine Werbe- oder Reichweitenmessungs-Cookies: Es werden nur für den Dienst notwendige Cookies gesetzt (Zugang zu Ihrer Karte oder Ihrem Bereich, gewählte Sprache), wofür keine Einwilligung erforderlich ist."
+    },
+    "s4": {
+      "title": "Kontakt",
+      "p1": "Für Fragen, Beschwerden oder die Meldung rechtswidriger Inhalte: {email}, oder per Post an die Anschrift des Anbieters."
+    }
+  },
+  "terms": {
+    "meta": "AGB",
+    "title": "Allgemeine Nutzungs- und Geschäftsbedingungen",
+    "subtitle": "Der Vertrag zwischen FidéliPass und den Geschäften sowie die Kartenregeln für deren Kunden.",
+    "s1": {
+      "title": "1. Gegenstand und Annahme",
+      "p1": "Diese Bedingungen regeln den Zugang zum Dienst FidéliPass, herausgegeben von {company} („FidéliPass“, „wir“), durch die Gewerbetreibenden, die ihn für ihr Treueprogramm nutzen („der Händler“), sowie die Nutzung der Treuekarten durch die Kunden dieser Geschäfte („der Kunde“).",
+      "p2": "Der Händler nimmt diese Bedingungen und die darin enthaltene Vereinbarung zur Auftragsverarbeitung an, indem er bei der Erstellung seines Kontos das vorgesehene Kästchen ankreuzt; die angenommene Fassung und ihr Datum werden gespeichert. Die Artikel 1 bis 12 bilden einen Vertrag zwischen Unternehmern; Artikel 13 richtet sich an die Kunden."
+    },
+    "s2": {
+      "title": "2. Der Dienst",
+      "p1": "FidéliPass stellt digitale Treuekarten bereit (Webkarte sowie, wenn diese Option verfügbar ist, Apple-Wallet- oder Google-Wallet-Karten), eine Theken-App für die Mitarbeitenden, ein Dashboard für den Händler und den Versand von Nachrichten an Kunden, die dem zugestimmt haben.",
+      "p2": "Der Inhalt jedes Tarifs ist auf der Website und im Bereich Abonnement beschrieben. Der Dienst entwickelt sich weiter: Wir können Funktionen hinzufügen, ändern oder entfernen, ohne eine bereits für den laufenden Zeitraum bezahlte wesentliche Funktion erheblich einzuschränken."
+    },
+    "s3": {
+      "title": "3. Konto, Zugänge und Mitarbeitende",
+      "p1": "Der Händler meldet sich über einen Link an, der an seine E-Mail-Adresse gesendet wird. Er hält den Zugang zu dieser Adresse, die PIN-Codes seiner Mitarbeitenden und die gekoppelten Thekengeräte vertraulich und informiert uns unverzüglich über jede unbefugte Nutzung.",
+      "p2": "Der Händler ist für die mit seinen Zugängen und von seinen Mitarbeitenden ausgeführten Vorgänge verantwortlich (Stempel, Prämien, Korrekturen, Nachrichten). Er kann jederzeit über sein Dashboard ein Gerät oder einen Mitarbeitenden sperren."
+    },
+    "s4": {
+      "title": "4. Preise, Testphase und Zahlung",
+      "p1": "Die geltenden Preise sind auf der Website und im Bereich Abonnement in Euro ohne Steuern angegeben. Eine kostenlose 30-tägige Testphase wird einmal pro Geschäft angeboten. Während einer schriftlich angekündigten kostenlosen Pilotphase ist keine Zahlung fällig.",
+      "p2": "Das Abonnement ist monatlich oder jährlich und im Voraus per Karte oder SEPA-Lastschrift über unseren Zahlungsdienstleister Stripe zu zahlen; FidéliPass sieht niemals Kartendaten. Es verlängert sich automatisch zu jedem Fälligkeitstermin. Rechnungen sind über den Bereich Abonnement abrufbar.",
+      "p3": "Bei Zahlungsverzug fallen von Rechts wegen Verzugszinsen in Höhe des Dreifachen des französischen gesetzlichen Zinssatzes sowie eine Pauschale von 40 € für Beitreibungskosten an (Artikel L. 441-10 des französischen Handelsgesetzbuchs). Bei Nichtzahlung werden Änderungen im Dashboard und Kampagnen bis zur Begleichung ausgesetzt; die Theke und die Karten der Kunden funktionieren weiter."
+    },
+    "s5": {
+      "title": "5. Laufzeit und Kündigung",
+      "p1": "Das Abonnement hat keine Bindung über den laufenden Zeitraum hinaus. Der Händler kann es jederzeit im Bereich Abonnement kündigen: Die Kündigung wird zum Ende des bereits bezahlten Zeitraums wirksam, ohne Erstattung des angefangenen Zeitraums.",
+      "p2": "Wir können ein Konto bei einem schweren Verstoß gegen diese Bedingungen (Betrug, rechtswidrige Nutzung, Beeinträchtigung der Sicherheit des Dienstes) sperren oder schließen, nach einer Abmahnung, die 15 Tage lang ohne Wirkung geblieben ist, oder in dringenden Fällen sofort.",
+      "p3": "Vor Vertragsende kann der Händler seine Kundenliste über sein Dashboard exportieren. Die Daten werden anschließend gemäß der Vereinbarung zur Auftragsverarbeitung gelöscht oder anonymisiert."
+    },
+    "s6": {
+      "title": "6. Pflichten des Händlers",
+      "p1": "Der Händler verpflichtet sich:",
+      "l1": "die Regeln seines Programms festzulegen (Stempel, Punkte, Prämien, Boni) und die von seinen Kunden nach diesen Regeln erworbenen Prämien einzulösen;",
+      "l2": "die für sein Geschäft und sein Treueprogramm geltenden Vorschriften einzuhalten, insbesondere das Verbraucher- und das Datenschutzrecht;",
+      "l3": "Angebote nur an Kunden zu senden, die ihnen zugestimmt haben, und nur für sein eigenes Geschäft;",
+      "l4": "seine Kunden über das Programm und ihre Rechte zu informieren, zum Beispiel mit dem von FidéliPass bereitgestellten Plakat und der Anmeldeseite;",
+      "l5": "keine rechtswidrigen Inhalte zu veröffentlichen und über die Rechte an den von ihm hinzugefügten Namen, Logos und Bildern zu verfügen."
+    },
+    "s7": {
+      "title": "7. Personenbezogene Daten",
+      "p1": "Für die Daten seiner Kunden und Mitarbeitenden ist der Händler Verantwortlicher und FidéliPass handelt als Auftragsverarbeiter gemäß der Vereinbarung zur Auftragsverarbeitung (Artikel 28 DSGVO), die Bestandteil dieser Bedingungen ist.",
+      "p2": "Für die Daten des Händlerkontos (E-Mail, Abrechnung, Aktionsprotokoll) ist FidéliPass Verantwortlicher, wie in der Datenschutzerklärung beschrieben."
+    },
+    "s8": {
+      "title": "8. Verfügbarkeit und Support",
+      "p1": "Wir bemühen uns nach Kräften, den Dienst ständig verfügbar zu halten, ohne dies garantieren zu können: Wartungen und Ausfälle unserer Dienstleister oder der Netze können ihn unterbrechen. Die Theken-App hält Vorgänge bei unterbrochener Verbindung zurück und sendet sie, sobald die Verbindung wieder besteht.",
+      "p2": "Support erfolgt per E-Mail an {email}, an Werktagen."
+    },
+    "s9": {
+      "title": "9. Haftung",
+      "p1": "FidéliPass schuldet ein sorgfältiges Bemühen, keinen bestimmten Erfolg. Seine Haftung besteht nur bei nachgewiesenem Verschulden und umfasst nur unmittelbare Schäden; sie ist für alle Schäden insgesamt auf die Beträge begrenzt, die der Händler in den 12 Monaten vor dem schadensbegründenden Ereignis gezahlt hat.",
+      "p2": "Wir haften nicht für Dienste Dritter (Apple, Google, Netzbetreiber, Browser, Zahlungs- oder Versanddienstleister) und nicht für die Entscheidungen des Händlers über sein Programm und seine Prämien. Diese Grenzen gelten nicht bei grober Fahrlässigkeit oder Vorsatz."
+    },
+    "s10": {
+      "title": "10. Geistiges Eigentum",
+      "p1": "FidéliPass bleibt alleiniger Inhaber der Software, der Website und ihrer Inhalte; der Händler erhält für die Dauer seines Abonnements ein persönliches, nicht übertragbares Nutzungsrecht. Der Händler bleibt Inhaber seiner Marken, Logos und Bilder und erlaubt uns, sie ausschließlich zur Erbringung des Dienstes zu verwenden (Karten, Anmeldeseiten, Nachrichten)."
+    },
+    "s11": {
+      "title": "11. Änderung der Bedingungen",
+      "p1": "Wir können diese Bedingungen ändern. Der Händler wird per E-Mail oder in seinem Dashboard mindestens 30 Tage vor Inkrafttreten einer wesentlichen Änderung informiert; lehnt er sie ab, kann er sein Abonnement vor diesem Datum kündigen. Die Nutzung des Dienstes nach diesem Datum gilt als Annahme."
+    },
+    "s12": {
+      "title": "12. Anwendbares Recht und Streitigkeiten",
+      "p1": "Diese Bedingungen unterliegen französischem Recht. Bei Streitigkeiten suchen die Parteien zunächst eine gütliche Lösung; gelingt dies nicht, wird der Streit vor die zuständigen Gerichte am Sitz des Anbieters gebracht."
+    },
+    "s13": {
+      "title": "13. Für die Kunden der Geschäfte",
+      "p1": "Die Treuekarte ist kostenlos. Das Programm (Anzahl der Stempel oder Punkte, Prämien, Boni, Empfehlungen) wird vom Geschäft festgelegt, das allein die Prämien gewährt; FidéliPass stellt nur das Werkzeug bereit.",
+      "p2": "Stempel, Punkte und Prämien haben keinen Geldwert: Sie können weder gegen Geld eingetauscht noch übertragen noch in einem anderen Geschäft verwendet werden. Das Geschäft kann sein Programm ändern oder beenden; eine laufende Karte behält das bei ihrer Erstellung festgelegte Ziel. Missbräuchliche Nutzung kann zur Stornierung der betroffenen Stempel führen.",
+      "p3": "Sie können Ihre Daten jederzeit auf Ihrer Karte löschen („Meine Daten löschen“); nicht eingelöste Stempel gehen dann verloren. Ihre Daten werden wie in der Datenschutzerklärung beschrieben verarbeitet."
+    }
+  },
+  "privacy": {
+    "meta": "Datenschutz",
+    "title": "Datenschutzerklärung",
+    "subtitle": "Welche Daten wir verarbeiten, warum, wie lange und wie Sie Ihre Rechte ausüben.",
+    "s1": {
+      "title": "Kurz gesagt",
+      "l1": "Ihre Treuekarte gehört zum Programm des Geschäfts, bei dem Sie sich angemeldet haben: Dieses entscheidet über die Verwendung Ihrer Daten; FidéliPass hostet und verarbeitet sie in seinem Auftrag.",
+      "l2": "Wir verkaufen keine Daten, zeigen keine Werbung und verwenden weder Werbetracker noch Reichweitenmessung.",
+      "l3": "Sie erhalten Angebote nur, wenn Sie zugestimmt haben, und können Ihre Daten jederzeit auf Ihrer Karte löschen."
+    },
+    "s2": {
+      "title": "Wer verantwortlich ist",
+      "p1": "Für die Daten der Kunden eines Geschäfts (Treuekarte) ist dieses Geschäft Verantwortlicher; sein Name steht auf Ihrer Karte. FidéliPass, herausgegeben von {company}, handelt als dessen Auftragsverarbeiter (Artikel 28 DSGVO).",
+      "p2": "Für die Daten der Händler, die FidéliPass nutzen (Konto, Abrechnung), ist {company}, {address}, Verantwortlicher. Kontakt: {email}."
+    },
+    "s3": {
+      "title": "Kunden der Geschäfte: verarbeitete Daten",
+      "l1": "Ihr Vorname und Ihre Telefonnummer, um Sie zu identifizieren und Ihre Karte wiederzufinden.",
+      "l2": "Ihre E-Mail-Adresse und Ihr Geburtstag (Tag und Monat, ohne Jahr), nur wenn Sie sie angeben.",
+      "l3": "Der Verlauf Ihrer Karte: Besuche, Stempel oder Punkte, Prämien, Empfehlungen und der Betrag Ihrer Einkäufe, wenn das Geschäft ihn erfasst.",
+      "l4": "Ihre Zustimmung zum Erhalt von Angeboten mit Datum, und Ihre Sprache.",
+      "l5": "Die technischen Daten, die für Benachrichtigungen nötig sind, wenn Sie sie aktivieren (von Ihrem Browser bereitgestellte technische Adresse), oder für die Wallet-Karte, wenn Sie sie hinzufügen.",
+      "l6": "Sicherheitsdaten: Ihre IP-Adresse, unumkehrbar in einen Fingerabdruck umgewandelt, um Missbrauch zu begrenzen, und eine Anti-Bot-Prüfung bei der Anmeldung."
+    },
+    "s4": {
+      "title": "Kunden der Geschäfte: Zwecke und Rechtsgrundlagen",
+      "l1": "Ihre Karte führen, Ihre Stempel hinzufügen und Ihnen Ihre Prämien geben: Durchführung des Treueprogramms, dem Sie beigetreten sind.",
+      "l2": "Ihnen Nachrichten zu Ihrer Karte senden (Prämie verfügbar, Code zum Wiederfinden): Durchführung des Programms.",
+      "l3": "Ihnen Angebote, Erinnerungen oder eine Geburtstagsnachricht senden: Ihre Einwilligung, die Sie jederzeit widerrufen können.",
+      "l4": "Betrug verhindern und den Dienst schützen: berechtigtes Interesse des Geschäfts und von FidéliPass.",
+      "l5": "Dem Geschäft Statistiken zu seinem Programm liefern (Besuche, Umsatz, Wiederkehrrate): berechtigtes Interesse des Geschäfts."
+    },
+    "s5": {
+      "title": "Händler: verarbeitete Daten",
+      "p1": "E-Mail-Adresse des Kontos, Name und Anschrift des Geschäfts, Logo und Bilder, Namen der Mitarbeitenden (ihre PIN-Codes werden nur als Fingerabdruck gespeichert), Thekengeräte, Aktionsprotokoll, Sprache sowie von Stripe übermittelte Abonnementdaten (FidéliPass sieht niemals Kartennummern).",
+      "p2": "Zwecke: Bereitstellung des Dienstes und des Supports (Vertragserfüllung), Rechnungsstellung (gesetzliche Pflicht), Absicherung der Konten (berechtigtes Interesse), Versand von Service-E-Mails wie dem Montagsbericht (Vertragserfüllung)."
+    },
+    "s6": {
+      "title": "Empfänger und Auftragsverarbeiter",
+      "p1": "Die Daten eines Kunden sind nur dem betreffenden Geschäft, seinen Mitarbeitenden und, zur Wartung, FidéliPass zugänglich; sie werden niemals mit einem anderen Geschäft geteilt. Wir setzen folgende Dienstleister ein:",
+      "l1": "Vercel Inc.: Hosting der Anwendung (Server in Paris, Unternehmen in den USA).",
+      "l2": "Supabase, Inc.: Datenbank und Anmeldung der Händler (London, Vereinigtes Königreich).",
+      "l3": "Cloudflare, Inc.: Anti-Bot-Prüfung bei der Anmeldung (Turnstile).",
+      "l4": "Brevo (Sendinblue SAS, Frankreich): Versand der E-Mails und, wenn diese Option aktiviert ist, der SMS.",
+      "l5": "Inngest, Inc.: Auslösen geplanter Aufgaben (erhält nur technische Kennungen).",
+      "l6": "Stripe: Zahlung der Abonnements der Händler.",
+      "l7": "Functional Software, Inc. (Sentry): Erfassung technischer Fehler, ohne Vornamen oder Telefonnummern.",
+      "l8": "Benachrichtigungsdienste der Browser (Google, Apple, Mozilla, Microsoft) zur Zustellung verschlüsselter Benachrichtigungen, wenn Sie sie aktivieren; Apple und Google für Wallet-Karten, wenn Sie eine hinzufügen."
+    },
+    "s7": {
+      "title": "Übermittlungen außerhalb der Europäischen Union",
+      "p1": "Die Datenbank wird im Vereinigten Königreich gehostet, für das ein Angemessenheitsbeschluss der Europäischen Kommission besteht. Einige Dienstleister sind US-Unternehmen: Diese Übermittlungen erfolgen auf Grundlage des EU-US-Datenschutzrahmens (Data Privacy Framework) oder der Standardvertragsklauseln der Europäischen Kommission."
+    },
+    "s8": {
+      "title": "Speicherdauer",
+      "l1": "Daten eines Kunden: solange seine Karte genutzt wird. Sie werden nach 3 Jahren ohne Besuch automatisch anonymisiert, oder sofort auf Wunsch; der Besuchsverlauf wird dann ohne jegliche Identitätsdaten für die Buchhaltung des Geschäfts aufbewahrt.",
+      "l2": "Bestätigungscodes und Missbrauchsgrenzen: innerhalb eines Tages nach ihrem Ablauf gelöscht.",
+      "l3": "Konto eines Händlers: während der gesamten Vertragslaufzeit, danach gelöscht oder anonymisiert, mit Ausnahme von Rechnungen und Buchungsbelegen, die 10 Jahre aufbewahrt werden (Artikel L. 123-22 des französischen Handelsgesetzbuchs).",
+      "l4": "Verschlüsselte Datenbanksicherungen: höchstens 30 Tage aufbewahrt."
+    },
+    "s9": {
+      "title": "Cookies und Speicherung auf Ihrem Gerät",
+      "p1": "FidéliPass verwendet nur für den Dienst notwendige Cookies und lokalen Speicher, die keine Einwilligung erfordern: ein signiertes Cookie, das Ihnen Zugang zu Ihrer Karte gibt, Sitzungscookies für den Händlerbereich und die Theke, ein Cookie, das Ihre gewählte Sprache speichert (1 Jahr), und lokalen Speicher, mit dem die Theke offline funktioniert. Keine Werbe- oder Reichweitenmessungs-Cookies."
+    },
+    "s10": {
+      "title": "Ihre Rechte",
+      "p1": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenübertragbarkeit, und Sie können Ihre Zustimmung zu Angeboten jederzeit widerrufen. Auf Ihrer Karte löscht „Meine Daten löschen“ Ihre Identität sofort.",
+      "p2": "Um Ihre Rechte auszuüben, wenden Sie sich an das Geschäft, bei dem Sie Ihre Karte haben, oder schreiben Sie uns an {email}: Wir leiten Ihre Anfrage an das Geschäft weiter und helfen ihm, innerhalb eines Monats zu antworten.",
+      "p3": "Wenn Sie der Ansicht sind, dass Ihre Rechte nicht gewahrt werden, können Sie sich bei der CNIL (www.cnil.fr) oder bei der Datenschutzbehörde Ihres Landes beschweren."
+    },
+    "s11": {
+      "title": "Sicherheit",
+      "p1": "Verschlüsselte Verbindungen (HTTPS), strikte Trennung der Daten jedes Geschäfts in der Datenbank, PIN-Codes, Geräte-Token und Bestätigungscodes nur als Fingerabdruck gespeichert, unveränderliches Vorgangsprotokoll, begrenzte technische Zugriffe und verschlüsselte Sicherungen."
+    }
+  },
+  "dpa": {
+    "meta": "Auftragsverarbeitung",
+    "title": "Vereinbarung zur Auftragsverarbeitung",
+    "subtitle": "Die Verpflichtungen von FidéliPass gegenüber jedem Geschäft für die Daten seiner Kunden (Artikel 28 DSGVO).",
+    "s1": {
+      "title": "1. Parteien und Gegenstand",
+      "p1": "Diese Vereinbarung ist Bestandteil der vom Händler (dem „Verantwortlichen“) angenommenen Bedingungen. Sie legt fest, unter welchen Bedingungen {company}, Herausgeber von FidéliPass (der „Auftragsverarbeiter“), personenbezogene Daten in seinem Auftrag verarbeitet."
+    },
+    "s2": {
+      "title": "2. Beschreibung der Verarbeitung",
+      "l1": "Gegenstand: Führung des Treueprogramms des Händlers (Karten, Stempel oder Punkte, Prämien, Nachrichten, Statistiken).",
+      "l2": "Dauer: die des Abonnements, zuzüglich der Zeit für Rückgabe und Löschung der Daten (Artikel 10).",
+      "l3": "Betroffene Personen: die Kunden des Händlers, die seinem Programm beigetreten sind, und seine Mitarbeitenden, die die Theke nutzen.",
+      "l4": "Daten: Vorname, Telefon, optionale E-Mail und optionaler Geburtstag, Kartenverlauf, optionale Einkaufsbeträge, Zustimmung zu Angeboten, Sprache, technische Benachrichtigungsdaten; für Mitarbeitende Name und Fingerabdruck des PIN-Codes. Keine sensiblen Daten im Sinne von Artikel 9 DSGVO.",
+      "l5": "Vorgänge: Erhebung bei der Anmeldung, Erfassung, Speicherung, Abfrage, Versand von Nachrichten, Statistiken, Anonymisierung und Löschung."
+    },
+    "s3": {
+      "title": "3. Weisungen des Händlers",
+      "p1": "Der Auftragsverarbeiter verarbeitet die Daten nur auf dokumentierte Weisung des Händlers: die Bedingungen, diese Vereinbarung und die vom Händler in seinem Dashboard gewählten Einstellungen. Er informiert den Händler unverzüglich, wenn er der Ansicht ist, dass eine Weisung gegen Vorschriften verstößt. Er verwendet die Daten niemals für eigene Zwecke oder für ein anderes Geschäft."
+    },
+    "s4": {
+      "title": "4. Vertraulichkeit",
+      "p1": "Die zum Zugriff auf die Daten befugten Personen sind zur Vertraulichkeit verpflichtet und greifen nur darauf zu, wenn es nötig ist (Wartung, vom Händler angeforderter Support)."
+    },
+    "s5": {
+      "title": "5. Sicherheit (Artikel 32 DSGVO)",
+      "p1": "Der Auftragsverarbeiter setzt insbesondere folgende Maßnahmen um:",
+      "l1": "Verschlüsselung der Kommunikation (HTTPS);",
+      "l2": "Trennung der Daten jedes Geschäfts auf Datenbankebene;",
+      "l3": "PIN-Codes, Geräte-Token und Bestätigungscodes nur als Fingerabdruck gespeichert;",
+      "l4": "unveränderliches Vorgangsprotokoll und Protokoll sensibler Aktionen;",
+      "l5": "keine Vornamen oder Telefonnummern in technischen Protokollen, IP-Adressen in Fingerabdrücke umgewandelt;",
+      "l6": "verschlüsselte Sicherungen und eingeschränkte Verwaltungszugriffe."
+    },
+    "s6": {
+      "title": "6. Unterauftragsverarbeiter",
+      "p1": "Der Händler genehmigt den Einsatz der in der Datenschutzerklärung aufgeführten Unterauftragsverarbeiter. Der Auftragsverarbeiter informiert ihn mindestens 30 Tage im Voraus per E-Mail oder im Dashboard über jede Hinzufügung oder Ersetzung; der Händler kann widersprechen, indem er sein Abonnement kündigt. Jeder Unterauftragsverarbeiter unterliegt denselben Datenschutzpflichten."
+    },
+    "s7": {
+      "title": "7. Rechte der betroffenen Personen",
+      "p1": "Im Dashboard kann der Händler einen Kunden suchen, seine Daten einsehen, exportieren und anonymisieren; jeder Kunde kann seine Daten auch auf seiner Karte löschen. Der Auftragsverarbeiter leitet jede direkt erhaltene Anfrage unverzüglich an den Händler weiter und unterstützt ihn bei der Antwort."
+    },
+    "s8": {
+      "title": "8. Datenschutzverletzung",
+      "p1": "Der Auftragsverarbeiter meldet dem Händler jede Verletzung des Schutzes personenbezogener Daten spätestens 48 Stunden, nachdem er davon Kenntnis erlangt hat, mit den verfügbaren Informationen (Art, Kategorien und ungefähre Zahl der betroffenen Personen, wahrscheinliche Folgen, ergriffene Maßnahmen), damit der Händler sie gegebenenfalls der Aufsichtsbehörde und den betroffenen Personen melden kann."
+    },
+    "s9": {
+      "title": "9. Unterstützung",
+      "p1": "Der Auftragsverarbeiter unterstützt den Händler im Rahmen seiner Möglichkeiten bei einer Datenschutz-Folgenabschätzung oder der Konsultation der Aufsichtsbehörde, wenn dies erforderlich ist, und stellt ihm die Informationen zur Verfügung, die zum Nachweis der Einhaltung dieser Vereinbarung nötig sind."
+    },
+    "s10": {
+      "title": "10. Vertragsende",
+      "p1": "Vor dem Ende seines Abonnements kann der Händler die Daten seiner Kunden über sein Dashboard exportieren. Innerhalb von 30 Tagen nach Vertragsende löscht oder anonymisiert der Auftragsverarbeiter diese Daten, sofern keine gesetzliche Aufbewahrungspflicht besteht; Sicherungskopien verschwinden spätestens 30 Tage danach."
+    },
+    "s11": {
+      "title": "11. Audit",
+      "p1": "Der Händler kann die zur Überprüfung der Einhaltung dieser Vereinbarung nötigen Informationen anfordern. Ein Audit kann höchstens einmal pro Jahr, außer nach einer Datenschutzverletzung, vom Händler oder einem zur Verschwiegenheit verpflichteten unabhängigen Prüfer auf seine Kosten und mit einer Frist von 30 Tagen durchgeführt werden."
+    },
+    "s12": {
+      "title": "12. Übermittlungen",
+      "p1": "Die Daten werden in der Europäischen Union oder im Vereinigten Königreich (Angemessenheitsbeschluss) gehostet. Jede Übermittlung in ein anderes Land erfolgt auf Grundlage eines Angemessenheitsbeschlusses, des Data Privacy Framework oder der Standardvertragsklauseln der Europäischen Kommission."
+    },
+    "s13": {
+      "title": "13. Pflichten des Händlers",
+      "p1": "Der Händler stellt rechtmäßig erhobene Daten bereit, informiert seine Kunden (Plakat, Anmeldeseite, Datenschutzerklärung), sendet Angebote nur an Kunden, die ihnen zugestimmt haben, und sorgt für die Sicherheit seiner Zugänge und der seiner Mitarbeitenden."
+    }
+  }
+}

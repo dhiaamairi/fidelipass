@@ -1,13 +1,16 @@
 // Carte Google Wallet (SPEC §8.2) : une LoyaltyClass par programme, un LoyaltyObject par carte,
 // stockés chez Google et mis à jour par l'API. Chaque fonction envoie l'état COMPLET (rejouable).
 import { randomUUID } from "node:crypto";
-import { eq } from "drizzle-orm";
+import { asc, eq } from "drizzle-orm";
 import { importPKCS8, SignJWT } from "jose";
 import { parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
 import { cardTexts } from "@/lib/card-design/texts";
 import { requireEnv } from "@/lib/db/client";
-import { cards, customers, merchants, programs } from "@/lib/db/schema";
+import { cards, customers, merchants, programs, stores } from "@/lib/db/schema";
 import type { Tx } from "@/lib/db/tenant";
+import { translator } from "@/lib/i18n/catalog";
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
+import { unitLabel } from "@/lib/messaging/templates";
 import { PermanentOutboxError } from "@/lib/outbox/errors";
 import { googleHeroUrl, googleLogoUrl } from "./card-images";
 import { googlePrivateKey, type GoogleWalletHttp, type GoogleWalletResponse } from "./google-http";
@@ -18,7 +21,7 @@ export type GoogleProgramData = {
   type: "stamps" | "points";
   rewardLabel: string;
   design: CardDesign;
-  merchant: { name: string; slug: string; logoUrl: string | null; country: string };
+  merchant: { name: string; slug: string; logoUrl: string | null; country: string; locale: Locale };
 };
 
 export type GoogleCardData = {
@@ -28,6 +31,8 @@ export type GoogleCardData = {
   goal: number;
   expired: boolean;
   firstName: string;
+  locale: Locale; // langue du client : libellés et messages de sa carte
+  address: string | null; // première boutique du commerce, comme au dos de la carte Apple
   googleObjectId: string | null;
   program: GoogleProgramData;
 };
@@ -49,6 +54,7 @@ const programColumns = {
   slug: merchants.slug,
   logoUrl: merchants.logoUrl,
   country: merchants.country,
+  merchantLocale: merchants.locale,
 };
 
 function toProgram(row: {
@@ -61,6 +67,7 @@ function toProgram(row: {
   slug: string;
   logoUrl: string | null;
   country: string;
+  merchantLocale: string;
 }): GoogleProgramData {
   return {
     programId: row.programId,
@@ -68,7 +75,13 @@ function toProgram(row: {
     type: row.type,
     rewardLabel: row.rewardLabel,
     design: parseCardDesign(row.design),
-    merchant: { name: row.merchantName, slug: row.slug, logoUrl: row.logoUrl, country: row.country },
+    merchant: {
+      name: row.merchantName,
+      slug: row.slug,
+      logoUrl: row.logoUrl,
+      country: row.country,
+      locale: isLocale(row.merchantLocale) ? row.merchantLocale : DEFAULT_LOCALE,
+    },
   };
 }
 
@@ -92,6 +105,7 @@ export async function loadGoogleCardData(tx: Tx, cardId: string): Promise<Google
       status: cards.status,
       googleObjectId: cards.googleObjectId,
       firstName: customers.firstName,
+      locale: customers.locale,
     })
     .from(cards)
     .innerJoin(customers, eq(customers.id, cards.customerId))
@@ -99,6 +113,7 @@ export async function loadGoogleCardData(tx: Tx, cardId: string): Promise<Google
     .innerJoin(merchants, eq(merchants.id, cards.merchantId))
     .where(eq(cards.id, cardId));
   if (!row) return null;
+  const [store] = await tx.select({ address: stores.address }).from(stores).orderBy(asc(stores.createdAt)).limit(1);
   return {
     cardId: row.cardId,
     qrToken: row.qrToken,
@@ -106,6 +121,8 @@ export async function loadGoogleCardData(tx: Tx, cardId: string): Promise<Google
     goal: row.goal,
     expired: row.status !== "active",
     firstName: row.firstName,
+    locale: isLocale(row.locale) ? row.locale : DEFAULT_LOCALE,
+    address: store?.address?.trim() || null,
     googleObjectId: row.googleObjectId,
     program: toProgram(row),
   };
@@ -119,54 +136,72 @@ export async function saveGoogleObjectId(tx: Tx, cardId: string): Promise<void> 
 // Contenu envoyé à Google
 // ---------------------------------------------------------------------
 // Google exige un logo accessible publiquement en HTTPS : celui envoyé dans l'éditeur de carte,
-// sinon l'ancien logo hébergé par le commerce, sinon le logo par défaut.
+// sinon l'ancien logo hébergé par le commerce, sinon l'initiale du commerce (même route que le logo).
 function logoUri(program: GoogleProgramData): string {
-  const uploaded = googleLogoUrl(program.merchant.slug, program.design);
-  if (uploaded) return uploaded;
-  return program.merchant.logoUrl?.startsWith("https://")
-    ? program.merchant.logoUrl
-    : `${requireEnv("APP_URL")}/wallet/logo.png`;
+  if (!program.design.logo.mediaId && program.merchant.logoUrl?.startsWith("https://")) return program.merchant.logoUrl;
+  return googleLogoUrl(program.merchant.slug, program.design, program.merchant.name);
 }
 
-const text = (value: string) => ({ defaultValue: { language: "fr", value } });
+const text = (value: string, language: Locale) => ({ defaultValue: { language, value } });
+const cardItem = (fieldPath: string) => ({ firstValue: { fields: [{ fieldPath }] } });
+
+// Face avant, comme la carte web et Apple : compteur et objectif, puis les deux champs du design
+// (« Prénom », « Récompense »…). Google masque un champ absent (« Aucun ») et une ligne vide.
+const CARD_ROWS = [
+  { twoItems: { startItem: cardItem("object.loyaltyPoints.balance"), endItem: cardItem("object.secondaryLoyaltyPoints.balance") } },
+  { twoItems: { startItem: cardItem("object.textModulesData['field1']"), endItem: cardItem("object.textModulesData['field2']") } },
+];
+
+// Lecture NFC au comptoir (Google Smart Tap) : un lecteur compatible, branché en USB comme une
+// douchette, reçoit la valeur de la carte. Seulement quand Google a activé Smart Tap pour le compte
+// émetteur (identifiant de collecteur, clé du lecteur déposée dans la console Google Wallet).
+export function googleSmartTapEnabled(): boolean {
+  return process.env.GOOGLE_SMART_TAP_ENABLED === "1";
+}
 
 export function buildLoyaltyClass(program: GoogleProgramData) {
   return {
     id: googleClassId(program.programId),
     issuerName: program.merchant.name,
     programName: program.name,
-    programLogo: { sourceUri: { uri: logoUri(program) }, contentDescription: text(program.merchant.name) },
+    programLogo: { sourceUri: { uri: logoUri(program) }, contentDescription: text(program.merchant.name, program.merchant.locale) },
     hexBackgroundColor: program.design.colors.background,
     countryCode: program.merchant.country,
+    classTemplateInfo: { cardTemplateOverride: { cardRowTemplateInfos: CARD_ROWS } },
     reviewStatus: "UNDER_REVIEW",
+    // Le lecteur lit les cartes émises par la plateforme elle-même (un seul compte émetteur).
+    ...(googleSmartTapEnabled() ? { enableSmartTap: true, redemptionIssuers: [requireEnv("GOOGLE_WALLET_ISSUER_ID")] } : {}),
   };
 }
 
 // Même contenu que la carte web et Apple : compteur, bannière de tampons propre à la carte (son
-// adresse change avec le solde et le design, Google la relit), champs choisis et règles.
+// adresse change avec le solde et le design, Google la relit), champs choisis, règles et adresse.
+// Ni accountId ni accountName : Google afficherait l'identifiant technique de la carte sous le QR et
+// en « ID de membre », et répéterait le prénom déjà présent dans les champs.
 export function buildLoyaltyObject(card: GoogleCardData) {
   const { program } = card;
   const state = { type: program.type, balance: card.balance, goal: card.goal };
-  const texts = cardTexts(program.design, { ...state, rewardLabel: program.rewardLabel, firstName: card.firstName });
-  const unit = program.type === "stamps" ? "tampon" : "point";
+  const t = translator(card.locale, "notifications");
+  const texts = cardTexts(program.design, { ...state, rewardLabel: program.rewardLabel, firstName: card.firstName }, translator(card.locale, "common"));
   const shown = Math.max(0, Math.min(card.balance, card.goal));
-  const rules = program.design.rulesText ?? `${program.rewardLabel} au bout de ${card.goal} ${unit}s. Montrez votre carte au comptoir.`;
+  const rules = program.design.rulesText ?? t("pass.defaultRules", { reward: program.rewardLabel, goal: card.goal, unit: unitLabel(program.type, card.goal, card.locale) });
   return {
     id: googleObjectId(card.cardId),
     classId: googleClassId(program.programId),
     state: card.expired ? "EXPIRED" : "ACTIVE",
-    accountId: card.cardId,
-    accountName: card.firstName,
     loyaltyPoints: { label: texts.header.label, balance: { int: card.balance } },
-    secondaryLoyaltyPoints: { label: "OBJECTIF", balance: { int: card.goal } },
-    barcode: { type: "QR_CODE", value: `fp:${card.qrToken}` },
+    secondaryLoyaltyPoints: { label: t("pass.goal").toLocaleUpperCase(card.locale), balance: { int: card.goal } },
+    barcode: { type: "QR_CODE", value: `fp:${card.qrToken}`, alternateText: translator(card.locale, "common")("card.showAtCounter") },
+    // Même contenu que le QR : le comptoir reçoit la carte du lecteur NFC comme d'une douchette.
+    ...(googleSmartTapEnabled() ? { smartTapRedemptionValue: `fp:${card.qrToken}` } : {}),
     heroImage: {
       sourceUri: { uri: googleHeroUrl(program.merchant.slug, program.design, state) },
-      contentDescription: text(`${shown} ${unit}${shown > 1 ? "s" : ""} sur ${card.goal}`),
+      contentDescription: text(t("pass.progress", { shown, unit: unitLabel(program.type, shown, card.locale), goal: card.goal }), card.locale),
     },
     textModulesData: [
       ...texts.fields.map((field) => ({ id: field.key, header: field.label, body: field.value })),
-      { id: "rules", header: "Règles", body: rules },
+      { id: "rules", header: t("pass.rules"), body: rules },
+      ...(card.address ? [{ id: "address", header: t("pass.address"), body: card.address }] : []),
     ],
   };
 }
@@ -206,13 +241,14 @@ export async function createLoyaltyObject(http: GoogleWalletHttp, card: GoogleCa
 }
 
 // Solde complet (jamais « +1 ») avec la bannière et les champs qui en dépendent ; objet absent
-// chez Google (404) : recréé avec l'état courant.
+// chez Google (404) : recréé avec l'état courant. La valeur Smart Tap suit aussi : une carte créée
+// avant l'activation la reçoit à sa prochaine mise à jour.
 export async function updateLoyaltyObject(http: GoogleWalletHttp, card: GoogleCardData): Promise<void> {
-  const { id, state, loyaltyPoints, secondaryLoyaltyPoints, heroImage, textModulesData } = buildLoyaltyObject(card);
+  const { id, state, loyaltyPoints, secondaryLoyaltyPoints, heroImage, textModulesData, smartTapRedemptionValue } = buildLoyaltyObject(card);
   const response = await http({
     method: "PATCH",
     path: `/loyaltyObject/${id}`,
-    body: { state, loyaltyPoints, secondaryLoyaltyPoints, heroImage, textModulesData },
+    body: { state, loyaltyPoints, secondaryLoyaltyPoints, heroImage, textModulesData, ...(smartTapRedemptionValue ? { smartTapRedemptionValue } : {}) },
   });
   if (response.status === 404) return createLoyaltyObject(http, card);
   if (!ok(response)) fail("mise à jour de carte", response);

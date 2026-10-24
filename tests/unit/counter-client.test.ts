@@ -1,6 +1,9 @@
 // Comptoir côté navigateur : lecture du QR, bouton « Annuler », libellés, stockage des jetons.
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { canVoid, counterApi, deviceStore, operationLabel, parseCardCode, staffStore, timeLabel, VOID_WINDOW_MS } from "@/lib/client/counter";
+import { translator } from "@/lib/i18n/catalog";
+
+const common = translator("fr", "common");
 
 const TOKEN = "AbCdEfGhIjKlMnOpQrStUv";
 
@@ -52,19 +55,21 @@ describe("canVoid", () => {
 
 describe("operationLabel", () => {
   it("décrit tampons, points, récompense et correction", () => {
-    expect(operationLabel({ type: "earn", delta: 1 }, "stamps")).toBe("+1 tampon");
-    expect(operationLabel({ type: "earn", delta: 12 }, "points")).toBe("+12 points");
-    expect(operationLabel({ type: "redeem", delta: -10 }, "stamps")).toBe("Récompense utilisée");
-    expect(operationLabel({ type: "adjust", delta: -2 }, "stamps")).toBe("Correction −2 tampons");
+    expect(operationLabel({ type: "earn", delta: 1 }, "stamps", common)).toBe("+1 tampon");
+    expect(operationLabel({ type: "earn", delta: 12 }, "points", common)).toBe("+12 points");
+    expect(operationLabel({ type: "redeem", delta: -10 }, "stamps", common)).toBe("Récompense utilisée");
+    expect(operationLabel({ type: "adjust", delta: -2 }, "stamps", common)).toBe("Correction −2 tampons");
+    expect(operationLabel({ type: "adjust", delta: -2 }, "stamps", translator("it", "common"))).toBe("Correzione −2 timbri");
   });
 });
 
 describe("timeLabel", () => {
   const now = Date.parse("2026-10-12T10:00:00Z");
   it("relatif pendant une heure, puis date et heure de Paris", () => {
-    expect(timeLabel(new Date(now - 20_000).toISOString(), now)).toBe("à l'instant");
-    expect(timeLabel(new Date(now - 7 * 60_000).toISOString(), now)).toBe("il y a 7 min");
-    expect(timeLabel("2026-10-11T16:05:00Z", now)).toBe("11/10/2026 18:05");
+    expect(timeLabel(new Date(now - 20_000).toISOString(), common, now)).toBe("à l'instant");
+    expect(timeLabel(new Date(now - 7 * 60_000).toISOString(), common, now)).toBe("il y a 7 min");
+    expect(timeLabel("2026-10-11T16:05:00Z", common, now)).toBe("11/10/2026 18:05");
+    expect(timeLabel(new Date(now - 7 * 60_000).toISOString(), translator("nl", "common"), now)).toBe("7 min geleden");
   });
 });
 

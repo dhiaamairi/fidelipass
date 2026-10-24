@@ -3,6 +3,8 @@
 // Ne jamais utiliser `drizzle-kit push` : il ignore cette migration et pourrait désactiver la RLS.
 import { sql } from "drizzle-orm";
 import {
+  type AnyPgColumn,
+  bigint,
   bigserial,
   boolean,
   char,
@@ -11,6 +13,7 @@ import {
   date,
   doublePrecision,
   index,
+  uniqueIndex,
   integer,
   jsonb,
   numeric,
@@ -37,12 +40,13 @@ export const txMethod = pgEnum("tx_method", [
   "scanner_usb",
   "dashboard",
   "enroll",
+  "referral", // bonus de parrainage (parrain et filleul), au premier passage du filleul
 ]);
 export const deviceKind = pgEnum("device_kind", ["counter", "nfc_stand"]);
 export const requestStatus = pgEnum("request_status", ["pending", "confirmed", "rejected", "expired"]);
 export const outboxStatus = pgEnum("outbox_status", ["pending", "done", "failed"]);
 export const subStatus = pgEnum("sub_status", ["trialing", "active", "past_due", "paused", "canceled"]);
-export const mediaKind = pgEnum("media_kind", ["logo", "banner"]);
+export const mediaKind = pgEnum("media_kind", ["logo", "banner", "backdrop"]);
 
 // Octets bruts d'une image (bytea) : Buffer côté Node, sans conversion.
 const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
@@ -63,6 +67,11 @@ export const merchants = pgTable("merchants", {
   timezone: text("timezone").notNull().default("Europe/Paris"),
   logoUrl: text("logo_url"),
   stripeCustomerId: text("stripe_customer_id").unique(),
+  // Messages automatiques réglés par le patron (lib/dashboard/automations.ts) ; {} = textes par défaut.
+  automations: jsonb("automations").notNull().default({}),
+  // Acceptation des conditions générales et de l'accord de sous-traitance à la création du compte.
+  termsAcceptedAt: timestamp("terms_accepted_at", { withTimezone: true }),
+  termsVersion: text("terms_version"),
   createdAt: createdAt(),
 });
 
@@ -145,11 +154,22 @@ export const programs = pgTable(
     maxPerDay: integer("max_per_day").notNull().default(3),
     rewardLabel: text("reward_label").notNull(),
     design: jsonb("design").notNull().default({}),
+    // Règles bonus (lib/loyalty/bonus.ts) : multiplicateur selon le jour et l'heure du commerce.
+    bonusRules: jsonb("bonus_rules").notNull().default([]),
+    // Options réglées par le commerçant, coupées par défaut.
+    // Parrainage : tampons ou points offerts au parrain ET au filleul au premier passage du filleul.
+    referralEnabled: boolean("referral_enabled").notNull().default(false),
+    referralBonus: integer("referral_bonus").notNull().default(1),
+    // Cartes à tampons : champ « montant de l'achat » (facultatif) au comptoir. Points : toujours demandé.
+    askAmount: boolean("ask_amount").notNull().default(false),
     googleClassId: text("google_class_id").unique(),
     active: boolean("active").notNull().default(true),
     createdAt: createdAt(),
   },
-  (t) => [check("programs_goal_check", sql`${t.goal} > 0`)],
+  (t) => [
+    check("programs_goal_check", sql`${t.goal} > 0`),
+    check("programs_referral_bonus_check", sql`${t.referralBonus} BETWEEN 0 AND 100`),
+  ],
 );
 
 export const customers = pgTable(
@@ -165,6 +185,14 @@ export const customers = pgTable(
     consentMarketingAt: timestamp("consent_marketing_at", { withTimezone: true }),
     lastVisitAt: timestamp("last_visit_at", { withTimezone: true }),
     deletedAt: timestamp("deleted_at", { withTimezone: true }),
+    // Langue du client (celle de son inscription) : cartes Wallet, notifications et SMS.
+    locale: text("locale").notNull().default("fr"),
+    // E-mail facultatif (messages de la carte, code de récupération gratuit) ; désinscription datée.
+    email: text("email"),
+    emailOptOutAt: timestamp("email_opt_out_at", { withTimezone: true }),
+    // Parrainage : carte du parrain (lien d'inscription) ; bonus donné une seule fois, daté.
+    referredByCardId: uuid("referred_by_card_id").references((): AnyPgColumn => cards.id, { onDelete: "set null" }),
+    referralRewardedAt: timestamp("referral_rewarded_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
   (t) => [unique("customers_merchant_id_phone_e164_key").on(t.merchantId, t.phoneE164)],
@@ -190,11 +218,16 @@ export const cards = pgTable(
     appleAuthToken: text("apple_auth_token"),
     googleObjectId: text("google_object_id").unique(),
     lastMessage: text("last_message"),
+    // Code du lien de parrainage (/{slug}?ref=…) : aléatoire, unique dans le commerce.
+    referralCode: text("referral_code"),
     status: text("status").notNull().default("active"),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
     createdAt: createdAt(),
   },
-  (t) => [unique("cards_program_id_customer_id_key").on(t.programId, t.customerId)],
+  (t) => [
+    unique("cards_program_id_customer_id_key").on(t.programId, t.customerId),
+    uniqueIndex("cards_merchant_referral_code_key").on(t.merchantId, t.referralCode),
+  ],
 );
 
 export const rewards = pgTable(
@@ -244,24 +277,37 @@ export const transactions = pgTable(
   ],
 );
 
-export const checkinRequests = pgTable("checkin_requests", {
-  id: uuid("id").primaryKey().defaultRandom(),
-  merchantId: uuid("merchant_id")
-    .notNull()
-    .references(() => merchants.id),
-  storeId: uuid("store_id")
-    .notNull()
-    .references(() => stores.id),
-  cardId: uuid("card_id")
-    .notNull()
-    .references(() => cards.id),
-  method: txMethod("method").notNull(),
-  status: requestStatus("status").notNull().default("pending"),
-  expiresAt: timestamp("expires_at", { withTimezone: true })
-    .notNull()
-    .default(sql`(now() + '00:05:00'::interval)`),
-  createdAt: createdAt(),
-});
+export const checkinRequests = pgTable(
+  "checkin_requests",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id),
+    storeId: uuid("store_id")
+      .notNull()
+      .references(() => stores.id),
+    cardId: uuid("card_id")
+      .notNull()
+      .references(() => cards.id),
+    method: txMethod("method").notNull(),
+    status: requestStatus("status").notNull().default("pending"),
+    expiresAt: timestamp("expires_at", { withTimezone: true })
+      .notNull()
+      .default(sql`(now() + '00:05:00'::interval)`),
+    // QR du comptoir : créneau de 30 s scanné (un client n'utilise qu'une fois chaque QR).
+    qrSlot: bigint("qr_slot", { mode: "number" }),
+    // Traitement par l'employé : qui, quand, et le tampon créé.
+    resolvedBy: uuid("resolved_by").references(() => staff.id),
+    resolvedAt: timestamp("resolved_at", { withTimezone: true }),
+    transactionId: uuid("transaction_id").references(() => transactions.id),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    uniqueIndex("checkin_requests_card_slot_key").on(t.cardId, t.qrSlot),
+    index("checkin_requests_store_status_idx").on(t.storeId, t.status, t.expiresAt),
+  ],
+);
 
 export const walletRegistrations = pgTable(
   "wallet_registrations",
@@ -277,6 +323,26 @@ export const walletRegistrations = pgTable(
     createdAt: createdAt(),
   },
   (t) => [primaryKey({ columns: [t.deviceLibraryId, t.cardId] })],
+);
+
+// Notifications web de la carte (sans Wallet) : un abonnement par navigateur ou écran d'accueil.
+// endpoint, p256dh et auth viennent de PushSubscription ; supprimés à l'anonymisation du client.
+export const pushSubscriptions = pgTable(
+  "push_subscriptions",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    cardId: uuid("card_id")
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    endpoint: text("endpoint").notNull(),
+    p256dh: text("p256dh").notNull(),
+    auth: text("auth").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("push_subscriptions_card_endpoint_key").on(t.cardId, t.endpoint)],
 );
 
 export const notificationQuota = pgTable(

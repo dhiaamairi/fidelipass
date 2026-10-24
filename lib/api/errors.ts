@@ -1,5 +1,7 @@
 import { ZodError } from "zod";
-import messages from "@/messages/fr.json";
+import { translator } from "@/lib/i18n/catalog";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { parseValidationKey } from "@/lib/i18n/keys";
 import { logError } from "@/lib/log";
 import { reportError } from "@/lib/monitoring";
 
@@ -33,7 +35,19 @@ export const ERROR_STATUS = {
   OTP_EXPIRED: 400,
   RATE_LIMITED: 429,
   WALLET_UNAVAILABLE: 503,
+  PUSH_UNAVAILABLE: 503,
   BILLING_UNAVAILABLE: 503,
+  CAMPAIGN_QUOTA_REACHED: 409,
+  CAMPAIGN_NO_RECIPIENTS: 409,
+  PLAN_UPGRADE_REQUIRED: 403,
+  PLAN_LIMIT_REACHED: 403,
+  QR_INVALID: 400,
+  QR_ALREADY_USED: 409,
+  NFC_TAG_INVALID: 400,
+  CHECKIN_TOO_SOON: 409,
+  REQUEST_NOT_FOUND: 404,
+  REQUEST_NOT_PENDING: 409,
+  REQUEST_EXPIRED: 409,
   INTERNAL_ERROR: 500,
 } as const;
 
@@ -56,6 +70,9 @@ export class ApiError extends Error {
   }
 }
 
+// Message d'un champ refusé : validationKey("…"), traduit dans la langue de la requête au moment de répondre.
+export { validationKey } from "@/lib/i18n/keys";
+
 export function invalidInput(error: ZodError): ApiError {
   return new ApiError(400, "INVALID_INPUT", {
     fields: error.issues.map((issue) => ({ path: issue.path.join("."), message: issue.message })),
@@ -63,7 +80,7 @@ export function invalidInput(error: ZodError): ApiError {
 }
 
 // Format unique : { "error": { "code", "message", ...extra } }. Jamais de détail interne au client.
-export function toErrorResponse(error: unknown): Response {
+export function toErrorResponse(error: unknown, locale: Locale = DEFAULT_LOCALE): Response {
   const apiError =
     error instanceof ApiError
       ? error
@@ -75,10 +92,16 @@ export function toErrorResponse(error: unknown): Response {
     reportError(error, "unhandled_error");
   }
 
+  const t = translator(locale, "errors");
+  const v = translator(locale, "validation");
+  const fields = apiError.extra.fields?.map((field) => {
+    const parsed = parseValidationKey(field.message);
+    return { ...field, message: parsed ? (v.dynamic(parsed.key, parsed.vars) ?? field.message) : field.message };
+  });
   const headers = new Headers();
   if (apiError.extra.retryAfter !== undefined) headers.set("Retry-After", String(apiError.extra.retryAfter));
   return Response.json(
-    { error: { code: apiError.code, message: messages.errors[apiError.code], ...apiError.extra } },
+    { error: { code: apiError.code, message: t(apiError.code), ...apiError.extra, ...(fields ? { fields } : {}) } },
     { status: apiError.status, headers },
   );
 }

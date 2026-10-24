@@ -1,5 +1,5 @@
 // Apple Wallet (SPEC §6.3, §8.1) : .pkpass, web service Apple, APNs, branchement à l'outbox.
-import { createHash } from "node:crypto";
+import { createHash, generateKeyPairSync } from "node:crypto";
 import { readFileSync } from "node:fs";
 import http2 from "node:http2";
 import type { AddressInfo } from "node:net";
@@ -149,6 +149,8 @@ describe("carte .pkpass", () => {
       fields: [
         { kind: "remaining", label: "", value: "" },
         { kind: "remaining", label: "Encore", value: "" }, // deux fois le même contenu : identifiants distincts
+        { kind: "custom", label: "Instagram", value: "@barbier" },
+        { kind: "firstName", label: "", value: "" },
       ],
       rulesText: "Une coupe offerte toutes les 10 coupes.",
     };
@@ -157,11 +159,16 @@ describe("carte .pkpass", () => {
     const pass = JSON.parse(String(files.get("pass.json"))) as Record<string, unknown>;
     expect(pass).toMatchObject({ backgroundColor: "rgb(122, 31, 31)", foregroundColor: "rgb(255, 248, 231)", labelColor: "rgb(242, 193, 78)" });
     expect(pass).not.toHaveProperty("logoText"); // le logo contient déjà le nom
-    const storeCard = pass.storeCard as { headerFields: unknown[]; secondaryFields: unknown[]; backFields: { key: string; value: string }[] };
+    const storeCard = pass.storeCard as { headerFields: unknown[]; secondaryFields: unknown[]; auxiliaryFields: unknown[]; backFields: { key: string; value: string }[] };
     expect(storeCard.headerFields).toEqual([expect.objectContaining({ label: "COUPES", value: "1 / 10" })]);
     expect(storeCard.secondaryFields).toEqual([
       { key: "field1", label: "AVANT LA RÉCOMPENSE", value: "9 tampons" },
       { key: "field2", label: "ENCORE", value: "9 tampons", textAlignment: "PKTextAlignmentRight" },
+    ]);
+    // Champs 3 et 4 : auxiliaires (une carte magasin en montre quatre au plus).
+    expect(storeCard.auxiliaryFields).toEqual([
+      { key: "field3", label: "INSTAGRAM", value: "@barbier" },
+      { key: "field4", label: "PRÉNOM", value: expect.any(String), textAlignment: "PKTextAlignmentRight" },
     ]);
     expect(storeCard.backFields.find((b) => b.key === "rules")?.value).toBe("Une coupe offerte toutes les 10 coupes.");
     expect(imageInfo(files.get("logo@2x.png") ?? Buffer.alloc(0))).toMatchObject({ width: 320, height: 100 });
@@ -172,6 +179,16 @@ describe("carte .pkpass", () => {
   it("carte expirée (client anonymisé) : voided", async () => {
     await superDb.update(cards).set({ status: "expired" }).where(eq(cards.id, f.cardId));
     expect((await passJson(Buffer.from(await (await fetchPass()).arrayBuffer()))).voided).toBe(true);
+  });
+
+  it("NFC (lecteur Apple VAS) : seulement avec la clé du lecteur, même contenu que le QR, jamais sur une carte expirée", async () => {
+    const pass = async () => passJson(Buffer.from(await (await fetchPass()).arrayBuffer()));
+    expect(await pass()).not.toHaveProperty("nfc"); // sans certificat NFC d'Apple : carte sans NFC
+    const readerKey = generateKeyPairSync("ec", { namedCurve: "prime256v1" }).publicKey.export({ type: "spki", format: "der" }).toString("base64");
+    vi.stubEnv("APPLE_NFC_PUBLIC_KEY", `${readerKey.slice(0, 40)}\n${readerKey.slice(40)}`); // retour à la ligne collé par erreur : ignoré
+    expect((await pass()).nfc).toEqual({ message: `fp:${f.cardToken}`, encryptionPublicKey: readerKey });
+    await superDb.update(cards).set({ status: "expired" }).where(eq(cards.id, f.cardId));
+    expect(await pass()).not.toHaveProperty("nfc");
   });
 });
 

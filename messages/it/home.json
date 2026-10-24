@@ -1,0 +1,355 @@
+{
+  "nav": {
+    "how": "Come funziona",
+    "templates": "Modelli di carta",
+    "counter": "Cassa",
+    "pricing": "Prezzi",
+    "questions": "Domande",
+    "sections": "Sezioni della pagina",
+    "menu": "Menu",
+    "login": "Accedi",
+    "try": "Prova 30 giorni",
+    "merchantArea": "Area esercenti"
+  },
+  "footer": {
+    "tagline1": "Ogni visita",
+    "tagline2": "conta.",
+    "tryLabel": "Prova FidéliPass per 30 giorni",
+    "description": "La carta fedeltà nel telefono dei tuoi clienti, senza app da installare.",
+    "colPage": "La pagina",
+    "colAccess": "Accesso",
+    "colInfo": "Informazioni",
+    "openCounter": "Apri la cassa",
+    "privacy": "Privacy",
+    "siteLinks": "Link del sito",
+    "copyright": "© FidéliPass · Carte fedeltà ospitate in Europa",
+    "madeFor": "Fatto per i negozi di quartiere."
+  },
+  "hero": {
+    "titleBefore": "La carta fedeltà più semplice per",
+    "titleAfter": "",
+    "trades": "barbieri|bar|panetterie|snack bar|onicotecniche|fioristi|pizzerie|fruttivendoli",
+    "tradesLabel": "negozi di quartiere",
+    "subtitle": "Aggiunta ad Apple Wallet o Google Wallet in 30 secondi, senza app. Vedi chi torna e ricontatti chi non torna più.",
+    "openCounter": "Apri la cassa",
+    "perk1": "30 giorni di prova",
+    "perk2": "Senza carta di credito",
+    "perk3": "Ospitato in Europa"
+  },
+  "problem": {
+    "titleBefore": "la nostra missione",
+    "titleAfter": "far tornare i tuoi clienti",
+    "text": "Le carte di cartone si perdono e una prima visita si dimentica in fretta. FidéliPass trasforma quel primo passaggio in un'abitudine."
+  },
+  "stats": {
+    "s1": {
+      "value": "0 app",
+      "title": "da installare per i tuoi clienti",
+      "text": "La carta si aggiunge ad Apple Wallet o Google Wallet, oppure resta su una semplice pagina web."
+    },
+    "s2": {
+      "value": "30 s",
+      "title": "per creare la carta",
+      "text": "Nome e telefono, e la carta è pronta: con un timbro di benvenuto se lo desideri."
+    },
+    "s3": {
+      "value": "Da 5 a 25×",
+      "title": "più costoso attirare un cliente che tenerlo",
+      "text": "Secondo gli studi e i settori (Harvard Business Review, 2014). Far tornare costa meno."
+    },
+    "s4": {
+      "value": "30 giorni",
+      "title": "senza visite, e il promemoria parte da solo",
+      "text": "Un messaggio arriva sulla carta dei clienti assenti che hanno accettato le tue offerte."
+    },
+    "s5": {
+      "value": "1 PIN",
+      "title": "per dipendente",
+      "text": "Ogni timbro è firmato da chi l'ha dato, e un'attività insolita ti viene segnalata."
+    },
+    "s6": {
+      "value": "100%",
+      "title": "ospitato in Europa",
+      "text": "I tuoi clienti non sono mai condivisi con un'altra attività. Ognuno può cancellare i propri dati."
+    }
+  },
+  "how": {
+    "eyebrow": "Come funziona",
+    "title": "tre gesti, e niente più carte di carta",
+    "text": "Niente da installare per i tuoi clienti, nessuna attrezzatura speciale per te.",
+    "step": "Passo {n}",
+    "s1Title": "Il cliente scansiona",
+    "s1Text": "Il codice QR vicino alla cassa. Nome, telefono: la sua carta è pronta, nel suo Wallet o su una pagina web.",
+    "s2Title": "Il dipendente timbra",
+    "s2Text": "Dal tablet o dal telefono dell'attività, con il suo PIN. Il timbro appare subito sulla carta.",
+    "s3Title": "Tu ricontatti",
+    "s3Text": "I clienti assenti da 30 giorni vengono individuati per te, e ogni lunedì arriva un resoconto via email.",
+    "posterKicker": "Carta fedeltà",
+    "posterQr": "Codice QR di esempio",
+    "posterScan": "Scansiona, è la tua carta!",
+    "stampAdded": "Timbro aggiunto · 4 / 10",
+    "daysWithout": "{days} giorni senza visite",
+    "reminderSent": "Promemoria inviato"
+  },
+  "templates": {
+    "eyebrow": "Modelli di carta",
+    "title": "una carta per ogni attività",
+    "text": "{count} modelli pronti all'uso, tutti personalizzabili: logo, colori, forma dei timbri, foto e testi.",
+    "carousel": "Esempi di carte fedeltà",
+    "carouselRole": "carosello",
+    "prev": "Modello precedente",
+    "next": "Modello successivo"
+  },
+  "showcase": {
+    "barbier": {
+      "title": "Barbiere",
+      "text": "Un taglio, un timbro. Il taglio in omaggio arriva alla decima visita.",
+      "merchant": "Barbiere del Mercato",
+      "firstName": "Marco",
+      "reward": "Taglio in omaggio"
+    },
+    "cafe": {
+      "title": "Bar",
+      "text": "Un caffè, un timbro. Il cliente vede a colpo d'occhio a che punto è.",
+      "merchant": "Bar Centrale",
+      "firstName": "Giulia",
+      "reward": "Un caffè in omaggio"
+    },
+    "pizzeria": {
+      "title": "Pizzeria",
+      "text": "La foto del tuo forno come banner, la pizza in omaggio come premio.",
+      "merchant": "Pizzeria Bella",
+      "firstName": "Luca",
+      "reward": "Una pizza in omaggio"
+    },
+    "onglerie": {
+      "title": "Onicotecnica",
+      "text": "Timbri illustrati a tua immagine, una ricostruzione in omaggio alla fine.",
+      "merchant": "Unghie & Co",
+      "firstName": "Sofia",
+      "reward": "Una ricostruzione in omaggio"
+    },
+    "boulangerie": {
+      "title": "Panetteria",
+      "text": "Per i clienti abituali del mattino: il cornetto in omaggio, senza carte da dimenticare.",
+      "merchant": "Panetteria del Parco",
+      "firstName": "Sara",
+      "reward": "Un cornetto in omaggio"
+    },
+    "sushi": {
+      "title": "Sushi",
+      "text": "Vassoi da asporto o al tavolo: un timbro per ordine.",
+      "merchant": "Sushi Maki",
+      "firstName": "Nora",
+      "reward": "Un vassoio in omaggio"
+    },
+    "fleuriste": {
+      "title": "Fiorista",
+      "text": "Una carta delicata, con i colori del negozio, per i fedeli del mazzo.",
+      "merchant": "Atelier dei Fiori",
+      "firstName": "Chiara",
+      "reward": "Un mazzo in omaggio"
+    },
+    "primeur": {
+      "title": "Fruttivendolo, a punti",
+      "text": "Punti in base all'importo della spesa, il premio alla soglia.",
+      "merchant": "Il Fruttivendolo",
+      "firstName": "Andrea",
+      "reward": "5 € in omaggio"
+    }
+  },
+  "messages": {
+    "badge": "Messaggi automatici",
+    "titleBefore": "messaggi che fanno",
+    "titleHighlight": "tornare",
+    "titleAfter": "i tuoi clienti",
+    "text": "Arrivano sulla carta del cliente al momento giusto, senza che tu debba fare nulla: benvenuto, «quasi fatto», premio, compleanno, promemoria per gli assenti e le tue campagne.",
+    "pill1": "automatici",
+    "pill2": "sulla carta",
+    "welcomeTitle": "Benvenuto",
+    "welcomeText": "Appena si iscrive, un messaggio ricorda il premio e il numero di timbri.",
+    "rewardTitle": "Premio",
+    "rewardText": "All'ultimo timbro, il premio si annuncia sulla carta del cliente.",
+    "winbackTitle": "Promemoria per gli assenti",
+    "winbackText": "Dopo 30, 45, 60 o 90 giorni senza visite: una volta per assenza, senza pensarci.",
+    "now": "ora",
+    "reportTitle": "Ogni lunedì, il tuo resoconto",
+    "reportText": "Un'email riassume la tua settimana: visite, nuovi clienti, premi offerti e clienti ricontattati che sono tornati.",
+    "reportFrom": "Da: FidéliPass · lunedì 8:00",
+    "reportVisits": "Visite",
+    "reportVisitsHint": "+12% rispetto alla settimana precedente",
+    "reportNew": "Nuovi clienti",
+    "reportRewards": "Premi offerti",
+    "reportReturned": "Clienti ricontattati tornati",
+    "reportToRemind": "Da ricontattare",
+    "reportToRemindHint": "assenti da 30 giorni",
+    "pill3": "i tuoi testi",
+    "nearRewardTitle": "Quasi fatto",
+    "nearRewardText": "Quando manca un solo timbro: quanto basta per far venire voglia di tornare presto.",
+    "birthdayTitle": "Compleanno",
+    "birthdayText": "Il giorno stesso alle 9, una volta all'anno, ai clienti che hanno accettato le tue offerte.",
+    "campaignTitle": "Le tue campagne",
+    "campaignText": "Un messaggio ai tuoi fedeli, ai tuoi assenti o a tutti, al massimo due volte a settimana.",
+    "campaignHeader": "Timbro doppio questo weekend",
+    "campaignBody": "{firstname}, sabato e domenica ogni visita vale doppio ({progress}).",
+    "customTitle": "Ogni messaggio si può regolare",
+    "customText": "Attivo o spento, titolo, testo: scrivi come parli ai tuoi clienti. Il nome, il saldo e il premio si compilano da soli, per ogni cliente.",
+    "customExample": "{firstname}, ancora {remaining} e avrai: {reward}!",
+    "customBecomes": "diventa, sulla carta di {name}"
+  },
+  "counter": {
+    "chipDevice": "Tablet o telefono",
+    "chipPin": "Un PIN per dipendente",
+    "chipUndo": "Annullamento in un gesto",
+    "chipNoDouble": "Nessun timbro doppio",
+    "eyebrow": "Cassa",
+    "title": "timbra senza attrezzatura in più",
+    "text": "Basta il tablet o il telefono dell'attività. Si scansiona il codice QR della carta, il dipendente digita il suo PIN e il timbro appare subito dal cliente. Funziona anche un lettore di codici USB.",
+    "open": "Apri la cassa",
+    "phoneLabel": "Cassa",
+    "phoneStaff": "Dipendente demo",
+    "phoneSwitch": "Cambia",
+    "phoneCustomer": "Sofia",
+    "phoneProgress": "3 / 10 timbri",
+    "phoneAdded": "Timbro aggiunto · 3 / 10",
+    "phoneUndo": "Annulla",
+    "phoneAddStamp": "+ 1 timbro",
+    "chipOffline": "Funziona anche senza internet",
+    "qrTitle": "Oppure è il cliente a scansionare",
+    "qrText": "Il tablet mostra un QR code che cambia ogni 30 secondi. Il cliente lo scansiona con la sua carta, la richiesta compare alla cassa e il dipendente la conferma con un gesto. Con un adesivo NFC è ancora più semplice: il cliente ci avvicina il telefono, senza scansionare nulla.",
+    "offlineText": "Rete assente? I timbri restano sul tablet e partono da soli al ritorno di internet, senza mai contare due volte."
+  },
+  "dashboard": {
+    "tileVisits": "Visite",
+    "tileNew": "Nuovi clienti",
+    "tileRewards": "Premi",
+    "tileReturn": "Tasso di ritorno",
+    "over30": "in 30 giorni",
+    "given": "consegnati",
+    "returned": "clienti tornati",
+    "returnValue": "64%",
+    "f1Title": "Il tuo programma, le tue regole",
+    "f1Text": "Timbri o punti, premio, timbro di benvenuto: modificabili in qualsiasi momento, senza rovinare le carte in corso.",
+    "f2Title": "Timbro doppio nelle ore di calma",
+    "f2Text": "Il martedì, o dalle 14 alle 17: ogni visita vale doppio o triplo, all'ora della tua attività.",
+    "f3Title": "I tuoi clienti, tuoi",
+    "f3Text": "Ricerca per nome o telefono, cronologia di ogni carta, clienti assenti da 30, 60 o 90 giorni, esportazione CSV.",
+    "eyebrow": "Per il titolare",
+    "title": "tutto si gestisce dalla tua dashboard",
+    "text": "Da computer o da telefono: chi torna, chi non torna più, il tuo programma con le tue regole e ciò che succede alla cassa.",
+    "activity": "Andamento",
+    "activityText": "Cosa succede da {merchant}.",
+    "range7": "7 giorni",
+    "range30": "30 giorni",
+    "range90": "90 giorni",
+    "f4Title": "Gruppi pronti all'uso",
+    "f4Text": "Nuovi, fedeli, vicini a un premio, a rischio, persi: vedi chi sono e scrivi loro con una campagna.",
+    "f5Title": "Avvisi di sicurezza",
+    "f5Text": "Timbri a ripetizione su una carta, dipendente anomalo, PIN errati ripetuti, annullamenti ripetuti, tablet rimosso: tutto viene segnalato.",
+    "f6Title": "Un team, dei codici PIN",
+    "f6Text": "Ogni timbro è firmato dal dipendente che l'ha dato. Fino a 3 dipendenti con Essenziale, illimitati con Pro."
+  },
+  "pricing": {
+    "included1": "30 giorni di prova, senza carta di credito",
+    "included2": "Mensile senza vincoli",
+    "included3": "Carta o addebito SEPA",
+    "eyebrow": "Prezzi",
+    "title": "prezzi semplici",
+    "text": "Un abbonamento per attività, nessuna attrezzatura da comprare. Clienti illimitati in entrambi i piani.",
+    "price": "{price} €",
+    "perMonth": "IVA escl. / mese",
+    "yearly": "oppure {year} € IVA escl. all'anno, cioè {month} € al mese",
+    "note": "Un mancato pagamento non blocca mai la cassa né le carte dei tuoi clienti.",
+    "recommended": "Consigliato",
+    "yearlySaving": "Annuale: {amount} € risparmiati",
+    "tryPro": "Prova Pro per 30 giorni"
+  },
+  "questions": {
+    "title": "Domande frequenti",
+    "text": "Tutto quello che c'è da sapere prima di iniziare.",
+    "helpTitle": "Ti serve aiuto per lanciare il tuo programma?",
+    "helpText": "Modelli pronti per il tuo mestiere, un poster QR da stampare e la tua cassa pronta in pochi minuti.",
+    "q1": "I miei clienti devono installare un'app?",
+    "a1": "No. Scansionano il codice QR alla cassa, danno nome e telefono, e la carta si aggiunge ad Apple Wallet o Google Wallet, oppure resta su una pagina web.",
+    "q2": "Di quale attrezzatura ho bisogno alla cassa?",
+    "a2": "Di un tablet o di un telefono con un browser. La fotocamera legge il codice QR della carta; funziona anche un lettore di codici USB. Ogni dipendente ha il suo PIN.",
+    "q3": "E se un cliente cambia telefono?",
+    "a3": "Ritrova la sua carta sulla pagina della tua attività con «Ho già una carta»: gli arriva un codice via SMS. I suoi timbri restano.",
+    "q4": "Posso modificare la carta e le regole in seguito?",
+    "a4": "Sì, in qualsiasi momento: modello, colori, premio, numero di timbri. Le carte già in corso mantengono l'obiettivo che avevano.",
+    "q5": "Cosa succede se un pagamento non va a buon fine?",
+    "a5": "La cassa e le carte dei tuoi clienti continuano a funzionare. Solo la dashboard passa in sola lettura, il tempo di aggiornare il pagamento.",
+    "q6": "I dati dei miei clienti sono protetti?",
+    "a6": "Sono ospitati in Europa e mai condivisi con un'altra attività. Ogni cliente può cancellare i propri dati dalla sua carta; senza visite per 3 anni, vengono cancellati automaticamente.",
+    "q7": "E se internet si interrompe alla cassa?",
+    "a7": "Il tablet continua a timbrare: i timbri restano salvati (50 al massimo) e partono da soli al ritorno della rete, senza mai contare due volte. I premi, invece, aspettano il ritorno di internet.",
+    "q8": "Che differenza c'è tra Essenziale e Pro?",
+    "a8": "Essenziale comprende la carta, la cassa, il timbro doppio, i messaggi di benvenuto e di premio, le statistiche e il report del lunedì, fino a 3 dipendenti. Pro aggiunge le campagne, i messaggi automatici (quasi fatto, compleanno, promemoria per gli assenti), i gruppi di clienti, gli avvisi di sicurezza, il QR code della cassa e i dipendenti illimitati."
+  },
+  "final": {
+    "trialValue": "30 giorni",
+    "trialLabel": "di prova gratuita",
+    "appValue": "0 app",
+    "appLabel": "da installare per i tuoi clienti",
+    "templatesLabel": "modelli di carta",
+    "title": "Pronto a mettere via le carte di carta?",
+    "cta": "Inizia la prova gratuita",
+    "note": "Crea il tuo account con la tua email: niente password, niente carta di credito per la prova."
+  },
+  "marquee": {
+    "text": "Barbieri, bar, panetterie, onicotecniche, officine… {count} modelli di carta, con i tuoi colori."
+  },
+  "moreCards": {
+    "glacier": {
+      "merchant": "Gelateria Gelato",
+      "firstName": "Emma",
+      "reward": "Un gelato in omaggio"
+    },
+    "spa": {
+      "merchant": "Spa Serenità",
+      "firstName": "Giulia",
+      "reward": "Un massaggio in omaggio"
+    },
+    "bubble-tea": {
+      "merchant": "Bubble Time",
+      "firstName": "Lina",
+      "reward": "Un bubble tea in omaggio"
+    },
+    "librairie": {
+      "merchant": "Libreria delle Arti",
+      "firstName": "Paolo",
+      "reward": "10 € in omaggio"
+    },
+    "garage": {
+      "merchant": "Officina della Rotonda",
+      "firstName": "Marco",
+      "reward": "Un cambio olio in omaggio"
+    },
+    "cupcakes": {
+      "merchant": "Sweet Cupcakes",
+      "firstName": "Chiara",
+      "reward": "Un cupcake in omaggio"
+    },
+    "coiffure": {
+      "merchant": "Salone Eleganza",
+      "firstName": "Sofia",
+      "reward": "Una piega in omaggio"
+    },
+    "pressing": {
+      "merchant": "Lavanderia del Centro",
+      "firstName": "Tommaso",
+      "reward": "Una camicia in omaggio"
+    }
+  },
+  "journey": {
+    "eyebrow": "In diretta",
+    "title": "scorri: la carta si riempie",
+    "welcomeTitle": "Il cliente si iscrive in 30 secondi",
+    "welcomeText": "Scansiona il codice QR della cassa: la sua carta arriva nel telefono, con un messaggio di benvenuto.",
+    "stampsTitle": "A ogni visita, un timbro",
+    "stampsText": "Il dipendente scansiona la carta e digita il suo PIN: il timbro appare subito dal cliente.",
+    "rewardTitle": "L'ultimo timbro sblocca il premio",
+    "rewardText": "Il cliente viene avvisato sulla sua carta. Deve solo tornare a ritirarlo."
+  },
+  "proBadge": "Piano Pro"
+}

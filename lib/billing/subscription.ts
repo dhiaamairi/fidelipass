@@ -20,3 +20,9 @@ export async function assertDashboardWritable(merchantId: string): Promise<void>
   const status = await subscriptionStatus(merchantId);
   if (status && READ_ONLY_STATUSES.has(status)) throw new ApiError(402, "SUBSCRIPTION_INACTIVE");
 }
+
+// Campagnes et messages automatiques : bloqués si l'abonnement est suspendu ou résilié.
+export async function campaignsAllowed(merchantId: string): Promise<boolean> {
+  const status = await subscriptionStatus(merchantId);
+  return !(status && READ_ONLY_STATUSES.has(status));
+}

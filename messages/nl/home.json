@@ -1,0 +1,355 @@
+{
+  "nav": {
+    "how": "Zo werkt het",
+    "templates": "Kaartsjablonen",
+    "counter": "Kassa",
+    "pricing": "Prijzen",
+    "questions": "Vragen",
+    "sections": "Secties van de pagina",
+    "menu": "Menu",
+    "login": "Inloggen",
+    "try": "30 dagen proberen",
+    "merchantArea": "Ondernemersruimte"
+  },
+  "footer": {
+    "tagline1": "Elk bezoek",
+    "tagline2": "telt.",
+    "tryLabel": "FidéliPass 30 dagen proberen",
+    "description": "De klantenkaart in de telefoon van je klanten, zonder app te installeren.",
+    "colPage": "Deze pagina",
+    "colAccess": "Toegang",
+    "colInfo": "Informatie",
+    "openCounter": "De kassa openen",
+    "privacy": "Privacy",
+    "siteLinks": "Links van de site",
+    "copyright": "© FidéliPass · Klantenkaarten gehost in Europa",
+    "madeFor": "Gemaakt voor buurtzaken."
+  },
+  "hero": {
+    "titleBefore": "De eenvoudigste klantenkaart voor",
+    "titleAfter": "",
+    "trades": "barbiers|cafés|bakkerijen|snackbars|nagelstudio's|bloemisten|pizzeria's|groenteboeren",
+    "tradesLabel": "buurtzaken",
+    "subtitle": "In 30 seconden toegevoegd aan Apple Wallet of Google Wallet, zonder app. Je ziet wie terugkomt, en je herinnert wie niet meer komt.",
+    "openCounter": "De kassa openen",
+    "perk1": "30 dagen proefperiode",
+    "perk2": "Zonder bankkaart",
+    "perk3": "Gehost in Europa"
+  },
+  "problem": {
+    "titleBefore": "onze missie",
+    "titleAfter": "je klanten laten terugkomen",
+    "text": "Kartonnen kaarten raken zoek, en een eerste bezoek is snel vergeten. FidéliPass maakt van dat eerste bezoek een gewoonte."
+  },
+  "stats": {
+    "s1": {
+      "value": "0 apps",
+      "title": "te installeren voor je klanten",
+      "text": "De kaart komt in Apple Wallet of Google Wallet, of blijft op een eenvoudige webpagina."
+    },
+    "s2": {
+      "value": "30 s",
+      "title": "om een kaart aan te maken",
+      "text": "Voornaam en telefoon, en de kaart is klaar: met een welkomststempel als je wilt."
+    },
+    "s3": {
+      "value": "5 tot 25×",
+      "title": "duurder om een klant te winnen dan te houden",
+      "text": "Volgens studies en sectoren (Harvard Business Review, 2014). Klanten laten terugkomen kost minder."
+    },
+    "s4": {
+      "value": "30 dagen",
+      "title": "zonder bezoek, en de herinnering vertrekt vanzelf",
+      "text": "Afwezige klanten die je aanbiedingen hebben aanvaard, krijgen een bericht op hun kaart."
+    },
+    "s5": {
+      "value": "1 pincode",
+      "title": "per medewerker",
+      "text": "Elke stempel staat op naam van wie hem gaf, en ongewone activiteit wordt aan je gemeld."
+    },
+    "s6": {
+      "value": "100%",
+      "title": "gehost in Europa",
+      "text": "Je klanten worden nooit gedeeld met een andere zaak. Iedereen kan zijn gegevens wissen."
+    }
+  },
+  "how": {
+    "eyebrow": "Zo werkt het",
+    "title": "drie handelingen, en geen papieren kaart meer",
+    "text": "Niets te installeren voor je klanten, geen speciaal materiaal voor jou.",
+    "step": "Stap {n}",
+    "s1Title": "De klant scant",
+    "s1Text": "De QR-code bij de kassa. Voornaam, telefoon: zijn kaart is klaar, in zijn Wallet of op een webpagina.",
+    "s2Title": "De medewerker stempelt",
+    "s2Text": "Via de tablet of telefoon van de zaak, met zijn pincode. De stempel verschijnt meteen op de kaart.",
+    "s3Title": "Jij herinnert",
+    "s3Text": "Klanten die 30 dagen weg zijn, worden voor je opgespoord, en elke maandag komt er een rapport per e-mail.",
+    "posterKicker": "Klantenkaart",
+    "posterQr": "Voorbeeld-QR-code",
+    "posterScan": "Scan hem, het is je kaart!",
+    "stampAdded": "Stempel toegevoegd · 4 / 10",
+    "daysWithout": "{days} dagen zonder bezoek",
+    "reminderSent": "Herinnering verstuurd"
+  },
+  "templates": {
+    "eyebrow": "Kaartsjablonen",
+    "title": "een kaart voor elke zaak",
+    "text": "{count} kant-en-klare sjablonen, allemaal aanpasbaar: logo, kleuren, vorm van de stempels, foto en teksten.",
+    "carousel": "Voorbeelden van klantenkaarten",
+    "carouselRole": "carrousel",
+    "prev": "Vorig sjabloon",
+    "next": "Volgend sjabloon"
+  },
+  "showcase": {
+    "barbier": {
+      "title": "Barbier",
+      "text": "Eén knipbeurt, één stempel. De gratis knipbeurt komt bij het tiende bezoek.",
+      "merchant": "Barbier aan de Markt",
+      "firstName": "Lars",
+      "reward": "Gratis knipbeurt"
+    },
+    "cafe": {
+      "title": "Café",
+      "text": "Eén koffie, één stempel. De klant ziet in één oogopslag hoe ver hij is.",
+      "merchant": "Café Centraal",
+      "firstName": "Emma",
+      "reward": "Een gratis koffie"
+    },
+    "pizzeria": {
+      "title": "Pizzeria",
+      "text": "Een foto van je oven als banner, een gratis pizza als beloning.",
+      "merchant": "Pizzeria Bella",
+      "firstName": "Lucas",
+      "reward": "Een gratis pizza"
+    },
+    "onglerie": {
+      "title": "Nagelstudio",
+      "text": "Geïllustreerde stempels in jouw stijl, een gratis set nagels op het einde.",
+      "merchant": "Nails & Co",
+      "firstName": "Lotte",
+      "reward": "Een gratis set nagels"
+    },
+    "boulangerie": {
+      "title": "Bakkerij",
+      "text": "Voor de vaste klanten van 's ochtends: een gratis koffiekoek, zonder kaart om te vergeten.",
+      "merchant": "Bakkerij aan het Park",
+      "firstName": "Sarah",
+      "reward": "Een gratis koffiekoek"
+    },
+    "sushi": {
+      "title": "Sushi",
+      "text": "Schotels om mee te nemen of ter plaatse: één stempel per bestelling.",
+      "merchant": "Sushi Maki",
+      "firstName": "Nora",
+      "reward": "Een gratis schotel"
+    },
+    "fleuriste": {
+      "title": "Bloemist",
+      "text": "Een zachte kaart in de kleuren van de winkel, voor wie trouw boeketten koopt.",
+      "merchant": "Bloemenatelier",
+      "firstName": "Julie",
+      "reward": "Een gratis boeket"
+    },
+    "primeur": {
+      "title": "Groenteboer, met punten",
+      "text": "Punten volgens het aankoopbedrag, de beloning bij de drempel.",
+      "merchant": "De Groenteboer",
+      "firstName": "Adam",
+      "reward": "€ 5 korting"
+    }
+  },
+  "messages": {
+    "badge": "Automatische berichten",
+    "titleBefore": "berichten die je klanten",
+    "titleHighlight": "terug laten komen",
+    "titleAfter": "",
+    "text": "Ze komen op het juiste moment op de kaart van de klant terecht, zonder dat je iets hoeft te doen: welkom, „bijna zover”, beloning, verjaardag, herinnering voor afwezigen en je campagnes.",
+    "pill1": "automatisch",
+    "pill2": "op de kaart",
+    "welcomeTitle": "Welkom",
+    "welcomeText": "Meteen bij de aanmelding herinnert een bericht aan de beloning en het aantal stempels.",
+    "rewardTitle": "Beloning",
+    "rewardText": "Bij de laatste stempel verschijnt de beloning op de kaart van de klant.",
+    "winbackTitle": "Herinnering voor afwezigen",
+    "winbackText": "Na 30, 45, 60 of 90 dagen zonder bezoek: één keer per afwezigheid, zonder dat je eraan hoeft te denken.",
+    "now": "nu",
+    "reportTitle": "Elke maandag je rapport",
+    "reportText": "Een e-mail vat je week samen: bezoeken, nieuwe klanten, gegeven beloningen en herinnerde klanten die terugkwamen.",
+    "reportFrom": "Van: FidéliPass · maandag 8 uur",
+    "reportVisits": "Bezoeken",
+    "reportVisitsHint": "+12% ten opzichte van de vorige week",
+    "reportNew": "Nieuwe klanten",
+    "reportRewards": "Gegeven beloningen",
+    "reportReturned": "Herinnerde klanten die terugkwamen",
+    "reportToRemind": "Om te herinneren",
+    "reportToRemindHint": "30 dagen niet geweest",
+    "pill3": "je eigen teksten",
+    "nearRewardTitle": "Bijna zover",
+    "nearRewardText": "Als er nog maar één stempel ontbreekt: precies genoeg om snel terug te willen komen.",
+    "birthdayTitle": "Verjaardag",
+    "birthdayText": "Op de dag zelf om 9 uur, één keer per jaar, aan klanten die je aanbiedingen hebben geaccepteerd.",
+    "campaignTitle": "Je campagnes",
+    "campaignText": "Een bericht aan je vaste klanten, je afwezigen of iedereen, hooguit twee keer per week.",
+    "campaignHeader": "Dubbele stempels dit weekend",
+    "campaignBody": "{firstname}, op zaterdag en zondag telt elk bezoek dubbel ({progress}).",
+    "customTitle": "Elk bericht is aan te passen",
+    "customText": "Aan of uit, titel, tekst: je schrijft zoals je met je klanten praat. De voornaam, het saldo en de beloning worden voor elke klant vanzelf ingevuld.",
+    "customExample": "{firstname}, nog {remaining} tot: {reward}!",
+    "customBecomes": "wordt, op de kaart van {name}"
+  },
+  "counter": {
+    "chipDevice": "Tablet of telefoon",
+    "chipPin": "Eén pincode per medewerker",
+    "chipUndo": "Ongedaan maken in één tik",
+    "chipNoDouble": "Geen dubbele stempels",
+    "eyebrow": "Kassa",
+    "title": "stempelen zonder extra materiaal",
+    "text": "De tablet of telefoon van de zaak volstaat. Je scant de QR-code van de kaart, de medewerker tikt zijn pincode in, en de stempel verschijnt meteen bij de klant. Een USB-handscanner werkt ook.",
+    "open": "De kassa openen",
+    "phoneLabel": "Kassa",
+    "phoneStaff": "Demomedewerker",
+    "phoneSwitch": "Wisselen",
+    "phoneCustomer": "Sofia",
+    "phoneProgress": "3 / 10 stempels",
+    "phoneAdded": "Stempel toegevoegd · 3 / 10",
+    "phoneUndo": "Ongedaan maken",
+    "phoneAddStamp": "+ 1 stempel",
+    "chipOffline": "Werkt ook zonder internet",
+    "qrTitle": "Of de klant scant zelf",
+    "qrText": "De tablet toont een QR-code die elke 30 seconden verandert. De klant scant hem met zijn kaart, het verzoek verschijnt aan de kassa en de medewerker keurt het met één tik goed. Met een NFC-sticker is het nog eenvoudiger: de klant houdt gewoon zijn telefoon ertegen, zonder iets te scannen.",
+    "offlineText": "Netwerk weg? De stempels blijven op de tablet en gaan vanzelf weg zodra het internet terug is, zonder ooit dubbel te tellen."
+  },
+  "dashboard": {
+    "tileVisits": "Bezoeken",
+    "tileNew": "Nieuwe klanten",
+    "tileRewards": "Beloningen",
+    "tileReturn": "Terugkeerpercentage",
+    "over30": "over 30 dagen",
+    "given": "gegeven",
+    "returned": "teruggekomen klanten",
+    "returnValue": "64%",
+    "f1Title": "Jouw programma, jouw regels",
+    "f1Text": "Stempels of punten, beloning, welkomststempel: altijd aanpasbaar, zonder lopende kaarten te breken.",
+    "f2Title": "Dubbele stempels op rustige momenten",
+    "f2Text": "Op dinsdag, of van 14 tot 17 uur: elk bezoek telt dubbel of driedubbel, volgens de tijd van je zaak.",
+    "f3Title": "Jouw klanten, van jou",
+    "f3Text": "Zoeken op voornaam of telefoon, geschiedenis van elke kaart, klanten die 30, 60 of 90 dagen weg zijn, export als CSV.",
+    "eyebrow": "Voor de eigenaar",
+    "title": "alles wordt gestuurd vanuit je dashboard",
+    "text": "Op computer of telefoon: wie terugkomt, wie niet meer komt, je programma volgens jouw regels en wat er aan de kassa gebeurt.",
+    "activity": "Activiteit",
+    "activityText": "Wat er gebeurt bij {merchant}.",
+    "range7": "7 dagen",
+    "range30": "30 dagen",
+    "range90": "90 dagen",
+    "f4Title": "Kant-en-klare groepen",
+    "f4Text": "Nieuw, trouw, bijna een beloning, risico, uit het oog: je ziet wie ze zijn en schrijft ze met één campagne.",
+    "f5Title": "Beveiligingsmeldingen",
+    "f5Text": "Stempels aan de lopende band op één kaart, afwijkende medewerker, herhaaldelijk verkeerde pincodes, herhaalde annuleringen, ingetrokken tablet: alles wordt gemeld.",
+    "f6Title": "Een team, pincodes",
+    "f6Text": "Elke stempel is ondertekend door de medewerker die hem gaf. Tot 3 medewerkers met Essentieel, onbeperkt met Pro."
+  },
+  "pricing": {
+    "included1": "30 dagen proefperiode, zonder bankkaart",
+    "included2": "Maandelijks, zonder verplichting",
+    "included3": "Kaart of SEPA-incasso",
+    "eyebrow": "Prijzen",
+    "title": "eenvoudige prijzen",
+    "text": "Eén abonnement per zaak, geen materiaal te kopen. Onbeperkt klanten in beide abonnementen.",
+    "price": "€ {price}",
+    "perMonth": "excl. btw / maand",
+    "yearly": "of € {year} excl. btw per jaar, dus € {month} per maand",
+    "note": "Een mislukte betaling legt nooit de kassa of de kaarten van je klanten stil.",
+    "recommended": "Aanbevolen",
+    "yearlySaving": "Jaarlijks: € {amount} bespaard",
+    "tryPro": "Pro 30 dagen proberen"
+  },
+  "questions": {
+    "title": "Veelgestelde vragen",
+    "text": "Alles wat je moet weten voordat je begint.",
+    "helpTitle": "Hulp nodig om je programma te lanceren?",
+    "helpText": "Sjablonen klaar voor je beroep, een QR-affiche om te printen, en je kassa klaar in enkele minuten.",
+    "q1": "Moeten mijn klanten een app installeren?",
+    "a1": "Nee. Ze scannen de QR-code aan de kassa, geven hun voornaam en telefoonnummer, en de kaart komt in Apple Wallet of Google Wallet, of blijft op een webpagina.",
+    "q2": "Welk materiaal heb ik nodig aan de kassa?",
+    "a2": "Een tablet of telefoon met een browser. De camera leest de QR-code van de kaart; een USB-handscanner werkt ook. Elke medewerker heeft zijn eigen pincode.",
+    "q3": "En als een klant van telefoon verandert?",
+    "a3": "Hij vindt zijn kaart terug op de pagina van je zaak via \"Ik heb al een kaart\": hij krijgt een code per sms. Zijn stempels blijven behouden.",
+    "q4": "Kan ik mijn kaart en regels later aanpassen?",
+    "a4": "Ja, op elk moment: sjabloon, kleuren, beloning, aantal stempels. Kaarten die al lopen, houden het doel dat ze hadden.",
+    "q5": "Wat gebeurt er als een betaling mislukt?",
+    "a5": "De kassa en de kaarten van je klanten blijven werken. Alleen het dashboard wordt alleen-lezen, tot de betaling is bijgewerkt.",
+    "q6": "Zijn de gegevens van mijn klanten beschermd?",
+    "a6": "Ze worden in Europa gehost en nooit gedeeld met een andere zaak. Elke klant kan zijn gegevens wissen via zijn kaart; na 3 jaar zonder bezoek worden ze automatisch gewist.",
+    "q7": "En als het internet aan de kassa wegvalt?",
+    "a7": "De tablet blijft stempelen: de stempels worden erop bewaard (hooguit 50) en gaan vanzelf weg zodra het netwerk terug is, zonder ooit dubbel te tellen. Beloningen wachten wel tot het internet terug is.",
+    "q8": "Wat is het verschil tussen Essentieel en Pro?",
+    "a8": "Essentieel omvat de kaart, de kassa, dubbele stempels, welkomst- en beloningsberichten, statistieken en het maandagrapport, met tot 3 medewerkers. Pro voegt campagnes toe, automatische berichten (bijna zover, verjaardag, herinnering voor afwezigen), klantgroepen, beveiligingsmeldingen, de QR-code aan de kassa en onbeperkt medewerkers."
+  },
+  "final": {
+    "trialValue": "30 dagen",
+    "trialLabel": "gratis proefperiode",
+    "appValue": "0 apps",
+    "appLabel": "te installeren voor je klanten",
+    "templatesLabel": "kaartsjablonen",
+    "title": "Klaar om de papieren kaarten op te bergen?",
+    "cta": "De gratis proefperiode starten",
+    "note": "Maak je account aan met je e-mail: geen wachtwoord, geen bankkaart voor de proefperiode."
+  },
+  "marquee": {
+    "text": "Barbiers, cafés, bakkerijen, nagelstudio's, garages… {count} kaartsjablonen, in jouw kleuren."
+  },
+  "moreCards": {
+    "glacier": {
+      "merchant": "IJssalon Gelato",
+      "firstName": "Emma",
+      "reward": "Een gratis ijsje"
+    },
+    "spa": {
+      "merchant": "Spa Sereniteit",
+      "firstName": "Julie",
+      "reward": "Een gratis massage"
+    },
+    "bubble-tea": {
+      "merchant": "Bubble Time",
+      "firstName": "Lina",
+      "reward": "Een gratis bubble tea"
+    },
+    "librairie": {
+      "merchant": "Boekhandel der Kunsten",
+      "firstName": "Paul",
+      "reward": "€ 10 korting"
+    },
+    "garage": {
+      "merchant": "Garage aan de Rotonde",
+      "firstName": "Mark",
+      "reward": "Een gratis olieverversing"
+    },
+    "cupcakes": {
+      "merchant": "Sweet Cupcakes",
+      "firstName": "Fien",
+      "reward": "Een gratis cupcake"
+    },
+    "coiffure": {
+      "merchant": "Salon Elegantie",
+      "firstName": "Sofie",
+      "reward": "Een gratis brushing"
+    },
+    "pressing": {
+      "merchant": "Droogkuis Centrum",
+      "firstName": "Thomas",
+      "reward": "Een gratis hemd"
+    }
+  },
+  "journey": {
+    "eyebrow": "Live",
+    "title": "scroll: de kaart vult zich",
+    "welcomeTitle": "De klant schrijft zich in 30 seconden in",
+    "welcomeText": "Hij scant de QR-code aan de kassa: zijn kaart komt in zijn telefoon, met een welkomstbericht.",
+    "stampsTitle": "Bij elk bezoek een stempel",
+    "stampsText": "De medewerker scant de kaart en tikt zijn pincode in: de stempel verschijnt meteen bij de klant.",
+    "rewardTitle": "De laatste stempel geeft de beloning",
+    "rewardText": "De klant krijgt een bericht op zijn kaart. Hij hoeft ze alleen nog te komen halen."
+  },
+  "proBadge": "Pro-abonnement"
+}

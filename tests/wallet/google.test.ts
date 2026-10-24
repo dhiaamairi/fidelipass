@@ -6,7 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET as googleRoute } from "@/app/api/v1/public/cards/[id]/google/route";
 import { signCustomerToken } from "@/lib/auth/customer";
 import { DEFAULT_DESIGN, designHash } from "@/lib/card-design/schema";
-import { cards, media, notificationQuota, outboxEvents, programs } from "@/lib/db/schema";
+import { cards, customers, media, merchants, notificationQuota, outboxEvents, programs, stores } from "@/lib/db/schema";
 import { enrollFromPublicPage } from "@/lib/loyalty/enroll";
 import { earn, redeem } from "@/lib/loyalty/transactions";
 import { dispatchOutbox } from "@/lib/outbox/dispatch";
@@ -22,6 +22,7 @@ import {
 } from "@/lib/wallet/google";
 import type { GoogleWalletRequest } from "@/lib/wallet/google-http";
 import { createGoogleCard, updateGoogleCard, welcomeGoogleCard } from "@/lib/wallet/google-updates";
+import { walletLogoVersion } from "@/lib/wallet/logo-url";
 import { withMerchant } from "@/lib/db/tenant";
 import { superDb, setupTestDatabase } from "../helpers/db";
 import { createLoyaltyFixture, type LoyaltyFixture } from "../helpers/loyalty";
@@ -79,15 +80,29 @@ describe("identifiants et contenu", () => {
     expect(googleObjectId(f.cardId)).toMatch(new RegExp(`^${ISSUER}\\.card_[0-9a-f]{32}$`));
   });
 
-  it("objet : solde complet, objectif, QR fp:, état et prénom", async () => {
-    expect(buildLoyaltyObject(await loadCard())).toMatchObject({
+  it("objet : solde complet, objectif, QR fp: avec « À présenter au comptoir » dessous, état", async () => {
+    const object = buildLoyaltyObject(await loadCard());
+    expect(object).toMatchObject({
       classId: googleClassId(f.programId),
       state: "ACTIVE",
-      accountName: "Karim",
       loyaltyPoints: { label: "TAMPONS", balance: { int: 1 } },
       secondaryLoyaltyPoints: { balance: { int: 3 } },
-      barcode: { type: "QR_CODE", value: `fp:${f.cardToken}` },
+      barcode: { type: "QR_CODE", value: `fp:${f.cardToken}`, alternateText: "À présenter au comptoir" },
     });
+    // Sans identifiant ni nom de membre : Google afficherait l'identifiant de la carte sous le QR
+    // et répéterait le prénom, déjà dans les champs.
+    expect(object).not.toHaveProperty("accountId");
+    expect(object).not.toHaveProperty("accountName");
+  });
+
+  it("objet : texte sous le QR dans la langue du client", async () => {
+    await superDb.update(customers).set({ locale: "en" }).where(eq(customers.id, f.customerId));
+    expect(buildLoyaltyObject(await loadCard()).barcode.alternateText).toBe("Show at the counter");
+  });
+
+  it("objet : adresse de la boutique dans les détails quand elle est renseignée", async () => {
+    await superDb.update(stores).set({ address: "12 rue des Lilas, 75011 Paris" }).where(eq(stores.merchantId, f.merchantId));
+    expect(buildLoyaltyObject(await loadCard()).textModulesData.at(-1)).toEqual({ id: "address", header: "Adresse", body: "12 rue des Lilas, 75011 Paris" });
   });
 
   it("objet : bannière de tampons propre à la carte (solde, objectif, version du design) et champs de la carte", async () => {
@@ -118,15 +133,48 @@ describe("identifiants et contenu", () => {
     expect(buildLoyaltyObject(card).loyaltyPoints.label).toBe("COUPES");
   });
 
-  it("classe : logo par défaut en HTTPS faute de logo du commerce, relecture demandée", async () => {
+  it("Smart Tap (lecteur NFC) : absent par défaut ; activé, la classe l'autorise et la carte porte le contenu du QR", async () => {
+    const card = await loadCard();
+    expect(buildLoyaltyClass(card.program)).not.toHaveProperty("enableSmartTap");
+    expect(buildLoyaltyObject(card)).not.toHaveProperty("smartTapRedemptionValue");
+    vi.stubEnv("GOOGLE_SMART_TAP_ENABLED", "1");
+    expect(buildLoyaltyClass(card.program)).toMatchObject({ enableSmartTap: true, redemptionIssuers: [ISSUER] });
+    expect(buildLoyaltyObject(card)).toMatchObject({ smartTapRedemptionValue: `fp:${f.cardToken}` });
+    // Carte créée avant l'activation : la valeur arrive avec la mise à jour suivante.
+    await markCreated();
+    await dispatchAfter(() => earn(f.actor(), { cardToken: f.cardToken, method: "scan" }));
+    expect(google.requests[0]?.body).toMatchObject({ smartTapRedemptionValue: `fp:${f.cardToken}`, loyaltyPoints: { balance: { int: 2 } } });
+  });
+
+  it("classe : initiale du commerce en logo faute de logo envoyé, relecture demandée", async () => {
     const card = await loadCard();
     expect(buildLoyaltyClass(card.program)).toMatchObject({
       issuerName: "Comptoir Test",
       programName: "Carte de fidélité",
-      programLogo: { sourceUri: { uri: "https://fidelipass.test/wallet/logo.png" } },
+      programLogo: {
+        sourceUri: { uri: `https://fidelipass.test/api/v1/public/merchants/${f.slug}/wallet/logo?v=${walletLogoVersion(DEFAULT_DESIGN, "Comptoir Test")}` },
+      },
       hexBackgroundColor: "#1F3A5F",
       reviewStatus: "UNDER_REVIEW",
     });
+  });
+
+  it("classe : face avant = compteur et objectif, puis les deux champs du design de l'objet", async () => {
+    const card = await loadCard();
+    const field = (item: { firstValue: { fields: { fieldPath: string }[] } }) => item.firstValue.fields.map((f) => f.fieldPath);
+    const rows = buildLoyaltyClass(card.program).classTemplateInfo.cardTemplateOverride.cardRowTemplateInfos;
+    expect(rows.map((row) => [field(row.twoItems.startItem), field(row.twoItems.endItem)])).toEqual([
+      [["object.loyaltyPoints.balance"], ["object.secondaryLoyaltyPoints.balance"]],
+      [["object.textModulesData['field1']"], ["object.textModulesData['field2']"]],
+    ]);
+    // Les champs visés existent bien dans l'objet (identifiants des modules de texte).
+    const ids = buildLoyaltyObject(card).textModulesData.map((m) => m.id);
+    expect(ids).toEqual(expect.arrayContaining(["field1", "field2"]));
+  });
+
+  it("classe : l'ancien logo HTTPS du commerce reste utilisé tant qu'aucun logo n'est envoyé", async () => {
+    await superDb.update(merchants).set({ logoUrl: "https://exemple.test/logo.png" }).where(eq(merchants.id, f.merchantId));
+    expect(buildLoyaltyClass((await loadCard()).program).programLogo.sourceUri.uri).toBe("https://exemple.test/logo.png");
   });
 });
 
@@ -178,8 +226,12 @@ describe("mise à jour et messages (quota 3 / carte / 24 h)", () => {
     expect(google.requests).toEqual([]);
   });
 
-  it("tampon : PATCH du solde complet, sans message", async () => {
+  it("tampon : PATCH du solde complet, sans message (« presque là » coupé par le patron)", async () => {
     await markCreated();
+    await superDb
+      .update(merchants)
+      .set({ automations: { near_reward: { enabled: false, header: "Presque là !", body: "Plus que {reste}." } } })
+      .where(eq(merchants.id, f.merchantId));
     await dispatchAfter(() => earn(f.actor(), { cardToken: f.cardToken, method: "scan" }));
     expect(paths()).toEqual([`PATCH /loyaltyObject/${googleObjectId(f.cardId)}`]);
     expect(google.requests[0]?.body).toMatchObject({
@@ -188,6 +240,27 @@ describe("mise à jour et messages (quota 3 / carte / 24 h)", () => {
       heroImage: { sourceUri: { uri: expect.stringContaining("/wallet/strip?b=2&g=3&") } },
       textModulesData: expect.arrayContaining([expect.objectContaining({ id: "field1", body: "Karim" })]),
     });
+  });
+
+  it("plus qu'un tampon : message « Presque là » notifié, aussi au dos de la carte Apple", async () => {
+    await markCreated();
+    await dispatchAfter(() => earn(f.actor(), { cardToken: f.cardToken, method: "scan" })); // 2 / 3
+    expect(messages()).toEqual([expect.objectContaining({ messageType: "TEXT_AND_NOTIFY", header: "Presque là !", body: "Plus que 1 tampon avant : Coupe offerte." })]);
+    const [card] = await superDb.select({ lastMessage: cards.lastMessage }).from(cards).where(eq(cards.id, f.cardId));
+    expect(card?.lastMessage).toBe("Plus que 1 tampon avant : Coupe offerte.");
+  });
+
+  it("récompense : texte écrit par le patron, rempli avec le prénom", async () => {
+    await markCreated();
+    await superDb
+      .update(merchants)
+      .set({ automations: { reward: { enabled: true, header: "Bravo {prenom} !", body: "{recompense} vous attend ({solde})." } } })
+      .where(eq(merchants.id, f.merchantId));
+    await dispatchAfter(async () => {
+      await earn(f.actor(), { cardToken: f.cardToken, method: "scan" });
+      await earn(f.actor(), { cardToken: f.cardToken, method: "scan" });
+    });
+    expect(messages()).toEqual([expect.objectContaining({ header: "Bravo Karim !", body: "Coupe offerte vous attend (3 / 3)." })]);
   });
 
   it("design changé (wallet.refresh) : la carte Google reçoit la nouvelle bannière, sans message", async () => {

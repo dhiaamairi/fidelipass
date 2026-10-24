@@ -1,13 +1,15 @@
 // Images PNG des cartes Wallet, dessinées côté serveur avec next/og (inclus dans Next.js) :
 // bandeau Apple (375 × 123 pt, en @1x/@2x/@3x), bannière Google (heroImage) et logos. Même dessin
-// que la carte web : fond (couleur, dégradé, photo recadrée + voile) et tampons de render.ts.
+// que la carte web : fond (couleur, dégradé, photo recadrée + voile), décor détouré et tampons de
+// render.ts. La police et la disposition de la carte web n'y entrent pas : Apple et Google ont les
+// leurs.
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { createElement as h } from "react";
 import type { StoredImage } from "@/lib/dashboard/media";
 import { imageInfo } from "@/lib/media/image-info";
-import { bannerBackground, gradientCss } from "./banner";
+import { gradientCss, stripDecor, walletStripBackground } from "./banner";
 import { stampArtPath, type StampArtId } from "./library";
 import { patternTree } from "./patterns";
 import { stripTree, svgToString, type CardState } from "./render";
@@ -38,7 +40,7 @@ function storedPicture(image: StoredImage | null): Picture | null {
 }
 
 // Photo qui couvre tout le cadre sans déformation (équivalent de object-fit: cover).
-function cover(picture: Picture, size: Size) {
+function cover(picture: Picture, size: Size, opacity = 1) {
   const scale = Math.max(size.width / picture.width, size.height / picture.height);
   const width = Math.ceil(picture.width * scale);
   const height = Math.ceil(picture.height * scale);
@@ -46,7 +48,7 @@ function cover(picture: Picture, size: Size) {
     src: picture.dataUri,
     width,
     height,
-    style: { position: "absolute", left: Math.floor((size.width - width) / 2), top: Math.floor((size.height - height) / 2), width, height },
+    style: { position: "absolute", left: Math.floor((size.width - width) / 2), top: Math.floor((size.height - height) / 2), width, height, opacity },
   });
 }
 
@@ -55,12 +57,22 @@ async function toPng(element: ReturnType<typeof h>, size: Size): Promise<Buffer>
   return Buffer.from(await response.arrayBuffer());
 }
 
-export type DesignImages = { banner: StoredImage | null; logo: StoredImage | null };
+export type DesignImages = { banner: StoredImage | null; logo: StoredImage | null; backdrop: StoredImage | null };
 
+// Bandeau Wallet : la photo de fond de la carte web y devient le bandeau (lib/card-design/banner).
 export async function renderStripPng(design: CardDesign, state: CardState, images: DesignImages, size: Size): Promise<Buffer> {
-  const background = bannerBackground(design, () => "media");
-  const photo = design.banner.kind === "image" ? storedPicture(images.banner) : background.image ? publicPicture(background.image) : null;
+  const background = walletStripBackground(design, () => "media");
+  const photo =
+    background.photo === "banner"
+      ? storedPicture(images.banner)
+      : background.photo === "backdrop"
+        ? storedPicture(images.backdrop)
+        : background.image
+          ? publicPicture(background.image)
+          : null;
   const logo = storedPicture(images.logo);
+  const decor = stripDecor(design);
+  const decorPicture = decor ? publicPicture(decor.image) : null;
   const stamps = svgToString(
     stripTree(design, state, { art: (id: StampArtId, variant) => publicPicture(stampArtPath(id, variant))?.dataUri ?? "", logo: logo?.dataUri ?? null }, size),
   );
@@ -73,6 +85,7 @@ export async function renderStripPng(design: CardDesign, state: CardState, image
     background.dim > 0 && photo
       ? h("div", { style: { position: "absolute", left: 0, top: 0, width: size.width, height: size.height, backgroundColor: `rgba(0,0,0,${background.dim})` } })
       : null,
+    decor && decorPicture ? cover(decorPicture, size, decor.opacity) : null,
     svgLayer(stamps),
   ].filter((layer) => layer !== null);
   return toPng(
@@ -90,6 +103,36 @@ export async function renderStripPng(design: CardDesign, state: CardState, image
         },
       },
       ...layers,
+    ),
+    size,
+  );
+}
+
+// Logo de repli quand le commerce n'en a pas envoyé : son initiale sur un voile de la couleur du
+// texte, comme la carte web. Carré plein, que Google affiche dans un cercle.
+export async function renderMonogramPng(letter: string, size: Size, colors: { background: string; text: string }): Promise<Buffer> {
+  return toPng(
+    h(
+      "div",
+      { style: { display: "flex", width: size.width, height: size.height, backgroundColor: colors.background } },
+      h(
+        "div",
+        {
+          style: {
+            display: "flex",
+            flexGrow: 1,
+            alignItems: "center",
+            justifyContent: "center",
+            backgroundColor: `${colors.text}26`,
+            color: colors.text,
+            fontSize: Math.round(size.height * 0.46),
+            // Seule la graisse normale de Geist est fournie par next/og : un contour de la même
+            // couleur donne l'initiale en gras, comme sur la carte web.
+            WebkitTextStroke: `${Math.round(size.height * 0.018)}px ${colors.text}`,
+          },
+        },
+        letter,
+      ),
     ),
     size,
   );

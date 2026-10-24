@@ -1,0 +1,263 @@
+{
+  "common": {
+    "missing": "à compléter",
+    "updated": "Dernière mise à jour : {date}",
+    "nav": "Documents légaux"
+  },
+  "nav": {
+    "notice": "Mentions légales",
+    "terms": "Conditions générales",
+    "privacy": "Confidentialité",
+    "dpa": "Sous-traitance"
+  },
+  "notice": {
+    "meta": "Mentions légales",
+    "title": "Mentions légales",
+    "subtitle": "Qui édite FidéliPass, qui l'héberge, et comment nous joindre.",
+    "publisherTitle": "Éditeur du service",
+    "fields": {
+      "name": "Raison sociale ou nom",
+      "form": "Forme juridique",
+      "registration": "Immatriculation",
+      "vat": "TVA",
+      "address": "Adresse",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "publisher": "Directeur de la publication"
+    },
+    "s1": {
+      "title": "Hébergement",
+      "p1": "Application et pages : Vercel Inc., 440 N Barranca Ave #4133, Covina, CA 91723, États-Unis (vercel.com). Les serveurs qui traitent les demandes sont situés à Paris (France).",
+      "p2": "Base de données et connexion des commerçants : Supabase, Inc. (supabase.com), sur l'infrastructure d'Amazon Web Services à Londres (Royaume-Uni)."
+    },
+    "s2": {
+      "title": "Propriété intellectuelle",
+      "p1": "Le site, le logiciel FidéliPass, leurs textes, graphismes et logos sont protégés par le droit d'auteur et le droit des marques. Toute reproduction sans autorisation écrite de {company} est interdite.",
+      "p2": "Les noms, logos et visuels des commerces appartiennent à chaque commerce, qui les fournit sous sa responsabilité."
+    },
+    "s3": {
+      "title": "Données personnelles et cookies",
+      "p1": "Le traitement des données personnelles est décrit dans la politique de confidentialité. FidéliPass n'utilise aucun cookie publicitaire ni de mesure d'audience : seuls des cookies nécessaires au service sont déposés (accès à votre carte ou à votre espace, langue choisie), ce qui ne demande pas de consentement."
+    },
+    "s4": {
+      "title": "Contact",
+      "p1": "Pour toute question, réclamation ou signalement d'un contenu illicite : {email}, ou par courrier à l'adresse de l'éditeur."
+    }
+  },
+  "terms": {
+    "meta": "Conditions générales",
+    "title": "Conditions générales d'utilisation et de vente",
+    "subtitle": "Le contrat entre FidéliPass et les commerces, et les règles de la carte pour leurs clients.",
+    "s1": {
+      "title": "1. Objet et acceptation",
+      "p1": "Les présentes conditions régissent l'accès au service FidéliPass, édité par {company} (« FidéliPass », « nous »), par les professionnels qui l'utilisent pour leur programme de fidélité (« le Commerçant »), ainsi que l'utilisation des cartes de fidélité par les clients de ces commerces (« le Client »).",
+      "p2": "Le Commerçant accepte ces conditions, et l'accord de sous-traitance des données qui en fait partie, en cochant la case prévue lors de la création de son compte ; la version acceptée et sa date sont enregistrées. Les articles 1 à 12 forment un contrat entre professionnels ; l'article 13 s'adresse aux Clients."
+    },
+    "s2": {
+      "title": "2. Le service",
+      "p1": "FidéliPass fournit des cartes de fidélité numériques (carte web, et cartes Apple Wallet ou Google Wallet lorsque cette option est disponible), une application de comptoir pour les employés, un tableau de bord pour le Commerçant et l'envoi de messages aux Clients qui l'ont accepté.",
+      "p2": "Le contenu de chaque offre est décrit sur le site et dans l'espace Abonnement. Le service évolue : nous pouvons ajouter, modifier ou retirer des fonctions, sans réduire de façon importante une fonction essentielle déjà payée pour la période en cours."
+    },
+    "s3": {
+      "title": "3. Compte, accès et employés",
+      "p1": "Le Commerçant se connecte par un lien envoyé à son adresse e-mail. Il garde confidentiels l'accès à cette adresse, les codes PIN de ses employés et les appareils de comptoir appairés, et nous prévient sans délai de toute utilisation non autorisée.",
+      "p2": "Le Commerçant est responsable des opérations faites avec ses accès et par ses employés (tampons, récompenses, corrections, messages). Il peut à tout moment révoquer un appareil ou un employé depuis son tableau de bord."
+    },
+    "s4": {
+      "title": "4. Prix, essai et paiement",
+      "p1": "Les prix en vigueur sont affichés sur le site et dans l'espace Abonnement, en euros hors taxes. Un essai gratuit de 30 jours est offert une seule fois par commerce. Pendant une phase pilote gratuite annoncée par écrit, aucun paiement n'est dû.",
+      "p2": "L'abonnement est mensuel ou annuel, payable d'avance par carte bancaire ou prélèvement SEPA via notre prestataire de paiement Stripe ; FidéliPass ne voit jamais les données de carte bancaire. Il se renouvelle automatiquement à chaque échéance. Les factures sont accessibles depuis l'espace Abonnement.",
+      "p3": "Tout retard de paiement entraîne de plein droit des pénalités égales à trois fois le taux d'intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement (article L. 441-10 du Code de commerce). En cas d'impayé, l'écriture dans le tableau de bord et les campagnes sont suspendues jusqu'à régularisation ; le comptoir et les cartes des Clients continuent de fonctionner."
+    },
+    "s5": {
+      "title": "5. Durée et résiliation",
+      "p1": "L'abonnement est sans engagement au-delà de la période en cours. Le Commerçant peut le résilier à tout moment depuis l'espace Abonnement : la résiliation prend effet à la fin de la période déjà payée, sans remboursement de la période entamée.",
+      "p2": "Nous pouvons suspendre ou résilier un compte en cas de manquement grave à ces conditions (fraude, usage illicite, atteinte à la sécurité du service), après une mise en demeure restée sans effet pendant 15 jours, ou immédiatement en cas d'urgence.",
+      "p3": "Avant la fin du contrat, le Commerçant peut exporter la liste de ses clients depuis son tableau de bord. Les données sont ensuite effacées ou anonymisées dans les conditions de l'accord de sous-traitance."
+    },
+    "s6": {
+      "title": "6. Engagements du Commerçant",
+      "p1": "Le Commerçant s'engage à :",
+      "l1": "définir les règles de son programme (tampons, points, récompenses, bonus) et honorer les récompenses acquises par ses Clients selon ces règles ;",
+      "l2": "respecter les règles applicables à son activité et à son programme de fidélité, notamment le droit de la consommation et la protection des données ;",
+      "l3": "n'envoyer d'offres qu'aux Clients qui les ont acceptées, et uniquement pour son propre commerce ;",
+      "l4": "informer ses Clients du programme et de leurs droits, par exemple avec l'affiche fournie par FidéliPass et la page d'inscription ;",
+      "l5": "ne publier aucun contenu illicite et disposer des droits sur les noms, logos et images qu'il ajoute."
+    },
+    "s7": {
+      "title": "7. Données personnelles",
+      "p1": "Pour les données de ses Clients et de ses employés, le Commerçant est responsable du traitement et FidéliPass agit comme sous-traitant, dans les conditions de l'accord de sous-traitance (article 28 du RGPD), qui fait partie des présentes conditions.",
+      "p2": "Pour les données du compte du Commerçant (e-mail, facturation, journal des actions), FidéliPass est responsable du traitement, comme décrit dans la politique de confidentialité."
+    },
+    "s8": {
+      "title": "8. Disponibilité et assistance",
+      "p1": "Nous faisons nos meilleurs efforts pour que le service soit disponible en continu, sans pouvoir le garantir : des maintenances et des pannes de nos prestataires ou des réseaux peuvent l'interrompre. L'application de comptoir garde les opérations en attente quand la connexion est coupée et les envoie à son retour.",
+      "p2": "L'assistance est assurée par e-mail à {email}, les jours ouvrés."
+    },
+    "s9": {
+      "title": "9. Responsabilité",
+      "p1": "FidéliPass est tenu d'une obligation de moyens. Sa responsabilité ne peut être engagée qu'en cas de faute prouvée et ne couvre que les dommages directs ; elle est limitée, tous dommages confondus, aux sommes payées par le Commerçant au cours des 12 mois précédant le fait générateur.",
+      "p2": "Nous ne sommes pas responsables des services de tiers (Apple, Google, opérateurs, navigateurs, prestataires de paiement ou d'envoi), ni des décisions du Commerçant sur son programme et ses récompenses. Ces limites ne s'appliquent pas en cas de faute lourde ou intentionnelle."
+    },
+    "s10": {
+      "title": "10. Propriété intellectuelle",
+      "p1": "FidéliPass reste seul titulaire du logiciel, du site et de leur contenu ; le Commerçant reçoit un droit d'utilisation personnel et non transférable pendant la durée de son abonnement. Le Commerçant reste titulaire de ses marques, logos et images, et nous autorise à les utiliser uniquement pour fournir le service (cartes, pages d'inscription, messages)."
+    },
+    "s11": {
+      "title": "11. Modification des conditions",
+      "p1": "Nous pouvons modifier ces conditions. Le Commerçant est prévenu par e-mail ou dans son tableau de bord au moins 30 jours avant l'entrée en vigueur d'une modification importante ; s'il la refuse, il peut résilier son abonnement avant cette date. L'utilisation du service après cette date vaut acceptation."
+    },
+    "s12": {
+      "title": "12. Droit applicable et litiges",
+      "p1": "Ces conditions sont soumises au droit français. En cas de différend, les parties cherchent d'abord une solution amiable ; à défaut, le litige est porté devant les tribunaux compétents du ressort du siège de l'éditeur."
+    },
+    "s13": {
+      "title": "13. Pour les Clients des commerces",
+      "p1": "La carte de fidélité est gratuite. Le programme (nombre de tampons ou de points, récompenses, bonus, parrainage) est défini par le commerce, qui seul accorde les récompenses ; FidéliPass fournit uniquement l'outil.",
+      "p2": "Les tampons, points et récompenses n'ont pas de valeur monétaire : ils ne peuvent être ni échangés contre de l'argent, ni cédés, ni utilisés dans un autre commerce. Le commerce peut modifier ou arrêter son programme ; une carte en cours garde l'objectif fixé à sa création. Une utilisation frauduleuse peut entraîner l'annulation des tampons concernés.",
+      "p3": "Vous pouvez supprimer vos données à tout moment depuis votre carte (« Supprimer mes données ») ; les tampons non utilisés sont alors perdus. Vos données sont traitées comme décrit dans la politique de confidentialité."
+    }
+  },
+  "privacy": {
+    "meta": "Confidentialité",
+    "title": "Politique de confidentialité",
+    "subtitle": "Quelles données nous traitons, pourquoi, combien de temps, et comment exercer vos droits.",
+    "s1": {
+      "title": "En bref",
+      "l1": "Votre carte de fidélité appartient au programme du commerce chez qui vous vous êtes inscrit : c'est lui qui décide de l'usage de vos données ; FidéliPass les héberge et les traite pour lui.",
+      "l2": "Nous ne vendons aucune donnée, n'affichons aucune publicité et n'utilisons aucun traceur publicitaire ni de mesure d'audience.",
+      "l3": "Vous recevez des offres seulement si vous l'avez accepté, et vous pouvez supprimer vos données à tout moment depuis votre carte."
+    },
+    "s2": {
+      "title": "Qui est responsable",
+      "p1": "Pour les données des clients d'un commerce (carte de fidélité), le responsable du traitement est ce commerce, dont le nom figure sur votre carte. FidéliPass, édité par {company}, agit comme son sous-traitant (article 28 du RGPD).",
+      "p2": "Pour les données des commerçants qui utilisent FidéliPass (compte, facturation), le responsable du traitement est {company}, {address}. Contact : {email}."
+    },
+    "s3": {
+      "title": "Clients des commerces : données traitées",
+      "l1": "Votre prénom et votre numéro de téléphone, pour vous identifier et retrouver votre carte.",
+      "l2": "Votre e-mail et votre date d'anniversaire (jour et mois, sans l'année), seulement si vous les donnez.",
+      "l3": "L'historique de votre carte : passages, tampons ou points, récompenses, parrainage, et le montant de vos achats si le commerce l'enregistre.",
+      "l4": "Votre accord pour recevoir des offres, avec sa date, et votre langue.",
+      "l5": "Les données techniques nécessaires aux notifications si vous les activez (adresse technique fournie par votre navigateur), ou à la carte Wallet si vous l'ajoutez.",
+      "l6": "Des données de sécurité : votre adresse IP, transformée de façon irréversible en empreinte pour limiter les abus, et un contrôle anti-robot lors de l'inscription."
+    },
+    "s4": {
+      "title": "Clients des commerces : pourquoi et sur quelle base",
+      "l1": "Tenir votre carte, ajouter vos tampons et vous donner vos récompenses : exécution du programme de fidélité auquel vous avez adhéré.",
+      "l2": "Vous envoyer les messages liés à votre carte (récompense disponible, code pour la retrouver) : exécution du programme.",
+      "l3": "Vous envoyer des offres, des relances ou un message d'anniversaire : votre consentement, que vous pouvez retirer à tout moment.",
+      "l4": "Prévenir la fraude et protéger le service : intérêt légitime du commerce et de FidéliPass.",
+      "l5": "Fournir au commerce des statistiques sur son programme (visites, chiffre d'affaires, taux de retour) : intérêt légitime du commerce."
+    },
+    "s5": {
+      "title": "Commerçants : données traitées",
+      "p1": "Adresse e-mail du compte, nom et adresse du commerce, logo et visuels, noms des employés (leurs codes PIN ne sont conservés que sous forme d'empreinte), appareils de comptoir, journal des actions, langue, et données d'abonnement transmises par Stripe (FidéliPass ne voit jamais les numéros de carte bancaire).",
+      "p2": "Finalités : fournir le service et l'assistance (exécution du contrat), facturer (obligation légale), sécuriser les comptes (intérêt légitime), envoyer les e-mails de service comme le rapport du lundi (exécution du contrat)."
+    },
+    "s6": {
+      "title": "Destinataires et sous-traitants",
+      "p1": "Les données d'un client ne sont accessibles qu'au commerce concerné, à ses employés et, pour la maintenance, à FidéliPass ; elles ne sont jamais partagées avec un autre commerce. Nous faisons appel aux prestataires suivants :",
+      "l1": "Vercel Inc. : hébergement de l'application (serveurs à Paris, société aux États-Unis).",
+      "l2": "Supabase, Inc. : base de données et connexion des commerçants (Londres, Royaume-Uni).",
+      "l3": "Cloudflare, Inc. : contrôle anti-robot à l'inscription (Turnstile).",
+      "l4": "Brevo (Sendinblue SAS, France) : envoi des e-mails et, si cette option est activée, des SMS.",
+      "l5": "Inngest, Inc. : déclenchement des tâches planifiées (ne reçoit que des identifiants techniques).",
+      "l6": "Stripe : paiement des abonnements des commerçants.",
+      "l7": "Functional Software, Inc. (Sentry) : suivi des erreurs techniques, sans prénom ni numéro de téléphone.",
+      "l8": "Services de notification des navigateurs (Google, Apple, Mozilla, Microsoft) pour acheminer les notifications chiffrées, si vous les activez ; Apple et Google pour les cartes Wallet, si vous en ajoutez une."
+    },
+    "s7": {
+      "title": "Transferts hors de l'Union européenne",
+      "p1": "La base de données est hébergée au Royaume-Uni, qui bénéficie d'une décision d'adéquation de la Commission européenne. Certains prestataires sont des sociétés américaines : ces transferts sont encadrés par le cadre de protection des données UE–États-Unis (Data Privacy Framework) ou par les clauses contractuelles types de la Commission européenne."
+    },
+    "s8": {
+      "title": "Durées de conservation",
+      "l1": "Données d'un client : tant que sa carte est utilisée. Elles sont anonymisées automatiquement après 3 ans sans visite, ou immédiatement à sa demande ; l'historique des passages est alors conservé sans aucune donnée d'identité, pour les comptes du commerce.",
+      "l2": "Codes de vérification et limites anti-abus : supprimés dans la journée qui suit leur expiration.",
+      "l3": "Compte d'un commerçant : pendant toute la durée du contrat, puis effacé ou anonymisé, à l'exception des factures et pièces comptables conservées 10 ans (article L. 123-22 du Code de commerce).",
+      "l4": "Sauvegardes chiffrées de la base : conservées 30 jours au plus."
+    },
+    "s9": {
+      "title": "Cookies et stockage sur votre appareil",
+      "p1": "FidéliPass n'utilise que des cookies et un stockage local nécessaires au service, qui ne demandent pas de consentement : un cookie signé qui vous donne accès à votre carte, des cookies de session pour l'espace commerçant et le comptoir, un cookie qui garde la langue choisie (1 an), et un stockage local qui permet au comptoir de fonctionner hors connexion. Aucun cookie publicitaire ni de mesure d'audience."
+    },
+    "s10": {
+      "title": "Vos droits",
+      "p1": "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données, et vous pouvez retirer votre accord aux offres à tout moment. Depuis votre carte, « Supprimer mes données » efface votre identité immédiatement.",
+      "p2": "Pour exercer vos droits, adressez-vous au commerce chez qui vous avez votre carte, ou écrivez-nous à {email} : nous transmettrons votre demande au commerce et l'aiderons à y répondre dans un délai d'un mois.",
+      "p3": "Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la CNIL (www.cnil.fr) ou de l'autorité de protection des données de votre pays."
+    },
+    "s11": {
+      "title": "Sécurité",
+      "p1": "Connexions chiffrées (HTTPS), isolation stricte des données de chaque commerce dans la base, codes PIN, jetons d'appareil et codes de vérification conservés uniquement sous forme d'empreinte, journal des opérations non modifiable, accès techniques limités et sauvegardes chiffrées."
+    }
+  },
+  "dpa": {
+    "meta": "Sous-traitance des données",
+    "title": "Accord de sous-traitance des données",
+    "subtitle": "Les engagements de FidéliPass envers chaque commerce pour les données de ses clients (article 28 du RGPD).",
+    "s1": {
+      "title": "1. Parties et objet",
+      "p1": "Cet accord fait partie des conditions générales acceptées par le Commerçant (le « responsable du traitement »). Il fixe les conditions dans lesquelles {company}, éditeur de FidéliPass (le « sous-traitant »), traite des données personnelles pour son compte."
+    },
+    "s2": {
+      "title": "2. Description du traitement",
+      "l1": "Objet : tenue du programme de fidélité du Commerçant (cartes, tampons ou points, récompenses, messages, statistiques).",
+      "l2": "Durée : celle de l'abonnement, puis le temps de restituer et d'effacer les données (article 10).",
+      "l3": "Personnes concernées : les clients du Commerçant inscrits à son programme, et ses employés qui utilisent le comptoir.",
+      "l4": "Données : prénom, téléphone, e-mail et date d'anniversaire facultatifs, historique de la carte, montants d'achat facultatifs, accord pour les offres, langue, données techniques de notification ; pour les employés, nom et empreinte du code PIN. Aucune donnée sensible au sens de l'article 9 du RGPD.",
+      "l5": "Opérations : collecte à l'inscription, enregistrement, conservation, consultation, envoi de messages, statistiques, anonymisation et effacement."
+    },
+    "s3": {
+      "title": "3. Instructions du Commerçant",
+      "p1": "Le sous-traitant ne traite les données que sur instruction documentée du Commerçant : les conditions générales, cet accord et les réglages choisis par le Commerçant dans son tableau de bord. Il informe immédiatement le Commerçant s'il estime qu'une instruction enfreint la réglementation. Il n'utilise jamais les données pour son propre compte ni pour un autre commerce."
+    },
+    "s4": {
+      "title": "4. Confidentialité",
+      "p1": "Les personnes autorisées à accéder aux données sont soumises à une obligation de confidentialité et n'y accèdent que lorsque c'est nécessaire (maintenance, assistance demandée par le Commerçant)."
+    },
+    "s5": {
+      "title": "5. Sécurité (article 32 du RGPD)",
+      "p1": "Le sous-traitant met en œuvre notamment les mesures suivantes :",
+      "l1": "chiffrement des échanges (HTTPS) ;",
+      "l2": "isolation des données de chaque commerce au niveau de la base de données ;",
+      "l3": "codes PIN, jetons d'appareil et codes de vérification conservés uniquement sous forme d'empreinte ;",
+      "l4": "journal des opérations non modifiable et journal des actions sensibles ;",
+      "l5": "aucun prénom ni numéro de téléphone dans les journaux techniques, adresses IP transformées en empreinte ;",
+      "l6": "sauvegardes chiffrées et accès d'administration limités."
+    },
+    "s6": {
+      "title": "6. Sous-traitants ultérieurs",
+      "p1": "Le Commerçant autorise le recours aux sous-traitants ultérieurs listés dans la politique de confidentialité. Le sous-traitant l'informe de tout ajout ou remplacement au moins 30 jours à l'avance, par e-mail ou dans le tableau de bord ; le Commerçant peut s'y opposer en résiliant son abonnement. Chaque sous-traitant ultérieur est tenu aux mêmes obligations de protection des données."
+    },
+    "s7": {
+      "title": "7. Droits des personnes",
+      "p1": "Le tableau de bord permet au Commerçant de rechercher un client, de consulter et d'exporter ses données et de les anonymiser ; chaque client peut aussi supprimer ses données depuis sa carte. Le sous-traitant transmet sans délai au Commerçant toute demande reçue directement et l'aide à y répondre."
+    },
+    "s8": {
+      "title": "8. Violation de données",
+      "p1": "Le sous-traitant notifie au Commerçant toute violation de données personnelles dans un délai maximal de 48 heures après en avoir pris connaissance, avec les informations disponibles (nature, catégories et nombre approximatif de personnes concernées, conséquences probables, mesures prises), afin que le Commerçant puisse, le cas échéant, la notifier à la CNIL et aux personnes concernées."
+    },
+    "s9": {
+      "title": "9. Assistance",
+      "p1": "Le sous-traitant aide le Commerçant, dans la mesure de ses moyens, à réaliser une analyse d'impact ou à consulter l'autorité de contrôle lorsque c'est nécessaire, et lui fournit les informations utiles pour démontrer le respect de cet accord."
+    },
+    "s10": {
+      "title": "10. Fin du contrat",
+      "p1": "Avant la fin de son abonnement, le Commerçant peut exporter les données de ses clients depuis son tableau de bord. Dans les 30 jours qui suivent la fin du contrat, le sous-traitant efface ou anonymise ces données, sauf obligation légale de conservation ; les copies de sauvegarde disparaissent au plus tard 30 jours après."
+    },
+    "s11": {
+      "title": "11. Audit",
+      "p1": "Le Commerçant peut demander les informations nécessaires pour vérifier le respect de cet accord. Un audit peut être réalisé, au plus une fois par an sauf violation de données, par le Commerçant ou par un auditeur indépendant tenu au secret, à ses frais et avec un préavis de 30 jours."
+    },
+    "s12": {
+      "title": "12. Transferts",
+      "p1": "Les données sont hébergées dans l'Union européenne ou au Royaume-Uni (décision d'adéquation). Tout transfert vers un autre pays est encadré par une décision d'adéquation, le Data Privacy Framework ou les clauses contractuelles types de la Commission européenne."
+    },
+    "s13": {
+      "title": "13. Obligations du Commerçant",
+      "p1": "Le Commerçant fournit des données collectées loyalement, informe ses clients (affiche, page d'inscription, politique de confidentialité), n'envoie d'offres qu'aux clients qui les ont acceptées et veille à la sécurité de ses accès et de ceux de ses employés."
+    }
+  }
+}

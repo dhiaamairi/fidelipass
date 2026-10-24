@@ -3,14 +3,19 @@
 // reste dans les composants.
 import { STAMP_ICONS, STAMP_ICON_IDS, type IconCategory, type StampIconId } from "@/lib/card-design/icons";
 import { contrastRatio } from "@/lib/card-design/color";
+import { artKeywords, artLabel, iconKeywords, iconLabel } from "@/lib/card-design/labels";
 import { STAMP_ART, type StampArtId } from "@/lib/card-design/library";
+import type { Translator } from "@/lib/i18n/translator";
 
 export { contrastRatio } from "@/lib/card-design/color";
 
 // Bannière envoyée : taille du bandeau Apple en @3x, la plus grande demandée par les Wallet.
 export const BANNER_SIZE = { width: 1125, height: 369 } as const;
+// Photo de fond de toute la carte, en portrait 2:3 (la carte web la recadre à sa hauteur).
+export const BACKDROP_SIZE = { width: 1080, height: 1620 } as const;
 // Mêmes limites que le serveur (lib/dashboard/media.ts), avec une marge.
 export const BANNER_MAX_BYTES = 1000 * 1024;
+export const BACKDROP_MAX_BYTES = 1000 * 1024;
 export const LOGO_MAX_BYTES = 500 * 1024;
 export const LOGO_MIN_SIDE = 64;
 export const LOGO_SIDES = [800, 640, 512, 400, 320, 256] as const; // essais successifs si trop lourd
@@ -26,16 +31,21 @@ function matches(query: string, ...texts: string[]): boolean {
   return words.every((word) => haystack.includes(word));
 }
 
-export function searchIcons(query: string, category: IconCategory | "all"): StampIconId[] {
+// Recherche dans la langue du tableau de bord (`t`) et toujours aussi en français (référence).
+export function searchIcons(query: string, category: IconCategory | "all", t?: Translator<"editor">): StampIconId[] {
   return STAMP_ICON_IDS.filter((id) => {
     const icon = STAMP_ICONS[id];
     if (category !== "all" && icon.category !== category) return false;
-    return !query.trim() || matches(query, icon.label, icon.keywords, id);
+    const translated = t ? [iconLabel(id, t), iconKeywords(id, t)] : [];
+    return !query.trim() || matches(query, icon.label, icon.keywords, id, ...translated);
   });
 }
 
-export function searchArt(query: string): StampArtId[] {
-  return (Object.keys(STAMP_ART) as StampArtId[]).filter((id) => !query.trim() || matches(query, STAMP_ART[id].label, STAMP_ART[id].keywords, id));
+export function searchArt(query: string, t?: Translator<"editor">): StampArtId[] {
+  return (Object.keys(STAMP_ART) as StampArtId[]).filter((id) => {
+    const translated = t ? [artLabel(id, t), artKeywords(id, t)] : [];
+    return !query.trim() || matches(query, STAMP_ART[id].label, STAMP_ART[id].keywords, id, ...translated);
+  });
 }
 
 export type Size = { width: number; height: number };

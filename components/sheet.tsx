@@ -19,6 +19,7 @@ import {
   SPRINGS,
   type SpringAnimator,
 } from "@/lib/client/spring";
+import { useT } from "@/lib/i18n/client";
 import { XMarkIcon } from "./icons";
 import { IconButton } from "./ui";
 
@@ -240,6 +241,7 @@ export function Sheet({ label, onClosed, children }: { label: string; onClosed: 
 // En-tête standard d'une feuille : on peut le tirer vers le bas, et la croix ferme.
 export function SheetHeader({ title, subtitle, trailing }: { title: ReactNode; subtitle?: ReactNode; trailing?: ReactNode }) {
   const { close, dragHandleProps } = useSheet();
+  const t = useT("common");
   return (
     <div {...dragHandleProps} className="flex shrink-0 cursor-grab items-start gap-3 px-5 pt-1 pb-3 select-none active:cursor-grabbing">
       <div className="min-w-0 flex-1">
@@ -247,7 +249,7 @@ export function SheetHeader({ title, subtitle, trailing }: { title: ReactNode; s
         {subtitle && <div className="mt-0.5 text-sm text-muted">{subtitle}</div>}
       </div>
       {trailing}
-      <IconButton label="Fermer" onPointerDown={(event) => event.stopPropagation()} onClick={close}>
+      <IconButton label={t("site.close")} onPointerDown={(event) => event.stopPropagation()} onClick={close}>
         <XMarkIcon className="size-4" strokeWidth={2.5} />
       </IconButton>
     </div>

@@ -1,15 +1,16 @@
 // Service de transaction (SPEC §5). Chaque opération tient dans UNE transaction SQL withMerchant,
 // dans cet ordre : idempotence → verrou de la carte (FOR UPDATE) → règles et anti-fraude →
 // INSERT transactions → solde (cache) → last_visit_at → outbox. Aucun appel externe ici.
-import { and, eq, sql } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { and, eq, isNull, sql } from "drizzle-orm";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import type { StaffCounterCtx } from "@/lib/api/handlers";
 import type { StaffRole } from "@/lib/auth/staff";
 import { isUniqueViolation } from "@/lib/db/errors";
-import { auditLogs, cards, customers, programs, transactions } from "@/lib/db/schema";
+import { auditLogs, cards, customers, merchants, programs, transactions } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
-import { computeDelta, rewardAvailable, rewardJustUnlocked } from "./engine";
+import { parseBonusRules } from "./bonus";
+import { computeDelta, nearRewardJustReached, rewardAvailable, rewardJustUnlocked } from "./engine";
 
 const IDEMPOTENCY_CONSTRAINT = "transactions_merchant_id_idempotency_key_key";
 export const VOID_WINDOW_MINUTES = 5;
@@ -33,7 +34,8 @@ export type CardView = {
   rewardAvailable: boolean;
   rewardLabel: string;
 };
-export type OperationResult = { transactionId: string; card: CardView; replay: boolean };
+// `referralBonus` : premier passage d'un filleul, bonus ajouté à sa carte (et à celle du parrain).
+export type OperationResult = { transactionId: string; card: CardView; replay: boolean; referralBonus?: number };
 export type VoidResult = OperationResult & { voided: true };
 
 export function counterActor(ctx: StaffCounterCtx): TransactionActor {
@@ -132,7 +134,7 @@ async function retryOnIdempotencyConflict<T>(run: () => Promise<T>): Promise<T> 
 }
 
 // Délai minimum et plafond du jour (minuit dans le fuseau du commerce), sur les `earn` non
-// annulés, hors tampon de bienvenue (décision 2A, SPEC §5.1).
+// annulés, hors tampon de bienvenue (décision 2A, SPEC §5.1) et hors bonus de parrainage.
 async function assertEarnAllowed(
   tx: Tx,
   cardId: string,
@@ -148,7 +150,7 @@ async function assertEarnAllowed(
       )::int AS today
     FROM transactions t
     JOIN merchants m ON m.id = t.merchant_id
-    WHERE t.card_id = ${cardId} AND t.type = 'earn' AND t.voided_at IS NULL AND t.method <> 'enroll'`);
+    WHERE t.card_id = ${cardId} AND t.type = 'earn' AND t.voided_at IS NULL AND t.method NOT IN ('enroll', 'referral')`);
   if (rules.cooldownMinutes > 0 && stats?.retry_after && stats.retry_after > 0) {
     throw new ApiError(409, "COOLDOWN_ACTIVE", { retryAfter: stats.retry_after });
   }
@@ -174,12 +176,18 @@ export async function earnWithinTx(tx: Tx, actor: TransactionActor, input: EarnI
       pointsPerUnit: programs.pointsPerUnit,
       cooldownMinutes: programs.cooldownMinutes,
       maxPerDay: programs.maxPerDay,
+      bonusRules: programs.bonusRules,
+      timezone: merchants.timezone,
     })
     .from(programs)
+    .innerJoin(merchants, eq(merchants.id, programs.merchantId))
     .where(eq(programs.id, card.programId));
   if (!program) throw new Error("programme de la carte introuvable");
 
-  const delta = computeDelta(program, { amount: input.amount, at: new Date() });
+  const delta = computeDelta(
+    { ...program, bonusRules: parseBonusRules(program.bonusRules) },
+    { amount: input.amount, at: new Date(), timezone: program.timezone },
+  );
   if (input.method !== "enroll") await assertEarnAllowed(tx, card.id, program);
   if (input.amount !== undefined && input.amount > HIGH_AMOUNT_ALERT) {
     await tx.insert(auditLogs).values({
@@ -208,13 +216,19 @@ export async function earnWithinTx(tx: Tx, actor: TransactionActor, input: EarnI
     .returning({ id: transactions.id });
   if (!row) throw new Error("transaction non créée");
 
-  const balance = await applyDelta(tx, card.id, delta);
+  let balance = await applyDelta(tx, card.id, delta);
+  // Premier passage d'un filleul : son bonus de parrainage s'ajoute dans la même transaction.
+  const referral = input.method === "enroll" ? null : await grantReferralWithinTx(tx, actor, card, row.id);
+  if (referral) balance = referral.balance;
   await touchCustomer(tx, card.customerId);
-  await enqueueOutbox(tx, "wallet.update", {
-    cardId: card.id,
-    reason: rewardJustUnlocked(card.balance, balance, card.goal) ? "reward" : "earn",
-  });
-  return { transactionId: row.id, card: await cardView(tx, card.id), replay: false };
+  // Récompense débloquée ou « presque là » : la carte affiche aussi le message automatique.
+  const reason = rewardJustUnlocked(card.balance, balance, card.goal)
+    ? "reward"
+    : nearRewardJustReached(program.type, card.balance, balance, card.goal)
+      ? "near_reward"
+      : "earn";
+  await enqueueOutbox(tx, "wallet.update", { cardId: card.id, reason });
+  return { transactionId: row.id, card: await cardView(tx, card.id), replay: false, ...(referral ? { referralBonus: referral.bonus } : {}) };
 }
 
 // Tampons de bienvenue à l'inscription (SPEC §5.5) : un `earn` méthode `enroll`, clé
@@ -239,6 +253,84 @@ export async function grantWelcomeStampsWithinTx(
   });
   await applyDelta(tx, card.id, stamps);
   await touchCustomer(tx, card.customerId);
+}
+
+// ---------------------------------------------------------------------
+// Parrainage — au PREMIER passage du filleul (premier earn hors bienvenue), le filleul et son
+// parrain reçoivent chacun programs.referral_bonus (0 = coupé), une seule fois
+// (customers.referral_rewarded_at, client verrouillé). Lignes `earn` méthode `referral`, sans
+// employé ; `reason = referral:<transaction du passage>` : annuler ce passage les annule aussi.
+// Verrous : carte du filleul (déjà prise), puis carte du parrain, inscrit avant lui (pas de cycle).
+// ---------------------------------------------------------------------
+async function grantReferralWithinTx(
+  tx: Tx,
+  actor: TransactionActor,
+  friendCard: LockedCard,
+  triggerId: string,
+): Promise<{ balance: number; bonus: number } | null> {
+  const [friend] = await tx
+    .select({ referredByCardId: customers.referredByCardId, rewardedAt: customers.referralRewardedAt })
+    .from(customers)
+    .where(eq(customers.id, friendCard.customerId))
+    .for("update");
+  if (!friend?.referredByCardId || friend.rewardedAt) return null;
+  const [program] = await tx
+    .select({ enabled: programs.referralEnabled, bonus: programs.referralBonus })
+    .from(programs)
+    .where(eq(programs.id, friendCard.programId));
+  const bonus = program?.enabled ? program.bonus : 0; // option coupée par le commerçant : rien
+  if (bonus <= 0) return null;
+
+  const grant = (cardId: string, who: "friend" | "sponsor") =>
+    tx.insert(transactions).values({
+      merchantId: actor.merchantId,
+      storeId: actor.storeId,
+      cardId,
+      type: "earn",
+      delta: bonus,
+      method: "referral",
+      reason: `referral:${triggerId}`,
+      idempotencyKey: `referral:${triggerId}:${who}`, // une fois par passage déclencheur (verrou + referral_rewarded_at)
+    });
+  await grant(friendCard.id, "friend");
+  const friendBalance = await applyDelta(tx, friendCard.id, bonus);
+
+  const [sponsor] = await tx.select().from(cards).where(eq(cards.id, friend.referredByCardId)).for("update");
+  if (sponsor && sponsor.status === "active") {
+    await grant(sponsor.id, "sponsor");
+    const sponsorBalance = await applyDelta(tx, sponsor.id, bonus);
+    const reason = rewardJustUnlocked(sponsor.balance, sponsorBalance, sponsor.goal) ? "reward" : "referral";
+    await enqueueOutbox(tx, "wallet.update", { cardId: sponsor.id, reason });
+  }
+  await tx.update(customers).set({ referralRewardedAt: sql`now()` }).where(eq(customers.id, friendCard.customerId));
+  await tx.insert(auditLogs).values({
+    merchantId: actor.merchantId,
+    actor: actorLabel(actor),
+    action: "referral.reward",
+    target: `customer:${friendCard.customerId}`,
+    metadata: { bonus, sponsorCard: sponsor?.status === "active" ? sponsor.id : null },
+  });
+  return { balance: friendBalance, bonus };
+}
+
+// Passage annulé : ses bonus de parrainage le sont aussi, et le filleul pourra les recevoir à son
+// prochain vrai passage.
+async function voidReferralBonusesWithinTx(tx: Tx, triggerId: string, staffId: string, friendCardId: string): Promise<void> {
+  const bonuses = await tx
+    .select({ id: transactions.id, cardId: transactions.cardId, delta: transactions.delta })
+    .from(transactions)
+    .where(and(eq(transactions.reason, `referral:${triggerId}`), eq(transactions.method, "referral"), isNull(transactions.voidedAt)));
+  if (bonuses.length === 0) return;
+  for (const bonus of bonuses) {
+    if (bonus.cardId !== friendCardId) await tx.select({ id: cards.id }).from(cards).where(eq(cards.id, bonus.cardId)).for("update");
+    await tx.update(transactions).set({ voidedAt: sql`now()`, voidedBy: staffId }).where(eq(transactions.id, bonus.id));
+    await applyDelta(tx, bonus.cardId, -bonus.delta);
+    if (bonus.cardId !== friendCardId) await enqueueOutbox(tx, "wallet.update", { cardId: bonus.cardId, reason: "void" });
+  }
+  await tx
+    .update(customers)
+    .set({ referralRewardedAt: null })
+    .where(sql`${customers.id} = (SELECT customer_id FROM cards WHERE id = ${friendCardId})`);
 }
 
 export function earn(actor: TransactionActor, input: EarnInput): Promise<OperationResult> {
@@ -340,6 +432,7 @@ export async function voidTransaction(actor: TransactionActor, input: { transact
       .set({ voidedAt: sql`now()`, voidedBy: staff.id })
       .where(eq(transactions.id, input.transactionId));
     await applyDelta(tx, card.id, -original.delta);
+    if (original.type === "earn") await voidReferralBonusesWithinTx(tx, input.transactionId, staff.id, card.id);
     await tx.insert(auditLogs).values({
       merchantId: actor.merchantId,
       actor: actorLabel(actor),
@@ -368,10 +461,10 @@ export async function adjust(
 ): Promise<OperationResult> {
   const reason = input.reason.trim();
   if (reason.length < 5) {
-    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "reason", message: "5 caractères minimum" }] });
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "reason", message: validationKey("reasonMin") }] });
   }
   if (!Number.isInteger(input.delta) || input.delta === 0) {
-    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "delta", message: "Entier non nul attendu" }] });
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "delta", message: validationKey("nonZeroInteger") }] });
   }
 
   return retryOnIdempotencyConflict(() =>
