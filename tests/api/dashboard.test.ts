@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { POST as activate } from "@/app/api/v1/devices/activate/route";
 import { POST as login } from "@/app/api/v1/counter/staff-session/route";
 import { POST as counterEarn } from "@/app/api/v1/counter/transactions/route";
+import { PUT as putLocale } from "@/app/api/v1/dashboard/account/locale/route";
 import { GET as getAccount, POST as createAccount } from "@/app/api/v1/dashboard/account/route";
 import { GET as atRisk } from "@/app/api/v1/dashboard/customers/at-risk/route";
 import { GET as exportCsv } from "@/app/api/v1/dashboard/customers/export/route";
@@ -22,6 +23,7 @@ import { PATCH as patchStore, POST as createStore } from "@/app/api/v1/dashboard
 import { hashPin, verifyPin } from "@/lib/auth/hashing";
 import { DEFAULT_DESIGN } from "@/lib/card-design/schema";
 import { auditLogs, cards, customers, merchants, outboxEvents, programs, staff, subscriptions, transactions } from "@/lib/db/schema";
+import { TERMS_VERSION } from "@/lib/legal/entity";
 import { earn, redeem } from "@/lib/loyalty/transactions";
 import { superDb, setupTestDatabase } from "../helpers/db";
 import { call, counterHeaders } from "../helpers/http";
@@ -73,7 +75,7 @@ describe("création du compte commerçant", () => {
   it("crée commerce, boutique et programme ; second appel → commerce existant", async () => {
     const userId = randomUUID();
     owner.user = { id: userId, email: "cafe@exemple.fr" };
-    const res = await call(createAccount, { method: "POST", body: { merchantName: "Café Atlas", rewardLabel: "Café offert", goal: 8 } });
+    const res = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Café Atlas", rewardLabel: "Café offert", goal: 8 } });
     expect(res.status).toBe(201);
     expect(res.body).toMatchObject({ slug: "cafe-atlas", status: "created" });
     const merchantId = String(res.body.merchantId);
@@ -84,20 +86,68 @@ describe("création du compte commerçant", () => {
     const events = await superDb.select().from(outboxEvents).where(eq(outboxEvents.merchantId, merchantId));
     expect(events.map((e) => e.kind)).toEqual(["wallet.google.class"]);
 
-    const again = await call(createAccount, { method: "POST", body: { merchantName: "Autre nom" } });
+    const again = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Autre nom" } });
     expect(again.body).toMatchObject({ merchantId, status: "existing" });
     expect((await call(getAccount)).body).toMatchObject({ merchant: { name: "Café Atlas" }, subscription: null });
   });
 
   it("slug déjà pris : suffixe automatique, ou refus si l'adresse est demandée explicitement", async () => {
     owner.user = { id: randomUUID(), email: "a@exemple.fr" };
-    await call(createAccount, { method: "POST", body: { merchantName: "Café Atlas" } });
+    await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Café Atlas" } });
     owner.user = { id: randomUUID(), email: "b@exemple.fr" };
-    const second = await call(createAccount, { method: "POST", body: { merchantName: "Café Atlas" } });
+    const second = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Café Atlas" } });
     expect(second.body.slug).toMatch(/^cafe-atlas-[0-9a-f]{4}$/);
     owner.user = { id: randomUUID(), email: "c@exemple.fr" };
-    const explicit = await call(createAccount, { method: "POST", body: { merchantName: "Autre café", slug: "cafe-atlas" } });
+    const explicit = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Autre café", slug: "cafe-atlas" } });
     expect(explicit.body).toMatchObject({ error: { code: "INVALID_INPUT", fields: [{ path: "slug" }] } });
+  });
+
+  it("langue du commerce : celle du tableau de bord à la création, puis celle choisie par le patron", async () => {
+    owner.user = { id: randomUUID(), email: "baecker@exemple.de" };
+    const created = await call(createAccount, { method: "POST", headers: { "accept-language": "de-DE,de;q=0.9" }, body: { acceptTerms: true, merchantName: "Bäckerei Atlas" } });
+    const merchantId = String(created.body.merchantId);
+    expect((await superDb.select().from(merchants).where(eq(merchants.id, merchantId)))[0]?.locale).toBe("de");
+    // Textes par défaut du programme dans la langue du patron.
+    const [program] = await superDb.select().from(programs).where(eq(programs.merchantId, merchantId));
+    expect(program).toMatchObject({ name: "Treuekarte", rewardLabel: "Gratis-Prämie" });
+
+    expect((await call(putLocale, { method: "PUT", body: { locale: "it" } })).body).toEqual({ locale: "it" });
+    expect((await call(getAccount)).body).toMatchObject({ merchant: { locale: "it" } });
+    const refused = await call(putLocale, { method: "PUT", headers: { cookie: "fp_locale=nl" }, body: { locale: "es" } });
+    expect(refused.body).toMatchObject({ error: { code: "INVALID_INPUT", message: "Ongeldige gegevens" } });
+  });
+
+  it("les préfixes de langue et les pages de FidéliPass ne peuvent pas servir d'adresse de commerce", async () => {
+    owner.user = { id: randomUUID(), email: "en@exemple.fr" };
+    const res = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "English Café", slug: "en" } });
+    expect(res.body).toMatchObject({ error: { code: "INVALID_INPUT", fields: [{ path: "slug", message: "Adresse réservée, choisissez-en une autre" }] } });
+    const auto = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Dashboard" } });
+    expect(auto.body.slug).toMatch(/^dashboard-[0-9a-f]{4}$/);
+    for (const slug of ["mentions-legales", "conditions", "sous-traitance", "confidentialite"]) {
+      owner.user = { id: randomUUID(), email: `${slug}@exemple.fr` };
+      const legal = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Café légal", slug } });
+      expect(legal.body, slug).toMatchObject({ error: { code: "INVALID_INPUT", fields: [{ path: "slug" }] } });
+    }
+  });
+
+  it("conditions générales et sous-traitance : acceptation obligatoire, date et version enregistrées", async () => {
+    const userId = randomUUID();
+    owner.user = { id: userId, email: "cgv@exemple.fr" };
+    const refused = await call(createAccount, { method: "POST", body: { merchantName: "Café sans CGV" } });
+    expect(refused.status).toBe(400);
+    expect(refused.body).toMatchObject({
+      error: { code: "INVALID_INPUT", fields: [{ path: "acceptTerms", message: "Acceptez les conditions générales pour continuer" }] },
+    });
+    const unchecked = await call(createAccount, { method: "POST", body: { acceptTerms: false, merchantName: "Café sans CGV" } });
+    expect(unchecked.status).toBe(400);
+    expect(await superDb.select().from(merchants).where(eq(merchants.ownerUserId, userId))).toHaveLength(0);
+
+    const before = Date.now();
+    const created = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Café avec CGV" } });
+    expect(created.status).toBe(201);
+    const [merchant] = await superDb.select().from(merchants).where(eq(merchants.id, String(created.body.merchantId)));
+    expect(merchant?.termsVersion).toBe(TERMS_VERSION);
+    expect(merchant?.termsAcceptedAt?.getTime()).toBeGreaterThanOrEqual(before - 1000);
   });
 });
 

@@ -12,6 +12,7 @@ import { GET as logoRoute } from "@/app/api/v1/public/merchants/[slug]/wallet/lo
 import { GET as stripRoute } from "@/app/api/v1/public/merchants/[slug]/wallet/strip/route";
 import { DEFAULT_DESIGN, designHash, type CardDesign } from "@/lib/card-design/schema";
 import { auditLogs, cards, customers, media, merchants, outboxEvents, programs } from "@/lib/db/schema";
+import { walletLogoVersion } from "@/lib/wallet/logo-url";
 import { imageInfo } from "@/lib/media/image-info";
 import { superDb, setupTestDatabase } from "../helpers/db";
 import { call } from "../helpers/http";
@@ -62,9 +63,10 @@ async function loginAs(merchantId: string) {
   owner.user = { id: merchant?.ownerUserId ?? "", email: merchant?.ownerEmail ?? null };
 }
 
-const upload = (kind: "logo" | "banner", bytes: Buffer) => call(uploadRoute, { method: "POST", body: { kind, data: bytes.toString("base64") } });
+type Kind = "logo" | "banner" | "backdrop";
+const upload = (kind: Kind, bytes: Buffer) => call(uploadRoute, { method: "POST", body: { kind, data: bytes.toString("base64") } });
 
-async function uploaded(kind: "logo" | "banner", bytes: Buffer): Promise<string> {
+async function uploaded(kind: Kind, bytes: Buffer): Promise<string> {
   const res = await upload(kind, bytes);
   expect(res.status).toBe(200);
   return String(res.body.id);
@@ -90,7 +92,7 @@ describe("envoi d'images", () => {
   });
 
   it("refus : autre format, trop petit, mauvais cadrage, trop lourd, base64 invalide", async () => {
-    const refused = async (kind: "logo" | "banner", bytes: Buffer) => {
+    const refused = async (kind: Kind, bytes: Buffer) => {
       const res = await upload(kind, bytes);
       expect(res.status).toBe(400);
       return (res.body.error as { fields: { message: string }[] }).fields[0]?.message;
@@ -101,8 +103,17 @@ describe("envoi d'images", () => {
     expect(await refused("banner", fakePng(3000, 1000))).toContain("trop grande");
     expect(await refused("banner", LOGO)).toContain("trop petite");
     expect(await refused("logo", fakePng(512, 512, 600 * 1024))).toContain("trop lourde");
+    expect(await refused("backdrop", BANNER)).toContain("trop petite");
+    expect(await refused("backdrop", fakePng(1125, 1125))).toContain("portrait");
+    expect(await refused("backdrop", fakePng(2000, 3000))).toContain("trop grande");
     expect((await call(uploadRoute, { method: "POST", body: { kind: "logo", data: "pas du base64 !" } })).status).toBe(400);
     expect(await superDb.select().from(media)).toHaveLength(0);
+  });
+
+  it("photo de fond de la carte : portrait 2:3", async () => {
+    const res = await upload("backdrop", fakePng(1080, 1620));
+    expect(res.status).toBe(200);
+    expect(res.body).toMatchObject({ kind: "backdrop", width: 1080, height: 1620 });
   });
 
   it("sans session patron : 401, rien n'est enregistré", async () => {
@@ -152,6 +163,25 @@ describe("design v2 du programme", () => {
       logoUrl: `/api/v1/public/merchants/${f.slug}/media/${logoId}`,
       program: { design, bannerUrl: `/api/v1/public/merchants/${f.slug}/media/${bannerId}` },
     });
+  });
+
+  it("PATCH avec une photo de fond, une police et une disposition : enregistré, visible sur la page publique", async () => {
+    const backdropId = await uploaded("backdrop", fakePng(1080, 1620));
+    const design = designWith({
+      backdrop: { kind: "image", mediaId: backdropId, dim: 0.35, blur: true },
+      font: "elegant",
+      layout: { ...DEFAULT_DESIGN.layout, rows: "3", header: "center", qrSize: "large", order: "fields-first" },
+    });
+    const res = await saveDesign(design);
+    expect(res.status).toBe(200);
+    expect(res.body.design).toEqual(design);
+    const page = await call(getMerchant, { params: { slug: f.slug } });
+    expect(page.body).toMatchObject({ program: { design, backdropUrl: `/api/v1/public/merchants/${f.slug}/media/${backdropId}` } });
+    // Une bannière 3:1 n'est pas une photo de fond.
+    const bannerId = await uploaded("banner", BANNER);
+    const wrong = await saveDesign(designWith({ backdrop: { kind: "image", mediaId: bannerId, dim: 0, blur: false } }));
+    expect(wrong.status).toBe(400);
+    expect(fieldPath(wrong)).toBe("design.backdrop.mediaId");
   });
 
   it("image d'un autre commerce, ou logo utilisé comme bannière → 400 sur le bon champ", async () => {
@@ -225,13 +255,22 @@ describe("images Wallet publiques", () => {
     expect((await strip("b=1&g=10&v=00000000", "commerce-inconnu")).status).toBe(404);
   });
 
-  it("logo Google : 404 sans logo envoyé, PNG carré 660 × 660 ensuite", async () => {
-    const logo = (v: string) => logoRoute(new Request(`http://localhost/x?v=${v}`), { params: Promise.resolve({ slug: f.slug }) });
-    expect((await logo("00000000")).status).toBe(404);
+  it("logo Google : initiale du commerce sans logo envoyé, le logo envoyé ensuite ; PNG carré 660 × 660", async () => {
+    const logo = (v: string, slug = f.slug) => logoRoute(new Request(`http://localhost/x?v=${v}`), { params: Promise.resolve({ slug }) });
+    const initial = await logo(walletLogoVersion(DEFAULT_DESIGN, "Comptoir Test"));
+    expect(initial.status).toBe(200);
+    expect(initial.headers.get("cache-control")).toBe("public, max-age=31536000, immutable");
+    const initialPng = Buffer.from(await initial.arrayBuffer());
+    expect(imageInfo(initialPng)).toMatchObject({ width: 660, height: 660 });
+
     const design = designWith({ logo: { mediaId: await uploaded("logo", LOGO), showName: true } });
     await saveDesign(design);
     const res = await logo(designHash(design));
     expect(res.status).toBe(200);
-    expect(imageInfo(Buffer.from(await res.arrayBuffer()))).toMatchObject({ width: 660, height: 660 });
+    expect(res.headers.get("cache-control")).toBe("public, max-age=31536000, immutable");
+    const png = Buffer.from(await res.arrayBuffer());
+    expect(imageInfo(png)).toMatchObject({ width: 660, height: 660 });
+    expect(png.equals(initialPng)).toBe(false);
+    expect((await logo("00000000", "commerce-inconnu")).status).toBe(404);
   }, 30_000);
 });

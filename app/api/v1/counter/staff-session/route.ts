@@ -1,8 +1,9 @@
 import { z } from "zod";
 import { counterHandler, json } from "@/lib/api/handlers";
 import { closeStaffSession, openStaffSession } from "@/lib/auth/staff";
+import { validationKey } from "@/lib/api/errors";
 
-const loginSchema = z.object({ pin: z.string().regex(/^\d{4}$/, "Le PIN fait 4 chiffres") });
+const loginSchema = z.object({ pin: z.string().regex(/^\d{4}$/, validationKey("pinFormat")) });
 
 export const POST = counterHandler(
   loginSchema,

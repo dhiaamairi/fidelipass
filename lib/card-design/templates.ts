@@ -26,6 +26,7 @@ type Spec = {
   colors: CardDesign["colors"];
   stamp: Partial<CardDesign["stamp"]> & Pick<CardDesign["stamp"], "shape" | "icon" | "fill" | "iconColor">;
   banner: Exclude<CardDesign["banner"], { kind: "image" }>;
+  decor?: CardDesign["decor"]; // décor détouré posé sur le bandeau
 };
 
 function template(spec: Spec): CardTemplate {
@@ -40,6 +41,7 @@ function template(spec: Spec): CardTemplate {
       colors: spec.colors,
       stamp: { ...DEFAULT_DESIGN.stamp, emptyColor: spec.colors.text, ...spec.stamp },
       banner: spec.banner,
+      decor: spec.decor ?? null,
     },
   };
 }
@@ -50,6 +52,12 @@ function illustrated(icon: StampArtValue, iconColor: string, border: string, sha
 }
 
 const photo = (id: Extract<CardDesign["banner"], { kind: "library" }>["id"], dim: number): Spec["banner"] => ({ kind: "library", id, dim });
+const decor = (id: NonNullable<CardDesign["decor"]>["id"], opacity: number): CardDesign["decor"] => ({ id, opacity });
+
+// Silhouette de métier (tasse, ciseaux…) : la forme parle d'elle-même, sans icône dedans.
+function silhouette(shape: ShapeId, fill: string, iconColor: string, emptyColor: string, rewardIcon: Spec["stamp"]["rewardIcon"] = "gift"): Spec["stamp"] {
+  return { shape, icon: "none", fill, iconColor, empty: "outline", emptyColor, rewardIcon };
+}
 
 // Icône au trait fin, cases vides en contour : la base des modèles « Pro et sobre ».
 function pro(icon: Spec["stamp"]["icon"], fill: string, iconColor: string, emptyColor: string, shape: ShapeId = "circle", empty: Spec["stamp"]["empty"] = "outline"): Spec["stamp"] {
@@ -78,6 +86,10 @@ export const CARD_TEMPLATES: CardTemplate[] = [
   template({ id: "tacos", name: "Tacos", sector: "Street food mexicaine", group: "food", colors: { background: "#0E3B2E", text: "#FFF3D6", label: "#F4B942" }, stamp: illustrated("art:tacos", "#0E3B2E", "#F4B942", "circle", "#FFF3D6"), banner: photo("streetfood", 0.35) }),
   template({ id: "poulet", name: "Poulet frit", sector: "Fried chicken, snack", group: "food", colors: { background: "#B3261E", text: "#FFFFFF", label: "#FFE0B2" }, stamp: illustrated("art:poulet", "#B3261E", "#7F0000", "squircle"), banner: photo("snack", 0.4) }),
   template({ id: "poke", name: "Poké et healthy", sector: "Bowls, salades", group: "food", colors: { background: "#E8F5E9", text: "#1B5E20", label: "#2E7D32" }, stamp: illustrated("art:poke", "#1B5E20", "#66BB6A", "squircle"), banner: photo("healthy", 0.15) }),
+  template({ id: "pizza-vichy", name: "Nappe à carreaux", sector: "Pizzeria, trattoria", group: "food", colors: { background: "#FFF8F0", text: "#7F1D1D", label: "#B91C1C" }, stamp: { ...silhouette("pizza", "#E4572E", "#FFF8F0", "#7F1D1D"), empty: "dashed" }, banner: { kind: "pattern", pattern: "tartan", background: "#FFF8F0", color: "#D62828", strength: 0.35 } }),
+  template({ id: "snack-pop", name: "Snack pop", sector: "Burger, frites", group: "food", colors: { background: "#FFC93C", text: "#2B1D00", label: "#6B4E00" }, stamp: { ...illustrated("art:frites", "#2B1D00", "#2B1D00"), border: null, effect: "sticker", emptyColor: "#2B1D00" }, banner: { kind: "color", color: "#FFB703" }, decor: decor("snack", 0.9) }),
+  template({ id: "wrap-street", name: "Street wrap", sector: "Wraps, sandwichs", group: "food", colors: { background: "#14213D", text: "#FFFFFF", label: "#FCA311" }, stamp: { ...illustrated("art:wrap", "#14213D", "#FCA311"), border: null, effect: "sticker" }, banner: { kind: "gradient", from: "#2A4A8A", to: "#14213D", angle: 135, style: "radial" }, decor: decor("snack", 0.3) }),
+  template({ id: "agrumes", name: "Agrumes", sector: "Jus, healthy", group: "food", colors: { background: "#FFFBEB", text: "#713F12", label: "#B45309" }, stamp: { ...illustrated("art:jus", "#713F12", "#F59E0B"), border: null, effect: "sticker", emptyColor: "#713F12" }, banner: { kind: "color", color: "#FEF3C7" }, decor: decor("agrumes", 0.9) }),
 
   // --- Douceurs
   template({ id: "boulangerie", name: "Boulangerie", sector: "Boulangerie, viennoiserie", group: "sweet", colors: { background: "#F6EBDD", text: "#4A2F1B", label: "#8D5524" }, stamp: illustrated("art:croissant", "#4A2F1B", "#8D5524", "scallop", "#FFF4E0"), banner: photo("boulangerie", 0.25) }),
@@ -87,6 +99,9 @@ export const CARD_TEMPLATES: CardTemplate[] = [
   template({ id: "glacier", name: "Glacier", sector: "Glaces, desserts", group: "sweet", colors: { background: "#FCE4EC", text: "#6A1B4D", label: "#AD1457" }, stamp: illustrated("art:glace", "#6A1B4D", "#F48FB1", "scallop"), banner: photo("glacier", 0.15) }),
   template({ id: "gouter", name: "Goûter", sector: "Cookies, biscuits", group: "sweet", colors: { background: "#FDF0D5", text: "#5C3D2E", label: "#A4161A" }, stamp: illustrated("art:cookie", "#5C3D2E", "#C1121F", "blob"), banner: { kind: "pattern", pattern: "dots", background: "#F7D9A8", color: "#5C3D2E", strength: 0.25 } }),
   template({ id: "cupcakes", name: "Cupcakes", sector: "Gâteaux, anniversaires", group: "sweet", colors: { background: "#FFE3EC", text: "#6B2147", label: "#B02A62" }, stamp: illustrated("art:cupcake", "#6B2147", "#F48FB1", "cloud"), banner: { kind: "pattern", pattern: "hearts", background: "#FFC2D6", color: "#FFFFFF", strength: 0.7 } }),
+  template({ id: "fournil", name: "Fournil", sector: "Boulangerie artisanale", group: "sweet", colors: { background: "#FBF3E4", text: "#4A2F1B", label: "#8D5524" }, stamp: { ...illustrated("art:pain", "#4A2F1B", "#8D5524"), border: null, effect: "sticker", emptyColor: "#4A2F1B" }, banner: { kind: "color", color: "#F3E2C4" }, decor: decor("boulangerie", 0.9) }),
+  template({ id: "cornet", name: "Cornet", sector: "Glacier, desserts", group: "sweet", colors: { background: "#E6F7F1", text: "#134E4A", label: "#0F766E" }, stamp: { ...silhouette("cone", "#F06292", "#FFFFFF", "#134E4A", "ice-cream-cone"), empty: "dashed" }, banner: { kind: "pattern", pattern: "dots", background: "#C7EFE3", color: "#F06292", strength: 0.3 }, decor: decor("douceurs", 0.55) }),
+  template({ id: "bonbons", name: "Bonbons", sector: "Confiserie, goûter", group: "sweet", colors: { background: "#FFF0F6", text: "#6B2147", label: "#B02A62" }, stamp: { shape: "daisy", icon: "candy", fill: "#F06292", iconColor: "#FFFFFF", empty: "faded", emptyColor: "#6B2147", rewardIcon: "gift", effect: "shadow" }, banner: { kind: "gradient", from: "#FFD6E8", via: "#FFF0F6", to: "#D6EDFF", angle: 90 }, decor: decor("douceurs", 0.9) }),
 
   // --- Cafés et bars
   template({ id: "cafe", name: "Café", sector: "Coffee shop", group: "drinks", colors: { background: "#3E2723", text: "#FFF8E7", label: "#D7B899" }, stamp: illustrated("art:cafe", "#3E2723", "#3E2723", "circle", "#FFF8E7"), banner: photo("cafe", 0.3) }),
@@ -96,6 +111,10 @@ export const CARD_TEMPLATES: CardTemplate[] = [
   template({ id: "bar", name: "Bar à cocktails", sector: "Bar, lounge", group: "drinks", colors: { background: "#140F1F", text: "#FFE9B8", label: "#F2B84B" }, stamp: illustrated("art:cocktail", "#140F1F", "#F2B84B"), banner: photo("bar", 0.4) }),
   template({ id: "brasserie", name: "Brasserie", sector: "Bières, pub", group: "drinks", colors: { background: "#3B2412", text: "#FFE8B0", label: "#F2A900" }, stamp: illustrated("art:biere", "#3B2412", "#F2A900", "circle", "#FFE8B0"), banner: photo("bois", 0.35) }),
   template({ id: "cave", name: "Cave à vin", sector: "Vins, bar à vin", group: "drinks", colors: { background: "#4A0E1F", text: "#F7E7D7", label: "#D9A5A0" }, stamp: illustrated("art:vin", "#4A0E1F", "#D9A5A0", "circle", "#F7E7D7"), banner: photo("cave", 0.35) }),
+  template({ id: "torrefacteur", name: "Torréfacteur", sector: "Café de spécialité", group: "drinks", colors: { background: "#F5EBDD", text: "#3E2723", label: "#7B5136" }, stamp: silhouette("bean", "#6F4E37", "#F5EBDD", "#6F4E37"), banner: { kind: "color", color: "#EADBC8" }, decor: decor("cafe", 0.4) }),
+  template({ id: "tasse", name: "Tasse fumante", sector: "Coffee shop", group: "drinks", colors: { background: "#2B1A12", text: "#FFF3E0", label: "#D7B899" }, stamp: { ...silhouette("cup", "#F5E1C8", "#2B1A12", "#D7B899"), effect: "ring" }, banner: { kind: "gradient", from: "#6B4630", to: "#2B1A12", angle: 135, style: "radial" }, decor: decor("cafe", 0.4) }),
+  template({ id: "smoothie-bar", name: "Smoothie bar", sector: "Jus, smoothies", group: "drinks", colors: { background: "#FFF4E6", text: "#7A2E0E", label: "#C2410C" }, stamp: { ...illustrated("art:smoothie", "#7A2E0E", "#F97316"), border: null, effect: "sticker", emptyColor: "#7A2E0E" }, banner: { kind: "pattern", pattern: "halftone", background: "#FFE0C2", color: "#F97316", strength: 0.35 }, decor: decor("agrumes", 0.75) }),
+  template({ id: "a-emporter", name: "À emporter", sector: "Café à emporter", group: "drinks", colors: { background: "#0B3B2E", text: "#F1F8F2", label: "#9BD4B5" }, stamp: { ...illustrated("art:gobelet", "#0B3B2E", "#9BD4B5", "circle", "#F1F8F2"), effect: "badge" }, banner: { kind: "pattern", pattern: "beans", background: "#0B3B2E", color: "#9BD4B5", strength: 0.35 } }),
 
   // --- Beauté
   template({ id: "barbier", name: "Barbier", sector: "Coiffure homme", group: "beauty", colors: { background: "#111111", text: "#F5E6C8", label: "#C9A86A" }, stamp: { shape: "rosette", icon: "scissors", fill: "#C9A86A", iconColor: "#111111", emptyColor: "#F5E6C8" }, banner: photo("barbier", 0.45) }),
@@ -105,6 +124,10 @@ export const CARD_TEMPLATES: CardTemplate[] = [
   template({ id: "maquillage", name: "Maquillage", sector: "Make-up, cils", group: "beauty", colors: { background: "#1C1C1C", text: "#FFE5EC", label: "#FF6B85" }, stamp: illustrated("art:rouge", "#1C1C1C", "#FF4D6D", "heart", "#FFE5EC"), banner: photo("marbre", 0.1) }),
   template({ id: "onglerie", name: "Onglerie", sector: "Ongles, manucure", group: "beauty", colors: { background: "#2B1B2F", text: "#F8E1F4", label: "#D39BCB" }, stamp: illustrated("art:vernis", "#2B1B2F", "#D39BCB", "rounded"), banner: photo("onglerie", 0.25) }),
   template({ id: "spa", name: "Spa et massage", sector: "Bien-être, yoga", group: "beauty", colors: { background: "#F1EDE4", text: "#3D4A3D", label: "#5E6E52" }, stamp: illustrated("art:lotus", "#3D4A3D", "#A3B18A", "blob"), banner: photo("spa", 0.1) }),
+  template({ id: "gentleman", name: "Gentleman", sector: "Barbier, barbe", group: "beauty", colors: { background: "#1B1B1F", text: "#F5F0E6", label: "#C8A165" }, stamp: silhouette("mustache", "#C8A165", "#1B1B1F", "#F5F0E6", "none"), banner: { kind: "gradient", from: "#1B1B1F", to: "#3A2E22", angle: 160 }, decor: decor("barbier", 0.5) }),
+  template({ id: "ciseaux", name: "Ciseaux", sector: "Barbier, coiffure", group: "beauty", colors: { background: "#0F2747", text: "#FFFFFF", label: "#E8C07D" }, stamp: silhouette("scissors", "#FFFFFF", "#0F2747", "#E8C07D", "none"), banner: { kind: "pattern", pattern: "stripes", background: "#0F2747", color: "#C62828", strength: 0.45 } }),
+  template({ id: "barber-shop", name: "Barber shop", sector: "Barbier américain", group: "beauty", colors: { background: "#F4EDE4", text: "#1F2937", label: "#9F1239" }, stamp: { ...illustrated("art:enseigne", "#1F2937", "#9F1239"), border: null, effect: "sticker", emptyColor: "#1F2937" }, banner: { kind: "pattern", pattern: "stripes", background: "#FFFFFF", color: "#B91C1C", strength: 0.5 } }),
+  template({ id: "parfumerie", name: "Parfumerie", sector: "Parfums, cosmétiques", group: "beauty", colors: { background: "#FDF2F8", text: "#701A75", label: "#A21CAF" }, stamp: { ...illustrated("art:parfum", "#701A75", "#E879F9"), border: null, effect: "sticker", emptyColor: "#701A75" }, banner: { kind: "gradient", from: "#FBCFE8", via: "#FDF2F8", to: "#E9D5FF", angle: 120 }, decor: decor("fleurs", 0.7) }),
 
   // --- Commerces
   template({ id: "primeur", name: "Primeur", sector: "Fruits et légumes", group: "shops", colors: { background: "#2E7D32", text: "#FFFFFF", label: "#E8F5E9" }, stamp: { shape: "circle", icon: "leaf", fill: "#FFFFFF", iconColor: "#2E7D32" }, banner: photo("primeur", 0.3) }),
@@ -116,6 +139,9 @@ export const CARD_TEMPLATES: CardTemplate[] = [
   template({ id: "opticien", name: "Opticien", sector: "Lunettes, vue", group: "shops", colors: { background: "#FFFFFF", text: "#0F172A", label: "#64748B" }, stamp: illustrated("art:lunettes", "#0F172A", "#0F172A", "circle", "#F1F5F9"), banner: { kind: "pattern", pattern: "grid", background: "#F1F5F9", color: "#0F172A", strength: 0.15 } }),
   template({ id: "bijouterie", name: "Bijouterie", sector: "Bijoux, montres", group: "shops", colors: { background: "#0B0B0F", text: "#F5E6C8", label: "#D4AF37" }, stamp: illustrated("art:diamant", "#0B0B0F", "#D4AF37", "diamond", "#F5E6C8"), banner: photo("marbre", 0.45) }),
   template({ id: "animalerie", name: "Animalerie", sector: "Animaux, toilettage", group: "shops", colors: { background: "#FFF3E0", text: "#5D4037", label: "#B55D00" }, stamp: illustrated("art:patte", "#5D4037", "#FB8C00"), banner: photo("animalerie", 0.2) }),
+  template({ id: "marguerite", name: "Marguerite", sector: "Fleuriste, jardinerie", group: "shops", colors: { background: "#F1F7EE", text: "#1F3D2B", label: "#3F6B4F" }, stamp: { shape: "daisy", icon: "sparkle", fill: "#FFFFFF", iconColor: "#D97706", empty: "dashed", emptyColor: "#3F6B4F", rewardIcon: "gift", effect: "shadow" }, banner: { kind: "color", color: "#DCEBD5" }, decor: decor("fleurs", 0.9) }),
+  template({ id: "patte", name: "Petite patte", sector: "Animalerie, toilettage", group: "shops", colors: { background: "#FFF3E0", text: "#5D4037", label: "#B55D00" }, stamp: silhouette("paw", "#FB8C00", "#FFFFFF", "#5D4037", "bone"), banner: { kind: "pattern", pattern: "dots", background: "#FFE0B2", color: "#FB8C00", strength: 0.25 } }),
+  template({ id: "etiquette", name: "Étiquette", sector: "Boutique, prêt-à-porter", group: "shops", colors: { background: "#FFFFFF", text: "#111827", label: "#6B7280" }, stamp: { ...pro("shopping-bag", "#111827", "#FFFFFF", "#111827"), shape: "tag" }, banner: { kind: "pattern", pattern: "diamonds", background: "#F3F4F6", color: "#111827", strength: 0.12 } }),
 
   // --- Services
   template({ id: "lavage", name: "Lavage auto", sector: "Lavage, détailing", group: "services", colors: { background: "#0D47A1", text: "#FFFFFF", label: "#90CAF9" }, stamp: { shape: "shield", icon: "car", fill: "#FFFFFF", iconColor: "#0D47A1", emptyColor: "#FFFFFF" }, banner: photo("lavage", 0.35) }),
@@ -123,6 +149,9 @@ export const CARD_TEMPLATES: CardTemplate[] = [
   template({ id: "pressing", name: "Pressing", sector: "Pressing, laverie", group: "services", colors: { background: "#E0F2FE", text: "#0C4A6E", label: "#0369A1" }, stamp: { shape: "circle", icon: "shirt", fill: "#FFFFFF", iconColor: "#0284C7", border: "#7DD3FC", emptyColor: "#0C4A6E", empty: "dashed" }, banner: photo("pressing", 0.1) }),
   template({ id: "dentiste", name: "Cabinet dentaire", sector: "Santé, soins", group: "services", colors: { background: "#ECFEFF", text: "#155E75", label: "#0E7490" }, stamp: illustrated("art:dent", "#155E75", "#67E8F9", "squircle"), banner: { kind: "pattern", pattern: "crosses", background: "#CFFAFE", color: "#0891B2", strength: 0.25 } }),
   template({ id: "sport", name: "Salle de sport", sector: "Sport, fitness", group: "services", colors: { background: "#0D0D0D", text: "#FFFFFF", label: "#9AE66E" }, stamp: { shape: "hexagon", icon: "dumbbell", fill: "#9AE66E", iconColor: "#0D0D0D", empty: "solid", emptyColor: "#2A2A2A" }, banner: photo("sport", 0.45) }),
+  template({ id: "engrenage", name: "Engrenage", sector: "Garage, réparation", group: "services", colors: { background: "#111827", text: "#F9FAFB", label: "#F59E0B" }, stamp: { shape: "gear", icon: "wrench", fill: "#F59E0B", iconColor: "#111827", empty: "outline", emptyColor: "#6B7280", rewardIcon: "gift" }, banner: { kind: "pattern", pattern: "chevrons", background: "#1F2937", color: "#F59E0B", strength: 0.25 } }),
+  template({ id: "gelule", name: "Gélule", sector: "Pharmacie, parapharmacie", group: "services", colors: { background: "#F0FDF4", text: "#14532D", label: "#15803D" }, stamp: { ...silhouette("capsule", "#16A34A", "#FFFFFF", "#15803D", "heart-pulse"), empty: "dashed" }, banner: { kind: "pattern", pattern: "crosses", background: "#DCFCE7", color: "#16A34A", strength: 0.3 } }),
+  template({ id: "maison", name: "Maison", sector: "Immobilier, conciergerie", group: "services", colors: { background: "#F8FAFC", text: "#0F172A", label: "#475569" }, stamp: { ...pro("key", "#0F172A", "#FFFFFF", "#0F172A"), shape: "house" }, banner: { kind: "pattern", pattern: "grid", background: "#E2E8F0", color: "#0F172A", strength: 0.15 } }),
 
   // --- Styles (pour tous les commerces)
   template({ id: "classique", name: "Classique", sector: "Tous commerces", group: "styles", colors: { background: "#1F3A5F", text: "#FFFFFF", label: "#C8D6E5" }, stamp: { shape: "circle", icon: "check", fill: "#FFFFFF", iconColor: "#1F3A5F" }, banner: { kind: "gradient", from: "#1F3A5F", to: "#2F5C93", angle: 135 } }),
@@ -137,18 +166,34 @@ export const CARD_TEMPLATES: CardTemplate[] = [
   template({ id: "tropical", name: "Tropical", sector: "Été, vacances", group: "styles", colors: { background: "#0F3D2E", text: "#FFFFFF", label: "#FFD166" }, stamp: { shape: "leaf", icon: "tree-palm", fill: "#FFD166", iconColor: "#0F3D2E", empty: "outline", emptyColor: "#FFFFFF", rewardIcon: "gift" }, banner: photo("tropical", 0.3) }),
   template({ id: "terrazzo", name: "Terrazzo", sector: "Déco, concept store", group: "styles", colors: { background: "#FAF3E8", text: "#3B3B3B", label: "#B5532F" }, stamp: { shape: "blob", icon: "sparkles", fill: "#E07A5F", iconColor: "#FFFFFF", empty: "faded", emptyColor: "#3B3B3B", rewardIcon: "gift" }, banner: photo("terrazzo", 0) }),
   template({ id: "aquarelle", name: "Aquarelle", sector: "Doux, artistique", group: "styles", colors: { background: "#FFF5F7", text: "#5B3758", label: "#8E5B6E" }, stamp: { shape: "scallop", icon: "flower", fill: "#FFFFFF", iconColor: "#B5838D", border: "#E5989B", empty: "faded", emptyColor: "#5B3758", rewardIcon: "gift" }, banner: photo("aquarelle", 0) }),
+  template({ id: "royal", name: "Royal", sector: "VIP, premium", group: "styles", colors: { background: "#2E1065", text: "#FDF4FF", label: "#E9C46A" }, stamp: { ...silhouette("crown", "#E9C46A", "#2E1065", "#E9C46A", "gem"), effect: "shadow" }, banner: { kind: "gradient", from: "#5B21B6", to: "#2E1065", angle: 135, style: "radial" } }),
+  template({ id: "pop-art", name: "Pop art", sector: "Coloré, fun", group: "styles", colors: { background: "#FFE600", text: "#111111", label: "#5C4B00" }, stamp: { shape: "burst", icon: "zap", fill: "#E4007C", iconColor: "#FFFFFF", empty: "solid", emptyColor: "#FFFFFF", rewardIcon: "trophy", effect: "sticker", iconWeight: "bold" }, banner: { kind: "pattern", pattern: "halftone", background: "#00B7EB", color: "#FFFFFF", strength: 0.5 } }),
+  template({ id: "confettis", name: "Confettis", sector: "Fête, anniversaires", group: "styles", colors: { background: "#FFFFFF", text: "#3D2C8D", label: "#C2185B" }, stamp: { shape: "burst", icon: "party-popper", fill: "#3D2C8D", iconColor: "#FFFFFF", empty: "dashed", emptyColor: "#3D2C8D", rewardIcon: "gift", effect: "badge" }, banner: { kind: "color", color: "#F3E8FF" }, decor: decor("fete", 0.9) }),
+  template({ id: "jungle", name: "Jungle", sector: "Été, nature", group: "styles", colors: { background: "#0F3D2E", text: "#FFFFFF", label: "#FFD166" }, stamp: { shape: "circle", icon: "tree-palm", fill: "#FFD166", iconColor: "#0F3D2E", empty: "outline", emptyColor: "#FFFFFF", rewardIcon: "gift", effect: "ring" }, banner: { kind: "color", color: "#134E3A" }, decor: decor("feuillage", 0.9) }),
+  template({ id: "rayons", name: "Rayons", sector: "Rétro, soleil", group: "styles", colors: { background: "#FFF1E0", text: "#7C2D12", label: "#C2410C" }, stamp: { shape: "circle", icon: "sun", fill: "#EA580C", iconColor: "#FFF1E0", empty: "dashed", emptyColor: "#7C2D12", rewardIcon: "gift", effect: "ring" }, banner: { kind: "pattern", pattern: "sunburst", background: "#FDBA74", color: "#FFF1E0", strength: 0.4 } }),
 ];
 
-// Appliquer un modèle garde ce qui appartient au commerce : photos, logo, textes.
+// Appliquer un modèle garde ce qui appartient au commerce : photos, logo, textes, police, disposition.
 export function applyTemplate(current: CardDesign, chosen: CardTemplate): CardDesign {
   const keepImage = current.banner.kind === "image" ? current.banner : null;
   return {
     ...chosen.design,
     banner: keepImage ?? chosen.design.banner,
+    ...keptByTemplates(current),
+    profile: current.profile,
+  };
+}
+
+// Ce qu'un modèle ou un thème ne touche pas : la photo de fond envoyée, le logo, les textes, la
+// police et la disposition choisis par le commerce.
+export function keptByTemplates(current: CardDesign): Pick<CardDesign, "backdrop" | "logo" | "balanceLabel" | "fields" | "rulesText" | "font" | "layout"> {
+  return {
+    backdrop: current.backdrop.kind === "image" ? current.backdrop : { kind: "color" },
     logo: current.logo,
     balanceLabel: current.balanceLabel,
     fields: current.fields,
     rulesText: current.rulesText,
-    profile: current.profile,
+    font: current.font,
+    layout: current.layout,
   };
 }

@@ -10,6 +10,7 @@ import {
   campaigns,
   cards,
   customers,
+  subscriptions,
   notificationQuota,
   otpCodes,
   outboxEvents,
@@ -19,6 +20,7 @@ import {
 } from "@/lib/db/schema";
 import { anonymizeInactiveCustomers, reconcileMerchant } from "@/lib/jobs/maintenance";
 import { formatTrend, sendWeeklyReport } from "@/lib/jobs/weekly-report";
+import { parisToday, runBirthdayForMerchant } from "@/lib/jobs/birthday";
 import { runWinbackForMerchant } from "@/lib/jobs/winback";
 import { dispatchOutbox } from "@/lib/outbox/dispatch";
 import type { GoogleWalletRequest } from "@/lib/wallet/google-http";
@@ -79,6 +81,52 @@ const setCustomer = (values: { consent?: boolean; lastVisitDaysAgo?: number | nu
         : { lastVisitAt: values.lastVisitDaysAgo === null ? null : sql`now() - make_interval(days => ${values.lastVisitDaysAgo})` }),
     })
     .where(eq(customers.id, f.customerId));
+
+describe("anniversaire", () => {
+  const today = { month: 3, day: 14, leapYear: true };
+  const setBirthday = (date: string | null, consent = true) =>
+    superDb.update(customers).set({ birthday: date, consentMarketingAt: consent ? new Date() : null }).where(eq(customers.id, f.customerId));
+
+  it("le jour J : message d'anniversaire, une seule fois par an", async () => {
+    await setBirthday("2000-03-14");
+    const result = await runBirthdayForMerchant(f.merchantId, today);
+    expect(result.cards).toBe(1);
+    const [campaign] = await superDb.select().from(campaigns);
+    expect(campaign).toMatchObject({ kind: "birthday", segment: "birthday", recipients: 1, header: "Joyeux anniversaire !" });
+    const [batch] = await superDb.select().from(outboxEvents).where(eq(outboxEvents.kind, "campaign.batch"));
+    expect(batch?.payload).toEqual({ campaignId: campaign?.id, cardIds: [f.cardId] });
+    expect((await runBirthdayForMerchant(f.merchantId, today)).cards).toBe(0); // relancée le même jour : rien
+  });
+
+  it("autre jour, sans accord pour les offres ou sans anniversaire : rien", async () => {
+    await setBirthday("2000-03-15");
+    expect((await runBirthdayForMerchant(f.merchantId, today)).cards).toBe(0);
+    await setBirthday("2000-03-14", false);
+    expect((await runBirthdayForMerchant(f.merchantId, today)).cards).toBe(0);
+    await setBirthday(null);
+    expect((await runBirthdayForMerchant(f.merchantId, today)).cards).toBe(0);
+  });
+
+  it("né un 29 février : fêté le 28 les années non bissextiles", async () => {
+    await setBirthday("2000-02-29");
+    expect((await runBirthdayForMerchant(f.merchantId, { month: 2, day: 28, leapYear: true })).cards).toBe(0);
+    expect((await runBirthdayForMerchant(f.merchantId, { month: 2, day: 28, leapYear: false })).cards).toBe(1);
+  });
+
+  it("date du jour à Paris, même tard le soir en UTC", () => {
+    expect(parisToday(new Date("2026-03-13T23:30:00Z"))).toEqual({ month: 3, day: 14, leapYear: false });
+    expect(parisToday(new Date("2028-02-29T10:00:00Z"))).toEqual({ month: 2, day: 29, leapYear: true });
+  });
+
+  it("abonnement suspendu ou résilié : ni anniversaire ni relance (CLAUDE.md règle 8)", async () => {
+    await setBirthday("2000-03-14");
+    await setCustomer({ lastVisitDaysAgo: 35 });
+    await superDb.insert(subscriptions).values({ merchantId: f.merchantId, plan: "pro", status: "canceled" });
+    expect((await runBirthdayForMerchant(f.merchantId, today)).cards).toBe(0);
+    expect((await runWinbackForMerchant(f.merchantId)).cards).toBe(0);
+    expect(await superDb.select().from(campaigns)).toHaveLength(0);
+  });
+});
 
 describe("relance à 30 jours", () => {
   it("client consentant absent depuis 30 jours : campagne, livraison enregistrée, lot dans l'outbox", async () => {
@@ -174,6 +222,7 @@ describe("rapport du lundi", () => {
     expect(email?.payload).toMatchObject({
       template: "weekly_report",
       vars: { merchant: "Comptoir Test", visits: "6", visitsPrevious: "4", trend: "+50 %", newCustomers: "1" },
+      locale: "fr", // langue du commerce
     });
   });
 
@@ -182,6 +231,8 @@ describe("rapport du lundi", () => {
     expect(formatTrend(3, 4)).toBe("-25 %");
     expect(formatTrend(4, 4)).toBe("stable");
     expect(formatTrend(5, 0)).toBe("en hausse");
+    expect(formatTrend(6, 4, "en")).toBe("+50%");
+    expect(formatTrend(5, 0, "de")).toBe("steigend");
   });
 });
 
@@ -229,12 +280,13 @@ describe("contrôle des soldes et entretien", () => {
 });
 
 describe("configuration Inngest", () => {
-  it("5 fonctions planifiées, fuseau Europe/Paris, horaires de SPEC §11", () => {
+  it("6 fonctions planifiées, fuseau Europe/Paris, horaires de SPEC §11", () => {
     const schedules = Object.fromEntries(
       functions.map((fn) => [fn.opts.id, (fn.opts.triggers as { cron: string }[] | undefined)?.[0]?.cron]),
     );
     expect(schedules).toEqual({
       "winback-30d": "TZ=Europe/Paris 0 10 * * *",
+      birthday: "TZ=Europe/Paris 0 9 * * *",
       "weekly-report": "TZ=Europe/Paris 0 8 * * 1",
       "balance-reconcile": "TZ=Europe/Paris 0 3 * * *",
       "purge-technical": "TZ=Europe/Paris 0 4 * * *",

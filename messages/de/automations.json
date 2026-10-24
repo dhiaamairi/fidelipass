@@ -1,0 +1,22 @@
+{
+  "welcome": {
+    "header": "Willkommen bei {merchant}",
+    "body": "Ihre Treuekarte ist bereit: {reward} nach {target}."
+  },
+  "near_reward": {
+    "header": "Fast geschafft!",
+    "body": "Nur noch {remaining} bis: {reward}."
+  },
+  "reward": {
+    "header": "Prämie verfügbar",
+    "body": "{reward}: Zeigen Sie Ihre Karte an der Kasse."
+  },
+  "birthday": {
+    "header": "Alles Gute zum Geburtstag!",
+    "body": "Das ganze Team von {merchant} wünscht Ihnen einen wunderschönen Tag. Schauen Sie vorbei!"
+  },
+  "winback": {
+    "header": "Wir vermissen Sie!",
+    "body": "Kommen Sie wieder zu {merchant}: Ihre Karte wartet auf Sie ({progress})."
+  }
+}

@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "title": "Cassa"
+  },
+  "brand": "FidéliPass · Cassa",
+  "activate": {
+    "title": "Attiva questo dispositivo",
+    "body": "Nella tua dashboard apri «Dispositivi» e crea un codice di abbinamento, poi inseriscilo qui.",
+    "code": "Codice di abbinamento",
+    "deviceName": "Nome del dispositivo",
+    "deviceNameHint": "Facoltativo, per esempio «Cassa» o «Tablet sul retro».",
+    "submit": "Attiva"
+  },
+  "camera": {
+    "unavailable": "Fotocamera non disponibile: consenti l'accesso alla fotocamera oppure cerca il cliente per telefono."
+  },
+  "pin": {
+    "title": "Inserisci il tuo codice",
+    "typed": "{n} cifre inserite su 4",
+    "delete": "Cancella",
+    "refused": "{message}. {attempts}.",
+    "attemptsLeft": {
+      "one": "{count} tentativo rimasto",
+      "other": "{count} tentativi rimasti"
+    },
+    "lastAttempt": "Ultimo tentativo prima del blocco"
+  },
+  "stage": {
+    "label": "Cassa",
+    "switch": "Cambia",
+    "switchStaff": "Cambia dipendente",
+    "notACard": "Questo codice QR non è una carta fedeltà.",
+    "hintCameraOff": "Lettore di codici, o ricerca per telefono",
+    "hint": "Mostra il codice QR della carta davanti alla fotocamera",
+    "byPhone": "Per telefono",
+    "newCustomer": "Nuovo cliente",
+    "sheets": {
+      "phone": "Ritrova un cliente",
+      "enroll": "Nuovo cliente",
+      "card": "Carta del cliente",
+      "qr": "QR code e NFC cliente"
+    },
+    "qrButton": "QR / NFC",
+    "hintOffline": "Offline: scansiona la carta (fotocamera o lettore), il timbro partirà al ritorno della rete",
+    "hintOfflineCameraOff": "Offline: scansiona la carta (lettore), il timbro partirà al ritorno della rete",
+    "statusSending": "Invio in corso",
+    "statusOffline": "Offline",
+    "pending": {
+      "one": "{count} operazione in attesa",
+      "other": "{count} operazioni in attesa"
+    },
+    "scanOnly": "solo scansione della carta",
+    "phoneToSticker": "Iscrizione o visita: appoggia il telefono sull'adesivo NFC qui sotto"
+  },
+  "card": {
+    "unknown": "Carta sconosciuta o disattivata.",
+    "stampAdded": {
+      "one": "Timbro aggiunto",
+      "other": "{count} timbri aggiunti"
+    },
+    "pointsAdded": "+{count} {unit}",
+    "flash": "{added} · {balance} / {goal}",
+    "unlocked": "Premio sbloccato!",
+    "referral": "di cui {count} di passaparola, offerto anche a chi l'ha invitato",
+    "rewardGiven": "Premio consegnato: {reward}",
+    "voided": "Operazione annullata · {balance} / {goal}",
+    "fallbackTitle": "Carta",
+    "backToScan": "Torna alla scansione",
+    "loading": "Caricamento della carta",
+    "rewardAvailable": "Premio disponibile: {reward}",
+    "notNow": "Non ora",
+    "confirmRedeem": "Conferma la consegna",
+    "useReward": "Usa il premio",
+    "undo": "Annulla",
+    "amount": "Importo dell'acquisto (€)",
+    "amountOptional": "Importo dell'acquisto (facoltativo)",
+    "amountPlaceholder": "12,50",
+    "addPoints": "Aggiungi i punti",
+    "addStamp": {
+      "one": "+ {count} timbro",
+      "other": "+ {count} timbri"
+    },
+    "recent": "Ultime operazioni",
+    "voidedTag": "annullata",
+    "voidConfirm": "Annullare questa operazione?",
+    "no": "No",
+    "yes": "Sì",
+    "offlineNeverOpened": "Offline, e questa carta non è mai stata aperta su questo tablet: riprova al ritorno della rete.",
+    "queueFull": "{max} operazioni già in attesa: ricollega il tablet prima di continuare.",
+    "storageUnavailable": "Memoria del tablet non disponibile: operazione non salvata.",
+    "queuedStamp": "Offline: timbro salvato sul tablet, inviato appena torna la rete.",
+    "queuedPoints": "Offline: punti salvati sul tablet, inviati appena torna la rete.",
+    "queuedRemoved": "Operazione in attesa rimossa.",
+    "staleTag": "non aggiornato (offline)",
+    "staleNotice": "Offline: saldo dell'ultima visita. Il premio non può essere consegnato senza rete.",
+    "staleNoticeQueued": {
+      "one": "Offline: saldo dell'ultima visita, più {count} operazione in attesa di invio. Il premio non può essere consegnato senza rete.",
+      "other": "Offline: saldo dell'ultima visita, più {count} operazioni in attesa di invio. Il premio non può essere consegnato senza rete."
+    }
+  },
+  "enroll": {
+    "title": "Nuovo cliente",
+    "subtitle": "Iscrizione alla cassa.",
+    "firstName": "Nome",
+    "phone": "Telefono",
+    "consent": "Il cliente accetta di ricevere le offerte dell'attività sulla sua carta (chiediglielo).",
+    "submit": "Crea la carta",
+    "existing": "{name} aveva già una carta: eccola.",
+    "created": "Carta creata per {name}. Per averla nel telefono: scansionare il poster dell'attività, poi «Ho già una carta»."
+  },
+  "search": {
+    "title": "Ritrova un cliente",
+    "subtitle": "Per un cliente venuto senza telefono.",
+    "phone": "Numero di telefono del cliente",
+    "enroll": "Iscrivi",
+    "notFound": "Nessun cliente con questo numero.",
+    "submit": "Cerca"
+  },
+  "offline": {
+    "sent": {
+      "one": "{count} operazione offline inviata",
+      "other": "{count} operazioni offline inviate"
+    },
+    "rejected": {
+      "one": "{count} rifiutata dalle regole (intervallo o limite giornaliero)",
+      "other": "{count} rifiutate dalle regole (intervallo o limite giornaliero)"
+    },
+    "expired": {
+      "one": "{count} persa: sessione del dipendente scaduta",
+      "other": "{count} perse: sessione del dipendente scaduta"
+    }
+  },
+  "qr": {
+    "title": "QR code e NFC cliente",
+    "proOnly": "Il QR code cliente è incluso nel piano Pro. Il titolare può sceglierlo nella dashboard, sezione Abbonamento.",
+    "offline": "Offline: il QR code cliente ha bisogno della rete. I timbri tramite scansione della carta restano possibili.",
+    "label": "QR code da scansionare per chiedere un timbro",
+    "scan": "Scansiona con la fotocamera del tuo telefono",
+    "help": "La tua richiesta di timbro compare qui; il dipendente la conferma. Il codice cambia ogni 30 secondi (ancora {seconds} s)."
+  },
+  "requests": {
+    "label": "Richieste di timbro",
+    "count": {
+      "one": "{count} richiesta di timbro",
+      "other": "{count} richieste di timbro"
+    },
+    "stampAdded": "Timbro aggiunto per {name} · {balance} / {goal}",
+    "pointsAdded": "Punti aggiunti per {name} · {balance} / {goal}",
+    "rejected": "Richiesta di {name} rifiutata",
+    "reject": "Rifiuta",
+    "confirm": "Conferma",
+    "amountPlaceholder": "Importo (€)",
+    "amountLabel": "Importo dell'acquisto di {name}"
+  },
+  "nfc": {
+    "pill": {
+      "off": "NFC",
+      "starting": "NFC…",
+      "on": "NFC pronto",
+      "denied": "NFC negato",
+      "disabled": "NFC spento"
+    },
+    "hint": "Mostra il codice QR della carta davanti alla fotocamera o avvicina la carta NFC al retro del tablet",
+    "hintCameraOff": "Carta NFC, lettore di codici o ricerca per telefono",
+    "deniedHelp": "Accesso NFC negato: consentilo nelle impostazioni del sito (lucchetto nella barra degli indirizzi), poi tocca «NFC».",
+    "disabledHelp": "L'NFC del tablet è spento: attivalo nelle impostazioni di Android, poi tocca «NFC».",
+    "blank": "Tag NFC vuoto o illeggibile: riavvicinalo senza muoverlo.",
+    "phoneToSticker": "Niente di leggibile. Un telefono va appoggiato sull'adesivo NFC sotto lo schermo, non sul tablet; una carta NFC: riavvicinala senza muoverla.",
+    "notACard": "Questo tag NFC non è una carta fedeltà.",
+    "write": "Associa una carta NFC",
+    "writeHint": "Carta o portachiavi NFC vuoto: il cliente lo avvicina poi al tablet, al posto del codice QR.",
+    "writing": "Avvicina la carta NFC al retro del tablet e non muoverla…",
+    "written": "Carta NFC pronta: {name} può avvicinarla al tablet a ogni visita.",
+    "writeAnother": "Scrivi un'altra carta NFC",
+    "cancel": "Annulla",
+    "retry": "Riprova",
+    "errors": {
+      "denied": "Accesso NFC negato: consentilo nelle impostazioni del sito.",
+      "disabled": "L'NFC del tablet è spento: attivalo nelle impostazioni di Android.",
+      "unsupported": "Questo tablet non ha l'NFC.",
+      "io": "Carta allontanata troppo presto: riavvicinala e non muoverla.",
+      "failed": "Scrittura impossibile: il tag potrebbe essere bloccato o troppo piccolo."
+    }
+  },
+  "nfcStand": {
+    "title": "Espositore NFC",
+    "text": "I clienti appoggiano il telefono sull'adesivo NFC (iPhone o Android, senza app): un nuovo cliente ci crea la sua carta e ogni richiesta di timbro arriva qui, come con il QR code. Il tablet non può leggere un telefono da solo: attacca l'adesivo sul suo supporto, appena sotto lo schermo.",
+    "create": "Crea l'espositore NFC",
+    "write": "Scrivi l'adesivo",
+    "writeAgain": "Scrivi un altro adesivo",
+    "writing": "Avvicina l'adesivo NFC al retro del tablet e non muoverlo…",
+    "written": "Adesivo pronto: attaccalo sul supporto, appena sotto lo schermo (non sul retro del tablet, leggerebbe male le carte NFC), poi provalo con un telefono.",
+    "noWebNfc": "Questo tablet non può scrivere in NFC (serve Chrome su Android): scrivi questo link sull'adesivo con un'app NFC, per esempio NFC Tools.",
+    "copy": "Copia",
+    "copied": "Copiato",
+    "tagHint": "Adesivo NFC vuoto (NTAG213 o più grande). Il link non cambia: un adesivo rovinato si riscrive identico.",
+    "errors": {
+      "denied": "Accesso NFC negato: consentilo nelle impostazioni del sito.",
+      "disabled": "L'NFC del tablet è spento: attivalo nelle impostazioni di Android.",
+      "unsupported": "Questo tablet non ha l'NFC: scrivi il link con un'app NFC su un telefono.",
+      "io": "Adesivo allontanato troppo presto: riavvicinalo e non muoverlo.",
+      "failed": "Scrittura impossibile: l'adesivo potrebbe essere bloccato o troppo piccolo."
+    }
+  }
+}

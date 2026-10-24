@@ -1,8 +1,9 @@
 import { z } from "zod";
 import { dashboardHandler, json } from "@/lib/api/handlers";
 import { createStaff, listStaff, updateStaff } from "@/lib/dashboard/team";
+import { validationKey } from "@/lib/api/errors";
 
-const pin = z.string().regex(/^\d{4}$/, "Le PIN fait 4 chiffres");
+const pin = z.string().regex(/^\d{4}$/, validationKey("pinFormat"));
 const role = z.enum(["owner", "manager", "staff"]);
 
 export const GET = dashboardHandler(z.object({}), async (ctx) => listStaff(ctx.merchantId), { permission: "staff:manage" });

@@ -1,9 +1,10 @@
 // Équipe, boutiques et appareils (SPEC §6.4), réservés au propriétaire.
 import { randomInt } from "node:crypto";
 import { and, asc, eq, ne, sql } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { normalizePairingCode, revokeDevice } from "@/lib/auth/device";
 import { hashPin, sha256Hex, verifyPin } from "@/lib/auth/hashing";
+import { merchantPlanWithinTx, STAFF_LIMIT } from "@/lib/billing/plans";
 import { auditLogs, devices, pairingCodes, staff, stores } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 
@@ -37,7 +38,16 @@ async function lockStaffWrites(tx: Tx): Promise<void> {
 async function assertStoreExists(tx: Tx, storeId: string | null | undefined): Promise<void> {
   if (!storeId) return;
   const [store] = await tx.select({ id: stores.id }).from(stores).where(eq(stores.id, storeId));
-  if (!store) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "storeId", message: "Boutique inconnue" }] });
+  if (!store) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "storeId", message: validationKey("unknownStore") }] });
+}
+
+// Offre Essentiel : 3 employés actifs au plus (dossier initial §4). Appelée sous lockStaffWrites,
+// deux créations simultanées ne peuvent pas dépasser la limite.
+async function assertStaffLimit(tx: Tx): Promise<void> {
+  const limit = STAFF_LIMIT[await merchantPlanWithinTx(tx)];
+  if (limit === null) return;
+  const [row] = await tx.select({ count: sql<number>`count(*)::int` }).from(staff).where(eq(staff.active, true));
+  if ((row?.count ?? 0) >= limit) throw new ApiError(403, "PLAN_LIMIT_REACHED");
 }
 
 export function listStaff(merchantId: string) {
@@ -51,6 +61,7 @@ export async function createStaff(
 ) {
   return withMerchant(merchantId, async (tx) => {
     await lockStaffWrites(tx);
+    await assertStaffLimit(tx);
     await assertStoreExists(tx, input.storeId);
     await assertPinAvailable(tx, input.pin);
     const [member] = await tx
@@ -71,14 +82,15 @@ export async function updateStaff(
   return withMerchant(merchantId, async (tx) => {
     await lockStaffWrites(tx);
     const [current] = await tx.select({ active: staff.active }).from(staff).where(eq(staff.id, input.id));
-    if (!current) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: "Employé inconnu" }] });
+    if (!current) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: validationKey("unknownStaff") }] });
     await assertStoreExists(tx, input.storeId);
     const becomesActive = input.active ?? current.active;
     // Réactivation : l'ancien PIN n'est connu que haché (argon2 salé), impossible de vérifier qu'un
     // collègue ne l'a pas repris entre-temps. Un nouveau PIN est donc exigé.
     if (becomesActive && !current.active && !input.pin) {
-      throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "pin", message: "Nouveau PIN obligatoire pour réactiver" }] });
+      throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "pin", message: validationKey("pinRequiredToReactivate") }] });
     }
+    if (becomesActive && !current.active) await assertStaffLimit(tx);
     if (becomesActive && input.pin) await assertPinAvailable(tx, input.pin, input.id);
     const { id, pin, ...fields } = input;
     const [member] = await tx
@@ -132,7 +144,7 @@ export function updateStore(merchantId: string, input: StoreInput & { id: string
   return withMerchant(merchantId, async (tx) => {
     const { id, ...fields } = input;
     const [store] = await tx.update(stores).set(fields).where(eq(stores.id, id)).returning(storeColumns);
-    if (!store) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: "Boutique inconnue" }] });
+    if (!store) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: validationKey("unknownStore") }] });
     return store;
   });
 }
@@ -160,7 +172,7 @@ export function listDevices(merchantId: string) {
 export async function updateDevice(merchantId: string, input: { id: string; label?: string; revoked?: true }, userId: string) {
   return withMerchant(merchantId, async (tx) => {
     const [device] = await tx.select({ id: devices.id }).from(devices).where(eq(devices.id, input.id));
-    if (!device) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: "Appareil inconnu" }] });
+    if (!device) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "id", message: validationKey("unknownDevice") }] });
     if (input.label !== undefined) await tx.update(devices).set({ label: input.label }).where(eq(devices.id, input.id));
     if (input.revoked) await revokeDevice(tx, input.id, `owner:${userId}`);
     return { ok: true };
@@ -192,30 +204,32 @@ export async function createPairingCode(merchantId: string, storeId: string, use
 // ---------------------------------------------------------------------
 // Activité des employés : tampons donnés sur N jours, alerte au-delà de 3 × la moyenne des autres
 // ---------------------------------------------------------------------
-export async function staffActivity(merchantId: string, days: number) {
-  return withMerchant(merchantId, async (tx) => {
-    // Sous-requêtes corrélées écrites en SQL : Drizzle n'y préfixe pas les colonnes par leur table.
-    const rows = await tx.execute<{ id: string; name: string; role: StaffRole; earns: number; voids: number }>(sql`
-      SELECT s.id, s.name, s.role,
-        (SELECT count(*) FROM transactions t
-          WHERE t.staff_id = s.id AND t.type = 'earn' AND t.method <> 'enroll' AND t.voided_at IS NULL
-            AND t.created_at >= now() - make_interval(days => ${days}))::int AS earns,
-        (SELECT count(*) FROM transactions t
-          WHERE t.voided_by = s.id AND t.voided_at >= now() - make_interval(days => ${days}))::int AS voids
-      FROM staff s
-      WHERE s.active
-      ORDER BY s.name`);
-    // Chacun est comparé à la moyenne des AUTRES employés actifs : en l'incluant dans la moyenne,
-    // l'alerte serait impossible dans une équipe de 3 personnes ou moins (e > 3·(e+o)/n exige n > 3).
-    const total = rows.reduce((sum, r) => sum + r.earns, 0);
-    const average = rows.length > 0 ? total / rows.length : 0;
-    return {
-      days,
-      average: Math.round(average * 10) / 10,
-      staff: rows.map((r) => {
-        const othersAverage = rows.length > 1 ? (total - r.earns) / (rows.length - 1) : 0;
-        return { ...r, othersAverage: Math.round(othersAverage * 10) / 10, alert: othersAverage > 0 && r.earns > 3 * othersAverage };
-      }),
-    };
-  });
+export function staffActivity(merchantId: string, days: number) {
+  return withMerchant(merchantId, (tx) => staffActivityWithinTx(tx, days));
+}
+
+export async function staffActivityWithinTx(tx: Tx, days: number) {
+  // Sous-requêtes corrélées écrites en SQL : Drizzle n'y préfixe pas les colonnes par leur table.
+  const rows = await tx.execute<{ id: string; name: string; role: StaffRole; earns: number; voids: number }>(sql`
+    SELECT s.id, s.name, s.role,
+      (SELECT count(*) FROM transactions t
+        WHERE t.staff_id = s.id AND t.type = 'earn' AND t.method NOT IN ('enroll', 'referral') AND t.voided_at IS NULL
+          AND t.created_at >= now() - make_interval(days => ${days}))::int AS earns,
+      (SELECT count(*) FROM transactions t
+        WHERE t.voided_by = s.id AND t.voided_at >= now() - make_interval(days => ${days}))::int AS voids
+    FROM staff s
+    WHERE s.active
+    ORDER BY s.name`);
+  // Chacun est comparé à la moyenne des AUTRES employés actifs : en l'incluant dans la moyenne,
+  // l'alerte serait impossible dans une équipe de 3 personnes ou moins (e > 3·(e+o)/n exige n > 3).
+  const total = rows.reduce((sum, r) => sum + r.earns, 0);
+  const average = rows.length > 0 ? total / rows.length : 0;
+  return {
+    days,
+    average: Math.round(average * 10) / 10,
+    staff: rows.map((r) => {
+      const othersAverage = rows.length > 1 ? (total - r.earns) / (rows.length - 1) : 0;
+      return { ...r, othersAverage: Math.round(othersAverage * 10) / 10, alert: othersAverage > 0 && r.earns > 3 * othersAverage };
+    }),
+  };
 }

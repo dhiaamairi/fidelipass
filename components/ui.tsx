@@ -1,6 +1,6 @@
 // Composants d'interface communs, dans l'esprit des contrôles d'Apple (skill apple-design) :
 // retour visuel dès l'appui, cibles d'au moins 44 px, états lisibles, mouvements doux.
-import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
+import type { ButtonHTMLAttributes, InputHTMLAttributes, ReactNode, Ref, SelectHTMLAttributes, TextareaHTMLAttributes } from "react";
 import { CheckCircleIcon, ExclamationCircleIcon, ExclamationTriangleIcon, InfoCircleIcon } from "./icons";
 
 type Variant = "primary" | "secondary" | "ghost" | "danger";
@@ -98,7 +98,7 @@ export function Select({ className = "", children, ...props }: SelectHTMLAttribu
   );
 }
 
-export function TextArea({ className = "", ...props }: TextareaHTMLAttributes<HTMLTextAreaElement>) {
+export function TextArea({ className = "", ...props }: TextareaHTMLAttributes<HTMLTextAreaElement> & { ref?: Ref<HTMLTextAreaElement> }) {
   return <textarea {...props} className={`px-4 py-3 ${CONTROL} ${controlState(false)} ${className}`} />;
 }
 
@@ -184,14 +184,8 @@ export function Skeleton({ className = "" }: { className?: string }) {
   return <span aria-hidden className={`block animate-pulse rounded-lg bg-fill motion-reduce:animate-none ${className}`} />;
 }
 
-export function PageSpinner({ label = "Chargement…" }: { label?: string }) {
-  return (
-    <div className="flex flex-1 items-center justify-center gap-3 p-10 text-muted" role="status">
-      <Spinner className="size-5" />
-      <span>{label}</span>
-    </div>
-  );
-}
+// Chargement d'une page entière : composant client (libellé traduit), utilisable partout.
+export { PageSpinner } from "./page-spinner";
 
 // Écran sans contenu (introuvable, supprimé, erreur) : dit où l'on est et propose une sortie.
 export function EmptyState({

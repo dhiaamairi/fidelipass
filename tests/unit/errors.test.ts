@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { z } from "zod";
 import { ApiError, ERROR_STATUS, toErrorResponse } from "@/lib/api/errors";
 import { bearerToken, clientIp } from "@/lib/api/request";
-import messages from "@/messages/fr.json";
+import { validationKey } from "@/lib/i18n/keys";
+import messages from "@/messages/fr/errors.json";
 
 afterEach(() => {
   vi.restoreAllMocks();
@@ -10,7 +11,7 @@ afterEach(() => {
 
 describe("codes d'erreur (SPEC §3)", () => {
   it("chaque code a un message français, et inversement", () => {
-    expect(Object.keys(messages.errors).sort()).toEqual(Object.keys(ERROR_STATUS).sort());
+    expect(Object.keys(messages).sort()).toEqual(Object.keys(ERROR_STATUS).sort());
   });
 
   it("répond au format unique avec Retry-After quand il est fourni", async () => {
@@ -18,8 +19,26 @@ describe("codes d'erreur (SPEC §3)", () => {
     expect(response.status).toBe(409);
     expect(response.headers.get("Retry-After")).toBe("5400");
     expect(await response.json()).toEqual({
-      error: { code: "COOLDOWN_ACTIVE", message: messages.errors.COOLDOWN_ACTIVE, retryAfter: 5400 },
+      error: { code: "COOLDOWN_ACTIVE", message: messages.COOLDOWN_ACTIVE, retryAfter: 5400 },
     });
+  });
+
+  it("répond dans la langue de la requête, champs fautifs compris", async () => {
+    const error = new ApiError(400, "INVALID_INPUT", {
+      fields: [
+        { path: "phone", message: validationKey("phone") },
+        { path: "data", message: validationKey("imageTooHeavy", { max: 512 }) },
+      ],
+    });
+    const de = await toErrorResponse(error, "de").json();
+    expect(de.error.message).toBe("Ungültige Daten");
+    expect(de.error.fields).toEqual([
+      { path: "phone", message: "Ungültige Nummer" },
+      { path: "data", message: "Bild zu groß (höchstens 512 KB)" },
+    ]);
+    const fr = await toErrorResponse(error).json();
+    expect(fr.error.fields[0].message).toBe("Numéro invalide");
+    expect((await toErrorResponse(new ApiError(409, "COOLDOWN_ACTIVE"), "nl").json()).error.message).toBe("Er is onlangs al een stempel gegeven");
   });
 
   it("une erreur inattendue devient 500 INTERNAL_ERROR, sans détail renvoyé au client", async () => {

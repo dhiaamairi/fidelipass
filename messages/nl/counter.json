@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "title": "Kassa"
+  },
+  "brand": "FidéliPass · Kassa",
+  "activate": {
+    "title": "Dit apparaat activeren",
+    "body": "Open in je dashboard \"Apparaten\", maak een koppelcode aan en voer hem hier in.",
+    "code": "Koppelcode",
+    "deviceName": "Naam van het apparaat",
+    "deviceNameHint": "Optioneel, bijvoorbeeld \"Kassa\" of \"Tablet achteraan\".",
+    "submit": "Activeren"
+  },
+  "camera": {
+    "unavailable": "Camera niet beschikbaar: geef toegang tot de camera of zoek de klant op telefoonnummer."
+  },
+  "pin": {
+    "title": "Voer je code in",
+    "typed": "{n} van 4 cijfers ingevoerd",
+    "delete": "Wissen",
+    "refused": "{message}. {attempts}.",
+    "attemptsLeft": {
+      "one": "Nog {count} poging",
+      "other": "Nog {count} pogingen"
+    },
+    "lastAttempt": "Laatste poging voor blokkering"
+  },
+  "stage": {
+    "label": "Kassa",
+    "switch": "Wisselen",
+    "switchStaff": "Medewerker wisselen",
+    "notACard": "Deze QR-code is geen klantenkaart.",
+    "hintCameraOff": "Handscanner, of zoeken op telefoon",
+    "hint": "Houd de QR-code van de kaart voor de camera",
+    "byPhone": "Op telefoon",
+    "newCustomer": "Nieuwe klant",
+    "sheets": {
+      "phone": "Een klant terugvinden",
+      "enroll": "Nieuwe klant",
+      "card": "Kaart van de klant",
+      "qr": "Klant-QR-code en NFC"
+    },
+    "qrButton": "QR / NFC",
+    "hintOffline": "Offline: scan de kaart (camera of handscanner), de stempel gaat weg zodra het netwerk terug is",
+    "hintOfflineCameraOff": "Offline: scan de kaart (handscanner), de stempel gaat weg zodra het netwerk terug is",
+    "statusSending": "Bezig met verzenden",
+    "statusOffline": "Offline",
+    "pending": {
+      "one": "{count} handeling in de wachtrij",
+      "other": "{count} handelingen in de wachtrij"
+    },
+    "scanOnly": "alleen kaart scannen",
+    "phoneToSticker": "Inschrijven of bezoek registreren: houd je telefoon tegen de NFC-sticker hieronder"
+  },
+  "card": {
+    "unknown": "Onbekende of gedeactiveerde kaart.",
+    "stampAdded": {
+      "one": "Stempel toegevoegd",
+      "other": "{count} stempels toegevoegd"
+    },
+    "pointsAdded": "+{count} {unit}",
+    "flash": "{added} · {balance} / {goal}",
+    "unlocked": "Beloning vrijgespeeld!",
+    "referral": "waarvan {count} doorverwijzingsbonus, ook voor wie hem uitnodigde",
+    "rewardGiven": "Beloning overhandigd: {reward}",
+    "voided": "Handeling geannuleerd · {balance} / {goal}",
+    "fallbackTitle": "Kaart",
+    "backToScan": "Terug naar scannen",
+    "loading": "Kaart laden",
+    "rewardAvailable": "Beloning beschikbaar: {reward}",
+    "notNow": "Niet nu",
+    "confirmRedeem": "Overhandiging bevestigen",
+    "useReward": "Beloning gebruiken",
+    "undo": "Ongedaan maken",
+    "amount": "Aankoopbedrag (€)",
+    "amountOptional": "Aankoopbedrag (optioneel)",
+    "amountPlaceholder": "12,50",
+    "addPoints": "Punten toevoegen",
+    "addStamp": {
+      "one": "+ {count} stempel",
+      "other": "+ {count} stempels"
+    },
+    "recent": "Laatste handelingen",
+    "voidedTag": "geannuleerd",
+    "voidConfirm": "Deze handeling annuleren?",
+    "no": "Nee",
+    "yes": "Ja",
+    "offlineNeverOpened": "Offline, en deze kaart is nooit op deze tablet geopend: probeer het opnieuw zodra het netwerk terug is.",
+    "queueFull": "Al {max} handelingen in de wachtrij: verbind de tablet opnieuw voordat je verdergaat.",
+    "storageUnavailable": "Opslag van de tablet niet beschikbaar: handeling niet bewaard.",
+    "queuedStamp": "Offline: stempel bewaard op de tablet, verstuurd zodra het netwerk terug is.",
+    "queuedPoints": "Offline: punten bewaard op de tablet, verstuurd zodra het netwerk terug is.",
+    "queuedRemoved": "Wachtende handeling verwijderd.",
+    "staleTag": "niet bijgewerkt (offline)",
+    "staleNotice": "Offline: saldo van het laatste bezoek. De beloning kan zonder netwerk niet worden gegeven.",
+    "staleNoticeQueued": {
+      "one": "Offline: saldo van het laatste bezoek, plus {count} handeling die nog verstuurd moet worden. De beloning kan zonder netwerk niet worden gegeven.",
+      "other": "Offline: saldo van het laatste bezoek, plus {count} handelingen die nog verstuurd moeten worden. De beloning kan zonder netwerk niet worden gegeven."
+    }
+  },
+  "enroll": {
+    "title": "Nieuwe klant",
+    "subtitle": "Inschrijving aan de kassa.",
+    "firstName": "Voornaam",
+    "phone": "Telefoon",
+    "consent": "De klant wil de aanbiedingen van de zaak op zijn kaart ontvangen (vraag het hem).",
+    "submit": "Kaart aanmaken",
+    "existing": "{name} had al een kaart: hier is hij.",
+    "created": "Kaart aangemaakt voor {name}. Om hem op de telefoon te krijgen: de affiche van de zaak scannen, dan \"Ik heb al een kaart\"."
+  },
+  "search": {
+    "title": "Een klant terugvinden",
+    "subtitle": "Voor een klant die zonder telefoon is gekomen.",
+    "phone": "Telefoonnummer van de klant",
+    "enroll": "Inschrijven",
+    "notFound": "Geen klant met dit nummer.",
+    "submit": "Zoeken"
+  },
+  "offline": {
+    "sent": {
+      "one": "{count} offline handeling verstuurd",
+      "other": "{count} offline handelingen verstuurd"
+    },
+    "rejected": {
+      "one": "{count} geweigerd door de regels (wachttijd of daglimiet)",
+      "other": "{count} geweigerd door de regels (wachttijd of daglimiet)"
+    },
+    "expired": {
+      "one": "{count} verloren: sessie van de medewerker verlopen",
+      "other": "{count} verloren: sessie van de medewerker verlopen"
+    }
+  },
+  "qr": {
+    "title": "Klant-QR-code en NFC",
+    "proOnly": "De klant-QR-code zit in het Pro-abonnement. De eigenaar kan het kiezen in het dashboard, onder Abonnement.",
+    "offline": "Offline: de klant-QR-code heeft het netwerk nodig. Stempels door de kaart te scannen blijven mogelijk.",
+    "label": "QR-code om te scannen om een stempel aan te vragen",
+    "scan": "Scan met de camera van je telefoon",
+    "help": "Je stempelverzoek verschijnt hier; de medewerker keurt het goed. De code verandert elke 30 seconden (nog {seconds} s)."
+  },
+  "requests": {
+    "label": "Stempelverzoeken",
+    "count": {
+      "one": "{count} stempelverzoek",
+      "other": "{count} stempelverzoeken"
+    },
+    "stampAdded": "Stempel toegevoegd voor {name} · {balance} / {goal}",
+    "pointsAdded": "Punten toegevoegd voor {name} · {balance} / {goal}",
+    "rejected": "Verzoek van {name} geweigerd",
+    "reject": "Weigeren",
+    "confirm": "Goedkeuren",
+    "amountPlaceholder": "Bedrag (€)",
+    "amountLabel": "Aankoopbedrag van {name}"
+  },
+  "nfc": {
+    "pill": {
+      "off": "NFC",
+      "starting": "NFC…",
+      "on": "NFC klaar",
+      "denied": "NFC geblokkeerd",
+      "disabled": "NFC uit"
+    },
+    "hint": "Houd de QR-code van de kaart voor de camera of de NFC-kaart tegen de achterkant van de tablet",
+    "hintCameraOff": "NFC-kaart, handscanner of zoeken op telefoon",
+    "deniedHelp": "NFC-toegang geblokkeerd: sta het toe in de site-instellingen (slotje in de adresbalk) en tik dan op „NFC”.",
+    "disabledHelp": "NFC staat uit op de tablet: zet het aan in de Android-instellingen en tik dan op „NFC”.",
+    "blank": "Lege of onleesbare NFC-tag: houd hem opnieuw stil tegen de tablet.",
+    "phoneToSticker": "Niets leesbaar. Een telefoon houd je tegen de NFC-sticker onder het scherm, niet tegen de tablet; een NFC-kaart: houd hem opnieuw stil tegen de tablet.",
+    "notACard": "Deze NFC-tag is geen klantenkaart.",
+    "write": "NFC-kaart koppelen",
+    "writeHint": "Lege NFC-kaart of sleutelhanger: de klant houdt hem daarna tegen de tablet in plaats van de QR-code te tonen.",
+    "writing": "Houd de NFC-kaart tegen de achterkant van de tablet en beweeg niet…",
+    "written": "NFC-kaart klaar: {name} kan hem bij elk bezoek tegen de tablet houden.",
+    "writeAnother": "Nog een NFC-kaart schrijven",
+    "cancel": "Annuleren",
+    "retry": "Opnieuw proberen",
+    "errors": {
+      "denied": "NFC-toegang geblokkeerd: sta het toe in de site-instellingen.",
+      "disabled": "NFC staat uit op de tablet: zet het aan in de Android-instellingen.",
+      "unsupported": "Deze tablet heeft geen NFC.",
+      "io": "Kaart te vroeg weggehaald: houd hem opnieuw stil tegen de tablet.",
+      "failed": "Schrijven mislukt: de tag is misschien vergrendeld of te klein."
+    }
+  },
+  "nfcStand": {
+    "title": "NFC-standaard",
+    "text": "Klanten houden hun telefoon tegen de NFC-sticker (iPhone of Android, zonder app): een nieuwe klant maakt er zijn kaart aan, en elk stempelverzoek komt hier binnen, net als met de QR-code. De tablet kan zelf geen telefoon lezen: plak de sticker op de houder, net onder het scherm.",
+    "create": "De NFC-standaard aanmaken",
+    "write": "Sticker beschrijven",
+    "writeAgain": "Nog een sticker beschrijven",
+    "writing": "Houd de NFC-sticker tegen de achterkant van de tablet en beweeg niet…",
+    "written": "Sticker klaar: plak hem op de houder, net onder het scherm (niet op de achterkant van de tablet, die leest NFC-kaarten dan slecht), en test hem daarna met een telefoon.",
+    "noWebNfc": "Deze tablet kan geen NFC schrijven (daarvoor is Chrome op Android nodig): schrijf deze link op de sticker met een NFC-app, bijvoorbeeld NFC Tools.",
+    "copy": "Kopiëren",
+    "copied": "Gekopieerd",
+    "tagHint": "Lege NFC-sticker (NTAG213 of groter). De link verandert nooit: een beschadigde sticker schrijf je identiek opnieuw.",
+    "errors": {
+      "denied": "NFC-toegang geblokkeerd: sta het toe in de site-instellingen.",
+      "disabled": "NFC staat uit op de tablet: zet het aan in de Android-instellingen.",
+      "unsupported": "Deze tablet heeft geen NFC: schrijf de link met een NFC-app op een telefoon.",
+      "io": "Sticker te vroeg weggehaald: houd hem opnieuw stil tegen de tablet.",
+      "failed": "Schrijven mislukt: de sticker is misschien vergrendeld of te klein."
+    }
+  }
+}

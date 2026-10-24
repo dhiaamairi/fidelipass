@@ -5,13 +5,15 @@ import { phoneInputSchema, slugSchema } from "@/lib/api/schemas";
 import { sendRecoveryCode } from "@/lib/auth/otp";
 import { dispatchOutboxSoon } from "@/lib/outbox/dispatch";
 
-const schema = z.object({ slug: slugSchema, phone: phoneInputSchema });
+// channel « sms » : le client préfère le SMS (pas accès à sa boîte mail) ; sinon e-mail s'il en a un.
+const schema = z.object({ slug: slugSchema, phone: phoneInputSchema, channel: z.enum(["auto", "sms"]).default("auto") });
 
-// Même réponse que le numéro soit client ou non (seuls les clients reçoivent un SMS).
+// Même réponse que le numéro soit client ou non (seuls les clients reçoivent un code), et quel que
+// soit le moyen d'envoi.
 export const POST = publicHandler(
   schema,
-  async (_ctx, input) => {
-    await sendRecoveryCode(input.slug, input.phone);
+  async (ctx, input) => {
+    await sendRecoveryCode(input.slug, input.phone, ctx.locale, input.channel);
     after(dispatchOutboxSoon);
     return { status: "sent" };
   },

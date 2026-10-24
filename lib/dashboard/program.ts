@@ -6,6 +6,7 @@ import { parseCardDesign, type CardDesign } from "@/lib/card-design/schema";
 import { assertDesignMedia } from "@/lib/dashboard/media";
 import { auditLogs, programs } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
+import { parseBonusRules, type BonusRule } from "@/lib/loyalty/bonus";
 import { notifyProgramChanged } from "@/lib/loyalty/programs";
 
 const programColumns = {
@@ -15,10 +16,14 @@ const programColumns = {
   goal: programs.goal,
   pointsPerUnit: programs.pointsPerUnit,
   welcomeStamps: programs.welcomeStamps,
+  referralEnabled: programs.referralEnabled,
+  referralBonus: programs.referralBonus,
+  askAmount: programs.askAmount,
   cooldownMinutes: programs.cooldownMinutes,
   maxPerDay: programs.maxPerDay,
   rewardLabel: programs.rewardLabel,
   design: programs.design,
+  bonusRules: programs.bonusRules,
 };
 
 async function activeProgramId(tx: Tx): Promise<string> {
@@ -32,9 +37,10 @@ async function activeProgramId(tx: Tx): Promise<string> {
   return program.id;
 }
 
-// Le design est toujours renvoyé complet et au format actuel (v2), même s'il a été stocké avant.
-function withParsedDesign<T extends { design: unknown }>(program: T | undefined) {
-  return program && { ...program, design: parseCardDesign(program.design) };
+// Le design est toujours renvoyé complet et au format actuel (v2), même s'il a été stocké avant ;
+// les règles bonus illisibles sont écartées.
+function withParsedDesign<T extends { design: unknown; bonusRules: unknown }>(program: T | undefined) {
+  return program && { ...program, design: parseCardDesign(program.design), bonusRules: parseBonusRules(program.bonusRules) };
 }
 
 export async function getProgram(merchantId: string) {
@@ -49,10 +55,14 @@ export type ProgramChanges = Partial<{
   goal: number;
   pointsPerUnit: string;
   welcomeStamps: number;
+  referralEnabled: boolean;
+  referralBonus: number;
+  askAmount: boolean;
   cooldownMinutes: number;
   maxPerDay: number;
   rewardLabel: string;
   design: CardDesign;
+  bonusRules: BonusRule[];
 }>;
 
 // Le type (tampons/points) ne change pas : les cartes en cours deviendraient incohérentes.
@@ -61,8 +71,8 @@ export async function updateProgram(merchantId: string, changes: ProgramChanges,
     const id = await activeProgramId(tx);
     if (changes.design) await assertDesignMedia(tx, changes.design);
     const [program] = await tx.update(programs).set(changes).where(eq(programs.id, id)).returning(programColumns);
-    // Nom, design ou récompense : visibles sur les cartes déjà installées, qui sont donc toutes rafraîchies.
-    const visible = changes.design !== undefined || changes.name !== undefined || changes.rewardLabel !== undefined;
+    // Nom, design, récompense ou bonus : visibles sur les cartes déjà installées, toutes rafraîchies.
+    const visible = changes.design !== undefined || changes.name !== undefined || changes.rewardLabel !== undefined || changes.bonusRules !== undefined;
     await notifyProgramChanged(tx, id, { refreshCards: visible });
     await tx.insert(auditLogs).values({
       merchantId,

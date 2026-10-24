@@ -70,8 +70,31 @@ Symptômes : Stripe → Developers → Webhooks affiche des échecs ; abonnement
 
 ## 5. Restauration d'une sauvegarde
 
-Supabase fait des sauvegardes quotidiennes (et la restauration à un instant donné avec l'option
-PITR). Tester une restauration **une fois par mois** sur un projet séparé.
+Plan gratuit de Supabase : **pas de sauvegarde côté Supabase**. Le workflow
+`.github/workflows/backup.yml` copie la base chaque nuit (tables, RLS, journal des migrations,
+comptes `auth.users`/`auth.identities`), chiffrée avec une clé GPG, et la garde 30 jours
+(GitHub → Actions → « Sauvegarde de la base » → artefact). Au plan Supabase Pro, les sauvegardes
+quotidiennes de Supabase (et PITR en option) s'ajoutent à celles-ci. Tester une restauration
+**une fois par mois** sur un projet séparé.
+
+Mise en place (une fois) :
+- variable GitHub `BACKUP_GPG_PUBLIC_KEY` = clé publique GPG (déjà posée) ; la clé privée est
+  dans le fichier `fidelipass-sauvegardes-cle-privee.asc` remis au propriétaire, à garder hors
+  de l'ordinateur (clé USB + gestionnaire de mots de passe) : sans elle, les sauvegardes sont
+  illisibles ;
+- secret GitHub `BACKUP_DATABASE_URL` = Supabase → Connect → « Session pooler » (port 5432),
+  avec le mot de passe de la base ; les connexions directes (IPv6) ne passent pas depuis GitHub ;
+- lancer une première fois à la main (Actions → « Sauvegarde de la base » → Run workflow).
+
+Lire une sauvegarde (Git Bash) :
+
+```bash
+gpg --import fidelipass-sauvegardes-cle-privee.asc
+gpg --output fidelipass.tar --decrypt fidelipass-AAAA-MM-JJTHHMMZ.tar.gpg
+tar -xf fidelipass.tar    # app.dump (schémas public + drizzle) et auth.dump (comptes)
+pg_restore --no-owner --no-privileges --dbname "$NOUVELLE_BASE" app.dump
+pg_restore --data-only --dbname "$NOUVELLE_BASE" auth.dump
+```
 
 1. Restaurer d'abord sur un **nouveau projet** Supabase, jamais directement sur la production.
 2. Appliquer les migrations manquantes : `npm run db:migrate`, puis `npm run db:app-role`.

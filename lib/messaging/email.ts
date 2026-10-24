@@ -1,20 +1,21 @@
 // Envoi des emails au patron (appelé uniquement par l'outbox). Fournisseur : Brevo, comme les SMS
 // (POST /v3/smtp/email). Sans clé en développement : l'email est affiché dans le terminal.
+import { translator } from "@/lib/i18n/catalog";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import type { Catalog } from "@/lib/i18n/types";
 import { logInfo } from "@/lib/log";
 import { PermanentOutboxError } from "@/lib/outbox/errors";
-import messages from "@/messages/fr.json";
 
 const BREVO_EMAIL_URL = "https://api.brevo.com/v3/smtp/email";
-export type EmailTemplate = keyof typeof messages.email;
+export type EmailTemplate = keyof Catalog["notifications"]["email"];
 
-function fill(template: string, vars: Record<string, string>): string {
-  return template.replace(/\{(\w+)\}/g, (match, key: string) => vars[key] ?? match);
-}
-
-export function renderEmail(template: string, vars: Record<string, string>): { subject: string; text: string } {
-  if (!Object.hasOwn(messages.email, template)) throw new PermanentOutboxError(`gabarit email inconnu : ${template}`);
-  const { subject, text } = messages.email[template as EmailTemplate];
-  return { subject: fill(subject, vars), text: fill(text, vars) };
+// Langue du commerce (merchants.locale), fixée au moment de la mise en file.
+export function renderEmail(template: string, vars: Record<string, string>, locale: Locale = DEFAULT_LOCALE): { subject: string; text: string } {
+  const t = translator(locale, "notifications");
+  const subject = t.dynamic(`email.${template}.subject`, vars);
+  const text = t.dynamic(`email.${template}.text`, vars);
+  if (subject === undefined || text === undefined) throw new PermanentOutboxError(`gabarit email inconnu : ${template}`);
+  return { subject, text };
 }
 
 // « FidéliPass <bonjour@exemple.fr> » → { name, email }

@@ -1,0 +1,179 @@
+{
+  "card": {
+    "stamps": "Stempels",
+    "points": "Punten",
+    "units": {
+      "stamps": {
+        "one": "stempel",
+        "other": "stempels"
+      },
+      "points": {
+        "one": "punt",
+        "other": "punten"
+      }
+    },
+    "countUnit": "{count} {unit}",
+    "rewardReady": "Beloning klaar",
+    "noneYet": "Nog geen",
+    "available": {
+      "one": "{count} beschikbaar",
+      "other": "{count} beschikbaar"
+    },
+    "fields": {
+      "firstName": "Voornaam",
+      "reward": "Beloning",
+      "remaining": "Tot de beloning",
+      "rewardsAvailable": "Beloningen",
+      "custom": "Info"
+    },
+    "progress": "{balance} {unit} van {goal}",
+    "qrLabel": "QR-code van je kaart, toon hem aan de kassa",
+    "showAtCounter": "Toon aan de kassa"
+  },
+  "api": {
+    "network": "Geen verbinding. Controleer je netwerk en probeer het opnieuw.",
+    "unexpected": "Onverwachte fout, probeer het opnieuw.",
+    "retryIn": "{message} (probeer het over {delay} opnieuw)."
+  },
+  "delay": {
+    "seconds": "{n} s",
+    "minutes": "{n} min",
+    "hours": "{h} u",
+    "hoursMinutes": "{h} u {m} min"
+  },
+  "language": {
+    "label": "Taal",
+    "current": "Taal: {name}"
+  },
+  "meta": {
+    "description": "De klantenkaart in de telefoon van je klanten, zonder app te installeren."
+  },
+  "site": {
+    "merchantArea": "Ondernemersruimte",
+    "tagline": "FidéliPass · klantenkaarten gehost in Europa",
+    "usefulLinks": "Nuttige links",
+    "privacy": "Privacy",
+    "counter": "Kassa",
+    "close": "Sluiten"
+  },
+  "notFound": {
+    "title": "Pagina niet gevonden",
+    "home": "FidéliPass-startpagina",
+    "body": "De link is misschien onvolledig. Scan de QR-code van de zaak opnieuw om je klantenkaart terug te vinden."
+  },
+  "error": {
+    "title": "Er is iets misgegaan",
+    "retry": "Opnieuw proberen",
+    "home": "FidéliPass-startpagina",
+    "body": "Probeer het zo meteen opnieuw.",
+    "reference": "Referentie voor de support:"
+  },
+  "loading": "Laden…",
+  "validation": {
+    "firstNameRequired": "Voornaam verplicht",
+    "max50": "Maximaal 50 tekens",
+    "firstNameChars": "Alleen letters, spaties, apostroffen en koppeltekens",
+    "phoneRequired": "Nummer verplicht",
+    "digitsOnly": "Alleen cijfers",
+    "phoneIncomplete": "Onvolledig nummer",
+    "phoneTooLong": "Nummer te lang",
+    "emailRequired": "Adres verplicht",
+    "emailIncomplete": "Onvolledig e-mailadres",
+    "pin": "4 cijfers",
+    "range": "Tussen {min} en {max}"
+  },
+  "labels": {
+    "remaining": "Nog {count} {unit} tot: {reward}",
+    "rewardNow": "{reward}: tijd om ervan te genieten!",
+    "opRedeem": "Beloning gebruikt",
+    "opEarn": "{sign}{count} {unit}",
+    "opAdjust": "Correctie {sign}{count} {unit}",
+    "justNow": "zojuist",
+    "minutesAgo": "{n} min geleden",
+    "roles": {
+      "owner": "Eigenaar",
+      "manager": "Manager",
+      "staff": "Medewerker"
+    },
+    "plans": {
+      "essential": "Essentieel",
+      "pro": "Pro"
+    },
+    "noSubscription": "Nog geen abonnement",
+    "subscriptionStatus": {
+      "trialing": "gratis proefperiode",
+      "active": "actief",
+      "past_due": "betaling mislukt",
+      "paused": "gepauzeerd",
+      "canceled": "opgezegd"
+    },
+    "planStatus": "{plan} · {status}",
+    "neverVisited": "Nooit geweest",
+    "today": "Vandaag",
+    "yesterday": "Gisteren",
+    "daysAgo": {
+      "one": "{count} dag geleden",
+      "other": "{count} dagen geleden"
+    }
+  },
+  "offers": {
+    "pitch": {
+      "essential": "De digitale klantenkaart, gewoon eenvoudig.",
+      "pro": "Om je klanten terug te laten komen, automatisch."
+    },
+    "unlimited": "Onbeperkt",
+    "features": {
+      "wallet": "Kaart in Apple Wallet, Google Wallet en op het web",
+      "counter": "Kassa: scannen, zoeken op telefoon, pincode per medewerker",
+      "poster": "QR-poster voor aanmelding, kaarteditor",
+      "bonus": "Bonusregels (dubbele stempel)",
+      "messages": "Welkomst- en beloningsberichten",
+      "stats": "Statistieken en geschiedenis",
+      "staff": "Medewerkers",
+      "segments": "Klantgroepen (trouw, risico…)",
+      "campaigns": "Campagnes (2 per week)",
+      "automations": "Automatiseringen: bijna zover, verjaardag, herinnering",
+      "alerts": "Beveiligingsmeldingen",
+      "checkin": "QR-code of NFC-standaard aan de kassa: de klant scant of tikt, de medewerker keurt goed"
+    },
+    "highlights": {
+      "essential": {
+        "intro": "Inbegrepen:",
+        "items": {
+          "customers": "Onbeperkt klanten en kaarten",
+          "wallet": "Kaart in Apple Wallet, Google Wallet of op het web, zonder app",
+          "counter": "Kassa op tablet of telefoon, een pincode per medewerker, ook zonder internet",
+          "editor": "Kaarteditor en QR-poster om af te drukken",
+          "bonus": "Dubbele stempel op bepaalde dagen of uren",
+          "messages": "Welkomst- en beloningsberichten",
+          "stats": "Statistieken, geschiedenis en elke maandag een rapport",
+          "staff": "Tot {count} medewerkers"
+        }
+      },
+      "pro": {
+        "intro": "Alles van Essentieel, plus:",
+        "items": {
+          "campaigns": "Campagnes: 2 berichten per week op de kaart van je klanten",
+          "automations": "Automatiseringen: „bijna zover”, verjaardag, herinnering aan afwezigen",
+          "segments": "Klantgroepen: trouw, risico, bijna een beloning…",
+          "alerts": "Beveiligingsmeldingen: stempels aan de lopende band, afwijkende medewerker, geblokkeerde tablet",
+          "checkin": "QR-code aan de kassa die elke 30 s verandert, of NFC-standaard: de klant scant of tikt, de medewerker keurt goed",
+          "staff": "Onbeperkt medewerkers"
+        }
+      }
+    }
+  },
+  "bonus": {
+    "double": "Dubbele stempel",
+    "triple": "Driedubbele stempel",
+    "points": "Punten × {multiplier}",
+    "everyDay": "elke dag",
+    "days": "op {days}",
+    "rule": "{name} {days}",
+    "ruleHours": "{name} {days} van {from} tot {to}",
+    "hour": "{h}:00",
+    "hourMinutes": "{h}:{m}",
+    "activeUntil": "{name} tot {until}",
+    "activeToday": "{name} vandaag"
+  }
+}

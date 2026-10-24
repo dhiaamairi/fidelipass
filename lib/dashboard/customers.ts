@@ -1,11 +1,15 @@
 // Clients du commerce vus par le patron (SPEC §6.4). Le patron est responsable du traitement :
 // il voit les numéros (fiche, export), mais la liste ne les affiche que masqués.
 import { and, desc, eq, ilike, isNull, lt, or, sql, type SQL } from "drizzle-orm";
-import { ApiError } from "@/lib/api/errors";
+import { translator } from "@/lib/i18n/catalog";
+import { DEFAULT_LOCALE, type Locale } from "@/lib/i18n/config";
+import { ApiError, validationKey } from "@/lib/api/errors";
 import { auditLogs, cards, customers, merchants, staff, transactions } from "@/lib/db/schema";
-import { withMerchant } from "@/lib/db/tenant";
+import { merchantPlanWithinTx, planHas } from "@/lib/billing/plans";
+import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { adjust, type OperationResult } from "@/lib/loyalty/transactions";
 import { normalizePhone } from "@/lib/phone";
+import { audienceCondition, SEGMENTS, type Segment } from "./segments";
 
 export function maskPhone(e164: string): string {
   return e164.length > 6 ? `${e164.slice(0, 4)}${"•".repeat(e164.length - 6)}${e164.slice(-2)}` : "••••";
@@ -19,17 +23,41 @@ function encodeCursor(createdAt: Date, id: string): string {
 function decodeCursor(cursor: string): { createdAt: string; id: string } {
   const [createdAt, id] = Buffer.from(cursor, "base64url").toString("utf8").split("|");
   if (!createdAt || !id || Number.isNaN(Date.parse(createdAt)) || !/^[0-9a-f-]{36}$/.test(id)) {
-    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "cursor", message: "Curseur invalide" }] });
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "cursor", message: validationKey("cursor") }] });
   }
   return { createdAt, id };
 }
 
+// Taille de chaque groupe (clients non anonymisés ayant une carte active ; « tous » : tous les clients).
+async function segmentCounts(tx: Tx): Promise<Record<Segment, number>> {
+  const [row] = await tx.execute<Record<Segment, number>>(sql`
+    SELECT
+      (SELECT count(*)::int FROM customers WHERE deleted_at IS NULL) AS "all",
+      ${sql.join(
+        SEGMENTS.filter((segment) => segment !== "all").map(
+          (segment) => sql`count(DISTINCT cu.id) FILTER (WHERE ${audienceCondition(segment, { consentOnly: false })})::int AS ${sql.identifier(segment)}`,
+        ),
+        sql`, `,
+      )}
+    FROM cards c JOIN customers cu ON cu.id = c.customer_id`);
+  return row ?? (Object.fromEntries(SEGMENTS.map((segment) => [segment, 0])) as Record<Segment, number>);
+}
+
+// Groupes (offre Pro) : filtre `segment` et, en première page, la taille de chaque groupe.
 export async function listCustomers(
   merchantId: string,
-  input: { search?: string; cursor?: string; limit: number },
-): Promise<{ items: unknown[]; nextCursor: string | null }> {
+  input: { search?: string; segment?: Segment; cursor?: string; limit: number },
+): Promise<{ items: unknown[]; nextCursor: string | null; counts: Record<Segment, number> | null }> {
   return withMerchant(merchantId, async (tx) => {
+    const segmentsAllowed = planHas(await merchantPlanWithinTx(tx), "segments");
+    const segment = input.segment ?? "all";
+    if (segment !== "all" && !segmentsAllowed) throw new ApiError(403, "PLAN_UPGRADE_REQUIRED");
     const conditions: (SQL | undefined)[] = [isNull(customers.deletedAt)];
+    if (segment !== "all") {
+      // « customers » (sans alias) désigne la ligne de la liste ; la sous-requête nomme les siens c et cu.
+      conditions.push(sql`EXISTS (SELECT 1 FROM cards c JOIN customers cu ON cu.id = c.customer_id
+        WHERE c.customer_id = "customers"."id" AND ${audienceCondition(segment, { consentOnly: false })})`);
+    }
     if (input.search) {
       const [merchant] = await tx.select({ country: merchants.country }).from(merchants);
       const phone = normalizePhone(input.search, merchant?.country ?? "FR");
@@ -64,6 +92,7 @@ export async function listCustomers(
     return {
       items: page.map(({ phoneE164, ...row }) => ({ ...row, phone: maskPhone(phoneE164), consentMarketing: row.consentMarketingAt !== null })),
       nextCursor: rows.length > input.limit && last ? encodeCursor(last.createdAt, last.id) : null,
+      counts: segmentsAllowed && !input.cursor ? await segmentCounts(tx) : null,
     };
   });
 }
@@ -75,6 +104,8 @@ export async function getCustomerDetail(merchantId: string, customerId: string) 
         id: customers.id,
         firstName: customers.firstName,
         phoneE164: customers.phoneE164,
+        email: customers.email,
+        emailOptOutAt: customers.emailOptOutAt,
         birthday: customers.birthday,
         consentMarketingAt: customers.consentMarketingAt,
         lastVisitAt: customers.lastVisitAt,
@@ -164,12 +195,16 @@ function csvCell(value: string | number | null): string {
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
-export async function exportCustomersCsv(merchantId: string, userId: string): Promise<string> {
+// En-têtes et séparateur dans la langue du patron (« ; » pour un tableur français, allemand…).
+export async function exportCustomersCsv(merchantId: string, userId: string, locale: Locale = DEFAULT_LOCALE): Promise<string> {
+  const t = translator(locale, "dashboard");
+  const separator = t("customers.csv.separator");
   return withMerchant(merchantId, async (tx) => {
     const rows = await tx
       .select({
         firstName: customers.firstName,
         phoneE164: customers.phoneE164,
+        email: customers.email,
         balance: cards.balance,
         goal: cards.goal,
         lastVisitAt: customers.lastVisitAt,
@@ -186,11 +221,14 @@ export async function exportCustomersCsv(merchantId: string, userId: string): Pr
       action: "customers.export",
       metadata: { rows: rows.length },
     });
-    const header = ["Prénom", "Téléphone", "Solde", "Objectif", "Dernière visite", "Inscrit le", "Consentement marketing"];
+    const header = (["firstName", "phone", "email", "balance", "goal", "lastVisit", "createdAt", "consent"] as const).map((column) =>
+      t(`customers.csv.columns.${column}`),
+    );
     const lines = rows.map((r) =>
       [
         r.firstName,
         r.phoneE164,
+        r.email,
         r.balance,
         r.goal,
         r.lastVisitAt?.toISOString() ?? null,
@@ -198,9 +236,9 @@ export async function exportCustomersCsv(merchantId: string, userId: string): Pr
         r.consentMarketingAt?.toISOString() ?? null,
       ]
         .map(csvCell)
-        .join(";"),
+        .join(separator),
     );
-    // BOM UTF-8 + point-virgule : ouverture directe dans Excel en français.
-    return `﻿${[header.map(csvCell).join(";"), ...lines].join("\r\n")}\r\n`;
+    // BOM UTF-8 + séparateur de la langue : ouverture directe dans Excel.
+    return `﻿${[header.map(csvCell).join(separator), ...lines].join("\r\n")}\r\n`;
   });
 }

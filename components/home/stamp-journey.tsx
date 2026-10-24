@@ -8,6 +8,7 @@
 // les tampons et les messages apparaissent en fondu, sans glissement.
 import { useEffect, useRef, useState } from "react";
 import type { CardDesign } from "@/lib/card-design/schema";
+import { useT } from "@/lib/i18n/client";
 import type { MiniCardData } from "./content";
 import { journeyAt, sectionProgress, type JourneyStage } from "./journey";
 import { PhoneNotice, WalletPhone } from "./phone";
@@ -23,11 +24,13 @@ type Props = {
   stampMessage: string; // « Votre carte : %@ » (Apple Wallet)
   eyebrow: string;
   title: string;
+  now: string; // « maintenant », heure de la notification
 };
 
 const STAGE_INDEX: Record<JourneyStage, number> = { welcome: 0, stamps: 1, reward: 2 };
 
-export function StampJourney({ card, design, steps, welcome, reward, stampMessage, eyebrow, title }: Props) {
+export function StampJourney({ card, design, steps, welcome, reward, stampMessage, eyebrow, title, now }: Props) {
+  const common = useT("common");
   const goal = card.state.goal;
   const section = useRef<HTMLElement>(null);
   // Sans JavaScript : une carte à moitié remplie, plutôt qu'une carte vide.
@@ -113,7 +116,7 @@ export function StampJourney({ card, design, steps, welcome, reward, stampMessag
                 <div className="h-full origin-left rounded-full bg-ink" style={{ transform: "scaleX(var(--journey, 0))" }} />
               </div>
               <span className="w-24 text-right text-sm font-semibold tabular-nums">
-                {state.balance} / {goal} tampons
+                {state.balance} / {goal} {common("card.units.stamps", { count: goal })}
               </span>
             </div>
           </div>
@@ -126,7 +129,7 @@ export function StampJourney({ card, design, steps, welcome, reward, stampMessag
               qr={false}
               cut
               className="w-fit [--phone-zoom:0.46] sm:[--phone-zoom:0.56] lg:[--phone-zoom:0.66] [@media(max-height:620px)]:[--phone-zoom:0.36]"
-              notice={<PhoneNotice key={notice.key} app={card.merchant} header={notice.header} body={notice.body} />}
+              notice={<PhoneNotice key={notice.key} app={card.merchant} header={notice.header} body={notice.body} now={now} />}
             />
           </div>
         </div>

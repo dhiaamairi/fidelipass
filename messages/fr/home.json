@@ -1,0 +1,355 @@
+{
+  "nav": {
+    "how": "Comment ça marche",
+    "templates": "Modèles de carte",
+    "counter": "Comptoir",
+    "pricing": "Tarifs",
+    "questions": "Questions",
+    "sections": "Sections de la page",
+    "menu": "Menu",
+    "login": "Se connecter",
+    "try": "Essayer 30 jours",
+    "merchantArea": "Espace commerçant"
+  },
+  "footer": {
+    "tagline1": "Chaque visite",
+    "tagline2": "compte.",
+    "tryLabel": "Essayer FidéliPass pendant 30 jours",
+    "description": "La carte de fidélité dans le téléphone de vos clients, sans application à installer.",
+    "colPage": "La page",
+    "colAccess": "Accès",
+    "colInfo": "Informations",
+    "openCounter": "Ouvrir le comptoir",
+    "privacy": "Confidentialité",
+    "siteLinks": "Liens du site",
+    "copyright": "© FidéliPass · Cartes de fidélité hébergées en Europe",
+    "madeFor": "Fait pour les commerces de quartier."
+  },
+  "hero": {
+    "titleBefore": "La carte de fidélité la plus simple pour les",
+    "titleAfter": "",
+    "trades": "barbiers|cafés|boulangeries|snacks|ongleries|fleuristes|pizzerias|primeurs",
+    "tradesLabel": "commerces de quartier",
+    "subtitle": "Ajoutée à Apple Wallet ou Google Wallet en 30 secondes, sans application. Vous voyez qui revient, et vous relancez ceux qui ne reviennent plus.",
+    "openCounter": "Ouvrir le comptoir",
+    "perk1": "30 jours d'essai",
+    "perk2": "Sans carte bancaire",
+    "perk3": "Hébergé en Europe"
+  },
+  "problem": {
+    "titleBefore": "notre mission",
+    "titleAfter": "faire revenir vos clients",
+    "text": "Les cartes en carton se perdent, et une première visite s'oublie vite. FidéliPass transforme ce premier passage en habitude."
+  },
+  "stats": {
+    "s1": {
+      "value": "0 appli",
+      "title": "à installer pour vos clients",
+      "text": "La carte s'ajoute à Apple Wallet ou Google Wallet, ou reste sur une simple page web."
+    },
+    "s2": {
+      "value": "30 s",
+      "title": "pour créer sa carte",
+      "text": "Prénom et téléphone, et la carte est prête : avec un tampon de bienvenue si vous le voulez."
+    },
+    "s3": {
+      "value": "5 à 25×",
+      "title": "plus cher d'attirer un client que de le garder",
+      "text": "Selon les études et les métiers (Harvard Business Review, 2014). Faire revenir coûte moins cher."
+    },
+    "s4": {
+      "value": "30 jours",
+      "title": "sans visite, et la relance part seule",
+      "text": "Un message arrive sur la carte des clients absents qui ont accepté vos offres."
+    },
+    "s5": {
+      "value": "1 PIN",
+      "title": "par employé",
+      "text": "Chaque tampon est signé par celui qui l'a donné, et une activité inhabituelle vous est signalée."
+    },
+    "s6": {
+      "value": "100 %",
+      "title": "hébergé en Europe",
+      "text": "Vos clients ne sont jamais partagés avec un autre commerce. Chacun peut effacer ses données."
+    }
+  },
+  "how": {
+    "eyebrow": "Comment ça marche",
+    "title": "trois gestes, et plus de carte papier",
+    "text": "Rien à installer pour vos clients, aucun matériel spécial pour vous.",
+    "step": "Étape {n}",
+    "s1Title": "Le client scanne",
+    "s1Text": "Le QR code posé près de la caisse. Prénom, téléphone : sa carte est prête, dans son Wallet ou sur une page web.",
+    "s2Title": "L'employé tamponne",
+    "s2Text": "Depuis la tablette ou le téléphone du commerce, avec son code PIN. Le tampon apparaît aussitôt sur la carte.",
+    "s3Title": "Vous relancez",
+    "s3Text": "Les clients absents depuis 30 jours sont repérés pour vous, et chaque lundi un rapport arrive par email.",
+    "posterKicker": "Carte de fidélité",
+    "posterQr": "QR code d'exemple",
+    "posterScan": "Scannez, c'est votre carte !",
+    "stampAdded": "Tampon ajouté · 4 / 10",
+    "daysWithout": "{days} jours sans visite",
+    "reminderSent": "Relance envoyée"
+  },
+  "templates": {
+    "eyebrow": "Modèles de carte",
+    "title": "une carte pour chaque commerce",
+    "text": "{count} modèles prêts à l'emploi, tous personnalisables : logo, couleurs, forme des tampons, photo et textes.",
+    "carousel": "Exemples de cartes de fidélité",
+    "carouselRole": "carrousel",
+    "prev": "Modèle précédent",
+    "next": "Modèle suivant"
+  },
+  "showcase": {
+    "barbier": {
+      "title": "Barbier",
+      "text": "Une coupe, un tampon. La coupe offerte arrive au dixième passage.",
+      "merchant": "Barbier du Marché",
+      "firstName": "Yanis",
+      "reward": "Coupe offerte"
+    },
+    "cafe": {
+      "title": "Café",
+      "text": "Un café, un tampon. Le client voit d'un coup d'œil où il en est.",
+      "merchant": "Café du Centre",
+      "firstName": "Camille",
+      "reward": "Un café offert"
+    },
+    "pizzeria": {
+      "title": "Pizzeria",
+      "text": "La photo de votre four en bannière, la pizza offerte en récompense.",
+      "merchant": "Pizzeria Bella",
+      "firstName": "Lucas",
+      "reward": "Une pizza offerte"
+    },
+    "onglerie": {
+      "title": "Onglerie",
+      "text": "Des tampons illustrés à votre image, une pose offerte au bout.",
+      "merchant": "Ongles & Co",
+      "firstName": "Inès",
+      "reward": "Une pose offerte"
+    },
+    "boulangerie": {
+      "title": "Boulangerie",
+      "text": "Pour les habitués du matin : la viennoiserie offerte, sans carte à oublier.",
+      "merchant": "Boulangerie du Parc",
+      "firstName": "Sarah",
+      "reward": "Une viennoiserie offerte"
+    },
+    "sushi": {
+      "title": "Sushi",
+      "text": "Plateaux à emporter ou sur place : un tampon par commande.",
+      "merchant": "Sushi Maki",
+      "firstName": "Nora",
+      "reward": "Un plateau offert"
+    },
+    "fleuriste": {
+      "title": "Fleuriste",
+      "text": "Une carte douce, aux couleurs de la boutique, pour les fidèles du bouquet.",
+      "merchant": "Atelier Fleurs",
+      "firstName": "Léa",
+      "reward": "Un bouquet offert"
+    },
+    "primeur": {
+      "title": "Primeur, en points",
+      "text": "Des points selon le montant de l'achat, la récompense au palier.",
+      "merchant": "Le Primeur",
+      "firstName": "Adam",
+      "reward": "5 € offerts"
+    }
+  },
+  "messages": {
+    "badge": "Messages automatiques",
+    "titleBefore": "des messages qui font",
+    "titleHighlight": "revenir",
+    "titleAfter": "vos clients",
+    "text": "Ils arrivent sur la carte du client, au bon moment, sans que vous ayez rien à faire : bienvenue, « presque là », récompense, anniversaire, relance des absents, et vos campagnes.",
+    "pill1": "automatiques",
+    "pill2": "sur la carte",
+    "welcomeTitle": "Bienvenue",
+    "welcomeText": "Dès l'inscription, un message rappelle la récompense et le nombre de tampons.",
+    "rewardTitle": "Récompense",
+    "rewardText": "Au dernier tampon, la récompense s'annonce sur la carte du client.",
+    "winbackTitle": "Relance des absents",
+    "winbackText": "Après 30, 45, 60 ou 90 jours sans visite : une fois par absence, sans y penser.",
+    "now": "maintenant",
+    "reportTitle": "Chaque lundi, votre rapport",
+    "reportText": "Un email résume votre semaine : visites, nouveaux clients, récompenses offertes, et les clients relancés qui sont revenus.",
+    "reportFrom": "De : FidéliPass · lundi 8 h",
+    "reportVisits": "Visites",
+    "reportVisitsHint": "+12 % sur la semaine précédente",
+    "reportNew": "Nouveaux clients",
+    "reportRewards": "Récompenses offertes",
+    "reportReturned": "Clients relancés revenus",
+    "reportToRemind": "À relancer",
+    "reportToRemindHint": "absents depuis 30 jours",
+    "pill3": "vos propres textes",
+    "nearRewardTitle": "Presque là",
+    "nearRewardText": "Quand il ne reste qu'un tampon : de quoi donner envie de revenir vite.",
+    "birthdayTitle": "Anniversaire",
+    "birthdayText": "Le jour J à 9 h, une fois par an, aux clients qui ont accepté vos offres.",
+    "campaignTitle": "Vos campagnes",
+    "campaignText": "Un message à vos fidèles, à vos absents ou à tous, deux fois par semaine au plus.",
+    "campaignHeader": "Double tampon ce week-end",
+    "campaignBody": "{firstname}, samedi et dimanche, chaque passage compte double ({progress}).",
+    "customTitle": "Chaque message se règle",
+    "customText": "Marche ou arrêt, titre, texte : vous écrivez comme vous parlez à vos clients. Le prénom, le solde et la récompense se remplissent tout seuls, pour chaque client.",
+    "customExample": "{firstname}, plus que {remaining} avant : {reward} !",
+    "customBecomes": "devient, sur la carte de {name}"
+  },
+  "counter": {
+    "chipDevice": "Tablette ou téléphone",
+    "chipPin": "Un code PIN par employé",
+    "chipUndo": "Annulation en un geste",
+    "chipNoDouble": "Pas de tampon en double",
+    "eyebrow": "Comptoir",
+    "title": "tamponnez sans matériel en plus",
+    "text": "La tablette ou le téléphone du commerce suffit. On scanne le QR code de la carte, l'employé tape son code PIN, et le tampon apparaît aussitôt chez le client. Une douchette USB fonctionne aussi.",
+    "open": "Ouvrir le comptoir",
+    "phoneLabel": "Comptoir",
+    "phoneStaff": "Employé Démo",
+    "phoneSwitch": "Changer",
+    "phoneCustomer": "Sofia",
+    "phoneProgress": "3 / 10 tampons",
+    "phoneAdded": "Tampon ajouté · 3 / 10",
+    "phoneUndo": "Annuler",
+    "phoneAddStamp": "+ 1 tampon",
+    "chipOffline": "Marche même sans internet",
+    "qrTitle": "Ou bien c'est le client qui scanne",
+    "qrText": "La tablette affiche un QR code qui change toutes les 30 secondes. Le client le scanne avec sa carte, la demande apparaît au comptoir et l'employé la valide d'un geste. Avec un autocollant NFC, c'est encore plus simple : le client y approche son téléphone, sans rien scanner.",
+    "offlineText": "Coupure de réseau ? Les tampons sont gardés sur la tablette et partent tout seuls au retour d'internet, sans jamais compter deux fois."
+  },
+  "dashboard": {
+    "tileVisits": "Visites",
+    "tileNew": "Nouveaux clients",
+    "tileRewards": "Récompenses",
+    "tileReturn": "Taux de retour",
+    "over30": "sur 30 jours",
+    "given": "remises",
+    "returned": "clients revenus",
+    "returnValue": "64 %",
+    "f1Title": "Votre programme, vos règles",
+    "f1Text": "Tampons ou points, récompense, tampon de bienvenue : modifiables à tout moment, sans casser les cartes en cours.",
+    "f2Title": "Double tampon aux heures creuses",
+    "f2Text": "Le mardi, ou de 14 h à 17 h : chaque passage compte double ou triple, à l'heure de votre commerce.",
+    "f3Title": "Vos clients, à vous",
+    "f3Text": "Recherche par prénom ou téléphone, historique de chaque carte, clients absents depuis 30, 60 ou 90 jours, export en CSV.",
+    "eyebrow": "Pour le patron",
+    "title": "tout se pilote depuis votre tableau de bord",
+    "text": "Sur ordinateur ou sur téléphone : qui revient, qui ne revient plus, votre programme à vos règles, et ce qui se passe au comptoir.",
+    "activity": "Activité",
+    "activityText": "Ce qui se passe chez {merchant}.",
+    "range7": "7 jours",
+    "range30": "30 jours",
+    "range90": "90 jours",
+    "f4Title": "Des groupes prêts à l'emploi",
+    "f4Text": "Nouveaux, fidèles, proches d'une récompense, à risque, perdus : vous voyez qui ils sont et vous leur écrivez en une campagne.",
+    "f5Title": "Alertes de sécurité",
+    "f5Text": "Tampons en boucle sur une carte, employé atypique, PIN faux à répétition, annulations répétées, tablette retirée : tout est signalé.",
+    "f6Title": "Une équipe, des codes PIN",
+    "f6Text": "Chaque tampon est signé par l'employé qui l'a donné. Jusqu'à 3 employés en Essentiel, illimités en Pro."
+  },
+  "pricing": {
+    "included1": "30 jours d'essai, sans carte bancaire",
+    "included2": "Mensuel sans engagement",
+    "included3": "Carte ou prélèvement SEPA",
+    "eyebrow": "Tarifs",
+    "title": "des tarifs simples",
+    "text": "Un abonnement par commerce, sans matériel à acheter. Clients illimités dans les deux offres.",
+    "price": "{price} €",
+    "perMonth": "HT / mois",
+    "yearly": "ou {year} € HT par an, soit {month} € par mois",
+    "note": "Un impayé ne coupe jamais le comptoir ni les cartes de vos clients.",
+    "recommended": "Recommandé",
+    "yearlySaving": "En annuel : {amount} € économisés",
+    "tryPro": "Essayer Pro 30 jours"
+  },
+  "questions": {
+    "title": "Questions fréquentes",
+    "text": "Tout ce qu'il faut savoir avant de commencer.",
+    "helpTitle": "Besoin d'aide pour lancer votre programme ?",
+    "helpText": "Des modèles prêts pour votre métier, une affiche QR à imprimer, et votre comptoir prêt en quelques minutes.",
+    "q1": "Mes clients doivent-ils installer une application ?",
+    "a1": "Non. Ils scannent le QR code posé au comptoir, donnent leur prénom et leur téléphone, et la carte s'ajoute à Apple Wallet ou Google Wallet, ou reste sur une page web.",
+    "q2": "De quel matériel ai-je besoin au comptoir ?",
+    "a2": "D'une tablette ou d'un téléphone avec un navigateur. La caméra lit le QR code de la carte ; une douchette USB fonctionne aussi. Chaque employé a son code PIN.",
+    "q3": "Et si un client change de téléphone ?",
+    "a3": "Il retrouve sa carte sur la page de votre commerce avec « J'ai déjà une carte » : un code lui arrive par SMS. Ses tampons sont gardés.",
+    "q4": "Puis-je modifier ma carte et mes règles plus tard ?",
+    "a4": "Oui, à tout moment : modèle, couleurs, récompense, nombre de tampons. Les cartes déjà en cours gardent l'objectif qu'elles avaient.",
+    "q5": "Que se passe-t-il si un paiement échoue ?",
+    "a5": "Le comptoir et les cartes de vos clients continuent de fonctionner. Seul le tableau de bord passe en lecture seule, le temps de mettre à jour le paiement.",
+    "q6": "Les données de mes clients sont-elles protégées ?",
+    "a6": "Elles sont hébergées en Europe et jamais partagées avec un autre commerce. Chaque client peut effacer ses données depuis sa carte ; sans visite pendant 3 ans, elles sont effacées automatiquement.",
+    "q7": "Et si internet coupe au comptoir ?",
+    "a7": "La tablette continue de tamponner : les tampons sont gardés dessus (50 au plus) et partent tout seuls au retour du réseau, sans jamais compter deux fois. Les récompenses, elles, attendent le retour d'internet.",
+    "q8": "Quelle différence entre Essentiel et Pro ?",
+    "a8": "Essentiel couvre la carte, le comptoir, le double tampon, les messages de bienvenue et de récompense, les statistiques et le rapport du lundi, jusqu'à 3 employés. Pro ajoute les campagnes, les messages automatiques (presque là, anniversaire, relance des absents), les groupes de clients, les alertes de sécurité, le QR code du comptoir et les employés illimités."
+  },
+  "final": {
+    "trialValue": "30 jours",
+    "trialLabel": "d'essai gratuit",
+    "appValue": "0 appli",
+    "appLabel": "à installer pour vos clients",
+    "templatesLabel": "modèles de carte",
+    "title": "Prêt à ranger les cartes papier ?",
+    "cta": "Commencer l'essai gratuit",
+    "note": "Créez votre compte avec votre email : pas de mot de passe, pas de carte bancaire pour l'essai."
+  },
+  "marquee": {
+    "text": "Barbiers, cafés, boulangeries, ongleries, garages… {count} modèles de carte, à vos couleurs."
+  },
+  "moreCards": {
+    "glacier": {
+      "merchant": "Glacier Gelato",
+      "firstName": "Emma",
+      "reward": "Une glace offerte"
+    },
+    "spa": {
+      "merchant": "Spa Sérénité",
+      "firstName": "Julie",
+      "reward": "Un massage offert"
+    },
+    "bubble-tea": {
+      "merchant": "Bubble Time",
+      "firstName": "Lina",
+      "reward": "Un bubble tea offert"
+    },
+    "librairie": {
+      "merchant": "Librairie des Arts",
+      "firstName": "Paul",
+      "reward": "10 € offerts"
+    },
+    "garage": {
+      "merchant": "Garage du Rond-Point",
+      "firstName": "Marc",
+      "reward": "Une vidange offerte"
+    },
+    "cupcakes": {
+      "merchant": "Sweet Cupcakes",
+      "firstName": "Chloé",
+      "reward": "Un cupcake offert"
+    },
+    "coiffure": {
+      "merchant": "Salon Élégance",
+      "firstName": "Sophie",
+      "reward": "Un brushing offert"
+    },
+    "pressing": {
+      "merchant": "Pressing du Centre",
+      "firstName": "Thomas",
+      "reward": "Une chemise offerte"
+    }
+  },
+  "journey": {
+    "eyebrow": "En direct",
+    "title": "faites défiler : la carte se remplit",
+    "welcomeTitle": "Le client s'inscrit en 30 secondes",
+    "welcomeText": "Il scanne le QR code du comptoir : sa carte arrive dans son téléphone, avec un message de bienvenue.",
+    "stampsTitle": "À chaque visite, un tampon",
+    "stampsText": "L'employé scanne la carte et tape son code PIN : le tampon s'imprime aussitôt chez le client.",
+    "rewardTitle": "Le dernier tampon offre la récompense",
+    "rewardText": "Le client est prévenu sur sa carte. Il n'a plus qu'à revenir la chercher."
+  },
+  "proBadge": "Offre Pro"
+}

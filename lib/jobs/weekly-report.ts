@@ -4,25 +4,30 @@ import { sql } from "drizzle-orm";
 import { getOverview } from "@/lib/dashboard/overview";
 import { merchants } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
+import { translator } from "@/lib/i18n/catalog";
+import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
+import { formatDate } from "@/lib/i18n/format";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 
 const WEEK_MS = 7 * 86_400_000;
 
-export function formatTrend(current: number, previous: number): string {
-  if (previous === 0) return current === 0 ? "stable" : "en hausse";
+export function formatTrend(current: number, previous: number, locale: Locale = DEFAULT_LOCALE): string {
+  const t = translator(locale, "notifications");
+  if (previous === 0) return current === 0 ? t("trend.stable") : t("trend.up");
   const change = Math.round(((current - previous) / previous) * 100);
-  return change === 0 ? "stable" : `${change > 0 ? "+" : ""}${change} %`;
+  return change === 0 ? t("trend.stable") : t("trend.percent", { sign: change > 0 ? "+" : "", value: String(change) });
 }
 
 export type WeeklyReport = {
-  weekStart: string;
-  weekEnd: string;
+  weekStart: Date;
+  weekEnd: Date; // dernier instant de la semaine
   visits: number;
   visitsPrevious: number;
   newCustomers: number;
   rewards: number;
   winbackReturned: number;
   atRisk: number;
+  timezone: string;
 };
 
 export async function buildWeeklyReport(merchantId: string): Promise<WeeklyReport> {
@@ -55,10 +60,10 @@ export async function buildWeeklyReport(merchantId: string): Promise<WeeklyRepor
     return row;
   });
 
-  const day = (date: Date) => date.toLocaleDateString("fr-FR", { timeZone: bounds.timezone });
   return {
-    weekStart: day(start),
-    weekEnd: day(new Date(end.getTime() - 1)),
+    weekStart: start,
+    weekEnd: new Date(end.getTime() - 1),
+    timezone: bounds.timezone,
     visits: current.visits,
     visitsPrevious: previous.visits,
     newCustomers: current.customers.new,
@@ -71,18 +76,22 @@ export async function buildWeeklyReport(merchantId: string): Promise<WeeklyRepor
 export async function sendWeeklyReport(merchantId: string): Promise<WeeklyReport> {
   const report = await buildWeeklyReport(merchantId);
   await withMerchant(merchantId, async (tx) => {
-    const [merchant] = await tx.select({ name: merchants.name, email: merchants.ownerEmail }).from(merchants);
+    const [merchant] = await tx.select({ name: merchants.name, email: merchants.ownerEmail, locale: merchants.locale }).from(merchants);
     if (!merchant) return;
+    // Langue du commerce : dates, tendance et texte de l'email.
+    const locale = isLocale(merchant.locale) ? merchant.locale : DEFAULT_LOCALE;
+    const day = (date: Date) => formatDate(locale, date, { timeZone: report.timezone });
     await enqueueOutbox(tx, "email.send", {
       to: merchant.email,
       template: "weekly_report",
+      locale,
       vars: {
         merchant: merchant.name,
-        weekStart: report.weekStart,
-        weekEnd: report.weekEnd,
+        weekStart: day(report.weekStart),
+        weekEnd: day(report.weekEnd),
         visits: String(report.visits),
         visitsPrevious: String(report.visitsPrevious),
-        trend: formatTrend(report.visits, report.visitsPrevious),
+        trend: formatTrend(report.visits, report.visitsPrevious, locale),
         newCustomers: String(report.newCustomers),
         rewards: String(report.rewards),
         winbackReturned: String(report.winbackReturned),

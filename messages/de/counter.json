@@ -1,0 +1,205 @@
+{
+  "meta": {
+    "title": "Kasse"
+  },
+  "brand": "FidéliPass · Kasse",
+  "activate": {
+    "title": "Dieses Gerät aktivieren",
+    "body": "Öffnen Sie in Ihrem Dashboard „Geräte“, erstellen Sie einen Kopplungscode und geben Sie ihn hier ein.",
+    "code": "Kopplungscode",
+    "deviceName": "Gerätename",
+    "deviceNameHint": "Optional, zum Beispiel „Kasse“ oder „Tablet hinten“.",
+    "submit": "Aktivieren"
+  },
+  "camera": {
+    "unavailable": "Kamera nicht verfügbar: Erlauben Sie den Kamerazugriff oder suchen Sie den Kunden über die Telefonnummer."
+  },
+  "pin": {
+    "title": "Geben Sie Ihren Code ein",
+    "typed": "{n} von 4 Ziffern eingegeben",
+    "delete": "Löschen",
+    "refused": "{message}. {attempts}.",
+    "attemptsLeft": {
+      "one": "Noch {count} Versuch",
+      "other": "Noch {count} Versuche"
+    },
+    "lastAttempt": "Letzter Versuch vor der Sperre"
+  },
+  "stage": {
+    "label": "Kasse",
+    "switch": "Wechseln",
+    "switchStaff": "Mitarbeiter wechseln",
+    "notACard": "Dieser QR-Code ist keine Treuekarte.",
+    "hintCameraOff": "Handscanner oder Suche über Telefon",
+    "hint": "Halten Sie den QR-Code der Karte vor die Kamera",
+    "byPhone": "Über Telefon",
+    "newCustomer": "Neuer Kunde",
+    "sheets": {
+      "phone": "Kunden finden",
+      "enroll": "Neuer Kunde",
+      "card": "Kundenkarte",
+      "qr": "Kunden-QR-Code und NFC"
+    },
+    "qrButton": "QR / NFC",
+    "hintOffline": "Offline: Scannen Sie die Karte (Kamera oder Handscanner), der Stempel wird gesendet, sobald das Netz zurück ist",
+    "hintOfflineCameraOff": "Offline: Scannen Sie die Karte (Handscanner), der Stempel wird gesendet, sobald das Netz zurück ist",
+    "statusSending": "Wird gesendet",
+    "statusOffline": "Offline",
+    "pending": {
+      "one": "{count} Vorgang wartet",
+      "other": "{count} Vorgänge warten"
+    },
+    "scanOnly": "nur Kartenscan",
+    "phoneToSticker": "Anmelden oder Besuch erfassen: Halten Sie Ihr Telefon an den NFC-Aufkleber direkt darunter"
+  },
+  "card": {
+    "unknown": "Unbekannte oder deaktivierte Karte.",
+    "stampAdded": {
+      "one": "Stempel hinzugefügt",
+      "other": "{count} Stempel hinzugefügt"
+    },
+    "pointsAdded": "+{count} {unit}",
+    "flash": "{added} · {balance} / {goal}",
+    "unlocked": "Prämie freigeschaltet!",
+    "referral": "davon {count} Empfehlungsbonus, auch für den Werber",
+    "rewardGiven": "Prämie übergeben: {reward}",
+    "voided": "Vorgang storniert · {balance} / {goal}",
+    "fallbackTitle": "Karte",
+    "backToScan": "Zurück zum Scannen",
+    "loading": "Karte wird geladen",
+    "rewardAvailable": "Prämie verfügbar: {reward}",
+    "notNow": "Nicht jetzt",
+    "confirmRedeem": "Übergabe bestätigen",
+    "useReward": "Prämie einlösen",
+    "undo": "Rückgängig",
+    "amount": "Einkaufsbetrag (€)",
+    "amountOptional": "Einkaufsbetrag (freiwillig)",
+    "amountPlaceholder": "12,50",
+    "addPoints": "Punkte hinzufügen",
+    "addStamp": {
+      "one": "+ {count} Stempel",
+      "other": "+ {count} Stempel"
+    },
+    "recent": "Letzte Vorgänge",
+    "voidedTag": "storniert",
+    "voidConfirm": "Diesen Vorgang stornieren?",
+    "no": "Nein",
+    "yes": "Ja",
+    "offlineNeverOpened": "Offline, und diese Karte wurde auf diesem Tablet noch nie geöffnet: Versuchen Sie es erneut, sobald das Netz zurück ist.",
+    "queueFull": "Bereits {max} Vorgänge in der Warteschlange: Verbinden Sie das Tablet wieder, bevor Sie fortfahren.",
+    "storageUnavailable": "Speicher des Tablets nicht verfügbar: Vorgang nicht gespeichert.",
+    "queuedStamp": "Offline: Stempel auf dem Tablet gespeichert, wird gesendet, sobald das Netz zurück ist.",
+    "queuedPoints": "Offline: Punkte auf dem Tablet gespeichert, werden gesendet, sobald das Netz zurück ist.",
+    "queuedRemoved": "Wartender Vorgang entfernt.",
+    "staleTag": "nicht aktuell (offline)",
+    "staleNotice": "Offline: Stand vom letzten Besuch. Die Prämie kann ohne Netz nicht übergeben werden.",
+    "staleNoticeQueued": {
+      "one": "Offline: Stand vom letzten Besuch, plus {count} Vorgang, der noch gesendet werden muss. Die Prämie kann ohne Netz nicht übergeben werden.",
+      "other": "Offline: Stand vom letzten Besuch, plus {count} Vorgänge, die noch gesendet werden müssen. Die Prämie kann ohne Netz nicht übergeben werden."
+    }
+  },
+  "enroll": {
+    "title": "Neuer Kunde",
+    "subtitle": "Anmeldung an der Kasse.",
+    "firstName": "Vorname",
+    "phone": "Telefon",
+    "consent": "Der Kunde möchte die Angebote des Geschäfts auf seiner Karte erhalten (fragen Sie ihn).",
+    "submit": "Karte erstellen",
+    "existing": "{name} hatte schon eine Karte: Hier ist sie.",
+    "created": "Karte für {name} erstellt. Um sie aufs Handy zu bekommen: das Plakat des Geschäfts scannen, dann „Ich habe schon eine Karte“."
+  },
+  "search": {
+    "title": "Kunden finden",
+    "subtitle": "Für einen Kunden, der ohne Handy gekommen ist.",
+    "phone": "Telefonnummer des Kunden",
+    "enroll": "Anmelden",
+    "notFound": "Kein Kunde mit dieser Nummer.",
+    "submit": "Suchen"
+  },
+  "offline": {
+    "sent": {
+      "one": "{count} Offline-Vorgang gesendet",
+      "other": "{count} Offline-Vorgänge gesendet"
+    },
+    "rejected": {
+      "one": "{count} von den Regeln abgelehnt (Wartezeit oder Tageslimit)",
+      "other": "{count} von den Regeln abgelehnt (Wartezeit oder Tageslimit)"
+    },
+    "expired": {
+      "one": "{count} verloren: Sitzung des Mitarbeiters abgelaufen",
+      "other": "{count} verloren: Sitzung des Mitarbeiters abgelaufen"
+    }
+  },
+  "qr": {
+    "title": "Kunden-QR-Code und NFC",
+    "proOnly": "Der Kunden-QR-Code ist im Pro-Tarif enthalten. Der Inhaber kann ihn im Dashboard unter Abonnement wählen.",
+    "offline": "Offline: Der Kunden-QR-Code braucht das Netz. Stempel per Kartenscan sind weiterhin möglich.",
+    "label": "QR-Code zum Scannen, um einen Stempel anzufragen",
+    "scan": "Scannen Sie mit der Kamera Ihres Handys",
+    "help": "Ihre Stempelanfrage erscheint hier; der Mitarbeiter bestätigt sie. Der Code wechselt alle 30 Sekunden (noch {seconds} s)."
+  },
+  "requests": {
+    "label": "Stempelanfragen",
+    "count": {
+      "one": "{count} Stempelanfrage",
+      "other": "{count} Stempelanfragen"
+    },
+    "stampAdded": "Stempel für {name} hinzugefügt · {balance} / {goal}",
+    "pointsAdded": "Punkte für {name} hinzugefügt · {balance} / {goal}",
+    "rejected": "Anfrage von {name} abgelehnt",
+    "reject": "Ablehnen",
+    "confirm": "Bestätigen",
+    "amountPlaceholder": "Betrag (€)",
+    "amountLabel": "Einkaufsbetrag von {name}"
+  },
+  "nfc": {
+    "pill": {
+      "off": "NFC",
+      "starting": "NFC…",
+      "on": "NFC bereit",
+      "denied": "NFC blockiert",
+      "disabled": "NFC aus"
+    },
+    "hint": "Halten Sie den QR-Code der Karte vor die Kamera oder die NFC-Karte an die Rückseite des Tablets",
+    "hintCameraOff": "NFC-Karte, Handscanner oder Suche über Telefon",
+    "deniedHelp": "NFC-Zugriff blockiert: Erlauben Sie ihn in den Website-Einstellungen (Schloss in der Adressleiste) und tippen Sie dann auf „NFC“.",
+    "disabledHelp": "NFC ist auf dem Tablet ausgeschaltet: Schalten Sie es in den Android-Einstellungen ein und tippen Sie dann auf „NFC“.",
+    "blank": "Leerer oder unlesbarer NFC-Tag: Halten Sie ihn erneut ruhig an das Tablet.",
+    "phoneToSticker": "Nichts lesbar. Ein Telefon gehört an den NFC-Aufkleber unter dem Bildschirm, nicht an das Tablet; eine NFC-Karte: erneut ruhig an das Tablet halten.",
+    "notACard": "Dieser NFC-Tag ist keine Treuekarte.",
+    "write": "NFC-Karte verknüpfen",
+    "writeHint": "Leere NFC-Karte oder leerer Schlüsselanhänger: Der Kunde hält sie danach an das Tablet, statt den QR-Code zu zeigen.",
+    "writing": "Halten Sie die NFC-Karte an die Rückseite des Tablets und bewegen Sie sie nicht…",
+    "written": "NFC-Karte bereit: {name} kann sie bei jedem Besuch an das Tablet halten.",
+    "writeAnother": "Weitere NFC-Karte beschreiben",
+    "cancel": "Abbrechen",
+    "retry": "Erneut versuchen",
+    "errors": {
+      "denied": "NFC-Zugriff blockiert: Erlauben Sie ihn in den Website-Einstellungen.",
+      "disabled": "NFC ist auf dem Tablet ausgeschaltet: Schalten Sie es in den Android-Einstellungen ein.",
+      "unsupported": "Dieses Tablet hat kein NFC.",
+      "io": "Karte zu früh entfernt: Halten Sie sie erneut an das Tablet und bewegen Sie sie nicht.",
+      "failed": "Schreiben nicht möglich: Der Tag ist vielleicht gesperrt oder zu klein."
+    }
+  },
+  "nfcStand": {
+    "title": "NFC-Aufsteller",
+    "text": "Kunden halten ihr Telefon an den NFC-Aufkleber (iPhone oder Android, ohne App): Neue Kunden erstellen dort ihre Karte, und jede Stempelanfrage erscheint hier, wie beim QR-Code. Das Tablet kann ein Telefon nicht selbst lesen: Kleben Sie den Aufkleber auf seine Halterung, direkt unter den Bildschirm.",
+    "create": "NFC-Aufsteller anlegen",
+    "write": "Aufkleber beschreiben",
+    "writeAgain": "Weiteren Aufkleber beschreiben",
+    "writing": "Halten Sie den NFC-Aufkleber an die Rückseite des Tablets und bewegen Sie ihn nicht…",
+    "written": "Aufkleber bereit: Kleben Sie ihn auf die Halterung, direkt unter den Bildschirm (nicht auf die Rückseite des Tablets, sonst liest es NFC-Karten schlecht), und testen Sie ihn dann mit einem Telefon.",
+    "noWebNfc": "Dieses Tablet kann kein NFC beschreiben (dafür braucht es Chrome auf Android): Schreiben Sie diesen Link mit einer NFC-App auf den Aufkleber, zum Beispiel NFC Tools.",
+    "copy": "Kopieren",
+    "copied": "Kopiert",
+    "tagHint": "Leerer NFC-Aufkleber (NTAG213 oder größer). Der Link ändert sich nie: Ein beschädigter Aufkleber lässt sich identisch neu beschreiben.",
+    "errors": {
+      "denied": "NFC-Zugriff blockiert: Erlauben Sie ihn in den Website-Einstellungen.",
+      "disabled": "NFC ist auf dem Tablet ausgeschaltet: Schalten Sie es in den Android-Einstellungen ein.",
+      "unsupported": "Dieses Tablet hat kein NFC: Schreiben Sie den Link mit einer NFC-App auf einem Telefon.",
+      "io": "Aufkleber zu früh entfernt: Halten Sie ihn erneut ruhig an das Tablet.",
+      "failed": "Schreiben nicht möglich: Der Aufkleber ist vielleicht gesperrt oder zu klein."
+    }
+  }
+}

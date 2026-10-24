@@ -1,0 +1,53 @@
+{
+  "sms": {
+    "otp": "{merchant}: il tuo codice è {code}. Valido 10 minuti. Non comunicarlo a nessuno."
+  },
+  "wallet": {
+    "redeemHeader": "Premio utilizzato",
+    "redeemBody": "Grazie! La tua carta riparte da capo.",
+    "referralHeader": "Grazie per il passaparola!",
+    "referralBody": "Il tuo amico è passato da {merchant}: il tuo bonus è sulla tua carta."
+  },
+  "pass": {
+    "description": "Carta fedeltà {merchant}",
+    "balanceChanged": "La tua carta: %@",
+    "rules": "Regole",
+    "news": "Novità",
+    "address": "Indirizzo",
+    "defaultRules": "{reward} dopo {goal} {unit}. Mostra la tua carta alla cassa.",
+    "nearby": "Sei vicino a {merchant}!",
+    "goal": "Obiettivo",
+    "progress": "{shown} {unit} su {goal}"
+  },
+  "email": {
+    "payment_failed": {
+      "subject": "{merchant}: il pagamento del tuo abbonamento FidéliPass non è andato a buon fine",
+      "text": "Ciao,\n\nL'ultimo pagamento del tuo abbonamento FidéliPass non è stato effettuato. La tua cassa e le carte dei tuoi clienti continuano a funzionare normalmente.\n\nPer evitare che la dashboard passi in sola lettura, aggiorna il metodo di pagamento dalla scheda Abbonamento.\n\nIl team FidéliPass"
+    },
+    "trial_will_end": {
+      "subject": "{merchant}: la tua prova FidéliPass termina il {trialEnd}",
+      "text": "Ciao,\n\nLa tua prova gratuita di FidéliPass termina il {trialEnd}. Per continuare senza interruzioni, aggiungi un metodo di pagamento dalla scheda Abbonamento della dashboard.\n\nSenza metodo di pagamento, l'abbonamento verrà sospeso: la cassa e le carte dei tuoi clienti continueranno a funzionare, ma la dashboard passerà in sola lettura.\n\nIl team FidéliPass"
+    },
+    "weekly_report": {
+      "subject": "{merchant}: la tua settimana FidéliPass ({visits} visite)",
+      "text": "Ciao,\n\nEcco la tua settimana dal {weekStart} al {weekEnd}:\n\n- Visite: {visits} ({trend} rispetto alla settimana precedente, {visitsPrevious} visite)\n- Nuovi clienti: {newCustomers}\n- Premi offerti: {rewards}\n- Clienti tornati dopo un promemoria: {winbackReturned}\n- Clienti da ricontattare (assenti da 30 giorni): {atRisk}\n\nTrovi i dettagli nella tua dashboard.\n\nIl team FidéliPass"
+    },
+    "card_welcome": {
+      "subject": "La tua carta fedeltà {merchant}",
+      "text": "Ciao {firstName},\n\nla tua carta fedeltà {merchant} è pronta.{message}\n\nConserva questa e-mail: questo link apre la tua carta su qualsiasi telefono.\n{cardUrl}\n\nA presto da {merchant}!\n\n—\nNon ricevere più e-mail da {merchant}: {unsubscribeUrl}"
+    },
+    "card_message": {
+      "subject": "{merchant}: {header}",
+      "text": "Ciao {firstName},\n\n{body}\n\nLa tua carta: {cardUrl}\n\n—\n{merchant}\nNon ricevere più e-mail da {merchant}: {unsubscribeUrl}"
+    },
+    "otp": {
+      "subject": "{merchant}: il tuo codice {code}",
+      "text": "Ciao,\n\nil tuo codice per ritrovare la carta fedeltà {merchant}: {code}\nÈ valido 10 minuti. Non comunicarlo a nessuno.\n\nSe non hai chiesto nulla, ignora questa e-mail."
+    }
+  },
+  "trend": {
+    "stable": "stabile",
+    "up": "in aumento",
+    "percent": "{sign}{value}%"
+  }
+}
