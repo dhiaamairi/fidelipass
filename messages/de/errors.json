@@ -45,5 +45,11 @@
   "CHECKIN_TOO_SOON": "Besuch wurde vor wenigen Sekunden bereits erfasst: Versuchen Sie es gleich noch einmal",
   "REQUEST_NOT_FOUND": "Anfrage nicht gefunden",
   "REQUEST_NOT_PENDING": "Anfrage bereits bearbeitet",
-  "REQUEST_EXPIRED": "Anfrage abgelaufen: Der Kunde muss den QR-Code erneut scannen"
+  "REQUEST_EXPIRED": "Anfrage abgelaufen: Der Kunde muss den QR-Code erneut scannen",
+  "GIFT_CARD_NOT_FOUND": "Unbekannte Geschenkkarte",
+  "GIFT_CARDS_DISABLED": "Der Verkauf von Geschenkkarten ist ausgeschaltet: Aktivieren Sie ihn im Dashboard",
+  "GIFT_CARD_EXPIRED": "Geschenkkarte abgelaufen",
+  "GIFT_CARD_CANCELED": "Geschenkkarte storniert",
+  "GIFT_CARD_BALANCE_TOO_LOW": "Guthaben der Geschenkkarte reicht nicht aus",
+  "GIFT_CARD_IN_USE": "Diese Geschenkkarte wurde bereits verwendet: Stornieren Sie zuerst ihre Abbuchungen"
 }

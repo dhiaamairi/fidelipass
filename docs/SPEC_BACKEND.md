@@ -123,6 +123,11 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | PUSH_UNAVAILABLE | 503 | Abonnement aux notifications web alors que les clés VAPID ne sont pas configurées |
 | BILLING_UNAVAILABLE | 503 | Checkout ou portail Stripe demandé sans Stripe configuré (signalé à Sentry en production) |
 | MEDIA_NOT_FOUND | 404 | Image (logo, bannière) inconnue ou d'un autre commerce ; image Wallet d'un commerce sans programme actif ou sans logo |
+| GIFT_CARD_NOT_FOUND | 404 | Code de carte cadeau inconnu **ou d'un autre commerce** (comptoir, page publique, tableau de bord) |
+| GIFT_CARDS_DISABLED | 409 | Vente d'une carte cadeau alors que le commerçant a coupé la vente |
+| GIFT_CARD_EXPIRED / GIFT_CARD_CANCELED | 409 | Débit d'une carte cadeau arrivée à sa fin, ou annulée |
+| GIFT_CARD_BALANCE_TOO_LOW | 409 | Débit supérieur au solde de la carte cadeau |
+| GIFT_CARD_IN_USE | 409 | Annulation d'une vente de carte cadeau dont une partie est déjà dépensée |
 | INTERNAL_ERROR | 500 | Erreur inattendue |
 
 Note : le dossier initial prévoyait `CARD_OTHER_MERCHANT` ; on renvoie volontairement
@@ -286,6 +291,11 @@ Précisions d'implémentation (étape 5) :
 | POST | `/api/v1/counter/requests/{id}/confirm` | oui | `{ amount? }` : validation = `earn` avec la méthode de la demande (`counter_qr` ou `nfc`), dans la même transaction que la demande |
 | POST | `/api/v1/counter/requests/{id}/reject` | oui | refus (rejouable) |
 | POST | `/api/v1/counter/sync` | oui | `{ operations: [{ idempotencyKey, cardToken, amount?, method }] }` (1 à 50) : opérations faites hors ligne ; pas d'`Idempotency-Key` d'en-tête, chaque opération porte la sienne |
+| GET | `/api/v1/counter/gift-cards` | oui | `{ sell, redeemable, presets, validityMonths }` : vente proposée (réglage + offre Pro), saisie d'un code tant qu'une carte vendue peut servir |
+| POST | `/api/v1/counter/gift-cards` | oui | `{ amountCents }` (100 à 100 000) : vente d'une carte cadeau payée en caisse → `{ giftCard, path, url, replay }` (201, 200 au rejeu) |
+| GET | `/api/v1/counter/gift-cards/{code}` | oui | fiche : solde, montant vendu, fin de validité, état (`active`, `empty`, `expired`, `canceled`), 10 dernières opérations |
+| POST | `/api/v1/counter/gift-cards/{code}/redeem` | oui | `{ amountCents }` ≤ solde : débit → `{ operationId, giftCard, replay }` |
+| POST | `/api/v1/counter/gift-cards/{code}/void` | oui | `{ operationId }` : annulation d'une vente ou d'un débit (§6.4, cartes cadeaux) |
 
 QR du comptoir et demandes de tampon (`lib/counter/qr.ts`, `lib/counter/checkin.ts`) :
 - Jeton `<storeId>.<créneau>.<signature>` : créneau = `floor(epoch / 30 s)`, signature HMAC-SHA256
@@ -391,6 +401,7 @@ commerce) :
 | POST | `/api/v1/public/email/unsubscribe` | `{ token }` (lien en bas des e-mails, page `/desinscription#t=…`), 30/h par IP : `email_opt_out_at = now()` ; jeton invalide → 400 |
 | POST | `/api/v1/public/checkin` | `{ token }` (QR du comptoir scanné) ou `{ nfc }` (présentoir NFC touché), cookie obligatoire, 20/min par IP → demande de tampon en attente |
 | GET | `/api/v1/public/checkin/{id}` | suivi par le client : `pending`, `confirmed` (nouveau solde, tampons ajoutés), `rejected`, `expired` |
+| GET | `/api/v1/public/gift-cards/{slug}/{code}` | page `/g/{slug}/{code}` d'une carte cadeau, sans cookie, 30/min par IP : nom, logo et couleurs du commerce, solde, montant vendu, fin de validité, état ; rien de personnel. Commerce résolu par `findMerchantBySlug` ; code inconnu sous ce commerce → 404 `GIFT_CARD_NOT_FOUND` |
 
 ### 6.3 Web service Apple (imposé, chemins exacts)
 Base déclarée dans la carte : `webServiceURL = ${APP_URL}/api/wallet/apple`.
@@ -432,6 +443,7 @@ Précisions d'implémentation (étape 6) :
 | GET | `/api/v1/dashboard/transactions?store=&staff=&type=&cursor=&limit=` | owner, manager — historique de toutes les opérations |
 | GET/PATCH | `/api/v1/dashboard/automations` | lecture owner/manager, écriture owner — messages automatiques (voir ci-dessous) |
 | GET | `/api/v1/dashboard/alerts` | owner, manager — alertes de sécurité des 7 derniers jours (offre Pro) |
+| GET/PUT/PATCH | `/api/v1/dashboard/gift-cards` | lecture owner/manager, écriture owner — cartes cadeaux (voir ci-dessous) |
 | PATCH | `/api/v1/dashboard/account` | owner — `{ name?, ownerEmail? }` (infos du commerce) |
 | POST | `/api/v1/dashboard/billing/checkout` | owner |
 | POST | `/api/v1/dashboard/billing/portal` | owner |
@@ -460,11 +472,13 @@ Règles complémentaires :
   (création ou réactivation au-delà → 403 `PLAN_LIMIT_REACHED`, vérifié sous le verrou des
   employés). Pro : en plus `campaigns`, `segments`, `alerts`, `counter_qr`, `referral`
   (parrainage), `revenue` (montant au comptoir pour les tampons, CA et panier moyen ; `revenue: null`
-  sinon), `reviews` (avis Google), `offers` (offres limitées), employés illimités ; refus →
+  sinon), `reviews` (avis Google), `offers` (offres limitées), `gift_cards` (vente de cartes
+  cadeaux), employés illimités ; refus →
   403 `PLAN_UPGRADE_REQUIRED`. Couper une option Pro reste toujours possible. L'offre choisie
   s'applique aussi pendant l'essai ; **sans abonnement** : offre Pro jusqu'à `trial_ends_at`.
   Le comptoir et les cartes ne dépendent jamais de l'offre (règle 8) : hors Pro, le parrainage n'est
-  simplement plus accordé, et une offre limitée déjà créée reste utilisable jusqu'à sa fin.
+  simplement plus accordé, une offre limitée déjà créée reste utilisable jusqu'à sa fin, et une
+  carte cadeau déjà vendue jusqu'à sa date de fin.
 - **Avis Google (`lib/dashboard/reviews.ts`, Pro).** `GET/PUT /api/v1/dashboard/reviews` `{ url | null }` :
   lien `https` d'un domaine Google uniquement (affiché sur les cartes). Sur la carte web, bouton
   « Laisser un avis » après 2 passages (hors bienvenue et parrainage). Aucun message envoyé : rien à
@@ -475,6 +489,32 @@ Règles complémentaires :
   `{ cardToken, offerId }` avec Idempotency-Key, carte verrouillée (`FOR UPDATE`) : 409
   `OFFER_NOT_AVAILABLE` (hors période, arrêtée, autre commerce) ou `OFFER_ALREADY_USED` (usage
   unique). Offres en cours sur la fiche du comptoir et la carte web, avec « déjà utilisée ».
+- **Cartes cadeaux (`lib/loyalty/gift-cards.ts`, Pro, décision du 2026-10-22).** Vendues au comptoir,
+  payées en caisse (FidéliPass n'encaisse rien), jamais hors ligne, dépensées en une ou plusieurs fois.
+  Anonymes : le code (10 caractères parmi `ABCDEFGHJKMNPQRSTUVWXYZ23456789`, environ 49 bits, unique
+  dans le commerce, `lib/loyalty/gift-code.ts`) est leur seul secret ; QR `fg:<code>` à présenter,
+  page `/g/{slug}/{code}` (slug `g` réservé). Réglages sur `merchants` : `gift_cards_enabled` (défaut
+  **false**), `gift_card_validity_months` (3 à 36, défaut 12), `gift_card_presets` (1 à 6 montants en
+  centimes, défaut 20, 30, 50 €). Montants en centimes entiers, 1 € à 1 000 €. Fin de validité : début
+  du jour qui suit, N mois après la vente, dans le fuseau du commerce (affichée « jusqu'au … inclus »).
+  Tables `gift_cards` (`balance_cents` = cache, `CHECK 0 ≤ balance ≤ initial`, statut `active` /
+  `canceled`) et `gift_card_operations` (journal : `sell` +, `redeem` −, `void` = opposé de la ligne
+  annulée, `voids_operation_id` unique), RLS ; le rôle applicatif n'a ni UPDATE ni DELETE sur le
+  journal. Chaque écriture du comptoir : Idempotency-Key unique par commerce (rejeu = même réponse,
+  `replay: true` ; deux envois simultanés : la contrainte unique tranche), carte cadeau verrouillée
+  (`FOR UPDATE`), puis solde **recalculé** depuis le journal dans la même transaction. Débit refusé :
+  carte annulée (409 `GIFT_CARD_CANCELED`), arrivée à sa fin (`GIFT_CARD_EXPIRED`), montant > solde
+  (`GIFT_CARD_BALANCE_TOO_LOW`). Annulation au comptoir, mêmes règles que §5.3 (employé : la sienne,
+  5 minutes ; manager et patron : toutes) ; une vente ne s'annule que si rien n'est dépensé
+  (`GIFT_CARD_IN_USE`) et annule alors la carte ; audit `gift_card.void`. Vendre exige l'offre Pro
+  (403 `PLAN_UPGRADE_REQUIRED`) et la vente activée (409 `GIFT_CARDS_DISABLED`) ; une carte déjà
+  vendue reste **toujours** utilisable, hors Pro et vente coupée comprises (règle 8). Tableau de bord :
+  `GET` réglages, `allowed`, totaux (`count`, `soldCents` et `redeemedCents` hors lignes annulées,
+  `outstandingCents` = solde des cartes valables, `expiredCents` = solde des cartes arrivées à leur
+  fin) et 50 dernières cartes ; `PUT { enabled, validityMonths, presets }` (activer : Pro ; audit
+  `gift_cards.settings`) ; `PATCH { id, canceled: true }` (carte perdue ou volée, permis abonnement
+  inactif ; audit `gift_card.cancel`). Contrôle des soldes : `findGiftCardDiscrepancies`
+  (db/schema.sql §5), dans `balance-reconcile` et `npm run db:reconcile`.
 - **Groupes de clients.** Mêmes définitions que les campagnes, plus `lapsed` (absent depuis 60 j).
   Dans la liste des clients, le groupe ne demande pas l'accord marketing (c'est une liste, pas un
   envoi) ; la recherche porte toujours sur tous les clients.
@@ -831,6 +871,7 @@ RETURNING count`). Le téléphone et l'IP n'apparaissent jamais en clair dans le
 | `card-push:ip:<h(ip)>` | 30 / minute (abonnement et désabonnement aux notifications web) |
 | `customer-email:ip:<h(ip)>` | 20 / heure (adresse donnée ou retirée depuis la carte) |
 | `email-unsubscribe:ip:<h(ip)>` | 30 / heure |
+| `gift-card:ip:<h(ip)>` | 30 / minute (page publique d'une carte cadeau) |
 | `card-resume:ip:<h(ip)>` | 30 / minute (jeton de reprise) ; 20 / minute pour l'échange contre le cookie |
 | PIN | 5 échecs → `devices.locked_until` +15 min |
 

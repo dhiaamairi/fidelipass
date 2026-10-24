@@ -139,7 +139,8 @@
       "reviews": "Richiesta di recensione Google sulla carta dei clienti fedeli",
       "offers": "Offerte a tempo limitato (-10 % questo weekend…)",
       "alerts": "Avvisi di sicurezza",
-      "checkin": "QR code o espositore NFC della cassa: il cliente scansiona o avvicina il telefono, il dipendente conferma"
+      "checkin": "QR code o espositore NFC della cassa: il cliente scansiona o avvicina il telefono, il dipendente conferma",
+      "giftCards": "Carte regalo vendute alla cassa"
     },
     "highlights": {
       "essential": {
@@ -166,7 +167,8 @@
           "revenue": "Fatturato e scontrino medio dei tuoi clienti fedeli",
           "alerts": "Avvisi di sicurezza: timbri a ripetizione, dipendente anomalo, tablet bloccato",
           "checkin": "QR code della cassa che cambia ogni 30 s, o espositore NFC: il cliente scansiona o avvicina il telefono, il dipendente conferma",
-          "staff": "Dipendenti illimitati"
+          "staff": "Dipendenti illimitati",
+          "giftCards": "Carte regalo: vendute alla cassa, conservate sul telefono del cliente, spese in più volte"
         }
       }
     }

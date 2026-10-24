@@ -86,7 +86,8 @@
       "l4": "zijn Klanten te informeren over het programma en hun rechten, bijvoorbeeld met de affiche van FidéliPass en de inschrijfpagina;",
       "l5": "geen onrechtmatige inhoud te publiceren en over de rechten te beschikken op de namen, logo's en afbeeldingen die hij toevoegt;",
       "l6": "commerciële aanbiedingen alleen te sturen naar Klanten die ze vooraf hebben aanvaard, en hun intrekking te respecteren (artikel L. 34-5 van het Franse Wetboek van post en elektronische communicatie), wat het hulpmiddel voor hem toepast;",
-      "l7": "FidéliPass te vrijwaren tegen elke vordering van zijn Klanten of derden met betrekking tot zijn programma, zijn beloningen of de inhoud die hij publiceert."
+      "l7": "FidéliPass te vrijwaren tegen elke vordering van zijn Klanten of derden met betrekking tot zijn programma, zijn beloningen of de inhoud die hij publiceert.",
+      "l8": "de cadeaukaarten die hij verkoopt te honoreren tot hun einddatum, en de koper over hun voorwaarden te informeren (geldigheid, saldo niet in contanten terugbetaalbaar);"
     },
     "s7": {
       "title": "7. Persoonsgegevens",
@@ -133,7 +134,8 @@
       "p1": "De spaarkaart is gratis. Het programma (aantal stempels of punten, beloningen, bonussen, doorverwijzingen) wordt bepaald door de zaak, die als enige de beloningen toekent; FidéliPass levert alleen het hulpmiddel.",
       "p2": "Stempels, punten en beloningen hebben geen geldwaarde: ze kunnen niet worden ingewisseld voor geld, overgedragen of gebruikt in een andere zaak. De zaak kan haar programma wijzigen of stopzetten; een lopende kaart behoudt het doel dat bij het aanmaken werd vastgelegd. Frauduleus gebruik kan leiden tot het annuleren van de betrokken stempels.",
       "p3": "Je kunt je gegevens op elk moment verwijderen via je kaart (“Mijn gegevens verwijderen”); niet gebruikte stempels gaan dan verloren. Je gegevens worden verwerkt zoals beschreven in de privacyverklaring.",
-      "p4": "Ben je jonger dan 15, aanvaard de aanbiedingen van de zaak dan alleen met toestemming van een ouder."
+      "p4": "Ben je jonger dan 15, aanvaard de aanbiedingen van de zaak dan alleen met toestemming van een ouder.",
+      "p5": "Cadeaukaarten worden verkocht en gehonoreerd door de zaak, die de prijs ervan ontvangt. Een cadeaukaart wordt in één of meerdere keren in die zaak besteed tot de datum op haar pagina; het saldo wordt niet in contanten terugbetaald en wat op die datum overblijft, vervalt. Ze is aan niemand gekoppeld: wie haar code heeft, kan ze gebruiken, bewaar die dus als contant geld."
     }
   },
   "privacy": {

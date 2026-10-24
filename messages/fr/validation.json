@@ -53,5 +53,7 @@
   "bonusEndAfterStart": "La fin doit suivre le début",
   "pushEndpoint": "Adresse de notification refusée",
   "email": "Adresse e-mail invalide",
-  "unsubscribeLink": "Lien de désinscription invalide"
+  "unsubscribeLink": "Lien de désinscription invalide",
+  "giftCode": "Code de carte cadeau invalide (10 lettres et chiffres)",
+  "giftAmount": "Montant entre 1 € et 1 000 €"
 }

@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 const STEPS = [1, 2, 3, 4, 5] as const;
 const LIST_SECTIONS = [
-  { id: "comptoir", key: "counter", items: 5 },
+  { id: "comptoir", key: "counter", items: 6 },
   { id: "clients", key: "customers", items: 4 },
   { id: "connexion", key: "login", items: 4 },
 ] as const;

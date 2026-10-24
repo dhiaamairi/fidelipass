@@ -127,6 +127,20 @@
       "when": 1792860876571,
       "tag": "0017_offers_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1792878733632,
+      "tag": "0018_gift_cards",
+      "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1792878741869,
+      "tag": "0019_gift_cards_rls",
+      "breakpoints": true
     }
   ]
 }

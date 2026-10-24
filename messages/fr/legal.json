@@ -86,7 +86,8 @@
       "l4": "informer ses Clients du programme et de leurs droits, par exemple avec l'affiche fournie par FidéliPass et la page d'inscription ;",
       "l5": "ne publier aucun contenu illicite et disposer des droits sur les noms, logos et images qu'il ajoute ;",
       "l6": "n'adresser d'offres commerciales qu'aux Clients qui les ont acceptées au préalable, en respectant leur retrait (article L. 34-5 du Code des postes et des communications électroniques), ce que l'outil applique pour lui ;",
-      "l7": "garantir FidéliPass contre toute réclamation de ses Clients ou de tiers relative à son programme, à ses récompenses ou aux contenus qu'il publie."
+      "l7": "garantir FidéliPass contre toute réclamation de ses Clients ou de tiers relative à son programme, à ses récompenses ou aux contenus qu'il publie.",
+      "l8": "honorer les cartes cadeaux qu'il vend jusqu'à leur date de fin, et en informer l'acheteur (validité, solde non remboursable en espèces) ;"
     },
     "s7": {
       "title": "7. Données personnelles",
@@ -133,7 +134,8 @@
       "p1": "La carte de fidélité est gratuite. Le programme (nombre de tampons ou de points, récompenses, bonus, parrainage) est défini par le commerce, qui seul accorde les récompenses ; FidéliPass fournit uniquement l'outil.",
       "p2": "Les tampons, points et récompenses n'ont pas de valeur monétaire : ils ne peuvent être ni échangés contre de l'argent, ni cédés, ni utilisés dans un autre commerce. Le commerce peut modifier ou arrêter son programme ; une carte en cours garde l'objectif fixé à sa création. Une utilisation frauduleuse peut entraîner l'annulation des tampons concernés.",
       "p3": "Vous pouvez supprimer vos données à tout moment depuis votre carte (« Supprimer mes données ») ; les tampons non utilisés sont alors perdus. Vos données sont traitées comme décrit dans la politique de confidentialité.",
-      "p4": "Si vous avez moins de 15 ans, n'acceptez les offres du commerce qu'avec l'accord d'un parent."
+      "p4": "Si vous avez moins de 15 ans, n'acceptez les offres du commerce qu'avec l'accord d'un parent.",
+      "p5": "Les cartes cadeaux sont vendues et honorées par le commerce, qui en encaisse le prix. Une carte cadeau se dépense en une ou plusieurs fois dans ce commerce jusqu'à la date indiquée sur sa page ; son solde n'est pas remboursable en espèces et ce qui reste à cette date est perdu. Elle n'est liée à aucune personne : quiconque a son code peut l'utiliser, gardez-le comme de l'argent liquide."
     }
   },
   "privacy": {

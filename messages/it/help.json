@@ -40,7 +40,8 @@
     "l2": "Autorizza la fotocamera quando il browser lo chiede: legge il QR code delle carte. Funziona anche un lettore di codici USB o Bluetooth.",
     "l3": "Internet assente: i timbri restano sul dispositivo (50 al massimo) e partono da soli al ritorno della rete, senza mai contare due volte. I premi aspettano il ritorno di internet.",
     "l4": "Timbro dato per errore: il dipendente lo annulla dalla cassa entro 5 minuti; dopo, correggilo dalla scheda del cliente.",
-    "l5": "Piano Pro: il pulsante «QR / NFC» mostra un QR code che il cliente scansiona da solo, oppure prepara un adesivo NFC da applicare sotto lo schermo (scritto da un tablet Android con Chrome)."
+    "l5": "Piano Pro: il pulsante «QR / NFC» mostra un QR code che il cliente scansiona da solo, oppure prepara un adesivo NFC da applicare sotto lo schermo (scritto da un tablet Android con Chrome).",
+    "l6": "Piano Pro: il pulsante «Carta regalo» vende una carta pagata alla cassa (il cliente scansiona il QR per conservarla sul telefono). Per spenderla, scansiona il suo QR o digita il suo codice, poi addebita l'importo."
   },
   "customers": {
     "title": "Rispondere ai tuoi clienti",

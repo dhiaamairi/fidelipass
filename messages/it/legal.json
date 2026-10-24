@@ -86,7 +86,8 @@
       "l4": "informare i suoi Clienti sul programma e sui loro diritti, ad esempio con il poster fornito da FidéliPass e la pagina di iscrizione;",
       "l5": "non pubblicare alcun contenuto illecito e disporre dei diritti sui nomi, loghi e immagini che aggiunge;",
       "l6": "inviare offerte commerciali solo ai Clienti che le hanno accettate in precedenza, rispettandone la revoca (articolo L. 34-5 del Codice francese delle poste e delle comunicazioni elettroniche), cosa che lo strumento applica per lui;",
-      "l7": "manlevare FidéliPass da qualsiasi reclamo dei suoi Clienti o di terzi relativo al suo programma, ai suoi premi o ai contenuti che pubblica."
+      "l7": "manlevare FidéliPass da qualsiasi reclamo dei suoi Clienti o di terzi relativo al suo programma, ai suoi premi o ai contenuti che pubblica.",
+      "l8": "onorare le carte regalo che vende fino alla loro data di scadenza, e informarne l'acquirente (validità, saldo non rimborsabile in contanti);"
     },
     "s7": {
       "title": "7. Dati personali",
@@ -133,7 +134,8 @@
       "p1": "La carta fedeltà è gratuita. Il programma (numero di timbri o di punti, premi, bonus, presentazione di amici) è definito dall'attività, che è l'unica a concedere i premi; FidéliPass fornisce solo lo strumento.",
       "p2": "Timbri, punti e premi non hanno valore monetario: non possono essere convertiti in denaro, ceduti né usati in un'altra attività. L'attività può modificare o interrompere il proprio programma; una carta in corso mantiene l'obiettivo fissato alla sua creazione. Un uso fraudolento può comportare l'annullamento dei timbri interessati.",
       "p3": "Puoi eliminare i tuoi dati in qualsiasi momento dalla tua carta («Elimina i miei dati»); i timbri non utilizzati vanno allora persi. I tuoi dati sono trattati come descritto nell'informativa sulla privacy.",
-      "p4": "Se hai meno di 15 anni, accetta le offerte dell'attività solo con il consenso di un genitore."
+      "p4": "Se hai meno di 15 anni, accetta le offerte dell'attività solo con il consenso di un genitore.",
+      "p5": "Le carte regalo sono vendute e onorate dall'attività, che ne incassa il prezzo. Una carta regalo si spende in una o più volte presso quell'attività fino alla data indicata sulla sua pagina; il saldo non è rimborsabile in contanti e quanto resta a quella data va perso. Non è legata a nessuna persona: chiunque abbia il suo codice può usarla, quindi custodiscila come denaro contante."
     }
   },
   "privacy": {

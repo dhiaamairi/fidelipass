@@ -157,5 +157,23 @@
     "doneBody": "{merchant} stuurt je geen e-mails meer. Je kaart blijft geldig.",
     "invalidTitle": "Onvolledige link",
     "invalidBody": "Open de link precies zoals hij onderaan de ontvangen e-mail staat."
+  },
+  "giftCard": {
+    "meta": "Cadeaukaart",
+    "title": "Cadeaukaart",
+    "loading": "Cadeaukaart laden",
+    "unknownTitle": "Cadeaukaart niet gevonden",
+    "unknownBody": "Controleer de link of QR-code die je aan de kassa kreeg.",
+    "unavailableTitle": "Cadeaukaart niet beschikbaar",
+    "balance": "Beschikbaar saldo",
+    "of": "van {amount}",
+    "validUntil": "Geldig tot {date}",
+    "expired": "Deze cadeaukaart was geldig tot {date}: ze kan niet meer gebruikt worden.",
+    "canceled": "Deze cadeaukaart is geannuleerd door {merchant}.",
+    "empty": "Het saldo van deze cadeaukaart is op.",
+    "qrLabel": "QR-code van de cadeaukaart",
+    "show": "Toon deze QR-code aan de kassa om met je cadeaukaart te betalen.",
+    "keep": "Houd deze link voor jezelf: de kaart is aan niemand gekoppeld, wie haar code heeft, kan ze gebruiken.",
+    "terms": "Te gebruiken in één of meerdere keren bij {merchant} tot en met {date}. Het saldo wordt niet in contanten terugbetaald; wat op die datum overblijft, vervalt."
   }
 }

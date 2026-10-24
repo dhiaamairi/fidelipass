@@ -4,14 +4,14 @@
 // Pro : en plus les campagnes, les groupes de clients, les alertes, le QR et le présentoir NFC du
 // comptoir (counter_qr), le parrainage, le chiffre d'affaires (« revenue » : montant au comptoir pour
 // les tampons, CA et panier moyen), la demande d'avis Google (« reviews »), les offres limitées
-// (« offers »), sans limite d'employés.
+// (« offers »), la vente de cartes cadeaux (« gift_cards »), sans limite d'employés.
 // Le comptoir et les cartes des clients ne dépendent JAMAIS de l'offre (règle 8).
 import { ApiError } from "@/lib/api/errors";
 import { subscriptions } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import type { Plan } from "./stripe";
 
-export const FEATURES = ["campaigns", "automations", "segments", "alerts", "counter_qr", "referral", "revenue", "reviews", "offers"] as const;
+export const FEATURES = ["campaigns", "automations", "segments", "alerts", "counter_qr", "referral", "revenue", "reviews", "offers", "gift_cards"] as const;
 export type Feature = (typeof FEATURES)[number];
 
 const PLAN_FEATURES: Record<Plan, readonly Feature[]> = {

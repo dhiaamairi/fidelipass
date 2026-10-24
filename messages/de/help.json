@@ -40,7 +40,8 @@
     "l2": "Erlauben Sie die Kamera, wenn der Browser fragt: Sie liest den QR-Code der Karten. Ein USB- oder Bluetooth-Scanner funktioniert ebenfalls.",
     "l3": "Internetausfall: Die Stempel bleiben auf dem Gerät (höchstens 50) und werden automatisch gesendet, sobald das Netz zurück ist, ohne doppelt zu zählen. Prämien warten, bis die Verbindung wieder steht.",
     "l4": "Versehentlich vergebener Stempel: Der Mitarbeitende storniert ihn an der Kasse innerhalb von 5 Minuten; danach korrigieren Sie ihn auf der Kundenseite.",
-    "l5": "Pro-Tarif: Die Schaltfläche „QR / NFC“ zeigt einen QR-Code, den der Kunde selbst scannt, oder bereitet einen NFC-Aufkleber für unter den Bildschirm vor (beschrieben mit einem Android-Tablet und Chrome)."
+    "l5": "Pro-Tarif: Die Schaltfläche „QR / NFC“ zeigt einen QR-Code, den der Kunde selbst scannt, oder bereitet einen NFC-Aufkleber für unter den Bildschirm vor (beschrieben mit einem Android-Tablet und Chrome).",
+    "l6": "Pro-Tarif: Die Schaltfläche „Geschenkkarte“ verkauft eine an der Kasse bezahlte Karte (der Kunde scannt den QR-Code, um sie auf seinem Handy zu behalten). Zum Einlösen scannen Sie ihren QR-Code oder tippen ihren Code ein und buchen dann den Betrag ab."
   },
   "customers": {
     "title": "Ihren Kunden antworten",

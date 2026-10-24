@@ -157,5 +157,23 @@
     "doneBody": "{merchant} non ti invierà più e-mail. La tua carta resta valida.",
     "invalidTitle": "Link incompleto",
     "invalidBody": "Apri il link così come appare in fondo all'e-mail ricevuta."
+  },
+  "giftCard": {
+    "meta": "Carta regalo",
+    "title": "Carta regalo",
+    "loading": "Caricamento della carta regalo",
+    "unknownTitle": "Carta regalo non trovata",
+    "unknownBody": "Controlla il link o il QR code ricevuto alla cassa.",
+    "unavailableTitle": "Carta regalo non disponibile",
+    "balance": "Saldo disponibile",
+    "of": "su {amount}",
+    "validUntil": "Valida fino al {date}",
+    "expired": "Questa carta regalo era valida fino al {date}: non si può più usare.",
+    "canceled": "Questa carta regalo è stata annullata da {merchant}.",
+    "empty": "Il saldo di questa carta regalo è esaurito.",
+    "qrLabel": "QR code della carta regalo",
+    "show": "Mostra questo QR code alla cassa per pagare con la tua carta regalo.",
+    "keep": "Tieni questo link per te: la carta non è legata a nessuno, chiunque abbia il suo codice può usarla.",
+    "terms": "Utilizzabile in una o più volte presso {merchant} fino al {date} compreso. Il saldo non è rimborsabile in contanti; quanto resta a quella data va perso."
   }
 }

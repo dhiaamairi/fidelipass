@@ -38,7 +38,9 @@
       "phone": "Kunden finden",
       "enroll": "Neuer Kunde",
       "card": "Kundenkarte",
-      "qr": "Kunden-QR-Code und NFC"
+      "qr": "Kunden-QR-Code und NFC",
+      "gifts": "Geschenkkarten",
+      "gift": "Geschenkkarte"
     },
     "qrButton": "QR / NFC",
     "hintOffline": "Offline: Scannen Sie die Karte (Kamera oder Handscanner), der Stempel wird gesendet, sobald das Netz zurück ist",
@@ -50,7 +52,8 @@
       "other": "{count} Vorgänge warten"
     },
     "scanOnly": "nur Kartenscan",
-    "phoneToSticker": "Anmelden oder Besuch erfassen: Halten Sie Ihr Telefon an den NFC-Aufkleber direkt darunter"
+    "phoneToSticker": "Anmelden oder Besuch erfassen: Halten Sie Ihr Telefon an den NFC-Aufkleber direkt darunter",
+    "giftButton": "Geschenkkarte"
   },
   "card": {
     "unknown": "Unbekannte oder deaktivierte Karte.",
@@ -209,5 +212,56 @@
     "done": "Angebot bestätigt",
     "until": "bis {date}",
     "offline": "Angebote werden mit Internet bestätigt."
+  },
+  "gift": {
+    "title": "Geschenkkarte",
+    "loading": "Geschenkkarte wird geladen",
+    "unknown": "Unbekannte Geschenkkarte: Prüfen Sie den Code.",
+    "offline": "Geschenkkarten brauchen Internet.",
+    "balance": "Guthaben",
+    "of": "von {amount}",
+    "validUntil": "gültig bis {date}",
+    "expired": "Karte abgelaufen (gültig bis {date}): Sie kann nicht mehr verwendet werden.",
+    "canceled": "Karte storniert: Sie kann nicht mehr verwendet werden.",
+    "empty": "Kein Guthaben mehr.",
+    "amount": "Abzubuchender Betrag (€)",
+    "all": "Gesamtes Guthaben ({amount})",
+    "redeem": "{amount} abbuchen",
+    "redeemDefault": "Abbuchen",
+    "tooMuch": "Der Betrag übersteigt das Guthaben ({amount}).",
+    "redeemed": "{amount} abgebucht · Rest {balance}",
+    "voided": "Vorgang storniert · Guthaben {balance}",
+    "saleVoided": "Verkauf storniert: Die Karte kann nicht mehr verwendet werden.",
+    "opSell": "Verkauf {amount}",
+    "opRedeem": "Abbuchung {amount}",
+    "voidSaleConfirm": "Verkauf stornieren? Die Karte funktioniert dann nicht mehr.",
+    "salesTitle": "Geschenkkarten",
+    "salesSubtitle": "Verkaufen Sie eine an der Kasse bezahlte Karte, oder öffnen Sie eine Karte mit ihrem Code.",
+    "presets": "Vorgeschlagene Beträge",
+    "otherAmount": "Anderer Betrag (€)",
+    "amountRange": "Zwischen 1 € und 1.000 €.",
+    "validity": {
+      "one": "Ab heute {count} Monat gültig.",
+      "other": "Ab heute {count} Monate gültig."
+    },
+    "sell": "{amount} verkaufen",
+    "sellDefault": "Verkaufen",
+    "paidQuestion": "Hat der Kunde {amount} an der Kasse bezahlt?",
+    "notYet": "Noch nicht",
+    "paidConfirm": "Ja, Karte erstellen",
+    "offlineSell": "Für den Verkauf einer Geschenkkarte braucht es Internet.",
+    "sold": "Geschenkkarte über {amount} erstellt.",
+    "qrLabel": "QR-Code des Links zur Geschenkkarte",
+    "scanToKeep": "Der Kunde scannt diesen QR-Code mit seinem Handy, um seine Geschenkkarte zu behalten.",
+    "code": "Kartencode",
+    "copy": "Link kopieren",
+    "copied": "Link kopiert",
+    "share": "Teilen",
+    "open": "Karte öffnen",
+    "another": "Weitere Karte verkaufen",
+    "useTitle": "Geschenkkarte einlösen",
+    "useIntro": "Scannen Sie den QR-Code der Karte mit der Kamera, oder tippen Sie ihren Code ein.",
+    "codeInvalid": "Der Code hat 10 Zeichen (Buchstaben und Ziffern).",
+    "openCode": "Karte öffnen"
   }
 }

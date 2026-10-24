@@ -18,7 +18,8 @@
     "campaigns": "Campagnes",
     "offers": "Offres limitées",
     "history": "Historique",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "giftCards": "Cartes cadeaux"
   },
   "nav": {
     "activity": "Activité",
@@ -33,7 +34,8 @@
     "automations": "Automatisations",
     "history": "Historique",
     "alerts": "Alertes",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "giftCards": "Cartes cadeaux"
   },
   "shell": {
     "redirecting": "Redirection vers la connexion…",
@@ -717,5 +719,53 @@
     "stop": "Arrêter",
     "empty": "Aucune offre pour l'instant.",
     "tip": "Pour prévenir vos clients, envoyez aussi une campagne."
+  },
+  "giftCards": {
+    "title": "Cartes cadeaux",
+    "intro": "Vendues au comptoir et payées en caisse, vos cartes cadeaux se dépensent en une ou plusieurs fois. Le client les garde sur son téléphone, sans application.",
+    "proTitle": "Les cartes cadeaux sont dans l'offre Pro",
+    "proText": "Vendez des cartes cadeaux au comptoir : un QR que le client garde sur son téléphone et dépense en plusieurs fois. Les cartes déjà vendues restent toujours utilisables.",
+    "settings": "Vente au comptoir",
+    "enabled": "Vendre des cartes cadeaux",
+    "enabledHint": "La tablette du comptoir propose « Carte cadeau ». Coupée, les cartes déjà vendues restent utilisables.",
+    "proOnly": "Disponible avec l'offre Pro. Les cartes déjà vendues restent utilisables.",
+    "validity": "Durée de validité (mois)",
+    "validityHint": "De {min} à {max} mois. Une carte vendue garde sa date de fin.",
+    "validityInvalid": "Indiquez un nombre de mois entre {min} et {max}.",
+    "presets": "Montants proposés (€)",
+    "presetsHint": "Jusqu'à {max} montants ; l'employé peut aussi taper un autre montant.",
+    "presetsInvalid": "Des montants entiers entre 1 et 1 000 €, {max} au plus, séparés par des virgules.",
+    "save": "Enregistrer",
+    "saved": "Réglages enregistrés.",
+    "tip": "Les cartes sont payées en caisse : FidéliPass n'encaisse rien.",
+    "totals": {
+      "sold": "Vendu",
+      "count": {
+        "zero": "Aucune carte",
+        "one": "{count} carte",
+        "other": "{count} cartes"
+      },
+      "redeemed": "Dépensé",
+      "redeemedHint": "Débité au comptoir",
+      "outstanding": "Restant à dépenser",
+      "outstandingHint": "Sur les cartes encore valables",
+      "expired": "Expiré",
+      "expiredHint": "Restait sur les cartes arrivées à leur fin"
+    },
+    "list": "Dernières cartes vendues",
+    "empty": "Aucune carte cadeau vendue pour l'instant.",
+    "states": {
+      "active": "Valable",
+      "empty": "Épuisée",
+      "expired": "Expirée",
+      "canceled": "Annulée"
+    },
+    "row": "{balance} sur {initial} · vendue le {date}",
+    "until": "jusqu'au {date}",
+    "lastUsed": "dernier achat le {date}",
+    "cancel": "Annuler la carte",
+    "cancelConfirm": "Annuler cette carte ? Son solde ({amount}) ne pourra plus être dépensé.",
+    "cancelNo": "Non",
+    "cancelYes": "Oui, annuler"
   }
 }

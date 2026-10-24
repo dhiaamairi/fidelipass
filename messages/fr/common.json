@@ -139,7 +139,8 @@
       "reviews": "Demande d'avis Google sur la carte des clients fidèles",
       "offers": "Offres limitées dans le temps (-10 % ce week-end…)",
       "alerts": "Alertes de sécurité",
-      "checkin": "QR code ou présentoir NFC du comptoir : le client scanne ou touche, l'employé valide"
+      "checkin": "QR code ou présentoir NFC du comptoir : le client scanne ou touche, l'employé valide",
+      "giftCards": "Cartes cadeaux vendues au comptoir"
     },
     "highlights": {
       "essential": {
@@ -166,7 +167,8 @@
           "revenue": "Chiffre d'affaires et panier moyen de vos clients fidèles",
           "alerts": "Alertes de sécurité : tampons en boucle, employé atypique, tablette bloquée",
           "checkin": "QR code du comptoir qui change toutes les 30 s, ou présentoir NFC : le client scanne ou touche, l'employé valide",
-          "staff": "Employés illimités"
+          "staff": "Employés illimités",
+          "giftCards": "Cartes cadeaux : vendues au comptoir, gardées sur le téléphone du client, dépensées en plusieurs fois"
         }
       }
     }

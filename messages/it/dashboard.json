@@ -18,7 +18,8 @@
     "campaigns": "Campagne",
     "offers": "Offerte limitate",
     "history": "Cronologia",
-    "settings": "Impostazioni"
+    "settings": "Impostazioni",
+    "giftCards": "Carte regalo"
   },
   "nav": {
     "activity": "Andamento",
@@ -33,7 +34,8 @@
     "automations": "Automazioni",
     "history": "Cronologia",
     "alerts": "Avvisi",
-    "settings": "Impostazioni"
+    "settings": "Impostazioni",
+    "giftCards": "Carte regalo"
   },
   "shell": {
     "redirecting": "Reindirizzamento all'accesso…",
@@ -717,5 +719,53 @@
     "stop": "Interrompi",
     "empty": "Nessuna offerta per ora.",
     "tip": "Per avvisare i tuoi clienti, invia anche una campagna."
+  },
+  "giftCards": {
+    "title": "Carte regalo",
+    "intro": "Vendute e pagate alla cassa, le tue carte regalo si spendono in una o più volte. Il cliente le conserva sul telefono, senza app.",
+    "proTitle": "Le carte regalo sono nel piano Pro",
+    "proText": "Vendi carte regalo alla cassa: un QR che il cliente conserva sul telefono e spende in più volte. Le carte già vendute restano sempre utilizzabili.",
+    "settings": "Vendita alla cassa",
+    "enabled": "Vendere carte regalo",
+    "enabledHint": "Il tablet della cassa propone «Carta regalo». Se disattivata, le carte già vendute restano utilizzabili.",
+    "proOnly": "Disponibile con il piano Pro. Le carte già vendute restano utilizzabili.",
+    "validity": "Durata di validità (mesi)",
+    "validityHint": "Da {min} a {max} mesi. Una carta venduta mantiene la sua data di scadenza.",
+    "validityInvalid": "Indica un numero di mesi tra {min} e {max}.",
+    "presets": "Importi proposti (€)",
+    "presetsHint": "Fino a {max} importi; il dipendente può anche digitare un altro importo.",
+    "presetsInvalid": "Importi interi tra 1 e 1.000 €, al massimo {max}, separati da virgole.",
+    "save": "Salva",
+    "saved": "Impostazioni salvate.",
+    "tip": "Le carte si pagano alla cassa: FidéliPass non incassa nulla.",
+    "totals": {
+      "sold": "Venduto",
+      "count": {
+        "zero": "Nessuna carta",
+        "one": "{count} carta",
+        "other": "{count} carte"
+      },
+      "redeemed": "Speso",
+      "redeemedHint": "Addebitato alla cassa",
+      "outstanding": "Ancora da spendere",
+      "outstandingHint": "Sulle carte ancora valide",
+      "expired": "Scaduto",
+      "expiredHint": "Restava sulle carte arrivate a scadenza"
+    },
+    "list": "Ultime carte vendute",
+    "empty": "Nessuna carta regalo venduta per ora.",
+    "states": {
+      "active": "Valida",
+      "empty": "Esaurita",
+      "expired": "Scaduta",
+      "canceled": "Annullata"
+    },
+    "row": "{balance} su {initial} · venduta il {date}",
+    "until": "fino al {date}",
+    "lastUsed": "ultimo acquisto il {date}",
+    "cancel": "Annulla la carta",
+    "cancelConfirm": "Annullare questa carta? Il suo saldo ({amount}) non potrà più essere speso.",
+    "cancelNo": "No",
+    "cancelYes": "Sì, annulla"
   }
 }

@@ -19,6 +19,8 @@ CREATE TYPE request_status  AS ENUM ('pending', 'confirmed', 'rejected', 'expire
 CREATE TYPE outbox_status   AS ENUM ('pending', 'done', 'failed');
 CREATE TYPE sub_status      AS ENUM ('trialing', 'active', 'past_due', 'paused', 'canceled');
 CREATE TYPE media_kind      AS ENUM ('logo', 'banner', 'backdrop');
+CREATE TYPE gift_card_status AS ENUM ('active', 'canceled');
+CREATE TYPE gift_card_op    AS ENUM ('sell', 'redeem', 'void');
 
 -- ---------------------------------------------------------------------
 -- 2. Tables métier
@@ -38,6 +40,9 @@ CREATE TABLE merchants (
   terms_accepted_at   timestamptz,                       -- conditions générales + sous-traitance acceptées
   terms_version       text,                              -- version acceptée (lib/legal/entity.ts)
   google_review_url   text,                              -- lien « Demander des avis » de la fiche Google (Pro)
+  gift_cards_enabled  boolean NOT NULL DEFAULT false,    -- vente de cartes cadeaux (Pro), coupée par défaut
+  gift_card_validity_months integer NOT NULL DEFAULT 12, -- durée de validité d'une carte cadeau (3 à 36 mois)
+  gift_card_presets   integer[] NOT NULL DEFAULT '{2000,3000,5000}', -- montants proposés au comptoir (centimes)
   trial_ends_at       timestamptz NOT NULL DEFAULT now() + interval '15 days', -- fin de l'essai (TRIAL_DAYS), prolongeable
   created_at          timestamptz NOT NULL DEFAULT now()
 );
@@ -274,6 +279,44 @@ CREATE TABLE offer_uses (                                 -- journal des utilisa
 );
 CREATE INDEX offer_uses_offer_card ON offer_uses (offer_id, card_id);
 
+CREATE TABLE gift_cards (                                 -- cartes cadeaux (Pro), anonymes
+  id              uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  merchant_id     uuid NOT NULL REFERENCES merchants(id) ON DELETE CASCADE,
+  store_id        uuid REFERENCES stores(id),             -- boutique de la vente
+  code            text NOT NULL,                         -- 10 caractères lisibles (ni 0, O, 1, I, L), seul secret
+  initial_cents   integer NOT NULL,                      -- montant vendu, en centimes
+  balance_cents   integer NOT NULL,                      -- CACHE = somme des opérations, recalculé à chaque écriture
+  status          gift_card_status NOT NULL DEFAULT 'active',
+  expires_at      timestamptz NOT NULL,                  -- début du jour qui suit la fin de validité
+  canceled_at     timestamptz,
+  created_at      timestamptz NOT NULL DEFAULT now(),
+  updated_at      timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT gift_cards_code UNIQUE (merchant_id, code),
+  CONSTRAINT gift_cards_amount_check CHECK (initial_cents > 0 AND balance_cents BETWEEN 0 AND initial_cents)
+);
+CREATE INDEX gift_cards_merchant_created ON gift_cards (merchant_id, created_at);
+
+CREATE TABLE gift_card_operations (                       -- journal des cartes cadeaux (jamais modifié)
+  id                 uuid PRIMARY KEY DEFAULT gen_random_uuid(),
+  merchant_id        uuid NOT NULL REFERENCES merchants(id) ON DELETE CASCADE,
+  gift_card_id       uuid NOT NULL REFERENCES gift_cards(id) ON DELETE CASCADE,
+  kind               gift_card_op NOT NULL,              -- sell (+), redeem (−), void (opposé de la ligne annulée)
+  delta_cents        integer NOT NULL,
+  voids_operation_id uuid REFERENCES gift_card_operations(id) ON DELETE CASCADE,
+  staff_id           uuid REFERENCES staff(id),
+  store_id           uuid REFERENCES stores(id),
+  device_id          uuid REFERENCES devices(id),
+  idempotency_key    text NOT NULL,
+  created_at         timestamptz NOT NULL DEFAULT now(),
+  CONSTRAINT gift_card_operations_idempotency UNIQUE (merchant_id, idempotency_key),
+  CONSTRAINT gift_card_operations_voids UNIQUE (voids_operation_id), -- une ligne ne s'annule qu'une fois
+  CONSTRAINT gift_card_operations_kind_check CHECK (
+    (kind = 'sell' AND delta_cents > 0 AND voids_operation_id IS NULL)
+    OR (kind = 'redeem' AND delta_cents < 0 AND voids_operation_id IS NULL)
+    OR (kind = 'void' AND delta_cents <> 0 AND voids_operation_id IS NOT NULL))
+);
+CREATE INDEX gift_card_operations_card ON gift_card_operations (gift_card_id, created_at);
+
 CREATE TABLE subscriptions (
   merchant_id         uuid PRIMARY KEY REFERENCES merchants(id) ON DELETE CASCADE,
   stripe_sub_id       text UNIQUE,
@@ -377,6 +420,8 @@ CREATE TABLE feature_flags (
 -- Journal immuable (CLAUDE.md règle 2) : ni DELETE, ni UPDATE hors annulation.
 -- REVOKE DELETE, UPDATE ON transactions FROM fidelipass_app;
 -- GRANT UPDATE (voided_at, voided_by) ON transactions TO fidelipass_app;
+-- REVOKE DELETE, UPDATE ON offer_uses FROM fidelipass_app;
+-- REVOKE DELETE, UPDATE ON gift_card_operations FROM fidelipass_app;
 
 DO $$
 DECLARE t text;
@@ -385,7 +430,8 @@ BEGIN
     'stores','staff','devices','staff_sessions','programs','customers','cards','rewards',
     'transactions','checkin_requests','wallet_registrations','notification_quota',
     'campaigns','campaign_deliveries','otp_codes','pairing_codes','feature_flags',
-    'outbox_events','audit_logs','subscriptions','media','push_subscriptions','offers','offer_uses'
+    'outbox_events','audit_logs','subscriptions','media','push_subscriptions','offers','offer_uses',
+    'gift_cards','gift_card_operations'
   ] LOOP
     EXECUTE format('ALTER TABLE %I ENABLE ROW LEVEL SECURITY', t);
     EXECUTE format('ALTER TABLE %I FORCE ROW LEVEL SECURITY', t);
@@ -420,3 +466,10 @@ CREATE POLICY tenant_isolation ON merchants
 -- LEFT JOIN transactions t ON t.card_id = c.id AND t.voided_at IS NULL
 -- GROUP BY c.id
 -- HAVING c.balance <> COALESCE(SUM(t.delta), 0);
+--
+-- Cartes cadeaux (même principe) :
+-- SELECT g.id, g.balance_cents, COALESCE(SUM(o.delta_cents), 0) AS computed
+-- FROM gift_cards g
+-- LEFT JOIN gift_card_operations o ON o.gift_card_id = g.id
+-- GROUP BY g.id
+-- HAVING g.balance_cents <> COALESCE(SUM(o.delta_cents), 0);

@@ -86,7 +86,8 @@
       "l4": "seine Kunden über das Programm und ihre Rechte zu informieren, zum Beispiel mit dem von FidéliPass bereitgestellten Plakat und der Anmeldeseite;",
       "l5": "keine rechtswidrigen Inhalte zu veröffentlichen und über die Rechte an den von ihm hinzugefügten Namen, Logos und Bildern zu verfügen;",
       "l6": "kommerzielle Angebote nur an Kunden zu senden, die vorher zugestimmt haben, und deren Widerruf zu beachten (Artikel L. 34-5 des französischen Post- und Telekommunikationsgesetzbuchs), was das Werkzeug für ihn umsetzt;",
-      "l7": "FidéliPass von allen Ansprüchen seiner Kunden oder Dritter freizustellen, die sein Programm, seine Prämien oder die von ihm veröffentlichten Inhalte betreffen."
+      "l7": "FidéliPass von allen Ansprüchen seiner Kunden oder Dritter freizustellen, die sein Programm, seine Prämien oder die von ihm veröffentlichten Inhalte betreffen.",
+      "l8": "die von ihm verkauften Geschenkkarten bis zu ihrem Ablaufdatum einzulösen und den Käufer über ihre Bedingungen zu informieren (Gültigkeit, keine Barauszahlung des Guthabens);"
     },
     "s7": {
       "title": "7. Personenbezogene Daten",
@@ -133,7 +134,8 @@
       "p1": "Die Treuekarte ist kostenlos. Das Programm (Anzahl der Stempel oder Punkte, Prämien, Boni, Empfehlungen) wird vom Geschäft festgelegt, das allein die Prämien gewährt; FidéliPass stellt nur das Werkzeug bereit.",
       "p2": "Stempel, Punkte und Prämien haben keinen Geldwert: Sie können weder gegen Geld eingetauscht noch übertragen noch in einem anderen Geschäft verwendet werden. Das Geschäft kann sein Programm ändern oder beenden; eine laufende Karte behält das bei ihrer Erstellung festgelegte Ziel. Missbräuchliche Nutzung kann zur Stornierung der betroffenen Stempel führen.",
       "p3": "Sie können Ihre Daten jederzeit auf Ihrer Karte löschen („Meine Daten löschen“); nicht eingelöste Stempel gehen dann verloren. Ihre Daten werden wie in der Datenschutzerklärung beschrieben verarbeitet.",
-      "p4": "Wenn Sie unter 15 Jahre alt sind, nehmen Sie die Angebote des Geschäfts nur mit Zustimmung eines Elternteils an."
+      "p4": "Wenn Sie unter 15 Jahre alt sind, nehmen Sie die Angebote des Geschäfts nur mit Zustimmung eines Elternteils an.",
+      "p5": "Geschenkkarten werden vom Geschäft verkauft und eingelöst, das ihren Preis erhält. Eine Geschenkkarte wird in einem oder mehreren Schritten in diesem Geschäft bis zu dem auf ihrer Seite angegebenen Datum eingelöst; ihr Guthaben wird nicht bar ausgezahlt, und was an diesem Datum übrig ist, verfällt. Sie ist an keine Person gebunden: Wer ihren Code hat, kann sie verwenden – bewahren Sie ihn wie Bargeld auf."
     }
   },
   "privacy": {

@@ -157,5 +157,23 @@
     "doneBody": "{merchant} will no longer send you emails. Your card is still valid.",
     "invalidTitle": "Incomplete link",
     "invalidBody": "Open the link exactly as it appears at the bottom of the email you received."
+  },
+  "giftCard": {
+    "meta": "Gift card",
+    "title": "Gift card",
+    "loading": "Loading the gift card",
+    "unknownTitle": "Gift card not found",
+    "unknownBody": "Check the link or QR code you received at the counter.",
+    "unavailableTitle": "Gift card unavailable",
+    "balance": "Available balance",
+    "of": "of {amount}",
+    "validUntil": "Valid until {date}",
+    "expired": "This gift card was valid until {date}: it can no longer be used.",
+    "canceled": "This gift card has been cancelled by {merchant}.",
+    "empty": "This gift card has no balance left.",
+    "qrLabel": "Gift card QR code",
+    "show": "Show this QR code at the counter to pay with your gift card.",
+    "keep": "Keep this link to yourself: the card is not linked to anyone, so whoever has its code can use it.",
+    "terms": "Can be used in one or several goes at {merchant} until {date} inclusive. The balance cannot be refunded in cash; whatever is left on that date is lost."
   }
 }

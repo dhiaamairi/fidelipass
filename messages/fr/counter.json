@@ -38,7 +38,9 @@
       "phone": "Retrouver un client",
       "enroll": "Nouveau client",
       "card": "Carte du client",
-      "qr": "QR code et NFC client"
+      "qr": "QR code et NFC client",
+      "gifts": "Cartes cadeaux",
+      "gift": "Carte cadeau"
     },
     "qrButton": "QR / NFC",
     "hintOffline": "Hors ligne : scannez la carte (caméra ou douchette), le tampon partira au retour du réseau",
@@ -50,7 +52,8 @@
       "other": "{count} opérations en attente"
     },
     "scanOnly": "scan de la carte seulement",
-    "phoneToSticker": "Inscription ou passage : posez votre téléphone sur l'autocollant NFC juste en dessous"
+    "phoneToSticker": "Inscription ou passage : posez votre téléphone sur l'autocollant NFC juste en dessous",
+    "giftButton": "Carte cadeau"
   },
   "card": {
     "unknown": "Carte inconnue ou désactivée.",
@@ -209,5 +212,56 @@
     "done": "Offre validée",
     "until": "jusqu'au {date}",
     "offline": "Les offres se valident avec internet."
+  },
+  "gift": {
+    "title": "Carte cadeau",
+    "loading": "Chargement de la carte cadeau",
+    "unknown": "Carte cadeau inconnue : vérifiez le code.",
+    "offline": "Les cartes cadeaux demandent internet.",
+    "balance": "Solde",
+    "of": "sur {amount}",
+    "validUntil": "valable jusqu'au {date}",
+    "expired": "Carte expirée (valable jusqu'au {date}) : elle ne peut plus servir.",
+    "canceled": "Carte annulée : elle ne peut plus servir.",
+    "empty": "Solde épuisé.",
+    "amount": "Montant à débiter (€)",
+    "all": "Tout le solde ({amount})",
+    "redeem": "Débiter {amount}",
+    "redeemDefault": "Débiter",
+    "tooMuch": "Le montant dépasse le solde ({amount}).",
+    "redeemed": "{amount} débités · reste {balance}",
+    "voided": "Opération annulée · solde {balance}",
+    "saleVoided": "Vente annulée : la carte ne peut plus servir.",
+    "opSell": "Vente {amount}",
+    "opRedeem": "Débit {amount}",
+    "voidSaleConfirm": "Annuler la vente ? La carte ne servira plus.",
+    "salesTitle": "Cartes cadeaux",
+    "salesSubtitle": "Vendez une carte payée en caisse, ou ouvrez une carte par son code.",
+    "presets": "Montants proposés",
+    "otherAmount": "Autre montant (€)",
+    "amountRange": "Entre 1 € et 1 000 €.",
+    "validity": {
+      "one": "Valable {count} mois à partir d'aujourd'hui.",
+      "other": "Valable {count} mois à partir d'aujourd'hui."
+    },
+    "sell": "Vendre {amount}",
+    "sellDefault": "Vendre",
+    "paidQuestion": "Le client a-t-il payé {amount} en caisse ?",
+    "notYet": "Pas encore",
+    "paidConfirm": "Oui, créer la carte",
+    "offlineSell": "La vente d'une carte cadeau demande internet.",
+    "sold": "Carte cadeau de {amount} créée.",
+    "qrLabel": "QR code du lien de la carte cadeau",
+    "scanToKeep": "Le client scanne ce QR avec son téléphone pour garder sa carte cadeau.",
+    "code": "Code de la carte",
+    "copy": "Copier le lien",
+    "copied": "Lien copié",
+    "share": "Partager",
+    "open": "Ouvrir la carte",
+    "another": "Vendre une autre carte",
+    "useTitle": "Utiliser une carte cadeau",
+    "useIntro": "Scannez le QR de la carte avec la caméra, ou tapez son code.",
+    "codeInvalid": "Le code fait 10 caractères (lettres et chiffres).",
+    "openCode": "Ouvrir la carte"
   }
 }

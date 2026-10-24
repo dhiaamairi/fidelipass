@@ -18,7 +18,8 @@
     "campaigns": "Campaigns",
     "offers": "Limited offers",
     "history": "History",
-    "settings": "Settings"
+    "settings": "Settings",
+    "giftCards": "Gift cards"
   },
   "nav": {
     "activity": "Activity",
@@ -33,7 +34,8 @@
     "automations": "Automations",
     "history": "History",
     "alerts": "Alerts",
-    "settings": "Settings"
+    "settings": "Settings",
+    "giftCards": "Gift cards"
   },
   "shell": {
     "redirecting": "Redirecting to sign-in…",
@@ -717,5 +719,53 @@
     "stop": "Stop",
     "empty": "No offers yet.",
     "tip": "To let your customers know, also send a campaign."
+  },
+  "giftCards": {
+    "title": "Gift cards",
+    "intro": "Sold at the counter and paid at the till, your gift cards can be spent in one or several goes. Customers keep them on their phone, with no app.",
+    "proTitle": "Gift cards are in the Pro plan",
+    "proText": "Sell gift cards at the counter: a QR code the customer keeps on their phone and spends in several goes. Cards already sold always remain usable.",
+    "settings": "Counter sales",
+    "enabled": "Sell gift cards",
+    "enabledHint": "The counter tablet offers \"Gift card\". When turned off, cards already sold remain usable.",
+    "proOnly": "Available with the Pro plan. Cards already sold remain usable.",
+    "validity": "Validity (months)",
+    "validityHint": "From {min} to {max} months. A card already sold keeps its end date.",
+    "validityInvalid": "Enter a number of months between {min} and {max}.",
+    "presets": "Suggested amounts (€)",
+    "presetsHint": "Up to {max} amounts; staff can also type another amount.",
+    "presetsInvalid": "Whole amounts between 1 and 1,000 €, {max} at most, separated by commas.",
+    "save": "Save",
+    "saved": "Settings saved.",
+    "tip": "Cards are paid at the till: FidéliPass collects nothing.",
+    "totals": {
+      "sold": "Sold",
+      "count": {
+        "zero": "No cards",
+        "one": "{count} card",
+        "other": "{count} cards"
+      },
+      "redeemed": "Spent",
+      "redeemedHint": "Charged at the counter",
+      "outstanding": "Left to spend",
+      "outstandingHint": "On cards still valid",
+      "expired": "Expired",
+      "expiredHint": "Left on cards that reached their end"
+    },
+    "list": "Latest cards sold",
+    "empty": "No gift cards sold yet.",
+    "states": {
+      "active": "Valid",
+      "empty": "Used up",
+      "expired": "Expired",
+      "canceled": "Cancelled"
+    },
+    "row": "{balance} of {initial} · sold on {date}",
+    "until": "until {date}",
+    "lastUsed": "last purchase on {date}",
+    "cancel": "Cancel the card",
+    "cancelConfirm": "Cancel this card? Its balance ({amount}) can no longer be spent.",
+    "cancelNo": "No",
+    "cancelYes": "Yes, cancel"
   }
 }
