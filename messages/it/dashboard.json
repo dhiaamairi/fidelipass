@@ -104,6 +104,7 @@
     "revenue": "Fatturato",
     "revenueHint": "{count} visite con importo su {visits}",
     "revenueEmpty": "Inserisci l'importo alla cassa per seguirlo",
+    "revenuePro": "Con il piano Pro",
     "averageBasket": "Scontrino medio",
     "atRisk": "Clienti da ricontattare",
     "seeAll": "Vedi tutti",

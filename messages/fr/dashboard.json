@@ -104,6 +104,7 @@
     "revenue": "Chiffre d'affaires",
     "revenueHint": "{count} passages avec montant sur {visits}",
     "revenueEmpty": "Saisissez le montant au comptoir pour le suivre",
+    "revenuePro": "Avec l'offre Pro",
     "averageBasket": "Panier moyen",
     "atRisk": "Clients à relancer",
     "seeAll": "Tout voir",

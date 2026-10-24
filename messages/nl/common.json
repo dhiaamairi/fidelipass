@@ -120,8 +120,8 @@
   },
   "offers": {
     "pitch": {
-      "essential": "De digitale klantenkaart, gewoon eenvoudig.",
-      "pro": "Om je klanten terug te laten komen, automatisch."
+      "essential": "De digitale klantenkaart, met al haar automatische berichten.",
+      "pro": "Om meer klanten terug te laten komen: campagnes, doorverwijzing en omzet."
     },
     "unlimited": "Onbeperkt",
     "features": {
@@ -129,12 +129,13 @@
       "counter": "Kassa: scannen, zoeken op telefoon, pincode per medewerker",
       "poster": "QR-poster voor aanmelding, kaarteditor",
       "bonus": "Bonusregels (dubbele stempel)",
-      "messages": "Welkomst- en beloningsberichten",
+      "messages": "Automatische berichten: welkom, bijna, beloning, verjaardag, herinnering aan afwezigen",
       "stats": "Statistieken en geschiedenis",
       "staff": "Medewerkers",
       "segments": "Klantgroepen (trouw, risico…)",
       "campaigns": "Campagnes (2 per week)",
-      "automations": "Automatiseringen: bijna zover, verjaardag, herinnering",
+      "referral": "Doorverwijzing: de aanbrenger en de vriend krijgen allebei een bonus",
+      "revenue": "Omzet en gemiddelde besteding (bedrag ingevoerd aan de kassa)",
       "alerts": "Beveiligingsmeldingen",
       "checkin": "QR-code of NFC-standaard aan de kassa: de klant scant of tikt, de medewerker keurt goed"
     },
@@ -147,7 +148,7 @@
           "counter": "Kassa op tablet of telefoon, een pincode per medewerker, ook zonder internet",
           "editor": "Kaarteditor en QR-poster om af te drukken",
           "bonus": "Dubbele stempel op bepaalde dagen of uren",
-          "messages": "Welkomst- en beloningsberichten",
+          "messages": "Alle automatische berichten: welkom, bijna, beloning, verjaardag, herinnering aan afwezige klanten",
           "stats": "Statistieken, geschiedenis en elke maandag een rapport",
           "staff": "Tot {count} medewerkers"
         }
@@ -156,8 +157,9 @@
         "intro": "Alles van Essentieel, plus:",
         "items": {
           "campaigns": "Campagnes: 2 berichten per week op de kaart van je klanten",
-          "automations": "Automatiseringen: „bijna zover”, verjaardag, herinnering aan afwezigen",
           "segments": "Klantgroepen: trouw, risico, bijna een beloning…",
+          "referral": "Doorverwijzing: je klanten brengen hun vrienden mee, iedereen krijgt een bonus",
+          "revenue": "Omzet en gemiddelde besteding van je vaste klanten",
           "alerts": "Beveiligingsmeldingen: stempels aan de lopende band, afwijkende medewerker, geblokkeerde tablet",
           "checkin": "QR-code aan de kassa die elke 30 s verandert, of NFC-standaard: de klant scant of tikt, de medewerker keurt goed",
           "staff": "Onbeperkt medewerkers"

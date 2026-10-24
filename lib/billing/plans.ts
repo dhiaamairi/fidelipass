@@ -1,17 +1,20 @@
-// Contenu des offres (dossier initial §4 et §18, « Contrôle d'accès selon l'offre »).
-// Essentiel : la carte, le comptoir, les statistiques de base, 3 employés. Pro : en plus les
-// campagnes, les automatisations marketing, les groupes de clients, les alertes, le QR du comptoir
-// que le client scanne (counter_qr), sans limite d'employés. Le comptoir et les cartes des clients ne dépendent JAMAIS de l'offre (règle 8).
+// Contenu des offres (décision du 2026-10-24, offres rééquilibrées face au marché).
+// Essentiel : la carte, le comptoir, les statistiques de base, TOUS les messages automatiques
+// (bienvenue, presque là, récompense, anniversaire, relance des absents : « automations »), 3 employés.
+// Pro : en plus les campagnes, les groupes de clients, les alertes, le QR et le présentoir NFC du
+// comptoir (counter_qr), le parrainage, le chiffre d'affaires (« revenue » : montant au comptoir pour
+// les tampons, CA et panier moyen), sans limite d'employés.
+// Le comptoir et les cartes des clients ne dépendent JAMAIS de l'offre (règle 8).
 import { ApiError } from "@/lib/api/errors";
 import { subscriptions } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import type { Plan } from "./stripe";
 
-export const FEATURES = ["campaigns", "automations", "segments", "alerts", "counter_qr"] as const;
+export const FEATURES = ["campaigns", "automations", "segments", "alerts", "counter_qr", "referral", "revenue"] as const;
 export type Feature = (typeof FEATURES)[number];
 
 const PLAN_FEATURES: Record<Plan, readonly Feature[]> = {
-  essential: [],
+  essential: ["automations"],
   pro: FEATURES,
 };
 

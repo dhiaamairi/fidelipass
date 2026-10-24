@@ -48,7 +48,7 @@ export type Overview = {
   visits: number;
   rewards: number;
   returnRate30d: number | null;
-  revenue: { total: number; visitsWithAmount: number; averageBasket: number | null }; // euros
+  revenue: { total: number; visitsWithAmount: number; averageBasket: number | null } | null; // euros ; null hors offre Pro
 };
 
 export type CustomerListItem = {
@@ -242,7 +242,8 @@ export const PLAN_FEATURES: { id: string; essential: boolean | number | "unlimit
   { id: "staff", essential: 3, pro: "unlimited" },
   { id: "segments", essential: false, pro: true },
   { id: "campaigns", essential: false, pro: true },
-  { id: "automations", essential: false, pro: true },
+  { id: "referral", essential: false, pro: true },
+  { id: "revenue", essential: false, pro: true },
   { id: "alerts", essential: false, pro: true },
   { id: "checkin", essential: false, pro: true },
 ];
@@ -255,7 +256,7 @@ export function planFeatureLabel(id: string, t: Translator<"common">): string {
 // découpage que lib/billing/plans.ts ; le tableau PLAN_FEATURES détaille la comparaison.
 export const PLAN_HIGHLIGHTS: Record<Plan, readonly string[]> = {
   essential: ["customers", "wallet", "counter", "editor", "bonus", "messages", "stats", "staff"],
-  pro: ["campaigns", "automations", "segments", "alerts", "checkin", "staff"],
+  pro: ["campaigns", "segments", "referral", "revenue", "alerts", "checkin", "staff"],
 };
 
 export function planHighlights(plan: Plan, t: Translator<"common">): { intro: string; items: string[] } {

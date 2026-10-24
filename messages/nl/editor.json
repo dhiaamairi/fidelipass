@@ -2617,6 +2617,7 @@
   "options": {
     "title": "Opties",
     "intro": "Zet alleen aan wat je wilt aanbieden. Zolang een optie uit staat, verandert er niets voor je klanten of aan de kassa.",
+    "proOnly": "Beschikbaar met het Pro-abonnement.",
     "referral": "Doorverwijzing",
     "referralHint": "Je klanten delen een link; bij het eerste bezoek van de vriend krijgen hij en de doorverwijzer een bonus.",
     "amount": "Aankoopbedrag aan de kassa",

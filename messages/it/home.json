@@ -284,7 +284,7 @@
     "q7": "E se internet si interrompe alla cassa?",
     "a7": "Il tablet continua a timbrare: i timbri restano salvati (50 al massimo) e partono da soli al ritorno della rete, senza mai contare due volte. I premi, invece, aspettano il ritorno di internet.",
     "q8": "Che differenza c'è tra Essenziale e Pro?",
-    "a8": "Essenziale comprende la carta, la cassa, il timbro doppio, i messaggi di benvenuto e di premio, le statistiche e il report del lunedì, fino a 3 dipendenti. Pro aggiunge le campagne, i messaggi automatici (quasi fatto, compleanno, promemoria per gli assenti), i gruppi di clienti, gli avvisi di sicurezza, il QR code della cassa e i dipendenti illimitati."
+    "a8": "Essenziale comprende la carta, la cassa, il doppio timbro, tutti i messaggi automatici (benvenuto, quasi fatto, premio, compleanno, richiamo degli assenti), le statistiche e il report del lunedì, fino a 3 dipendenti. Pro aggiunge le campagne, i gruppi di clienti, il passaparola, il fatturato, gli avvisi di sicurezza, il QR code della cassa e dipendenti illimitati."
   },
   "final": {
     "trialValue": "{days} giorni",

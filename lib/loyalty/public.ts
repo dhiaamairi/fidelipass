@@ -43,6 +43,7 @@ export async function getPublicMerchant(slug: string, locale: Locale = DEFAULT_L
       .limit(1);
     if (!row) throw new ApiError(404, "MERCHANT_NOT_FOUND");
     const { programName, type, goal, rewardLabel, welcomeStamps, referralEnabled, referralBonus, bonusRules, ...merchant } = row;
+    const referralOn = referralEnabled && planHas(await merchantPlanWithinTx(tx), "referral"); // parrainage : offre Pro
     const design = parseCardDesign(row.design);
     const urls = designAssetUrls(design, row.slug);
     return {
@@ -55,7 +56,7 @@ export async function getPublicMerchant(slug: string, locale: Locale = DEFAULT_L
         goal,
         rewardLabel,
         welcomeStamps,
-        referralBonus: referralEnabled ? referralBonus : 0, // offert au parrain et au filleul au premier passage (0 = pas de parrainage)
+        referralBonus: referralOn ? referralBonus : 0, // offert au parrain et au filleul au premier passage (0 = pas de parrainage)
         design,
         bannerUrl: urls.bannerUrl,
         backdropUrl: urls.backdropUrl,
@@ -105,7 +106,8 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
       .from(devices)
       .where(and(eq(devices.kind, "nfc_stand"), isNull(devices.revokedAt)))
       .limit(1);
-    const nfcStand = stand !== undefined && planHas(await merchantPlanWithinTx(tx), "counter_qr");
+    const plan = await merchantPlanWithinTx(tx);
+    const nfcStand = stand !== undefined && planHas(plan, "counter_qr");
     const pushKey = webPushPublicKey();
     return {
       cardId: row.cardId,
@@ -136,7 +138,9 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
       marketing: row.consentMarketingAt !== null, // accord aux offres, retirable depuis la carte
       // Lien de parrainage /{slug}?ref={code} ; null si le commerce ne propose pas de parrainage.
       referral:
-        row.referralEnabled && row.referralBonus > 0 && row.referralCode ? { bonus: row.referralBonus, slug: row.merchantSlug, code: row.referralCode } : null,
+        row.referralEnabled && planHas(plan, "referral") && row.referralBonus > 0 && row.referralCode
+          ? { bonus: row.referralBonus, slug: row.merchantSlug, code: row.referralCode }
+          : null,
       nfcStand,
     };
   });

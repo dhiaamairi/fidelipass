@@ -120,8 +120,8 @@
   },
   "offers": {
     "pitch": {
-      "essential": "La carte de fidélité digitale, simplement.",
-      "pro": "Pour faire revenir vos clients, automatiquement."
+      "essential": "La carte de fidélité digitale, avec tous ses messages automatiques.",
+      "pro": "Pour faire revenir plus de clients : campagnes, parrainage et chiffre d'affaires."
     },
     "unlimited": "Illimités",
     "features": {
@@ -129,12 +129,13 @@
       "counter": "Comptoir : scan, recherche par téléphone, PIN par employé",
       "poster": "Affiche QR d'inscription, éditeur de carte",
       "bonus": "Règles bonus (double tampon)",
-      "messages": "Messages de bienvenue et de récompense",
+      "messages": "Messages automatiques : bienvenue, presque là, récompense, anniversaire, relance des absents",
       "stats": "Statistiques et historique",
       "staff": "Employés",
       "segments": "Groupes de clients (fidèles, à risque…)",
       "campaigns": "Campagnes (2 par semaine)",
-      "automations": "Automatisations : presque là, anniversaire, relance",
+      "referral": "Parrainage : le parrain et le filleul gagnent un bonus",
+      "revenue": "Chiffre d'affaires et panier moyen (montant saisi au comptoir)",
       "alerts": "Alertes de sécurité",
       "checkin": "QR code ou présentoir NFC du comptoir : le client scanne ou touche, l'employé valide"
     },
@@ -147,7 +148,7 @@
           "counter": "Comptoir sur tablette ou téléphone, un PIN par employé, même sans internet",
           "editor": "Éditeur de carte et affiche QR à imprimer",
           "bonus": "Double tampon certains jours ou à certaines heures",
-          "messages": "Messages de bienvenue et de récompense",
+          "messages": "Tous les messages automatiques : bienvenue, presque là, récompense, anniversaire, relance des absents",
           "stats": "Statistiques, historique et rapport chaque lundi",
           "staff": "Jusqu'à {count} employés"
         }
@@ -156,8 +157,9 @@
         "intro": "Tout Essentiel, plus :",
         "items": {
           "campaigns": "Campagnes : 2 messages par semaine sur la carte de vos clients",
-          "automations": "Automatisations : « presque là », anniversaire, relance des absents",
           "segments": "Groupes de clients : fidèles, à risque, proches d'une récompense…",
+          "referral": "Parrainage : vos clients font venir leurs amis, chacun gagne un bonus",
+          "revenue": "Chiffre d'affaires et panier moyen de vos clients fidèles",
           "alerts": "Alertes de sécurité : tampons en boucle, employé atypique, tablette bloquée",
           "checkin": "QR code du comptoir qui change toutes les 30 s, ou présentoir NFC : le client scanne ou touche, l'employé valide",
           "staff": "Employés illimités"

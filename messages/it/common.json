@@ -120,8 +120,8 @@
   },
   "offers": {
     "pitch": {
-      "essential": "La carta fedeltà digitale, semplicemente.",
-      "pro": "Per far tornare i tuoi clienti, automaticamente."
+      "essential": "La carta fedeltà digitale, con tutti i suoi messaggi automatici.",
+      "pro": "Per far tornare più clienti: campagne, passaparola e fatturato."
     },
     "unlimited": "Illimitati",
     "features": {
@@ -129,12 +129,13 @@
       "counter": "Cassa: scansione, ricerca per telefono, PIN per dipendente",
       "poster": "Locandina QR di iscrizione, editor della carta",
       "bonus": "Regole bonus (timbro doppio)",
-      "messages": "Messaggi di benvenuto e di premio",
+      "messages": "Messaggi automatici: benvenuto, quasi fatto, premio, compleanno, richiamo degli assenti",
       "stats": "Statistiche e cronologia",
       "staff": "Dipendenti",
       "segments": "Gruppi di clienti (fedeli, a rischio…)",
       "campaigns": "Campagne (2 a settimana)",
-      "automations": "Automazioni: quasi fatto, compleanno, promemoria",
+      "referral": "Passaparola: chi invita e l'amico ricevono un bonus",
+      "revenue": "Fatturato e scontrino medio (importo inserito alla cassa)",
       "alerts": "Avvisi di sicurezza",
       "checkin": "QR code o espositore NFC della cassa: il cliente scansiona o avvicina il telefono, il dipendente conferma"
     },
@@ -147,7 +148,7 @@
           "counter": "Cassa su tablet o telefono, un PIN per dipendente, anche senza internet",
           "editor": "Editor della carta e locandina QR da stampare",
           "bonus": "Timbro doppio in certi giorni o a certe ore",
-          "messages": "Messaggi di benvenuto e di premio",
+          "messages": "Tutti i messaggi automatici: benvenuto, quasi fatto, premio, compleanno, richiamo degli assenti",
           "stats": "Statistiche, cronologia e report ogni lunedì",
           "staff": "Fino a {count} dipendenti"
         }
@@ -156,8 +157,9 @@
         "intro": "Tutto Essenziale, più:",
         "items": {
           "campaigns": "Campagne: 2 messaggi a settimana sulla carta dei tuoi clienti",
-          "automations": "Automazioni: «quasi fatto», compleanno, promemoria per gli assenti",
           "segments": "Gruppi di clienti: fedeli, a rischio, vicini a un premio…",
+          "referral": "Passaparola: i tuoi clienti portano i loro amici, ognuno riceve un bonus",
+          "revenue": "Fatturato e scontrino medio dei tuoi clienti fedeli",
           "alerts": "Avvisi di sicurezza: timbri a ripetizione, dipendente anomalo, tablet bloccato",
           "checkin": "QR code della cassa che cambia ogni 30 s, o espositore NFC: il cliente scansiona o avvicina il telefono, il dipendente conferma",
           "staff": "Dipendenti illimitati"

@@ -120,8 +120,8 @@
   },
   "offers": {
     "pitch": {
-      "essential": "Die digitale Treuekarte, ganz einfach.",
-      "pro": "Damit Ihre Kunden wiederkommen, ganz automatisch."
+      "essential": "Die digitale Treuekarte mit allen automatischen Nachrichten.",
+      "pro": "Damit mehr Kunden wiederkommen: Kampagnen, Empfehlungen und Umsatz."
     },
     "unlimited": "Unbegrenzt",
     "features": {
@@ -129,12 +129,13 @@
       "counter": "Kasse: Scan, Suche per Telefonnummer, PIN pro Mitarbeiter",
       "poster": "QR-Plakat zur Anmeldung, Karteneditor",
       "bonus": "Bonusregeln (doppelter Stempel)",
-      "messages": "Willkommens- und Prämiennachrichten",
+      "messages": "Automatische Nachrichten: Willkommen, fast geschafft, Prämie, Geburtstag, Erinnerung an Abwesende",
       "stats": "Statistiken und Verlauf",
       "staff": "Mitarbeiter",
       "segments": "Kundengruppen (treu, gefährdet…)",
       "campaigns": "Kampagnen (2 pro Woche)",
-      "automations": "Automatisierungen: fast geschafft, Geburtstag, Erinnerung",
+      "referral": "Empfehlung: Werbende und Geworbene erhalten einen Bonus",
+      "revenue": "Umsatz und Durchschnittsbon (an der Kasse erfasster Betrag)",
       "alerts": "Sicherheitswarnungen",
       "checkin": "QR-Code oder NFC-Aufsteller an der Kasse: Der Kunde scannt oder tippt, der Mitarbeiter bestätigt"
     },
@@ -147,7 +148,7 @@
           "counter": "Kasse auf Tablet oder Handy, eine PIN pro Mitarbeiter, auch ohne Internet",
           "editor": "Karteneditor und QR-Plakat zum Ausdrucken",
           "bonus": "Doppelter Stempel an bestimmten Tagen oder zu bestimmten Zeiten",
-          "messages": "Willkommens- und Prämiennachrichten",
+          "messages": "Alle automatischen Nachrichten: Willkommen, fast geschafft, Prämie, Geburtstag, Erinnerung an Abwesende",
           "stats": "Statistiken, Verlauf und ein Bericht jeden Montag",
           "staff": "Bis zu {count} Mitarbeiter"
         }
@@ -156,8 +157,9 @@
         "intro": "Alles aus Essenziell, dazu:",
         "items": {
           "campaigns": "Kampagnen: 2 Nachrichten pro Woche auf der Karte Ihrer Kunden",
-          "automations": "Automatisierungen: „fast geschafft“, Geburtstag, Erinnerung an Abwesende",
           "segments": "Kundengruppen: treu, gefährdet, kurz vor einer Prämie…",
+          "referral": "Empfehlung: Ihre Kunden bringen Freunde mit, jeder erhält einen Bonus",
+          "revenue": "Umsatz und Durchschnittsbon Ihrer Stammkunden",
           "alerts": "Sicherheitswarnungen: Stempel am laufenden Band, auffälliger Mitarbeiter, gesperrtes Tablet",
           "checkin": "QR-Code an der Kasse, der alle 30 s wechselt, oder NFC-Aufsteller: Der Kunde scannt oder tippt, der Mitarbeiter bestätigt",
           "staff": "Unbegrenzt viele Mitarbeiter"

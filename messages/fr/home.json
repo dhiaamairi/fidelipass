@@ -284,7 +284,7 @@
     "q7": "Et si internet coupe au comptoir ?",
     "a7": "La tablette continue de tamponner : les tampons sont gardés dessus (50 au plus) et partent tout seuls au retour du réseau, sans jamais compter deux fois. Les récompenses, elles, attendent le retour d'internet.",
     "q8": "Quelle différence entre Essentiel et Pro ?",
-    "a8": "Essentiel couvre la carte, le comptoir, le double tampon, les messages de bienvenue et de récompense, les statistiques et le rapport du lundi, jusqu'à 3 employés. Pro ajoute les campagnes, les messages automatiques (presque là, anniversaire, relance des absents), les groupes de clients, les alertes de sécurité, le QR code du comptoir et les employés illimités."
+    "a8": "Essentiel couvre la carte, le comptoir, le double tampon, tous les messages automatiques (bienvenue, presque là, récompense, anniversaire, relance des absents), les statistiques et le rapport du lundi, jusqu'à 3 employés. Pro ajoute les campagnes, les groupes de clients, le parrainage, le chiffre d'affaires, les alertes de sécurité, le QR code du comptoir et les employés illimités."
   },
   "final": {
     "trialValue": "{days} jours",

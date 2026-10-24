@@ -2617,6 +2617,7 @@
   "options": {
     "title": "Opzioni",
     "intro": "Attiva solo ciò che vuoi proporre. Finché un'opzione è disattivata, nulla cambia per i tuoi clienti né alla cassa.",
+    "proOnly": "Disponibile con il piano Pro.",
     "referral": "Passaparola",
     "referralHint": "I tuoi clienti condividono un link; alla prima visita dell'amico, lui e chi l'ha invitato ricevono un bonus.",
     "amount": "Importo dell'acquisto alla cassa",

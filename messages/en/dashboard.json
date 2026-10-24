@@ -104,6 +104,7 @@
     "revenue": "Revenue",
     "revenueHint": "{count} visits with an amount out of {visits}",
     "revenueEmpty": "Enter the amount at the counter to track it",
+    "revenuePro": "With the Pro plan",
     "averageBasket": "Average basket",
     "atRisk": "Customers to remind",
     "seeAll": "See all",

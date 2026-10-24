@@ -104,6 +104,7 @@
     "revenue": "Umsatz",
     "revenueHint": "{count} Besuche mit Betrag von {visits}",
     "revenueEmpty": "Geben Sie den Betrag an der Kasse ein, um ihn zu verfolgen",
+    "revenuePro": "Mit dem Pro-Tarif",
     "averageBasket": "Durchschnittlicher Einkauf",
     "atRisk": "Zu erinnernde Kunden",
     "seeAll": "Alle anzeigen",

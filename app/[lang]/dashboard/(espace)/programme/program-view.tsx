@@ -5,7 +5,7 @@ import { Alert, Button, Card, Field, Input, Skeleton, Slider, Switch } from "@/c
 import { designAssetUrls } from "@/lib/card-design/banner";
 import type { CardDesign } from "@/lib/card-design/schema";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { changedFields, type BonusRule, type Program } from "@/lib/client/dashboard";
+import { changedFields, hasFeature, type BonusRule, type Program } from "@/lib/client/dashboard";
 import { useApiData } from "@/lib/client/use-api-data";
 import { rangeError } from "@/lib/client/validation";
 import { useT } from "@/lib/i18n/client";
@@ -99,6 +99,9 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
   const common = useT("common");
   const dashboard = useT("dashboard");
   const { account, readOnly, onAuthError } = useDashboard();
+  // Options de l'offre Pro : activables seulement avec elle, toujours désactivables.
+  const referralAllowed = hasFeature(account, "referral");
+  const revenueAllowed = hasFeature(account, "revenue");
   const [saved, setSaved] = useState(() => toDraft(program));
   const [draft, setDraft] = useState(saved);
   const [error, setError] = useState<ApiClientError | null>(null);
@@ -271,10 +274,10 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
             <div className="flex flex-col gap-3">
               <Switch
                 label={t("options.referral")}
-                hint={t("options.referralHint")}
+                hint={referralAllowed ? t("options.referralHint") : t("options.proOnly")}
                 checked={draft.referralEnabled}
                 onChange={(on) => set("referralEnabled", on)}
-                disabled={readOnly}
+                disabled={readOnly || (!referralAllowed && !draft.referralEnabled)}
               />
               {draft.referralEnabled && (
                 <Field label={stamps ? t("program.referralStamps") : t("program.referralPoints")} hint={t("program.referralHint")} error={issue("referralBonus")}>
@@ -293,10 +296,10 @@ function ProgramForm({ program, onSaved }: { program: Program; onSaved: (program
               {stamps ? (
                 <Switch
                   label={t("options.amount")}
-                  hint={t("options.amountHint")}
+                  hint={revenueAllowed ? t("options.amountHint") : t("options.proOnly")}
                   checked={draft.askAmount}
                   onChange={(on) => set("askAmount", on)}
-                  disabled={readOnly}
+                  disabled={readOnly || (!revenueAllowed && !draft.askAmount)}
                 />
               ) : (
                 <p className="text-sm">

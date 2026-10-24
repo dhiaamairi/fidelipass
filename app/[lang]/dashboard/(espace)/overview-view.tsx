@@ -51,17 +51,21 @@ export function OverviewView() {
           <Stat label={t("overview.returnRate")} value={stats ? percent(stats.returnRate30d, t.locale) : undefined} hint={t("overview.returnRateHint")} />
           <Stat
             label={t("overview.revenue")}
-            value={stats ? euros(stats.revenue.total, t.locale) : undefined}
+            value={stats ? (stats.revenue ? euros(stats.revenue.total, t.locale) : "—") : undefined}
             hint={
-              stats && stats.revenue.visitsWithAmount > 0
-                ? t("overview.revenueHint", { count: stats.revenue.visitsWithAmount, visits: stats.visits })
-                : t("overview.revenueEmpty")
+              !stats?.revenue
+                ? stats
+                  ? t("overview.revenuePro")
+                  : "…"
+                : stats.revenue.visitsWithAmount > 0
+                  ? t("overview.revenueHint", { count: stats.revenue.visitsWithAmount, visits: stats.visits })
+                  : t("overview.revenueEmpty")
             }
           />
           <Stat
             label={t("overview.averageBasket")}
-            value={stats ? (stats.revenue.averageBasket === null ? "—" : euros(stats.revenue.averageBasket, t.locale)) : undefined}
-            hint={t("overview.overDays", { days })}
+            value={stats ? (stats.revenue?.averageBasket == null ? "—" : euros(stats.revenue.averageBasket, t.locale)) : undefined}
+            hint={stats && !stats.revenue ? t("overview.revenuePro") : t("overview.overDays", { days })}
           />
         </div>
       )}

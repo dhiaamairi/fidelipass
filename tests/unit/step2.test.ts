@@ -157,8 +157,9 @@ describe("offres", () => {
     expect(effectivePlan({ plan: "gold" })).toBe("essential");
   });
 
-  it("Essentiel : ni campagnes, ni groupes, ni automatisations marketing, ni alertes ; 3 employés", () => {
-    for (const feature of ["campaigns", "automations", "segments", "alerts", "counter_qr"] as const) {
+  it("Essentiel : tous les messages automatiques ; ni campagnes, groupes, alertes, QR du comptoir, parrainage ni chiffre d'affaires ; 3 employés", () => {
+    expect(planHas("essential", "automations")).toBe(true);
+    for (const feature of ["campaigns", "segments", "alerts", "counter_qr", "referral", "revenue"] as const) {
       expect(planHas("essential", feature)).toBe(false);
       expect(planHas("pro", feature)).toBe(true);
     }
@@ -200,7 +201,8 @@ describe("contenu des offres affiché", () => {
     const { PLANS, yearlySaving } = await import("@/lib/client/dashboard");
     expect(planHighlights("essential", fr).items).toContain(`Jusqu'à ${STAFF_LIMIT.essential} employés`);
     const pro = planHighlights("pro", fr).items.join(" ");
-    for (const word of ["Campagnes", "Automatisations", "Groupes de clients", "Alertes", "Employés illimités"]) expect(pro).toContain(word);
+    for (const word of ["Campagnes", "Parrainage", "Groupes de clients", "Chiffre d'affaires", "Alertes", "Employés illimités"]) expect(pro).toContain(word);
+    expect(planHighlights("essential", fr).items.join(" ")).toContain("anniversaire");
     expect(PLANS.map(yearlySaving)).toEqual([60, 120]);
   });
 });
