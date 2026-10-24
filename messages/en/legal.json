@@ -51,7 +51,8 @@
     "s1": {
       "title": "1. Purpose and acceptance",
       "p1": "These terms govern access to the FidéliPass service, published by {company} (\"FidéliPass\", \"we\"), by the professionals who use it for their loyalty programme (\"the Merchant\"), as well as the use of loyalty cards by the customers of those businesses (\"the Customer\").",
-      "p2": "The Merchant accepts these terms, and the data processing agreement that forms part of them, by ticking the box provided when creating their account; the accepted version and its date are recorded. Articles 1 to 12 form a contract between professionals; article 13 is addressed to Customers."
+      "p2": "The Merchant accepts these terms, and the data processing agreement that forms part of them, by ticking the box provided when creating their account; the accepted version and its date are recorded. Articles 1 to 15 form a contract between professionals; article 16 is addressed to Customers.",
+      "p3": "The Merchant acts for professional purposes. When the contract is concluded off-premises (for example during a visit to their business) with a professional employing five people or fewer, and its subject falls outside the scope of their main activity, that professional has a 14-day withdrawal period (article L. 221-3 of the French Consumer Code)."
     },
     "s2": {
       "title": "2. The service",
@@ -67,13 +68,14 @@
       "title": "4. Prices, trial and payment",
       "p1": "Current prices are shown on the website and in the Subscription area, in euros excluding taxes. A free {trialDays}-day trial, with no bank card, starts when the account is created; it is offered once per business. At the end of the trial, if no plan has been chosen, the dashboard becomes read-only; the counter and Customers' cards keep working. A plan chosen during the trial is only billed from its end. During a free pilot phase announced in writing, no payment is due.",
       "p2": "The subscription is monthly or yearly, payable in advance by card or SEPA direct debit through our payment provider Stripe; FidéliPass never sees card details. It renews automatically at each due date. Invoices are available from the Subscription area.",
-      "p3": "Any late payment automatically incurs penalties equal to three times the French statutory interest rate and a fixed recovery fee of €40 (article L. 441-10 of the French Commercial Code). If a payment remains unpaid, writing in the dashboard and campaigns are suspended until it is settled; the counter and Customers' cards keep working."
+      "p3": "Any late payment automatically incurs penalties equal to three times the French statutory interest rate and a fixed recovery fee of €40 (article L. 441-10 of the French Commercial Code). If a payment remains unpaid, writing in the dashboard and campaigns are suspended until it is settled; the counter and Customers' cards keep working.",
+      "p4": "Any price change is announced by email or in the dashboard at least 30 days before it applies, and only affects periods starting after that date. A Merchant who refuses it may cancel their subscription before it applies."
     },
     "s5": {
       "title": "5. Term and termination",
       "p1": "The subscription has no commitment beyond the current period. The Merchant can cancel it at any time from the Subscription area: cancellation takes effect at the end of the period already paid, with no refund for the period started.",
       "p2": "We may suspend or close an account in the event of a serious breach of these terms (fraud, unlawful use, harm to the security of the service), after a formal notice that has remained without effect for 15 days, or immediately in an emergency.",
-      "p3": "Before the end of the contract, the Merchant can export their customer list from their dashboard. The data is then erased or anonymised under the conditions of the data processing agreement."
+      "p3": "Reversibility: throughout the contract and up to 30 days after it ends, the Merchant can export their customers' data free of charge from their dashboard, in an open and commonly used format (CSV). FidéliPass charges no switching fees and answers reasonable requests for help with switching (Regulation (EU) 2023/2854, the Data Act). The data is then erased or anonymised under the conditions of the data processing agreement."
     },
     "s6": {
       "title": "6. Merchant's commitments",
@@ -82,7 +84,9 @@
       "l2": "comply with the rules that apply to their business and loyalty programme, in particular consumer law and data protection;",
       "l3": "send offers only to Customers who have accepted them, and only for their own business;",
       "l4": "inform their Customers about the programme and their rights, for example with the poster provided by FidéliPass and the sign-up page;",
-      "l5": "publish no unlawful content and hold the rights to the names, logos and images they add."
+      "l5": "publish no unlawful content and hold the rights to the names, logos and images they add;",
+      "l6": "send commercial offers only to Customers who have accepted them beforehand, and respect their withdrawal (article L. 34-5 of the French Post and Electronic Communications Code), which the tool enforces for them;",
+      "l7": "indemnify FidéliPass against any claim by their Customers or third parties relating to their programme, their rewards or the content they publish."
     },
     "s7": {
       "title": "7. Personal data",
@@ -108,14 +112,28 @@
       "p1": "We may change these terms. The Merchant is notified by email or in their dashboard at least 30 days before a significant change takes effect; if they refuse it, they can cancel their subscription before that date. Using the service after that date constitutes acceptance."
     },
     "s12": {
-      "title": "12. Governing law and disputes",
-      "p1": "These terms are governed by French law. In the event of a dispute, the parties first seek an amicable solution; failing that, the dispute is brought before the competent courts for the place of the publisher's registered office."
+      "title": "12. Published content and notices",
+      "p1": "The Merchant is solely responsible for the content they publish with the service (name, logo, images, texts of cards and messages). FidéliPass does not review it before publication.",
+      "p2": "Anyone can report content they consider unlawful to {email}, stating the address of the page, the content concerned and the reasons for the report. FidéliPass handles reports diligently and may remove or disable access to manifestly unlawful content. The Merchant concerned is informed of the decision, its reasons and the possibility of contesting it by replying to the same email (Regulation (EU) 2022/2065, the Digital Services Act)."
     },
     "s13": {
-      "title": "13. For the businesses' Customers",
+      "title": "13. Confidentiality",
+      "p1": "Each party keeps confidential the other's non-public information received under the contract (business data, specific terms, technical details) and uses it only to perform the contract, for its whole duration and three years after it ends, unless required by law or a court decision."
+    },
+    "s14": {
+      "title": "14. Force majeure",
+      "p1": "Neither party is liable for a failure caused by a force majeure event within the meaning of article 1218 of the French Civil Code (in particular a general network outage or failure of an essential supplier, a disaster, or a decision of the authorities). If the impediment lasts more than 30 days, either party may terminate the contract without compensation."
+    },
+    "s15": {
+      "title": "15. Governing law and disputes",
+      "p1": "These terms are governed by French law. In the event of a dispute, the parties first seek an amicable solution; failing that, the dispute is brought before the competent courts for the place of the publisher's registered office."
+    },
+    "s16": {
+      "title": "16. For the businesses' Customers",
       "p1": "The loyalty card is free. The programme (number of stamps or points, rewards, bonuses, referrals) is set by the business, which alone grants the rewards; FidéliPass only provides the tool.",
       "p2": "Stamps, points and rewards have no monetary value: they cannot be exchanged for cash, transferred or used at another business. The business may change or end its programme; a card in progress keeps the goal set when it was created. Fraudulent use may lead to the cancellation of the stamps concerned.",
-      "p3": "You can delete your data at any time from your card (\"Delete my data\"); any unused stamps are then lost. Your data is processed as described in the privacy policy."
+      "p3": "You can delete your data at any time from your card (\"Delete my data\"); any unused stamps are then lost. Your data is processed as described in the privacy policy.",
+      "p4": "If you are under 15, only accept the business's offers with the agreement of a parent."
     }
   },
   "privacy": {
@@ -146,7 +164,7 @@
       "title": "Businesses' customers: why and on what basis",
       "l1": "Keeping your card, adding your stamps and giving you your rewards: performance of the loyalty programme you joined.",
       "l2": "Sending you messages about your card (reward available, code to find it again): performance of the programme.",
-      "l3": "Sending you offers, reminders or a birthday message: your consent, which you can withdraw at any time.",
+      "l3": "Sending you offers, reminders or a birthday message: your consent, which you can withdraw at any time. If you are under 15, this consent must be given together with one of your parents.",
       "l4": "Preventing fraud and protecting the service: legitimate interest of the business and of FidéliPass.",
       "l5": "Giving the business statistics about its programme (visits, revenue, return rate): legitimate interest of the business."
     },
@@ -184,7 +202,7 @@
     },
     "s10": {
       "title": "Your rights",
-      "p1": "You have the right to access, rectify, erase, restrict, object to and port your data, and you can withdraw your agreement to offers at any time. From your card, \"Delete my data\" erases your identity immediately.",
+      "p1": "You have the right to access, rectify, erase, restrict, object to and port your data. From your card, the \"Receive offers\" switch withdraws your agreement to offers in one tap, as easily as you gave it, and \"Delete my data\" erases your identity immediately.",
       "p2": "To exercise your rights, contact the business where you have your card, or write to us at {email}: we will forward your request to the business and help it answer within one month.",
       "p3": "If you believe your rights are not respected, you can lodge a complaint with the CNIL (www.cnil.fr) or with the data protection authority of your country."
     },

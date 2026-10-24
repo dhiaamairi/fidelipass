@@ -51,7 +51,8 @@
     "s1": {
       "title": "1. Objet et acceptation",
       "p1": "Les présentes conditions régissent l'accès au service FidéliPass, édité par {company} (« FidéliPass », « nous »), par les professionnels qui l'utilisent pour leur programme de fidélité (« le Commerçant »), ainsi que l'utilisation des cartes de fidélité par les clients de ces commerces (« le Client »).",
-      "p2": "Le Commerçant accepte ces conditions, et l'accord de sous-traitance des données qui en fait partie, en cochant la case prévue lors de la création de son compte ; la version acceptée et sa date sont enregistrées. Les articles 1 à 12 forment un contrat entre professionnels ; l'article 13 s'adresse aux Clients."
+      "p2": "Le Commerçant accepte ces conditions, et l'accord de sous-traitance des données qui en fait partie, en cochant la case prévue lors de la création de son compte ; la version acceptée et sa date sont enregistrées. Les articles 1 à 15 forment un contrat entre professionnels ; l'article 16 s'adresse aux Clients.",
+      "p3": "Le Commerçant agit à des fins professionnelles. Lorsque le contrat est conclu hors établissement (par exemple lors d'une visite dans son commerce) avec un professionnel qui emploie cinq salariés au plus et que l'objet du contrat n'entre pas dans le champ de son activité principale, ce professionnel dispose d'un délai de rétractation de 14 jours (article L. 221-3 du Code de la consommation)."
     },
     "s2": {
       "title": "2. Le service",
@@ -67,13 +68,14 @@
       "title": "4. Prix, essai et paiement",
       "p1": "Les prix en vigueur sont affichés sur le site et dans l'espace Abonnement, en euros hors taxes. Un essai gratuit de {trialDays} jours, sans carte bancaire, commence à la création du compte ; il est offert une seule fois par commerce. À la fin de l'essai, si aucune offre n'a été choisie, le tableau de bord passe en lecture seule ; le comptoir et les cartes des Clients continuent de fonctionner. Une offre choisie pendant l'essai n'est facturée qu'à partir de sa fin. Pendant une phase pilote gratuite annoncée par écrit, aucun paiement n'est dû.",
       "p2": "L'abonnement est mensuel ou annuel, payable d'avance par carte bancaire ou prélèvement SEPA via notre prestataire de paiement Stripe ; FidéliPass ne voit jamais les données de carte bancaire. Il se renouvelle automatiquement à chaque échéance. Les factures sont accessibles depuis l'espace Abonnement.",
-      "p3": "Tout retard de paiement entraîne de plein droit des pénalités égales à trois fois le taux d'intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement (article L. 441-10 du Code de commerce). En cas d'impayé, l'écriture dans le tableau de bord et les campagnes sont suspendues jusqu'à régularisation ; le comptoir et les cartes des Clients continuent de fonctionner."
+      "p3": "Tout retard de paiement entraîne de plein droit des pénalités égales à trois fois le taux d'intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement (article L. 441-10 du Code de commerce). En cas d'impayé, l'écriture dans le tableau de bord et les campagnes sont suspendues jusqu'à régularisation ; le comptoir et les cartes des Clients continuent de fonctionner.",
+      "p4": "Toute modification de prix est annoncée par e-mail ou dans le tableau de bord au moins 30 jours avant de s'appliquer, et ne vaut que pour les périodes qui commencent après cette date. Le Commerçant qui la refuse peut résilier son abonnement avant qu'elle ne s'applique."
     },
     "s5": {
       "title": "5. Durée et résiliation",
       "p1": "L'abonnement est sans engagement au-delà de la période en cours. Le Commerçant peut le résilier à tout moment depuis l'espace Abonnement : la résiliation prend effet à la fin de la période déjà payée, sans remboursement de la période entamée.",
       "p2": "Nous pouvons suspendre ou résilier un compte en cas de manquement grave à ces conditions (fraude, usage illicite, atteinte à la sécurité du service), après une mise en demeure restée sans effet pendant 15 jours, ou immédiatement en cas d'urgence.",
-      "p3": "Avant la fin du contrat, le Commerçant peut exporter la liste de ses clients depuis son tableau de bord. Les données sont ensuite effacées ou anonymisées dans les conditions de l'accord de sous-traitance."
+      "p3": "Réversibilité : pendant tout le contrat et jusqu'à 30 jours après sa fin, le Commerçant peut exporter gratuitement les données de ses clients depuis son tableau de bord, dans un format ouvert et couramment utilisé (CSV). FidéliPass ne facture aucun frais de changement de prestataire et répond aux demandes d'aide raisonnables pour ce changement (règlement (UE) 2023/2854 sur les données). Les données sont ensuite effacées ou anonymisées dans les conditions de l'accord de sous-traitance."
     },
     "s6": {
       "title": "6. Engagements du Commerçant",
@@ -82,7 +84,9 @@
       "l2": "respecter les règles applicables à son activité et à son programme de fidélité, notamment le droit de la consommation et la protection des données ;",
       "l3": "n'envoyer d'offres qu'aux Clients qui les ont acceptées, et uniquement pour son propre commerce ;",
       "l4": "informer ses Clients du programme et de leurs droits, par exemple avec l'affiche fournie par FidéliPass et la page d'inscription ;",
-      "l5": "ne publier aucun contenu illicite et disposer des droits sur les noms, logos et images qu'il ajoute."
+      "l5": "ne publier aucun contenu illicite et disposer des droits sur les noms, logos et images qu'il ajoute ;",
+      "l6": "n'adresser d'offres commerciales qu'aux Clients qui les ont acceptées au préalable, en respectant leur retrait (article L. 34-5 du Code des postes et des communications électroniques), ce que l'outil applique pour lui ;",
+      "l7": "garantir FidéliPass contre toute réclamation de ses Clients ou de tiers relative à son programme, à ses récompenses ou aux contenus qu'il publie."
     },
     "s7": {
       "title": "7. Données personnelles",
@@ -108,14 +112,28 @@
       "p1": "Nous pouvons modifier ces conditions. Le Commerçant est prévenu par e-mail ou dans son tableau de bord au moins 30 jours avant l'entrée en vigueur d'une modification importante ; s'il la refuse, il peut résilier son abonnement avant cette date. L'utilisation du service après cette date vaut acceptation."
     },
     "s12": {
-      "title": "12. Droit applicable et litiges",
-      "p1": "Ces conditions sont soumises au droit français. En cas de différend, les parties cherchent d'abord une solution amiable ; à défaut, le litige est porté devant les tribunaux compétents du ressort du siège de l'éditeur."
+      "title": "12. Contenus publiés et signalements",
+      "p1": "Le Commerçant est seul responsable des contenus qu'il publie avec le service (nom, logo, images, textes des cartes et des messages). FidéliPass ne les contrôle pas avant leur publication.",
+      "p2": "Toute personne peut signaler un contenu qu'elle estime illicite à {email}, en indiquant l'adresse de la page concernée, le contenu visé et les raisons de son signalement. FidéliPass traite les signalements avec diligence et peut retirer ou rendre inaccessible un contenu manifestement illicite. Le Commerçant concerné est informé de la décision, de ses motifs et de la possibilité de la contester en répondant à ce même e-mail (règlement (UE) 2022/2065 sur les services numériques)."
     },
     "s13": {
-      "title": "13. Pour les Clients des commerces",
+      "title": "13. Confidentialité",
+      "p1": "Chaque partie garde confidentielles les informations non publiques de l'autre qu'elle reçoit dans le cadre du contrat (données d'activité, conditions particulières, éléments techniques) et ne les utilise que pour l'exécuter, pendant toute sa durée et trois ans après sa fin, sauf obligation légale ou décision de justice."
+    },
+    "s14": {
+      "title": "14. Force majeure",
+      "p1": "Aucune partie n'est responsable d'un manquement causé par un événement de force majeure au sens de l'article 1218 du Code civil (notamment panne générale des réseaux ou d'un fournisseur essentiel, catastrophe, décision des autorités). Si l'empêchement dure plus de 30 jours, chaque partie peut résilier le contrat sans indemnité."
+    },
+    "s15": {
+      "title": "15. Droit applicable et litiges",
+      "p1": "Ces conditions sont soumises au droit français. En cas de différend, les parties cherchent d'abord une solution amiable ; à défaut, le litige est porté devant les tribunaux compétents du ressort du siège de l'éditeur."
+    },
+    "s16": {
+      "title": "16. Pour les Clients des commerces",
       "p1": "La carte de fidélité est gratuite. Le programme (nombre de tampons ou de points, récompenses, bonus, parrainage) est défini par le commerce, qui seul accorde les récompenses ; FidéliPass fournit uniquement l'outil.",
       "p2": "Les tampons, points et récompenses n'ont pas de valeur monétaire : ils ne peuvent être ni échangés contre de l'argent, ni cédés, ni utilisés dans un autre commerce. Le commerce peut modifier ou arrêter son programme ; une carte en cours garde l'objectif fixé à sa création. Une utilisation frauduleuse peut entraîner l'annulation des tampons concernés.",
-      "p3": "Vous pouvez supprimer vos données à tout moment depuis votre carte (« Supprimer mes données ») ; les tampons non utilisés sont alors perdus. Vos données sont traitées comme décrit dans la politique de confidentialité."
+      "p3": "Vous pouvez supprimer vos données à tout moment depuis votre carte (« Supprimer mes données ») ; les tampons non utilisés sont alors perdus. Vos données sont traitées comme décrit dans la politique de confidentialité.",
+      "p4": "Si vous avez moins de 15 ans, n'acceptez les offres du commerce qu'avec l'accord d'un parent."
     }
   },
   "privacy": {
@@ -146,7 +164,7 @@
       "title": "Clients des commerces : pourquoi et sur quelle base",
       "l1": "Tenir votre carte, ajouter vos tampons et vous donner vos récompenses : exécution du programme de fidélité auquel vous avez adhéré.",
       "l2": "Vous envoyer les messages liés à votre carte (récompense disponible, code pour la retrouver) : exécution du programme.",
-      "l3": "Vous envoyer des offres, des relances ou un message d'anniversaire : votre consentement, que vous pouvez retirer à tout moment.",
+      "l3": "Vous envoyer des offres, des relances ou un message d'anniversaire : votre consentement, que vous pouvez retirer à tout moment. Si vous avez moins de 15 ans, ce consentement doit être donné avec l'un de vos parents.",
       "l4": "Prévenir la fraude et protéger le service : intérêt légitime du commerce et de FidéliPass.",
       "l5": "Fournir au commerce des statistiques sur son programme (visites, chiffre d'affaires, taux de retour) : intérêt légitime du commerce."
     },
@@ -184,7 +202,7 @@
     },
     "s10": {
       "title": "Vos droits",
-      "p1": "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données, et vous pouvez retirer votre accord aux offres à tout moment. Depuis votre carte, « Supprimer mes données » efface votre identité immédiatement.",
+      "p1": "Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation, d'opposition et de portabilité de vos données. Depuis votre carte, l'interrupteur « Recevoir les offres » retire votre accord aux offres d'un geste, aussi simplement que vous l'avez donné, et « Supprimer mes données » efface votre identité immédiatement.",
       "p2": "Pour exercer vos droits, adressez-vous au commerce chez qui vous avez votre carte, ou écrivez-nous à {email} : nous transmettrons votre demande au commerce et l'aiderons à y répondre dans un délai d'un mois.",
       "p3": "Si vous estimez que vos droits ne sont pas respectés, vous pouvez introduire une réclamation auprès de la CNIL (www.cnil.fr) ou de l'autorité de protection des données de votre pays."
     },
