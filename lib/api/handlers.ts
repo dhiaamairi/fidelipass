@@ -2,6 +2,7 @@
 import { randomUUID } from "node:crypto";
 import { unstable_rethrow } from "next/navigation";
 import { z, type ZodType } from "zod";
+import { isPlatformAdmin } from "@/lib/auth/admin";
 import { readCustomerSession, type CustomerSession } from "@/lib/auth/customer";
 import { authenticateDevice, touchDevice, type AuthenticatedDevice } from "@/lib/auth/device";
 import { resolveOwnerSession, type OwnerUser } from "@/lib/auth/owner";
@@ -278,6 +279,33 @@ export function dashboardHandler<S extends ZodType>(
       return withCookies(toResponse(await fn(ctx, input)), setCookies);
     } catch (error) {
       unstable_rethrow(error); // signaux internes de Next.js (pré-calcul, redirect…) : ne pas les avaler
+      meta.errorCode = errorCodeOf(error);
+      return withCookies(toErrorResponse(error, locale), setCookies);
+    }
+  });
+}
+
+// ---------------------------------------------------------------------
+// Administrateur de la plateforme (lib/auth/admin.ts) : session Supabase + adresse dans ADMIN_EMAILS.
+// ---------------------------------------------------------------------
+export type AdminCtx = { userId: string; email: string; ip: string; locale: Locale };
+
+export function adminHandler<S extends ZodType>(schema: S, fn: (ctx: AdminCtx, input: z.output<S>) => Promise<unknown>): RouteHandler {
+  return instrumented(async (request, context, meta) => {
+    const locale = requestLocale(request);
+    let setCookies: string[] = [];
+    try {
+      const session = await resolveOwnerSession(request);
+      setCookies = session.setCookies;
+      if (!session.user) throw new ApiError(401, "UNAUTHENTICATED");
+      if (!isPlatformAdmin(session.user.email)) throw new ApiError(403, "FORBIDDEN");
+      meta.actor = `admin:${session.user.id}`;
+      await assertRateLimit({ key: `admin:user:${session.user.id}`, limit: 120, windowSeconds: 60 });
+      const input = parseInput(schema, await readInput(request, context), locale);
+      const ctx: AdminCtx = { userId: session.user.id, email: session.user.email ?? "", ip: clientIp(request), locale };
+      return withCookies(toResponse(await fn(ctx, input)), setCookies);
+    } catch (error) {
+      unstable_rethrow(error);
       meta.errorCode = errorCodeOf(error);
       return withCookies(toErrorResponse(error, locale), setCookies);
     }

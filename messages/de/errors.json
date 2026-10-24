@@ -15,6 +15,8 @@
   "SUBSCRIPTION_ACTIVE": "Ein Abo läuft bereits: Wechseln Sie den Tarif über „Mein Abo verwalten“",
   "OFFER_NOT_AVAILABLE": "Dieses Angebot läuft nicht mehr",
   "OFFER_ALREADY_USED": "Angebot von diesem Kunden bereits genutzt",
+  "ACCOUNT_SUSPENDED": "Konto gesperrt: Kontaktieren Sie FidéliPass",
+  "EVENT_NOT_FOUND": "Ereignis nicht gefunden oder bereits neu gestartet",
   "FORBIDDEN": "Nur der Inhaber oder ein Manager darf das",
   "PIN_ALREADY_USED": "Diese PIN wird bereits von einem anderen Mitarbeiter verwendet",
   "MERCHANT_NOT_FOUND": "Geschäft nicht gefunden",

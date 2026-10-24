@@ -7,6 +7,7 @@
   "welcomeBelowGoal": "Bei der Anmeldung geschenkte Stempel müssen unter dem Kartenziel bleiben",
   "offerEndAfterStart": "Das Ende muss nach dem Beginn und in der Zukunft liegen",
   "googleReviewUrl": "Fügen Sie einen Google-Link ein (https://g.page/… oder https://search.google.com/…)",
+  "notRetryable": "Fehlgeschlagene SMS und E-Mails lassen sich nicht neu senden: Der Empfänger wurde gelöscht",
   "slug": "Ungültige Geschäftsadresse",
   "slugTaken": "Adresse bereits vergeben",
   "slugReserved": "Reservierte Adresse, bitte wählen Sie eine andere",

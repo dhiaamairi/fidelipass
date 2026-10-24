@@ -1,5 +1,6 @@
 // Types des messages, déduits des fichiers français (messages/fr/*.json, la référence).
 // Imports de type uniquement : aucun fichier JSON n'entre dans le code envoyé au navigateur.
+import type admin from "@/messages/fr/admin.json";
 import type automations from "@/messages/fr/automations.json";
 import type common from "@/messages/fr/common.json";
 import type counter from "@/messages/fr/counter.json";
@@ -15,6 +16,7 @@ import type publicMessages from "@/messages/fr/public.json";
 import type validation from "@/messages/fr/validation.json";
 
 export type Catalog = {
+  admin: typeof admin;
   automations: typeof automations;
   common: typeof common;
   counter: typeof counter;
@@ -32,6 +34,7 @@ export type Catalog = {
 
 export type Namespace = keyof Catalog;
 export const NAMESPACES = [
+  "admin",
   "automations",
   "common",
   "counter",

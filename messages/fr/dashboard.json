@@ -41,6 +41,8 @@
     "readOnlyPaused": "Abonnement en pause : le tableau de bord est en lecture seule. Le comptoir et les cartes de vos clients continuent de fonctionner.",
     "readOnlyCanceled": "Abonnement résilié : le tableau de bord est en lecture seule. Le comptoir et les cartes de vos clients continuent de fonctionner.",
     "trialEnded": "Votre essai gratuit est terminé : le tableau de bord est en lecture seule. Le comptoir et les cartes de vos clients continuent de fonctionner.",
+    "suspended": "Votre compte est suspendu par FidéliPass : le tableau de bord est en lecture seule. Le comptoir et les cartes de vos clients continuent de fonctionner.",
+    "contact": "Nous contacter",
     "trialLeft": {
       "one": "Essai gratuit : plus qu'un jour (jusqu'au {date}).",
       "other": "Essai gratuit : plus que {count} jours (jusqu'au {date})."

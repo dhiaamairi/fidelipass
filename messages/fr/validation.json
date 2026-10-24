@@ -7,6 +7,7 @@
   "welcomeBelowGoal": "Les tampons offerts à l'inscription doivent rester inférieurs à l'objectif de la carte",
   "offerEndAfterStart": "La fin doit être après le début, et dans le futur",
   "googleReviewUrl": "Collez un lien Google (https://g.page/… ou https://search.google.com/…)",
+  "notRetryable": "SMS et e-mails en échec ne se relancent pas : leur destinataire a été effacé",
   "slug": "Adresse de commerce invalide",
   "slugTaken": "Adresse déjà prise",
   "slugReserved": "Adresse réservée, choisissez-en une autre",

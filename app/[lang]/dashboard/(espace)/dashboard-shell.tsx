@@ -88,7 +88,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }
 
   const data = account.data;
-  const readOnly = isReadOnly(data.subscription, data.trial);
+  const readOnly = isReadOnly(data.subscription, data.trial) || data.suspended === true;
   const onAuthError = (error: unknown) => {
     if (error instanceof ApiClientError && error.status === 401) {
       account.reload();
@@ -102,7 +102,15 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       <div className="flex flex-1 flex-col md:flex-row">
         <Navigation merchantName={data.merchant.name} slug={data.merchant.slug} footer={subscriptionLabel(data.subscription, common, data.trial)} />
         <div className="flex min-w-0 flex-1 flex-col">
-          {readOnly && (
+          {data.suspended && (
+            <div className="bg-danger-soft px-4 py-3 text-sm text-danger print:hidden md:px-8">
+              {t("shell.suspended")}{" "}
+              <Link href="/aide#contact" className="font-semibold underline underline-offset-2">
+                {t("shell.contact")}
+              </Link>
+            </div>
+          )}
+          {readOnly && !data.suspended && (
             <div className="bg-warning-soft px-4 py-3 text-sm text-warning print:hidden md:px-8">
               {data.trial?.expired
                 ? t("shell.trialEnded")

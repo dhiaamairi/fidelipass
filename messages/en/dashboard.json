@@ -41,6 +41,8 @@
     "readOnlyPaused": "Subscription paused: the dashboard is read-only. The counter and your customers' cards keep working.",
     "readOnlyCanceled": "Subscription cancelled: the dashboard is read-only. The counter and your customers' cards keep working.",
     "trialEnded": "Your free trial has ended: the dashboard is read-only. The counter and your customers' cards keep working.",
+    "suspended": "Your account has been suspended by FidéliPass: the dashboard is read-only. The counter and your customers' cards keep working.",
+    "contact": "Contact us",
     "trialLeft": {
       "one": "Free trial: one day left (until {date}).",
       "other": "Free trial: {count} days left (until {date})."

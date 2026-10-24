@@ -38,6 +38,7 @@ CREATE TABLE merchants (
   terms_accepted_at   timestamptz,                       -- conditions générales + sous-traitance acceptées
   terms_version       text,                              -- version acceptée (lib/legal/entity.ts)
   google_review_url   text,                              -- lien « Demander des avis » de la fiche Google (Pro)
+  suspended_at        timestamptz,                       -- bloqué par l'admin : tableau de bord en lecture seule
   trial_ends_at       timestamptz NOT NULL DEFAULT now() + interval '15 days', -- fin de l'essai (TRIAL_DAYS), prolongeable
   created_at          timestamptz NOT NULL DEFAULT now()
 );

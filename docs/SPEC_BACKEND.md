@@ -75,6 +75,8 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | `listMerchantIds()` | `merchantId[]` | tâches planifiées (une boucle `withMerchant` par commerce) |
 | `claimOutboxEvents(limit, maxAttempts)` (abandonne aussi les événements interrompus à chaque essai), `completeOutboxEvent(id)`, `failOutboxEvent(id, error)` | lignes de l'outbox | `dispatchOutbox` (§7.2) |
 | `purgeTechnical()` | nombre de lignes supprimées par table | tâche `purge-technical` (§11) |
+| `adminMerchantSummaries()` | par commerce : nom, slug, e-mail du patron, dates (inscription, fin d'essai, blocage), abonnement, **nombres** de clients et de passages, dernière activité — aucune donnée de client | espace administrateur `/admin` (accord du 2026-10-24) |
+| `adminOutboxHealth(limit)` | événements en échec (id, commerce, type, essais, erreur masquée — jamais le contenu) et nombre d'événements en retard | espace administrateur `/admin` |
 
 ---
 
@@ -871,3 +873,24 @@ cartes NFC lues par la tablette sont faits), segments RFM (les groupes
 simples, les règles bonus par jour et heure, le QR du comptoir et le mode hors ligne sont faits), multi-boutiques avancé et rôle manager complet,
 intégrations caisse, WhatsApp, assistant de suggestions, langues autres que le français.
 Le schéma les prévoit déjà (tables `checkin_requests`, colonnes `nfc_*`, `feature_flags`).
+
+---
+
+## Espace administrateur de la plateforme (`/admin`, ajouté le 2026-10-24)
+
+- Accès : session Supabase (même lien magique que les patrons) **et** adresse e-mail listée dans
+  `ADMIN_EMAILS` (variable d'environnement, séparées par des virgules, casse ignorée). Sinon 401 ou
+  403. Enveloppe `adminHandler` (`lib/api/handlers.ts`), 120 requêtes par minute. Page jamais indexée.
+- `GET /api/v1/admin/overview` : totaux (commerces, en essai, essai fini sans offre, abonnés,
+  bloqués, revenu mensuel HT des abonnements actifs ou en retard, clients, passages sur 30 jours),
+  un résumé chiffré par commerce, l'état des services (`integrationStatus`) et l'outbox en échec.
+  Aucune donnée de client : FidéliPass est sous-traitant pour ces données.
+- `PATCH /api/v1/admin/merchants` `{ id, trialEndsAt?, suspended? }` : fin d'essai, blocage
+  (`merchants.suspended_at`, migration 0018). Bloqué : écritures du tableau de bord refusées
+  (403 `ACCOUNT_SUSPENDED`, sauf facturation, RGPD et sécurité comme pour un impayé), relances
+  arrêtées, bandeau dans le tableau de bord ; **comptoir et cartes intacts** (règle 8).
+- `POST /api/v1/admin/outbox/retry` `{ id, merchantId }` : remet un événement en échec en attente
+  (pas `sms.send` ni `email.send`, dont le destinataire a été effacé).
+- Chaque action passe par `withMerchant(commerce visé)` et s'inscrit dans `audit_logs` de ce
+  commerce avec l'acteur `admin:<id utilisateur>`.
+

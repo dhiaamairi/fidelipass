@@ -127,6 +127,13 @@
       "when": 1792860876571,
       "tag": "0017_offers_rls",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1792862376189,
+      "tag": "0018_merchant_suspension",
+      "breakpoints": true
     }
   ]
 }

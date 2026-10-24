@@ -1,0 +1,66 @@
+{
+  "meta": "Verwaltung",
+  "title": "FidéliPass-Verwaltung",
+  "subtitle": "Alle Geschäfte, Testphasen, Abos und der Zustand der Plattform.",
+  "signIn": "Melden Sie sich mit der Administrator-Adresse an, um diese Seite zu sehen.",
+  "signInLink": "Anmelden",
+  "forbidden": "Diese Seite ist dem Administrator der Plattform vorbehalten.",
+  "refresh": "Aktualisieren",
+  "totals": {
+    "merchants": "Geschäfte",
+    "inTrial": "Im Test",
+    "trialEnded": "Test beendet, ohne Tarif",
+    "paying": "Abonnenten",
+    "suspended": "Gesperrt",
+    "mrr": "Monatsumsatz",
+    "customers": "Kunden",
+    "visits30d": "Besuche (30 Tage)"
+  },
+  "mrrValue": "{amount} € netto",
+  "merchants": {
+    "title": "Geschäfte",
+    "search": "Geschäft suchen (Name, Adresse, E-Mail)",
+    "empty": "Noch keine Geschäfte.",
+    "created": "Angemeldet am {date}",
+    "inTrial": "Test bis {date}",
+    "trialEnded": "Test beendet am {date}",
+    "suspended": "Gesperrt",
+    "customers": {
+      "one": "{count} Kunde",
+      "other": "{count} Kunden"
+    },
+    "visits": {
+      "one": "{count} Besuch in 30 Tagen",
+      "other": "{count} Besuche in 30 Tagen"
+    },
+    "lastActivity": "Letzte Aktivität: {date}",
+    "noActivity": "Keine Aktivität",
+    "open": "Seite des Geschäfts",
+    "extend": "+15 Testtage",
+    "trialDate": "Testende",
+    "saveTrial": "Speichern",
+    "suspend": "Sperren",
+    "unsuspend": "Entsperren",
+    "suspendConfirm": "{name} sperren? Sein Dashboard ist dann nur lesbar; die Kasse und die Karten seiner Kunden funktionieren weiter.",
+    "saved": "Gespeichert."
+  },
+  "health": {
+    "title": "Zustand der Plattform",
+    "integrations": "Dienste",
+    "on": "Verbunden",
+    "off": "Zu verbinden",
+    "outbox": "Fehlgeschlagene Nachrichten",
+    "overdue": {
+      "one": "{count} Nachricht wartet seit mehr als 15 Minuten",
+      "other": "{count} Nachrichten warten seit mehr als 15 Minuten"
+    },
+    "none": "Keine fehlgeschlagenen Nachrichten.",
+    "retry": "Erneut senden",
+    "retried": "Erneut gestartet",
+    "notRetryable": "Nicht wiederholbar",
+    "attempts": {
+      "one": "{count} Versuch",
+      "other": "{count} Versuche"
+    }
+  }
+}

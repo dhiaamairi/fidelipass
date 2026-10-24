@@ -1,0 +1,66 @@
+{
+  "meta": "Beheer",
+  "title": "FidéliPass-beheer",
+  "subtitle": "Alle zaken, proefperiodes, abonnementen en de gezondheid van het platform.",
+  "signIn": "Log in met het beheerdersadres om deze pagina te zien.",
+  "signInLink": "Inloggen",
+  "forbidden": "Deze pagina is voorbehouden aan de beheerder van het platform.",
+  "refresh": "Vernieuwen",
+  "totals": {
+    "merchants": "Zaken",
+    "inTrial": "In proefperiode",
+    "trialEnded": "Proefperiode voorbij, geen formule",
+    "paying": "Abonnees",
+    "suspended": "Geschorst",
+    "mrr": "Maandelijkse omzet",
+    "customers": "Klanten",
+    "visits30d": "Bezoeken (30 dagen)"
+  },
+  "mrrValue": "€ {amount} excl. btw",
+  "merchants": {
+    "title": "Zaken",
+    "search": "Zaak zoeken (naam, adres, e-mail)",
+    "empty": "Nog geen zaken.",
+    "created": "Ingeschreven op {date}",
+    "inTrial": "Proefperiode tot {date}",
+    "trialEnded": "Proefperiode voorbij op {date}",
+    "suspended": "Geschorst",
+    "customers": {
+      "one": "{count} klant",
+      "other": "{count} klanten"
+    },
+    "visits": {
+      "one": "{count} bezoek in 30 dagen",
+      "other": "{count} bezoeken in 30 dagen"
+    },
+    "lastActivity": "Laatste activiteit: {date}",
+    "noActivity": "Geen activiteit",
+    "open": "Pagina van de zaak",
+    "extend": "+15 proefdagen",
+    "trialDate": "Einde proefperiode",
+    "saveTrial": "Opslaan",
+    "suspend": "Schorsen",
+    "unsuspend": "Schorsing opheffen",
+    "suspendConfirm": "{name} schorsen? Het dashboard wordt alleen-lezen; de kassa en de kaarten van de klanten blijven werken.",
+    "saved": "Opgeslagen."
+  },
+  "health": {
+    "title": "Gezondheid van het platform",
+    "integrations": "Diensten",
+    "on": "Gekoppeld",
+    "off": "Te koppelen",
+    "outbox": "Mislukte berichten",
+    "overdue": {
+      "one": "{count} bericht wacht al meer dan 15 minuten",
+      "other": "{count} berichten wachten al meer dan 15 minuten"
+    },
+    "none": "Geen mislukte berichten.",
+    "retry": "Opnieuw",
+    "retried": "Opnieuw gestart",
+    "notRetryable": "Niet opnieuw te sturen",
+    "attempts": {
+      "one": "{count} poging",
+      "other": "{count} pogingen"
+    }
+  }
+}

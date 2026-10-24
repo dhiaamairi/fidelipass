@@ -7,6 +7,7 @@
   "welcomeBelowGoal": "Stamps given at sign-up must stay below the card's goal",
   "offerEndAfterStart": "The end must be after the start, and in the future",
   "googleReviewUrl": "Paste a Google link (https://g.page/… or https://search.google.com/…)",
+  "notRetryable": "Failed text messages and emails cannot be retried: their recipient was erased",
   "slug": "Invalid business address",
   "slugTaken": "Address already taken",
   "slugReserved": "Reserved address, please choose another one",

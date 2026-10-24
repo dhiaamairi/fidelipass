@@ -41,6 +41,8 @@
     "readOnlyPaused": "Abonnement gepauzeerd: het dashboard is alleen-lezen. De kassa en de kaarten van je klanten blijven werken.",
     "readOnlyCanceled": "Abonnement opgezegd: het dashboard is alleen-lezen. De kassa en de kaarten van je klanten blijven werken.",
     "trialEnded": "Je gratis proefperiode is afgelopen: het dashboard is alleen-lezen. De kassa en de kaarten van je klanten blijven werken.",
+    "suspended": "Je account is door FidéliPass geschorst: het dashboard is alleen-lezen. De kassa en de kaarten van je klanten blijven werken.",
+    "contact": "Contact opnemen",
     "trialLeft": {
       "one": "Gratis proefperiode: nog één dag (tot {date}).",
       "other": "Gratis proefperiode: nog {count} dagen (tot {date})."

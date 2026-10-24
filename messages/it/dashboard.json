@@ -41,6 +41,8 @@
     "readOnlyPaused": "Abbonamento in pausa: la dashboard è in sola lettura. La cassa e le carte dei tuoi clienti continuano a funzionare.",
     "readOnlyCanceled": "Abbonamento disdetto: la dashboard è in sola lettura. La cassa e le carte dei tuoi clienti continuano a funzionare.",
     "trialEnded": "La tua prova gratuita è terminata: la dashboard è in sola lettura. La cassa e le carte dei tuoi clienti continuano a funzionare.",
+    "suspended": "Il tuo account è sospeso da FidéliPass: la dashboard è in sola lettura. La cassa e le carte dei tuoi clienti continuano a funzionare.",
+    "contact": "Contattaci",
     "trialLeft": {
       "one": "Prova gratuita: manca un giorno (fino al {date}).",
       "other": "Prova gratuita: mancano {count} giorni (fino al {date})."

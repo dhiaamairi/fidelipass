@@ -25,6 +25,7 @@ export type Account = {
   } | null;
   // Essai gratuit commencé à l'inscription ; null dès qu'une offre est choisie (abonnement Stripe).
   trial: { endsAt: string; expired: boolean } | null;
+  suspended?: boolean; // bloqué par l'administrateur de la plateforme : lecture seule
   // Offre en vigueur (sans abonnement : Pro) et ce qu'elle comprend.
   plan: Plan;
   features: Feature[];

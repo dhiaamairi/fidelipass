@@ -15,6 +15,8 @@
   "SUBSCRIPTION_ACTIVE": "Er loopt al een abonnement: wijzig je formule via 'Mijn abonnement beheren'",
   "OFFER_NOT_AVAILABLE": "Deze aanbieding loopt niet meer",
   "OFFER_ALREADY_USED": "Aanbieding al gebruikt door deze klant",
+  "ACCOUNT_SUSPENDED": "Account geschorst: neem contact op met FidéliPass",
+  "EVENT_NOT_FOUND": "Gebeurtenis niet gevonden of al opnieuw gestart",
   "FORBIDDEN": "Alleen de eigenaar of een manager mag dit doen",
   "PIN_ALREADY_USED": "Deze pincode wordt al door een andere medewerker gebruikt",
   "MERCHANT_NOT_FOUND": "Zaak niet gevonden",

@@ -40,6 +40,7 @@ const RESERVED_SLUGS = new Set<string>([
   "auth",
   "aide",
   "tarifs",
+  "admin",
 ]);
 
 async function slugTaken(slug: string): Promise<boolean> {
@@ -157,6 +158,7 @@ export async function getAccount(merchantId: string) {
       merchant,
       subscription: subscription ?? null,
       trial: subscription ? null : { endsAt: access.trialEndsAt, expired: access.trialExpired },
+      suspended: access.suspended, // bloqué par l'administrateur : lecture seule
       plan,
       features: planFeatures(plan),
       staffLimit: STAFF_LIMIT[plan],

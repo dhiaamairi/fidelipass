@@ -15,6 +15,8 @@
   "SUBSCRIPTION_ACTIVE": "Un abonnement est déjà en cours : changez d'offre avec « Gérer mon abonnement »",
   "OFFER_NOT_AVAILABLE": "Cette offre n'est plus en cours",
   "OFFER_ALREADY_USED": "Offre déjà utilisée par ce client",
+  "ACCOUNT_SUSPENDED": "Compte suspendu : contactez FidéliPass",
+  "EVENT_NOT_FOUND": "Événement introuvable ou déjà relancé",
   "FORBIDDEN": "Action réservée au patron ou au manager",
   "PIN_ALREADY_USED": "Ce code PIN est déjà utilisé par un autre employé",
   "MERCHANT_NOT_FOUND": "Commerce introuvable",

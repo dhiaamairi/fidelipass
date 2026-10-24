@@ -154,6 +154,9 @@ Alerte Sentry « Écart de solde détecté » (tâche `balance-reconcile`, 3 h d
 
 ## 9. Prolonger l'essai d'un commerce (pilote gratuit)
 
+Le plus simple : la page **/admin** (bouton « +15 jours d'essai » ou date de fin), réservée aux
+adresses listées dans `ADMIN_EMAILS`. Sans accès à l'admin :
+
 L'essai gratuit (15 jours, `TRIAL_DAYS`) commence à l'inscription ; passé `merchants.trial_ends_at`
 sans offre choisie, le tableau de bord passe en lecture seule (le comptoir et les cartes continuent).
 Pour un commerce du pilote, repousser la date, avec la connexion administrateur :

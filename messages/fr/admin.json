@@ -1,0 +1,66 @@
+{
+  "meta": "Administration",
+  "title": "Administration FidéliPass",
+  "subtitle": "Tous les commerces, les essais, les abonnements et la santé de la plateforme.",
+  "signIn": "Connectez-vous avec l'adresse administrateur pour accéder à cette page.",
+  "signInLink": "Se connecter",
+  "forbidden": "Cette page est réservée à l'administrateur de la plateforme.",
+  "refresh": "Actualiser",
+  "totals": {
+    "merchants": "Commerces",
+    "inTrial": "En essai",
+    "trialEnded": "Essai fini, sans offre",
+    "paying": "Abonnés",
+    "suspended": "Bloqués",
+    "mrr": "Revenu mensuel",
+    "customers": "Clients",
+    "visits30d": "Passages (30 jours)"
+  },
+  "mrrValue": "{amount} € HT",
+  "merchants": {
+    "title": "Commerces",
+    "search": "Rechercher un commerce (nom, adresse, e-mail)",
+    "empty": "Aucun commerce pour l'instant.",
+    "created": "Inscrit le {date}",
+    "inTrial": "Essai jusqu'au {date}",
+    "trialEnded": "Essai fini le {date}",
+    "suspended": "Bloqué",
+    "customers": {
+      "one": "{count} client",
+      "other": "{count} clients"
+    },
+    "visits": {
+      "one": "{count} passage en 30 jours",
+      "other": "{count} passages en 30 jours"
+    },
+    "lastActivity": "Dernière activité : {date}",
+    "noActivity": "Aucune activité",
+    "open": "Page du commerce",
+    "extend": "+15 jours d'essai",
+    "trialDate": "Fin d'essai",
+    "saveTrial": "Enregistrer",
+    "suspend": "Bloquer",
+    "unsuspend": "Débloquer",
+    "suspendConfirm": "Bloquer {name} ? Son tableau de bord passe en lecture seule ; le comptoir et les cartes de ses clients continuent.",
+    "saved": "Enregistré."
+  },
+  "health": {
+    "title": "Santé de la plateforme",
+    "integrations": "Services",
+    "on": "Branché",
+    "off": "À brancher",
+    "outbox": "Messages en échec",
+    "overdue": {
+      "one": "{count} message en attente depuis plus de 15 minutes",
+      "other": "{count} messages en attente depuis plus de 15 minutes"
+    },
+    "none": "Aucun message en échec.",
+    "retry": "Relancer",
+    "retried": "Relancé",
+    "notRetryable": "Non relançable",
+    "attempts": {
+      "one": "{count} essai",
+      "other": "{count} essais"
+    }
+  }
+}

@@ -79,6 +79,9 @@ export const merchants = pgTable("merchants", {
   // Lien « Demander des avis » de la fiche Google du commerce (offre Pro) : bouton sur la carte des
   // clients revenus au moins deux fois (lib/dashboard/reviews.ts).
   googleReviewUrl: text("google_review_url"),
+  // Bloqué par l'administrateur de la plateforme (abus) : tableau de bord en lecture seule, relances
+  // arrêtées ; le comptoir et les cartes des clients continuent, comme pour un impayé (règle 8).
+  suspendedAt: timestamp("suspended_at", { withTimezone: true }),
   trialEndsAt: timestamp("trial_ends_at", { withTimezone: true })
     .notNull()
     .default(sql.raw(`now() + interval '${TRIAL_DAYS} days'`)),

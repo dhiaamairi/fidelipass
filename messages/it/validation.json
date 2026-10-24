@@ -7,6 +7,7 @@
   "welcomeBelowGoal": "I timbri regalati all'iscrizione devono restare sotto l'obiettivo della carta",
   "offerEndAfterStart": "La fine deve essere dopo l'inizio, e nel futuro",
   "googleReviewUrl": "Incolla un link Google (https://g.page/… o https://search.google.com/…)",
+  "notRetryable": "SMS ed e-mail falliti non si rilanciano: il destinatario è stato cancellato",
   "slug": "Indirizzo dell'attività non valido",
   "slugTaken": "Indirizzo già in uso",
   "slugReserved": "Indirizzo riservato, scegline un altro",

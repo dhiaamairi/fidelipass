@@ -41,6 +41,8 @@
     "readOnlyPaused": "Abo pausiert: Das Dashboard ist nur lesbar. Die Kasse und die Karten Ihrer Kunden funktionieren weiter.",
     "readOnlyCanceled": "Abo gekündigt: Das Dashboard ist nur lesbar. Die Kasse und die Karten Ihrer Kunden funktionieren weiter.",
     "trialEnded": "Ihr kostenloser Test ist beendet: Das Dashboard ist nur lesbar. Die Kasse und die Karten Ihrer Kunden funktionieren weiter.",
+    "suspended": "Ihr Konto wurde von FidéliPass gesperrt: Das Dashboard ist nur lesbar. Die Kasse und die Karten Ihrer Kunden funktionieren weiter.",
+    "contact": "Kontakt",
     "trialLeft": {
       "one": "Kostenloser Test: noch ein Tag (bis {date}).",
       "other": "Kostenloser Test: noch {count} Tage (bis {date})."
