@@ -2,6 +2,7 @@
   "INVALID_INPUT": "Ongeldige gegevens",
   "IDEMPOTENCY_KEY_REQUIRED": "Header Idempotency-Key (UUID) ontbreekt of is ongeldig",
   "AMOUNT_REQUIRED": "Voor dit programma is een bedrag verplicht",
+  "AMOUNT_TOO_LOW": "Bedrag te laag: het levert geen punten op",
   "UNAUTHENTICATED": "Inloggen vereist",
   "ACCOUNT_SETUP_REQUIRED": "Maak je zaak aan om verder te gaan",
   "DEVICE_UNKNOWN": "Onbekend apparaat",
@@ -10,6 +11,12 @@
   "INVALID_PIN": "Onjuiste pincode",
   "DEVICE_LOCKED": "Te veel pogingen: apparaat enkele minuten geblokkeerd",
   "SUBSCRIPTION_INACTIVE": "Abonnement niet actief: dashboard alleen-lezen",
+  "TRIAL_EXPIRED": "Gratis proefperiode afgelopen: kies een formule om het dashboard te wijzigen",
+  "SUBSCRIPTION_ACTIVE": "Er loopt al een abonnement: wijzig je formule via 'Mijn abonnement beheren'",
+  "OFFER_NOT_AVAILABLE": "Deze aanbieding loopt niet meer",
+  "OFFER_ALREADY_USED": "Aanbieding al gebruikt door deze klant",
+  "ACCOUNT_SUSPENDED": "Account geschorst: neem contact op met FidéliPass",
+  "EVENT_NOT_FOUND": "Gebeurtenis niet gevonden of al opnieuw gestart",
   "FORBIDDEN": "Alleen de eigenaar of een manager mag dit doen",
   "PIN_ALREADY_USED": "Deze pincode wordt al door een andere medewerker gebruikt",
   "MERCHANT_NOT_FOUND": "Zaak niet gevonden",
@@ -40,5 +47,11 @@
   "CHECKIN_TOO_SOON": "Bezoek een paar seconden geleden al geregistreerd: probeer het zo opnieuw",
   "REQUEST_NOT_FOUND": "Verzoek niet gevonden",
   "REQUEST_NOT_PENDING": "Verzoek al behandeld",
-  "REQUEST_EXPIRED": "Verzoek verlopen: de klant moet de QR-code opnieuw scannen"
+  "REQUEST_EXPIRED": "Verzoek verlopen: de klant moet de QR-code opnieuw scannen",
+  "GIFT_CARD_NOT_FOUND": "Onbekende cadeaukaart",
+  "GIFT_CARDS_DISABLED": "Verkoop van cadeaukaarten staat uit: zet die aan in het dashboard",
+  "GIFT_CARD_EXPIRED": "Cadeaukaart verlopen",
+  "GIFT_CARD_CANCELED": "Cadeaukaart geannuleerd",
+  "GIFT_CARD_BALANCE_TOO_LOW": "Onvoldoende saldo op de cadeaukaart",
+  "GIFT_CARD_IN_USE": "Deze cadeaukaart is al gebruikt: maak eerst de afschrijvingen ongedaan"
 }

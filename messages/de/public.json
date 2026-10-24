@@ -99,6 +99,23 @@
       "saved": "Nachrichten an {address}",
       "remove": "Entfernen"
     },
+    "consent": {
+      "label": "Angebote von {merchant} erhalten",
+      "on": "Erinnerungen, Geburtstagsgrüße und Aktionen kommen auf Ihre Karte. Sie können jederzeit aufhören.",
+      "off": "Sie erhalten keine Angebote. Nachrichten zu Ihrer Karte (Prämie bereit) gehen weiter."
+    },
+    "review": {
+      "title": "Ihre Meinung zählt",
+      "text": "Eine Minute, um {merchant} zu helfen: Hinterlassen Sie eine Bewertung bei Google.",
+      "button": "Bewertung abgeben"
+    },
+    "offers": {
+      "title": "Aktuelle Angebote",
+      "until": "Bis {date}",
+      "show": "Zeigen Sie Ihre Karte an der Kasse, um es zu nutzen.",
+      "used": "Bereits eingelöst",
+      "once": "Einmal pro Kunde"
+    },
     "referral": {
       "title": "Freunde werben",
       "body": "+{count} {unit} für Sie und Ihren Freund, bei seinem ersten Besuch.",
@@ -140,5 +157,23 @@
     "doneBody": "{merchant} sendet Ihnen keine E-Mails mehr. Ihre Karte bleibt gültig.",
     "invalidTitle": "Unvollständiger Link",
     "invalidBody": "Öffnen Sie den Link genau so, wie er unten in der erhaltenen E-Mail steht."
+  },
+  "giftCard": {
+    "meta": "Geschenkkarte",
+    "title": "Geschenkkarte",
+    "loading": "Geschenkkarte wird geladen",
+    "unknownTitle": "Geschenkkarte nicht gefunden",
+    "unknownBody": "Prüfen Sie den Link oder QR-Code, den Sie an der Kasse erhalten haben.",
+    "unavailableTitle": "Geschenkkarte nicht verfügbar",
+    "balance": "Verfügbares Guthaben",
+    "of": "von {amount}",
+    "validUntil": "Gültig bis {date}",
+    "expired": "Diese Geschenkkarte war bis {date} gültig: Sie kann nicht mehr verwendet werden.",
+    "canceled": "Diese Geschenkkarte wurde von {merchant} storniert.",
+    "empty": "Das Guthaben dieser Geschenkkarte ist aufgebraucht.",
+    "qrLabel": "QR-Code der Geschenkkarte",
+    "show": "Zeigen Sie diesen QR-Code an der Kasse, um mit Ihrer Geschenkkarte zu bezahlen.",
+    "keep": "Behalten Sie diesen Link für sich: Die Karte ist an niemanden gebunden, wer ihren Code hat, kann sie verwenden.",
+    "terms": "Einlösbar in einem oder mehreren Schritten bei {merchant} bis einschließlich {date}. Das Guthaben wird nicht bar ausgezahlt; was an diesem Datum übrig ist, verfällt."
   }
 }

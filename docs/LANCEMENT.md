@@ -36,7 +36,15 @@ Sert à trois choses : le lien de connexion des commerçants (Supabase), les e-m
    Puis Authentication → Rate Limits : monter les e-mails par heure (ex. 30).
 4. Vérifier Authentication → URL Configuration : Site URL `https://fidelipass.vercel.app`,
    Redirect URLs contient `https://fidelipass.vercel.app/auth/callback`.
-5. Test : se connecter au tableau de bord avec une adresse qui n'est PAS dans l'équipe Supabase.
+5. **Modèle de l'email de connexion** (code à 6 chiffres + bouton qui marche dans n'importe quel
+   navigateur ; sans lui, l'email ne contient qu'un lien qui échoue s'il s'ouvre dans l'appli Gmail
+   ou sur un autre appareil). Authentication → Emails → Templates, pour **Magic Link** puis
+   **Confirm signup** : coller tout le contenu de `docs/supabase/email-connexion.html` dans
+   « Message body », objet = `Votre code de connexion FidéliPass`. Puis Authentication →
+   Providers → Email : « Email OTP Expiration » = `3600` (une heure, comme l'annonce l'email) et
+   « Email OTP Length » = `6`.
+6. Test : se connecter au tableau de bord avec une adresse qui n'est PAS dans l'équipe Supabase,
+   une fois avec le code, une fois avec le bouton de l'email ouvert sur un autre appareil.
 
 ## 3. Tâches planifiées : Inngest (gratuit)
 

@@ -2,6 +2,7 @@
   "INVALID_INPUT": "Données invalides",
   "IDEMPOTENCY_KEY_REQUIRED": "En-tête Idempotency-Key (UUID) manquant ou invalide",
   "AMOUNT_REQUIRED": "Montant obligatoire pour ce programme",
+  "AMOUNT_TOO_LOW": "Montant trop faible : il ne donne aucun point",
   "UNAUTHENTICATED": "Connexion requise",
   "ACCOUNT_SETUP_REQUIRED": "Créez votre commerce pour continuer",
   "DEVICE_UNKNOWN": "Appareil inconnu",
@@ -10,6 +11,12 @@
   "INVALID_PIN": "Code PIN incorrect",
   "DEVICE_LOCKED": "Trop d'essais : appareil bloqué quelques minutes",
   "SUBSCRIPTION_INACTIVE": "Abonnement inactif : tableau de bord en lecture seule",
+  "TRIAL_EXPIRED": "Essai gratuit terminé : choisissez une offre pour modifier le tableau de bord",
+  "SUBSCRIPTION_ACTIVE": "Un abonnement est déjà en cours : changez d'offre avec « Gérer mon abonnement »",
+  "OFFER_NOT_AVAILABLE": "Cette offre n'est plus en cours",
+  "OFFER_ALREADY_USED": "Offre déjà utilisée par ce client",
+  "ACCOUNT_SUSPENDED": "Compte suspendu : contactez FidéliPass",
+  "EVENT_NOT_FOUND": "Événement introuvable ou déjà relancé",
   "FORBIDDEN": "Action réservée au patron ou au manager",
   "PIN_ALREADY_USED": "Ce code PIN est déjà utilisé par un autre employé",
   "MERCHANT_NOT_FOUND": "Commerce introuvable",
@@ -40,5 +47,11 @@
   "CHECKIN_TOO_SOON": "Passage déjà enregistré il y a quelques secondes : réessayez dans un instant",
   "REQUEST_NOT_FOUND": "Demande introuvable",
   "REQUEST_NOT_PENDING": "Demande déjà traitée",
-  "REQUEST_EXPIRED": "Demande expirée : le client doit scanner à nouveau le QR code"
+  "REQUEST_EXPIRED": "Demande expirée : le client doit scanner à nouveau le QR code",
+  "GIFT_CARD_NOT_FOUND": "Carte cadeau inconnue",
+  "GIFT_CARDS_DISABLED": "Vente de cartes cadeaux coupée : activez-la dans le tableau de bord",
+  "GIFT_CARD_EXPIRED": "Carte cadeau expirée",
+  "GIFT_CARD_CANCELED": "Carte cadeau annulée",
+  "GIFT_CARD_BALANCE_TOO_LOW": "Solde de la carte cadeau insuffisant",
+  "GIFT_CARD_IN_USE": "Cette carte cadeau a déjà servi : annulez d'abord ses débits"
 }

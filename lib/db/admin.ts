@@ -123,7 +123,14 @@ export type ClaimedOutboxEvent = {
 
 // Réserve jusqu'à `limit` événements dus. SKIP LOCKED : deux traitements simultanés ne prennent
 // jamais la même ligne. Le bail de 2 minutes fait réessayer un événement dont le traitement a planté.
-export async function claimOutboxEvents(limit: number): Promise<ClaimedOutboxEvent[]> {
+// Un événement qui fait planter la fonction à chaque essai (délai dépassé, mémoire) ne passe jamais
+// par le chemin d'erreur : après `maxAttempts` réservations, il est abandonné (`failed`) ici.
+export async function claimOutboxEvents(limit: number, maxAttempts: number): Promise<{ events: ClaimedOutboxEvent[]; abandoned: number }> {
+  const abandoned = await adminDb().execute(sql`
+    UPDATE outbox_events
+       SET status = 'failed', last_error = 'abandonné : le traitement s''est interrompu à chaque essai'
+     WHERE status = 'pending' AND attempts >= ${maxAttempts} AND next_run_at <= now()
+    RETURNING id`);
   const rows = await adminDb().execute<{
     id: string | number;
     merchant_id: string;
@@ -134,18 +141,19 @@ export async function claimOutboxEvents(limit: number): Promise<ClaimedOutboxEve
     UPDATE outbox_events
        SET attempts = attempts + 1, next_run_at = now() + interval '2 minutes'
      WHERE id IN (SELECT id FROM outbox_events
-                   WHERE status = 'pending' AND next_run_at <= now()
+                   WHERE status = 'pending' AND next_run_at <= now() AND attempts < ${maxAttempts}
                    ORDER BY next_run_at
                    LIMIT ${limit}
                    FOR UPDATE SKIP LOCKED)
     RETURNING id, merchant_id, kind, payload, attempts`);
-  return rows.map((r) => ({
+  const events = rows.map((r) => ({
     id: Number(r.id),
     merchantId: r.merchant_id,
     kind: r.kind,
     payload: r.payload,
     attempts: r.attempts,
   }));
+  return { events, abandoned: abandoned.length };
 }
 
 // `scrubPayload` : ne garder que le gabarit (SMS, email) pour ne pas conserver téléphone ou adresse.
@@ -191,4 +199,98 @@ export async function failOutboxEvent(
         : { status: "pending", lastError: options.error, nextRunAt: sql`now() + make_interval(secs => ${retry})` },
     )
     .where(eq(outboxEvents.id, id));
+}
+
+// ---------------------------------------------------------------------
+// Administrateur de la plateforme (lib/admin/platform.ts, accès donné par ADMIN_EMAILS)
+// ---------------------------------------------------------------------
+
+export type AdminMerchantRow = {
+  id: string;
+  name: string;
+  slug: string;
+  ownerEmail: string;
+  createdAt: Date;
+  trialEndsAt: Date;
+  suspendedAt: Date | null;
+  plan: string | null;
+  status: string | null;
+  interval: string | null;
+  currentPeriodEnd: Date | null;
+  customers: number;
+  visits30d: number;
+  lastActivityAt: Date | null;
+};
+
+// Un résumé chiffré par commerce, sans AUCUNE donnée de client (ni prénom, ni téléphone, ni e-mail) :
+// le commerçant reste responsable des données de ses clients, FidéliPass ne les regarde pas.
+export async function adminMerchantSummaries(): Promise<AdminMerchantRow[]> {
+  const rows = await adminDb().execute<{
+    id: string;
+    name: string;
+    slug: string;
+    owner_email: string;
+    created_at: string;
+    trial_ends_at: string;
+    suspended_at: string | null;
+    plan: string | null;
+    status: string | null;
+    interval: string | null;
+    current_period_end: string | null;
+    customers: number;
+    visits_30d: number;
+    last_activity_at: string | null;
+  }>(sql`
+    SELECT m.id, m.name, m.slug, m.owner_email, m.created_at, m.trial_ends_at, m.suspended_at,
+           s.plan, s.status, s.interval, s.current_period_end,
+           (SELECT count(*)::int FROM customers c WHERE c.merchant_id = m.id AND c.deleted_at IS NULL) AS customers,
+           (SELECT count(*)::int FROM transactions t
+             WHERE t.merchant_id = m.id AND t.type = 'earn' AND t.method NOT IN ('enroll', 'referral')
+               AND t.voided_at IS NULL AND t.created_at >= now() - interval '30 days') AS visits_30d,
+           (SELECT max(t.created_at) FROM transactions t WHERE t.merchant_id = m.id) AS last_activity_at
+      FROM merchants m
+      LEFT JOIN subscriptions s ON s.merchant_id = m.id
+     ORDER BY m.created_at DESC`);
+  const date = (value: string | null) => (value === null ? null : new Date(value));
+  return rows.map((r) => ({
+    id: r.id,
+    name: r.name,
+    slug: r.slug,
+    ownerEmail: r.owner_email,
+    createdAt: new Date(r.created_at),
+    trialEndsAt: new Date(r.trial_ends_at),
+    suspendedAt: date(r.suspended_at),
+    plan: r.plan,
+    status: r.status,
+    interval: r.interval,
+    currentPeriodEnd: date(r.current_period_end),
+    customers: r.customers,
+    visits30d: r.visits_30d,
+    lastActivityAt: date(r.last_activity_at),
+  }));
+}
+
+export type AdminOutboxRow = { id: number; merchantId: string; kind: string; attempts: number; lastError: string | null; createdAt: Date };
+
+// Événements de l'outbox en échec, tous commerces, et nombre d'événements en retard : identifiants,
+// type et erreur seulement (l'erreur est déjà masquée ; le contenu, qui peut porter un téléphone ou
+// une adresse, n'est jamais lu).
+export async function adminOutboxHealth(limit: number): Promise<{ failed: AdminOutboxRow[]; overdue: number }> {
+  const failed = await adminDb()
+    .select({
+      id: outboxEvents.id,
+      merchantId: outboxEvents.merchantId,
+      kind: outboxEvents.kind,
+      attempts: outboxEvents.attempts,
+      lastError: outboxEvents.lastError,
+      createdAt: outboxEvents.createdAt,
+    })
+    .from(outboxEvents)
+    .where(eq(outboxEvents.status, "failed"))
+    .orderBy(sql`${outboxEvents.createdAt} DESC`)
+    .limit(limit);
+  const [late] = await adminDb().execute<{ n: number }>(
+    sql`SELECT count(*)::int AS n FROM outbox_events WHERE status = 'pending' AND next_run_at < now() - interval '15 minutes'`,
+  );
+  return { failed, overdue: late?.n ?? 0 };
 }

@@ -43,11 +43,13 @@ export type MerchantFixture = {
   customerId: string;
   cardId: string;
   transactionId: string;
+  giftCardId: string;
+  giftOperationId: string;
 };
 
 // Un commerce complet (boutique, programme, employé, appareil, client, carte, transaction,
-// événement outbox, audit, abonnement, image, abonnement aux notifications web), inséré hors RLS
-// pour préparer un test.
+// événement outbox, audit, abonnement, image, abonnement aux notifications web, carte cadeau et sa
+// vente), inséré hors RLS pour préparer un test.
 export async function createMerchantFixture(label: string): Promise<MerchantFixture> {
   const merchantId = randomUUID();
   const suffix = randomBytes(4).toString("hex");
@@ -134,6 +136,16 @@ export async function createMerchantFixture(label: string): Promise<MerchantFixt
     p256dh: "cle-publique",
     auth: "secret",
   });
+  const [giftCard] = await superDb
+    .insert(schema.giftCards)
+    .values({ merchantId, storeId: store.id, code: "ABCDEFGHJK", initialCents: 2000, balanceCents: 2000, expiresAt: new Date(Date.now() + 86_400_000) })
+    .returning({ id: schema.giftCards.id });
+  if (!giftCard) throw new Error("fixture incomplète");
+  const [giftOperation] = await superDb
+    .insert(schema.giftCardOperations)
+    .values({ merchantId, giftCardId: giftCard.id, kind: "sell", deltaCents: 2000, staffId: member.id, storeId: store.id, idempotencyKey: randomUUID() })
+    .returning({ id: schema.giftCardOperations.id });
+  if (!giftOperation) throw new Error("fixture incomplète");
   return {
     merchantId,
     slug,
@@ -148,5 +160,7 @@ export async function createMerchantFixture(label: string): Promise<MerchantFixt
     customerId: customer.id,
     cardId: card.id,
     transactionId: transaction.id,
+    giftCardId: giftCard.id,
+    giftOperationId: giftOperation.id,
   };
 }

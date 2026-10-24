@@ -2617,6 +2617,7 @@
   "options": {
     "title": "Options",
     "intro": "Turn on only what you want to offer. While an option is off, nothing changes for your customers or at the counter.",
+    "proOnly": "Available with the Pro plan.",
     "referral": "Referral",
     "referralHint": "Your customers share a link; at the friend's first visit, they and the referrer get a bonus.",
     "amount": "Purchase amount at the counter",

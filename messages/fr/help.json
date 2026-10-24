@@ -1,0 +1,67 @@
+{
+  "meta": "Aide",
+  "title": "Aide",
+  "subtitle": "Lancer votre carte de fidélité, installer le comptoir et répondre à vos clients.",
+  "nav": {
+    "label": "Rubriques de l'aide",
+    "start": "Démarrer",
+    "counter": "Comptoir",
+    "customers": "Vos clients",
+    "login": "Connexion",
+    "contact": "Contact"
+  },
+  "start": {
+    "title": "Démarrer en 5 étapes",
+    "step": "Étape {n}",
+    "s1": {
+      "title": "Créez votre compte",
+      "text": "Entrez votre adresse e-mail : vous recevez de quoi vous connecter, sans mot de passe. Votre essai gratuit de {days} jours commence, sans carte bancaire."
+    },
+    "s2": {
+      "title": "Préparez votre carte",
+      "text": "Dans « Programme » : modèle, couleurs, logo, récompense et nombre de tampons. Vous pourrez tout changer plus tard ; les cartes déjà commencées gardent leur objectif."
+    },
+    "s3": {
+      "title": "Branchez le comptoir",
+      "text": "Dans « Appareils », créez un code de connexion. Sur la tablette ou le téléphone du commerce, ouvrez la page Comptoir et tapez ce code. Dans « Équipe », donnez un code PIN à chaque employé."
+    },
+    "s4": {
+      "title": "Affichez le QR code",
+      "text": "Imprimez l'affiche (« Affiche QR à imprimer ») et posez-la près de la caisse : vos clients la scannent avec leur téléphone pour créer leur carte."
+    },
+    "s5": {
+      "title": "Donnez le premier tampon",
+      "text": "Le client montre sa carte, l'employé la scanne au comptoir, tape son PIN et ajoute le tampon : il apparaît aussitôt sur la carte du client."
+    }
+  },
+  "counter": {
+    "title": "Installer le comptoir",
+    "l1": "Ajoutez le comptoir à l'écran d'accueil : sur iPhone, bouton Partager puis « Sur l'écran d'accueil » ; sur Android, menu ⋮ puis « Installer l'application ».",
+    "l2": "Autorisez la caméra quand le navigateur le demande : elle lit le QR code des cartes. Une douchette USB ou Bluetooth fonctionne aussi.",
+    "l3": "Coupure d'internet : les tampons restent sur l'appareil (50 au plus) et partent seuls au retour du réseau, sans compter deux fois. Les récompenses attendent le retour d'internet.",
+    "l4": "Tampon donné par erreur : l'employé l'annule depuis le comptoir dans les 5 minutes ; après, corrigez-le depuis la fiche du client.",
+    "l5": "Offre Pro : le bouton « QR / NFC » affiche un QR code que le client scanne lui-même, ou prépare un autocollant NFC à coller sous l'écran (écriture depuis une tablette Android avec Chrome).",
+    "l6": "Offre Pro : le bouton « Carte cadeau » vend une carte payée en caisse (le client scanne le QR pour la garder sur son téléphone). Pour la dépenser, scannez son QR ou tapez son code, puis débitez le montant."
+  },
+  "customers": {
+    "title": "Répondre à vos clients",
+    "l1": "« J'ai changé de téléphone » : sur votre page d'inscription, « J'ai déjà une carte » ; un code arrive par e-mail (ou par SMS) et la carte revient avec tous ses tampons.",
+    "l2": "« Je ne veux plus recevoir d'offres » : interrupteur « Recevoir les offres » sur sa carte, à tout moment.",
+    "l3": "« Effacez mes données » : bouton « Supprimer mes données » sur sa carte, ou depuis votre tableau de bord (fiche du client). Ses tampons non utilisés sont alors perdus.",
+    "l4": "« Ajouter au Wallet » : les boutons Apple Wallet et Google Wallet apparaissent sur la carte quand ils sont disponibles ; sinon, la carte web s'installe sur l'écran d'accueil."
+  },
+  "login": {
+    "title": "Je ne reçois pas l'e-mail de connexion",
+    "l1": "Regardez dans les courriers indésirables, les Promotions ou les Notifications.",
+    "l2": "Vérifiez l'adresse saisie, puis demandez un nouvel envoi : chaque lien ou code ne sert qu'une fois et pour un temps limité.",
+    "l3": "Ouvrez le lien sur le même appareil et le même navigateur que celui où vous l'avez demandé.",
+    "l4": "Toujours rien ? Écrivez-nous (rubrique Contact)."
+  },
+  "contact": {
+    "title": "Nous contacter",
+    "text": "Une question, un problème ou une idée : écrivez-nous à {email}. Nous répondons les jours ouvrés.",
+    "report": "Pour signaler un contenu illicite (logo, image ou texte d'un commerce), écrivez à la même adresse en indiquant la page concernée."
+  },
+  "cta": "Commencer l'essai gratuit",
+  "pricing": "Voir les tarifs"
+}

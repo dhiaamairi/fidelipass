@@ -26,6 +26,8 @@ export async function seedDemo(settings: DemoSettings = demoSettings()): Promise
         slug: DEMO.slug,
         ownerUserId: settings.ownerUserId, // par défaut : compte du serveur de connexion local (npm run dev:auth)
         ownerEmail: settings.ownerEmail,
+        // Démonstration : jamais en fin d'essai (un vrai commerce a TRIAL_DAYS).
+        trialEndsAt: sql`now() + interval '10 years'`,
       });
       const [store] = await tx
         .insert(stores)

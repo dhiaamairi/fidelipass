@@ -11,7 +11,11 @@ const changesSchema = z
   .object({
     name: z.string().trim().min(2).max(60),
     goal: z.number().int().min(2).max(1000), // nouvelles cartes seulement
-    pointsPerUnit: z.string().regex(/^\d{1,4}(\.\d{1,2})?$/),
+    // 0 point par euro : des passages enregistrés sans rien gagner.
+    pointsPerUnit: z
+      .string()
+      .regex(/^\d{1,4}(\.\d{1,2})?$/)
+      .refine((value) => Number(value) > 0, validationKey("pointsPositive")),
     welcomeStamps: z.number().int().min(0).max(10),
     // Options du commerçant (coupées par défaut) : parrainage et montant au comptoir (tampons).
     referralEnabled: z.boolean(),

@@ -23,6 +23,9 @@ export type Account = {
     currentPeriodEnd: string | null;
     trialEnd: string | null;
   } | null;
+  // Essai gratuit commencé à l'inscription ; null dès qu'une offre est choisie (abonnement Stripe).
+  trial: { endsAt: string; expired: boolean } | null;
+  suspended?: boolean; // bloqué par l'administrateur de la plateforme : lecture seule
   // Offre en vigueur (sans abonnement : Pro) et ce qu'elle comprend.
   plan: Plan;
   features: Feature[];
@@ -46,7 +49,7 @@ export type Overview = {
   visits: number;
   rewards: number;
   returnRate30d: number | null;
-  revenue: { total: number; visitsWithAmount: number; averageBasket: number | null }; // euros
+  revenue: { total: number; visitsWithAmount: number; averageBasket: number | null } | null; // euros ; null hors offre Pro
 };
 
 export type CustomerListItem = {
@@ -105,7 +108,20 @@ export type Program = {
 export type { BonusRule };
 
 export type StaffMember = { id: string; name: string; role: StaffRole; storeId: string | null; active: boolean; createdAt: string };
-export type Store = { id: string; name: string; address: string | null; createdAt: string };
+// Offre limitée (lib/loyalty/offers.ts), dates en ISO.
+export type DashboardOffer = {
+  id: string;
+  title: string;
+  details: string | null;
+  startsAt: string;
+  endsAt: string;
+  oncePerCustomer: boolean;
+  stoppedAt: string | null;
+  uses: number;
+};
+
+// lat/lng : position de la boutique (rappel près de la boutique sur la carte Apple Wallet).
+export type Store = { id: string; name: string; address: string | null; lat: number | null; lng: number | null; createdAt: string };
 export type Device = {
   id: string;
   label: string | null;
@@ -240,7 +256,11 @@ export const PLAN_FEATURES: { id: string; essential: boolean | number | "unlimit
   { id: "staff", essential: 3, pro: "unlimited" },
   { id: "segments", essential: false, pro: true },
   { id: "campaigns", essential: false, pro: true },
-  { id: "automations", essential: false, pro: true },
+  { id: "referral", essential: false, pro: true },
+  { id: "revenue", essential: false, pro: true },
+  { id: "reviews", essential: false, pro: true },
+  { id: "offers", essential: false, pro: true },
+  { id: "giftCards", essential: false, pro: true },
   { id: "alerts", essential: false, pro: true },
   { id: "checkin", essential: false, pro: true },
 ];
@@ -253,7 +273,7 @@ export function planFeatureLabel(id: string, t: Translator<"common">): string {
 // découpage que lib/billing/plans.ts ; le tableau PLAN_FEATURES détaille la comparaison.
 export const PLAN_HIGHLIGHTS: Record<Plan, readonly string[]> = {
   essential: ["customers", "wallet", "counter", "editor", "bonus", "messages", "stats", "staff"],
-  pro: ["campaigns", "automations", "segments", "alerts", "checkin", "staff"],
+  pro: ["campaigns", "offers", "giftCards", "segments", "referral", "reviews", "revenue", "alerts", "checkin", "staff"],
 };
 
 export function planHighlights(plan: Plan, t: Translator<"common">): { intro: string; items: string[] } {
@@ -272,15 +292,25 @@ export function hasFeature(account: Pick<Account, "features">, feature: Feature)
   return account.features.includes(feature);
 }
 
-export function subscriptionLabel(subscription: Account["subscription"], t: Translator<"common">): string {
-  if (!subscription) return t("labels.noSubscription");
+export function subscriptionLabel(subscription: Account["subscription"], t: Translator<"common">, trial: Account["trial"] = null): string {
+  if (!subscription) {
+    if (!trial) return t("labels.noSubscription");
+    return trial.expired ? t("labels.trialEnded") : t("labels.trialUntil", { date: formatDate(trial.endsAt, t.locale) });
+  }
   const status: SubscriptionStatus = subscription.status;
   return t("labels.planStatus", { plan: planName(subscription.plan, t), status: t(`labels.subscriptionStatus.${status}`) });
 }
 
-// SPEC §10 : paused/canceled → tableau de bord en lecture seule (comptoir et cartes toujours actifs).
-export function isReadOnly(subscription: Account["subscription"]): boolean {
-  return subscription?.status === "paused" || subscription?.status === "canceled";
+// SPEC §10 : paused/canceled, ou essai terminé sans offre choisie → tableau de bord en lecture
+// seule (comptoir et cartes toujours actifs).
+export function isReadOnly(subscription: Account["subscription"], trial: Account["trial"] = null): boolean {
+  if (!subscription) return trial?.expired ?? false;
+  return subscription.status === "paused" || subscription.status === "canceled";
+}
+
+// Jours d'essai restants, arrondis au jour supérieur (« plus qu'un jour » jusqu'à la dernière heure).
+export function trialDaysLeft(trial: NonNullable<Account["trial"]>, now: number = Date.now()): number {
+  return Math.max(0, Math.ceil((new Date(trial.endsAt).getTime() - now) / 86_400_000));
 }
 
 // ---------------------------------------------------------------------

@@ -100,6 +100,8 @@
       "pro": "Pro"
     },
     "noSubscription": "No subscription yet",
+    "trialUntil": "Free trial · until {date}",
+    "trialEnded": "Free trial ended",
     "subscriptionStatus": {
       "trialing": "free trial",
       "active": "active",
@@ -118,8 +120,8 @@
   },
   "offers": {
     "pitch": {
-      "essential": "The digital loyalty card, simply.",
-      "pro": "To bring your customers back, automatically."
+      "essential": "The digital loyalty card, with all its automatic messages.",
+      "pro": "To bring back more customers: campaigns, referral and revenue."
     },
     "unlimited": "Unlimited",
     "features": {
@@ -127,14 +129,18 @@
       "counter": "Counter: scan, phone search, one PIN per employee",
       "poster": "Sign-up QR poster, card editor",
       "bonus": "Bonus rules (double stamp)",
-      "messages": "Welcome and reward messages",
+      "messages": "Automatic messages: welcome, almost there, reward, birthday, win-back",
       "stats": "Statistics and history",
       "staff": "Employees",
       "segments": "Customer groups (loyal, at risk…)",
       "campaigns": "Campaigns (2 per week)",
-      "automations": "Automations: almost there, birthday, win-back",
+      "referral": "Referral: the referrer and the friend both earn a bonus",
+      "revenue": "Revenue and average basket (amount entered at the counter)",
+      "reviews": "Google review request on loyal customers' cards",
+      "offers": "Time-limited offers (10% off this weekend…)",
       "alerts": "Security alerts",
-      "checkin": "Counter QR code or NFC stand: the customer scans or taps, the employee approves"
+      "checkin": "Counter QR code or NFC stand: the customer scans or taps, the employee approves",
+      "giftCards": "Gift cards sold at the counter"
     },
     "highlights": {
       "essential": {
@@ -145,7 +151,7 @@
           "counter": "Counter on a tablet or phone, one PIN per employee, even offline",
           "editor": "Card editor and printable QR poster",
           "bonus": "Double stamp on certain days or at certain times",
-          "messages": "Welcome and reward messages",
+          "messages": "All automatic messages: welcome, almost there, reward, birthday, win-back of absent customers",
           "stats": "Statistics, history and a report every Monday",
           "staff": "Up to {count} employees"
         }
@@ -154,11 +160,15 @@
         "intro": "Everything in Essential, plus:",
         "items": {
           "campaigns": "Campaigns: 2 messages a week on your customers' cards",
-          "automations": "Automations: “almost there”, birthday, win-back of absent customers",
+          "offers": "Limited offers: \"10% off this weekend\", shown on the card and used at the counter",
           "segments": "Customer groups: loyal, at risk, close to a reward…",
+          "referral": "Referral: your customers bring their friends, each one earns a bonus",
+          "reviews": "Google review request: a button on your regulars' cards",
+          "revenue": "Revenue and average basket of your loyal customers",
           "alerts": "Security alerts: repeated stamps, unusual employee, locked tablet",
           "checkin": "Counter QR code that changes every 30 s, or NFC stand: the customer scans or taps, the employee approves",
-          "staff": "Unlimited employees"
+          "staff": "Unlimited employees",
+          "giftCards": "Gift cards: sold at the counter, kept on the customer's phone, spent in several goes"
         }
       }
     }

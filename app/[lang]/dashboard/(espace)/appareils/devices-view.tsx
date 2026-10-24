@@ -290,6 +290,7 @@ function StoreRow({ store, onChanged }: { store: Store; onChanged: () => void })
       <div>
         <p className="font-semibold">{store.name}</p>
         <p className="text-sm text-muted">{store.address ?? t("devices.noAddress")}</p>
+        {store.lat !== null && store.lng !== null && <p className="mt-0.5 text-xs font-medium text-success">{t("devices.nearbyOn")}</p>}
       </div>
       <Button variant="ghost" onClick={() => setEditing(true)} disabled={readOnly}>
         {t("actions.edit")}
@@ -303,15 +304,42 @@ function StoreForm({ store, onCancel, onSaved }: { store?: Store; onCancel: () =
   const { onAuthError } = useDashboard();
   const [name, setName] = useState(store?.name ?? "");
   const [address, setAddress] = useState(store?.address ?? "");
+  const [position, setPosition] = useState<{ lat: number; lng: number } | null>(
+    store?.lat != null && store.lng != null ? { lat: store.lat, lng: store.lng } : null,
+  );
+  const [locating, setLocating] = useState(false);
+  const [locateError, setLocateError] = useState(false);
   const [error, setError] = useState<ApiClientError | null>(null);
   const [loading, setLoading] = useState(false);
+
+  // Position du téléphone du patron, sur place : 5 décimales (environ 1 m) suffisent.
+  function locate() {
+    if (!("geolocation" in navigator)) {
+      setLocateError(true);
+      return;
+    }
+    setLocating(true);
+    setLocateError(false);
+    navigator.geolocation.getCurrentPosition(
+      (found) => {
+        const round = (value: number) => Math.round(value * 100_000) / 100_000;
+        setPosition({ lat: round(found.coords.latitude), lng: round(found.coords.longitude) });
+        setLocating(false);
+      },
+      () => {
+        setLocateError(true);
+        setLocating(false);
+      },
+      { enableHighAccuracy: true, timeout: 15_000 },
+    );
+  }
 
   async function submit(event: FormEvent) {
     event.preventDefault();
     setLoading(true);
     setError(null);
     try {
-      const body = { name, address: address.trim() || null };
+      const body = { name, address: address.trim() || null, lat: position?.lat ?? null, lng: position?.lng ?? null };
       await api("/api/v1/dashboard/stores", { method: store ? "PATCH" : "POST", body: store ? { id: store.id, ...body } : body });
       onSaved();
     } catch (caught) {
@@ -330,6 +358,24 @@ function StoreForm({ store, onCancel, onSaved }: { store?: Store; onCancel: () =
         <Field label={t("devices.address")} error={error?.fieldMessage("address")}>
           <Input value={address} onChange={(e) => setAddress(e.target.value)} maxLength={200} autoComplete="street-address" />
         </Field>
+      </div>
+      <div className="flex flex-col gap-2">
+        <p className="text-sm font-medium">{t("devices.position")}</p>
+        <p className="text-sm text-muted">{t("devices.positionHint")}</p>
+        <div className="flex flex-wrap items-center gap-2">
+          <Button variant="secondary" onClick={locate} loading={locating}>
+            {position ? t("devices.relocate") : t("devices.locate")}
+          </Button>
+          {position && (
+            <>
+              <span className="text-sm text-success">{t("devices.located")}</span>
+              <Button variant="ghost" onClick={() => setPosition(null)}>
+                {t("devices.removePosition")}
+              </Button>
+            </>
+          )}
+        </div>
+        {locateError && <Alert tone="warning">{t("devices.locateError")}</Alert>}
       </div>
       {error && !error.details.fields?.length && <Alert>{errorText(error)}</Alert>}
       <div className="flex gap-2">

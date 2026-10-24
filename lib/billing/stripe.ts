@@ -25,16 +25,20 @@ const PRICE_ENV: Record<Plan, Record<BillingInterval, string>> = {
 
 // Client Stripe du commerce : réutilisé s'il existe, sinon créé (clé d'idempotence Stripe :
 // deux clics simultanés ne créent pas deux clients) et enregistré AVANT d'ouvrir une session.
-async function ensureStripeCustomer(merchantId: string): Promise<{ customerId: string; hadSubscription: boolean }> {
+type BillingCustomer = { customerId: string; hadSubscription: boolean; subscriptionStatus: SubStatus | null; trialEndsAt: Date };
+
+async function ensureStripeCustomer(merchantId: string): Promise<BillingCustomer> {
   const merchant = await withMerchant(merchantId, async (tx) => {
     const [row] = await tx
-      .select({ name: merchants.name, email: merchants.ownerEmail, customerId: merchants.stripeCustomerId })
+      .select({ name: merchants.name, email: merchants.ownerEmail, customerId: merchants.stripeCustomerId, trialEndsAt: merchants.trialEndsAt })
       .from(merchants);
-    const [subscription] = await tx.select({ id: subscriptions.merchantId }).from(subscriptions);
-    return row ? { ...row, hadSubscription: Boolean(subscription) } : null;
+    const [subscription] = await tx.select({ status: subscriptions.status }).from(subscriptions);
+    return row ? { ...row, subscriptionStatus: subscription?.status ?? null } : null;
   });
   if (!merchant) throw new ApiError(401, "UNAUTHENTICATED");
-  if (merchant.customerId) return { customerId: merchant.customerId, hadSubscription: merchant.hadSubscription };
+  const { subscriptionStatus, trialEndsAt } = merchant;
+  const known = { hadSubscription: subscriptionStatus !== null, subscriptionStatus, trialEndsAt };
+  if (merchant.customerId) return { customerId: merchant.customerId, ...known };
   const customer = await stripeClient().customers.create(
     { email: merchant.email, name: merchant.name, metadata: { merchant_id: merchantId } },
     { idempotencyKey: `customer-${merchantId}` },
@@ -42,7 +46,21 @@ async function ensureStripeCustomer(merchantId: string): Promise<{ customerId: s
   await withMerchant(merchantId, (tx) =>
     tx.update(merchants).set({ stripeCustomerId: customer.id }).where(eq(merchants.id, merchantId)),
   );
-  return { customerId: customer.id, hadSubscription: merchant.hadSubscription };
+  return { customerId: customer.id, ...known };
+}
+
+// Abonnement déjà en cours (essai Stripe, actif, paiement en retard) : un second Checkout créerait
+// un second abonnement payant ; on change d'offre depuis le portail Stripe.
+const LIVE_STATUSES = new Set<SubStatus>(["trialing", "active", "past_due"]);
+
+// L'essai commence à l'inscription (merchants.trial_ends_at) : l'abonnement choisi pendant l'essai
+// le termine à la même date, sans nouveaux TRIAL_DAYS. Stripe exige au moins 48 h d'essai restant ;
+// en deçà, ou si le commerce a déjà eu un abonnement, le premier paiement a lieu tout de suite.
+const STRIPE_MIN_TRIAL_MS = 48 * 3600 * 1000;
+
+export function stripeTrialEnd(trialEndsAt: Date, hadSubscription: boolean, now: number = Date.now()): number | null {
+  if (hadSubscription || trialEndsAt.getTime() - now < STRIPE_MIN_TRIAL_MS) return null;
+  return Math.floor(trialEndsAt.getTime() / 1000);
 }
 
 // Stripe non configuré (développement local, ou oubli en production) : refus clair plutôt
@@ -61,7 +79,9 @@ export async function createCheckoutSession(
 ): Promise<{ url: string }> {
   requireBilling(PRICE_ENV[input.plan][input.interval]);
   const price = requireEnv(PRICE_ENV[input.plan][input.interval]);
-  const { customerId, hadSubscription } = await ensureStripeCustomer(merchantId);
+  const { customerId, hadSubscription, subscriptionStatus, trialEndsAt } = await ensureStripeCustomer(merchantId);
+  if (subscriptionStatus && LIVE_STATUSES.has(subscriptionStatus)) throw new ApiError(409, "SUBSCRIPTION_ACTIVE");
+  const trialEnd = stripeTrialEnd(trialEndsAt, hadSubscription);
   const appUrl = requireEnv("APP_URL");
   const session = await stripeClient().checkout.sessions.create({
     mode: "subscription",
@@ -70,11 +90,11 @@ export async function createCheckoutSession(
     payment_method_collection: "if_required", // essai sans carte bancaire
     locale,
     subscription_data: {
-      // L'essai de 30 jours n'est offert qu'une fois par commerce. Sans moyen de paiement à la
+      // Reste de l'essai gratuit, offert une seule fois par commerce. Sans moyen de paiement à la
       // fin de l'essai, l'abonnement passe en pause (comptoir et cartes restent actifs).
-      ...(hadSubscription
+      ...(trialEnd === null
         ? {}
-        : { trial_period_days: 30, trial_settings: { end_behavior: { missing_payment_method: "pause" as const } } }),
+        : { trial_end: trialEnd, trial_settings: { end_behavior: { missing_payment_method: "pause" as const } } }),
       // Le metadata de la session n'est PAS recopié sur l'abonnement : celui-ci l'est.
       metadata: { merchant_id: merchantId, plan: input.plan, interval: input.interval },
     },
@@ -124,14 +144,30 @@ function customerIdOf(value: string | { id: string } | null): string | null {
   return typeof value === "string" ? value : (value?.id ?? null);
 }
 
-function planOf(subscription: Stripe.Subscription): Plan {
-  const fromMetadata = subscription.metadata.plan;
-  if (fromMetadata === "essential" || fromMetadata === "pro") return fromMetadata;
+// Offre lue sur le prix réellement facturé : un changement d'offre fait dans le portail Stripe
+// change le prix mais pas le metadata posé au Checkout, qui ne sert qu'en dernier recours.
+export function planOf(subscription: Stripe.Subscription): Plan {
   const priceId = subscription.items.data[0]?.price.id;
-  return priceId && [process.env.STRIPE_PRICE_PRO_MONTH, process.env.STRIPE_PRICE_PRO_YEAR].includes(priceId) ? "pro" : "essential";
+  if (priceId) {
+    for (const plan of ["pro", "essential"] as const) {
+      if (Object.values(PRICE_ENV[plan]).some((env) => process.env[env] === priceId)) return plan;
+    }
+  }
+  return subscription.metadata.plan === "pro" ? "pro" : "essential";
 }
 
-async function upsertSubscription(tx: Tx, merchantId: string, subscription: Stripe.Subscription, deleted: boolean) {
+// Un seul abonnement par commerce. Ignorés : un événement d'un autre abonnement que celui en cours
+// (un ancien abonnement résilié qui arrive en retard), et un événement plus ancien que le dernier
+// appliqué (Stripe ne garantit ni l'ordre ni l'unicité des envois).
+async function upsertSubscription(tx: Tx, merchantId: string, subscription: Stripe.Subscription, deleted: boolean, eventCreated: number) {
+  const eventAt = new Date(eventCreated * 1000);
+  const [current] = await tx
+    .select({ stripeSubId: subscriptions.stripeSubId, status: subscriptions.status, stripeEventAt: subscriptions.stripeEventAt })
+    .from(subscriptions)
+    .for("update");
+  if (current?.stripeSubId && current.stripeSubId !== subscription.id && current.status !== "canceled") return;
+  if (current?.stripeSubId === subscription.id && current.stripeEventAt && eventAt < current.stripeEventAt) return;
+
   const item = subscription.items.data[0];
   const values = {
     stripeSubId: subscription.id,
@@ -141,6 +177,7 @@ async function upsertSubscription(tx: Tx, merchantId: string, subscription: Stri
     // API Stripe récente : la fin de période est portée par la ligne d'abonnement.
     currentPeriodEnd: item?.current_period_end ? new Date(item.current_period_end * 1000) : null,
     trialEnd: subscription.trial_end ? new Date(subscription.trial_end * 1000) : null,
+    stripeEventAt: eventAt,
     updatedAt: new Date(),
   };
   await tx
@@ -184,10 +221,16 @@ export type WebhookOutcome = "processed" | "duplicate" | "ignored";
 // Corps BRUT obligatoire pour la signature. Le marquage processed_webhooks et le traitement sont
 // dans la même transaction : un échec n'enregistre rien, Stripe renverra l'événement.
 export async function handleStripeWebhook(rawBody: string, signature: string | null): Promise<WebhookOutcome> {
+  // Secret absent : erreur de configuration (signalée), pas une signature invalide.
+  const secret = process.env.STRIPE_WEBHOOK_SECRET;
+  if (!secret) {
+    reportMessage("billing_not_configured", { priceEnv: "STRIPE_WEBHOOK_SECRET" });
+    throw new ApiError(503, "BILLING_UNAVAILABLE");
+  }
   let event: Stripe.Event;
   try {
     if (!signature) throw new Error("signature absente");
-    event = stripeClient().webhooks.constructEvent(rawBody, signature, requireEnv("STRIPE_WEBHOOK_SECRET"));
+    event = stripeClient().webhooks.constructEvent(rawBody, signature, secret);
   } catch {
     throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "stripe-signature", message: validationKey("stripeSignature") }] });
   }
@@ -209,10 +252,10 @@ export async function handleStripeWebhook(rawBody: string, signature: string | n
       switch (event.type) {
         case "customer.subscription.created":
         case "customer.subscription.updated":
-          await upsertSubscription(tx, merchantId, event.data.object, false);
+          await upsertSubscription(tx, merchantId, event.data.object, false, event.created);
           break;
         case "customer.subscription.deleted":
-          await upsertSubscription(tx, merchantId, event.data.object, true);
+          await upsertSubscription(tx, merchantId, event.data.object, true, event.created);
           break;
         case "customer.subscription.trial_will_end": {
           const end = event.data.object.trial_end;

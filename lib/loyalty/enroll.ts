@@ -5,7 +5,7 @@ import { and, asc, desc, eq, isNull, sql } from "drizzle-orm";
 import { ApiError, validationKey } from "@/lib/api/errors";
 import type { CustomerSession } from "@/lib/auth/customer";
 import { requestOtp } from "@/lib/auth/otp";
-import { verifyTurnstile } from "@/lib/auth/turnstile";
+import { assertHuman } from "@/lib/auth/turnstile";
 import { findMerchantBySlug } from "@/lib/db/admin";
 import { isUniqueViolation } from "@/lib/db/errors";
 import { cards, customers, merchants, programs } from "@/lib/db/schema";
@@ -161,11 +161,7 @@ export async function publicEnroll(
   input: EnrollInput & { slug: string; turnstileToken?: string },
   ip: string,
 ): Promise<PublicEnrollResult> {
-  if (!(await verifyTurnstile(input.turnstileToken, ip))) {
-    throw new ApiError(400, "INVALID_INPUT", {
-      fields: [{ path: "turnstileToken", message: validationKey("turnstile") }],
-    });
-  }
+  await assertHuman(input.turnstileToken, ip);
   const merchant = await findMerchantBySlug(input.slug);
   if (!merchant) throw new ApiError(404, "MERCHANT_NOT_FOUND");
   const result = await enrollFromPublicPage(merchant.merchantId, input);

@@ -2617,6 +2617,7 @@
   "options": {
     "title": "Optionen",
     "intro": "Aktivieren Sie nur, was Sie anbieten möchten. Solange eine Option aus ist, ändert sich nichts für Ihre Kunden oder an der Kasse.",
+    "proOnly": "Mit dem Pro-Tarif verfügbar.",
     "referral": "Empfehlung",
     "referralHint": "Ihre Kunden teilen einen Link; beim ersten Besuch des Freundes erhalten er und der Werber einen Bonus.",
     "amount": "Einkaufsbetrag an der Kasse",

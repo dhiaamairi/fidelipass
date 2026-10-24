@@ -51,7 +51,8 @@
     "s1": {
       "title": "1. Gegenstand und Annahme",
       "p1": "Diese Bedingungen regeln den Zugang zum Dienst FidéliPass, herausgegeben von {company} („FidéliPass“, „wir“), durch die Gewerbetreibenden, die ihn für ihr Treueprogramm nutzen („der Händler“), sowie die Nutzung der Treuekarten durch die Kunden dieser Geschäfte („der Kunde“).",
-      "p2": "Der Händler nimmt diese Bedingungen und die darin enthaltene Vereinbarung zur Auftragsverarbeitung an, indem er bei der Erstellung seines Kontos das vorgesehene Kästchen ankreuzt; die angenommene Fassung und ihr Datum werden gespeichert. Die Artikel 1 bis 12 bilden einen Vertrag zwischen Unternehmern; Artikel 13 richtet sich an die Kunden."
+      "p2": "Der Händler nimmt diese Bedingungen und die darin enthaltene Vereinbarung zur Auftragsverarbeitung an, indem er bei der Erstellung seines Kontos das vorgesehene Kästchen ankreuzt; die angenommene Fassung und ihr Datum werden gespeichert. Die Artikel 1 bis 15 bilden einen Vertrag zwischen Unternehmern; Artikel 16 richtet sich an die Kunden.",
+      "p3": "Der Händler handelt zu beruflichen Zwecken. Wird der Vertrag außerhalb von Geschäftsräumen geschlossen (zum Beispiel bei einem Besuch in seinem Geschäft) mit einem Unternehmer, der höchstens fünf Mitarbeitende beschäftigt, und fällt der Vertragsgegenstand nicht in den Bereich seiner Haupttätigkeit, so hat dieser Unternehmer eine Widerrufsfrist von 14 Tagen (Artikel L. 221-3 des französischen Verbrauchergesetzbuchs)."
     },
     "s2": {
       "title": "2. Der Dienst",
@@ -65,15 +66,16 @@
     },
     "s4": {
       "title": "4. Preise, Testphase und Zahlung",
-      "p1": "Die geltenden Preise sind auf der Website und im Bereich Abonnement in Euro ohne Steuern angegeben. Eine kostenlose 30-tägige Testphase wird einmal pro Geschäft angeboten. Während einer schriftlich angekündigten kostenlosen Pilotphase ist keine Zahlung fällig.",
+      "p1": "Die geltenden Preise sind auf der Website und im Bereich Abonnement in Euro ohne Steuern angegeben. Eine kostenlose {trialDays}-tägige Testphase ohne Kreditkarte beginnt mit der Erstellung des Kontos; sie wird einmal pro Geschäft angeboten. Ist am Ende der Testphase kein Tarif gewählt, ist das Dashboard nur noch lesbar; die Theke und die Karten der Kunden funktionieren weiter. Ein während der Testphase gewählter Tarif wird erst ab ihrem Ende berechnet. Während einer schriftlich angekündigten kostenlosen Pilotphase ist keine Zahlung fällig.",
       "p2": "Das Abonnement ist monatlich oder jährlich und im Voraus per Karte oder SEPA-Lastschrift über unseren Zahlungsdienstleister Stripe zu zahlen; FidéliPass sieht niemals Kartendaten. Es verlängert sich automatisch zu jedem Fälligkeitstermin. Rechnungen sind über den Bereich Abonnement abrufbar.",
-      "p3": "Bei Zahlungsverzug fallen von Rechts wegen Verzugszinsen in Höhe des Dreifachen des französischen gesetzlichen Zinssatzes sowie eine Pauschale von 40 € für Beitreibungskosten an (Artikel L. 441-10 des französischen Handelsgesetzbuchs). Bei Nichtzahlung werden Änderungen im Dashboard und Kampagnen bis zur Begleichung ausgesetzt; die Theke und die Karten der Kunden funktionieren weiter."
+      "p3": "Bei Zahlungsverzug fallen von Rechts wegen Verzugszinsen in Höhe des Dreifachen des französischen gesetzlichen Zinssatzes sowie eine Pauschale von 40 € für Beitreibungskosten an (Artikel L. 441-10 des französischen Handelsgesetzbuchs). Bei Nichtzahlung werden Änderungen im Dashboard und Kampagnen bis zur Begleichung ausgesetzt; die Theke und die Karten der Kunden funktionieren weiter.",
+      "p4": "Jede Preisänderung wird mindestens 30 Tage vor ihrer Anwendung per E-Mail oder im Dashboard angekündigt und gilt nur für Zeiträume, die nach diesem Datum beginnen. Ein Händler, der sie ablehnt, kann sein Abo kündigen, bevor sie gilt."
     },
     "s5": {
       "title": "5. Laufzeit und Kündigung",
       "p1": "Das Abonnement hat keine Bindung über den laufenden Zeitraum hinaus. Der Händler kann es jederzeit im Bereich Abonnement kündigen: Die Kündigung wird zum Ende des bereits bezahlten Zeitraums wirksam, ohne Erstattung des angefangenen Zeitraums.",
       "p2": "Wir können ein Konto bei einem schweren Verstoß gegen diese Bedingungen (Betrug, rechtswidrige Nutzung, Beeinträchtigung der Sicherheit des Dienstes) sperren oder schließen, nach einer Abmahnung, die 15 Tage lang ohne Wirkung geblieben ist, oder in dringenden Fällen sofort.",
-      "p3": "Vor Vertragsende kann der Händler seine Kundenliste über sein Dashboard exportieren. Die Daten werden anschließend gemäß der Vereinbarung zur Auftragsverarbeitung gelöscht oder anonymisiert."
+      "p3": "Reversibilität: Während der gesamten Vertragslaufzeit und bis 30 Tage nach ihrem Ende kann der Händler die Daten seiner Kunden kostenlos über sein Dashboard exportieren, in einem offenen und gängigen Format (CSV). FidéliPass berechnet keine Wechselgebühren und beantwortet angemessene Anfragen zur Unterstützung beim Anbieterwechsel (Verordnung (EU) 2023/2854, Datenverordnung). Die Daten werden anschließend gemäß der Vereinbarung zur Auftragsverarbeitung gelöscht oder anonymisiert."
     },
     "s6": {
       "title": "6. Pflichten des Händlers",
@@ -82,7 +84,10 @@
       "l2": "die für sein Geschäft und sein Treueprogramm geltenden Vorschriften einzuhalten, insbesondere das Verbraucher- und das Datenschutzrecht;",
       "l3": "Angebote nur an Kunden zu senden, die ihnen zugestimmt haben, und nur für sein eigenes Geschäft;",
       "l4": "seine Kunden über das Programm und ihre Rechte zu informieren, zum Beispiel mit dem von FidéliPass bereitgestellten Plakat und der Anmeldeseite;",
-      "l5": "keine rechtswidrigen Inhalte zu veröffentlichen und über die Rechte an den von ihm hinzugefügten Namen, Logos und Bildern zu verfügen."
+      "l5": "keine rechtswidrigen Inhalte zu veröffentlichen und über die Rechte an den von ihm hinzugefügten Namen, Logos und Bildern zu verfügen;",
+      "l6": "kommerzielle Angebote nur an Kunden zu senden, die vorher zugestimmt haben, und deren Widerruf zu beachten (Artikel L. 34-5 des französischen Post- und Telekommunikationsgesetzbuchs), was das Werkzeug für ihn umsetzt;",
+      "l7": "FidéliPass von allen Ansprüchen seiner Kunden oder Dritter freizustellen, die sein Programm, seine Prämien oder die von ihm veröffentlichten Inhalte betreffen.",
+      "l8": "die von ihm verkauften Geschenkkarten bis zu ihrem Ablaufdatum einzulösen und den Käufer über ihre Bedingungen zu informieren (Gültigkeit, keine Barauszahlung des Guthabens);"
     },
     "s7": {
       "title": "7. Personenbezogene Daten",
@@ -108,14 +113,29 @@
       "p1": "Wir können diese Bedingungen ändern. Der Händler wird per E-Mail oder in seinem Dashboard mindestens 30 Tage vor Inkrafttreten einer wesentlichen Änderung informiert; lehnt er sie ab, kann er sein Abonnement vor diesem Datum kündigen. Die Nutzung des Dienstes nach diesem Datum gilt als Annahme."
     },
     "s12": {
-      "title": "12. Anwendbares Recht und Streitigkeiten",
-      "p1": "Diese Bedingungen unterliegen französischem Recht. Bei Streitigkeiten suchen die Parteien zunächst eine gütliche Lösung; gelingt dies nicht, wird der Streit vor die zuständigen Gerichte am Sitz des Anbieters gebracht."
+      "title": "12. Veröffentlichte Inhalte und Meldungen",
+      "p1": "Der Händler ist allein verantwortlich für die Inhalte, die er mit dem Dienst veröffentlicht (Name, Logo, Bilder, Texte der Karten und Nachrichten). FidéliPass prüft sie vor der Veröffentlichung nicht.",
+      "p2": "Jede Person kann einen Inhalt, den sie für rechtswidrig hält, an {email} melden und dabei die Adresse der Seite, den betroffenen Inhalt und die Gründe der Meldung angeben. FidéliPass bearbeitet Meldungen sorgfältig und kann offensichtlich rechtswidrige Inhalte entfernen oder sperren. Der betroffene Händler wird über die Entscheidung, ihre Gründe und die Möglichkeit informiert, sie durch eine Antwort auf dieselbe E-Mail anzufechten (Verordnung (EU) 2022/2065 über digitale Dienste)."
     },
     "s13": {
-      "title": "13. Für die Kunden der Geschäfte",
+      "title": "13. Vertraulichkeit",
+      "p1": "Jede Partei behandelt die nicht öffentlichen Informationen der anderen, die sie im Rahmen des Vertrags erhält (Geschäftsdaten, besondere Bedingungen, technische Angaben), vertraulich und verwendet sie nur zur Vertragserfüllung, während der gesamten Laufzeit und drei Jahre nach deren Ende, sofern keine gesetzliche Pflicht oder gerichtliche Entscheidung entgegensteht."
+    },
+    "s14": {
+      "title": "14. Höhere Gewalt",
+      "p1": "Keine Partei haftet für eine Nichterfüllung, die durch ein Ereignis höherer Gewalt im Sinne von Artikel 1218 des französischen Zivilgesetzbuchs verursacht wird (insbesondere allgemeiner Ausfall der Netze oder eines wesentlichen Anbieters, Katastrophe, behördliche Entscheidung). Dauert das Hindernis länger als 30 Tage, kann jede Partei den Vertrag ohne Entschädigung kündigen."
+    },
+    "s15": {
+      "title": "15. Anwendbares Recht und Streitigkeiten",
+      "p1": "Diese Bedingungen unterliegen französischem Recht. Bei Streitigkeiten suchen die Parteien zunächst eine gütliche Lösung; gelingt dies nicht, wird der Streit vor die zuständigen Gerichte am Sitz des Anbieters gebracht."
+    },
+    "s16": {
+      "title": "16. Für die Kunden der Geschäfte",
       "p1": "Die Treuekarte ist kostenlos. Das Programm (Anzahl der Stempel oder Punkte, Prämien, Boni, Empfehlungen) wird vom Geschäft festgelegt, das allein die Prämien gewährt; FidéliPass stellt nur das Werkzeug bereit.",
       "p2": "Stempel, Punkte und Prämien haben keinen Geldwert: Sie können weder gegen Geld eingetauscht noch übertragen noch in einem anderen Geschäft verwendet werden. Das Geschäft kann sein Programm ändern oder beenden; eine laufende Karte behält das bei ihrer Erstellung festgelegte Ziel. Missbräuchliche Nutzung kann zur Stornierung der betroffenen Stempel führen.",
-      "p3": "Sie können Ihre Daten jederzeit auf Ihrer Karte löschen („Meine Daten löschen“); nicht eingelöste Stempel gehen dann verloren. Ihre Daten werden wie in der Datenschutzerklärung beschrieben verarbeitet."
+      "p3": "Sie können Ihre Daten jederzeit auf Ihrer Karte löschen („Meine Daten löschen“); nicht eingelöste Stempel gehen dann verloren. Ihre Daten werden wie in der Datenschutzerklärung beschrieben verarbeitet.",
+      "p4": "Wenn Sie unter 15 Jahre alt sind, nehmen Sie die Angebote des Geschäfts nur mit Zustimmung eines Elternteils an.",
+      "p5": "Geschenkkarten werden vom Geschäft verkauft und eingelöst, das ihren Preis erhält. Eine Geschenkkarte wird in einem oder mehreren Schritten in diesem Geschäft bis zu dem auf ihrer Seite angegebenen Datum eingelöst; ihr Guthaben wird nicht bar ausgezahlt, und was an diesem Datum übrig ist, verfällt. Sie ist an keine Person gebunden: Wer ihren Code hat, kann sie verwenden – bewahren Sie ihn wie Bargeld auf."
     }
   },
   "privacy": {
@@ -146,7 +166,7 @@
       "title": "Kunden der Geschäfte: Zwecke und Rechtsgrundlagen",
       "l1": "Ihre Karte führen, Ihre Stempel hinzufügen und Ihnen Ihre Prämien geben: Durchführung des Treueprogramms, dem Sie beigetreten sind.",
       "l2": "Ihnen Nachrichten zu Ihrer Karte senden (Prämie verfügbar, Code zum Wiederfinden): Durchführung des Programms.",
-      "l3": "Ihnen Angebote, Erinnerungen oder eine Geburtstagsnachricht senden: Ihre Einwilligung, die Sie jederzeit widerrufen können.",
+      "l3": "Ihnen Angebote, Erinnerungen oder eine Geburtstagsnachricht senden: Ihre Einwilligung, die Sie jederzeit widerrufen können. Wenn Sie unter 15 Jahre alt sind, muss diese Einwilligung gemeinsam mit einem Elternteil erteilt werden.",
       "l4": "Betrug verhindern und den Dienst schützen: berechtigtes Interesse des Geschäfts und von FidéliPass.",
       "l5": "Dem Geschäft Statistiken zu seinem Programm liefern (Besuche, Umsatz, Wiederkehrrate): berechtigtes Interesse des Geschäfts."
     },
@@ -184,7 +204,7 @@
     },
     "s10": {
       "title": "Ihre Rechte",
-      "p1": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenübertragbarkeit, und Sie können Ihre Zustimmung zu Angeboten jederzeit widerrufen. Auf Ihrer Karte löscht „Meine Daten löschen“ Ihre Identität sofort.",
+      "p1": "Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Widerspruch und Datenübertragbarkeit. Auf Ihrer Karte widerruft der Schalter „Angebote erhalten“ Ihre Zustimmung zu Angeboten mit einem Fingertipp, so einfach, wie Sie sie gegeben haben, und „Meine Daten löschen“ löscht Ihre Identität sofort.",
       "p2": "Um Ihre Rechte auszuüben, wenden Sie sich an das Geschäft, bei dem Sie Ihre Karte haben, oder schreiben Sie uns an {email}: Wir leiten Ihre Anfrage an das Geschäft weiter und helfen ihm, innerhalb eines Monats zu antworten.",
       "p3": "Wenn Sie der Ansicht sind, dass Ihre Rechte nicht gewahrt werden, können Sie sich bei der CNIL (www.cnil.fr) oder bei der Datenschutzbehörde Ihres Landes beschweren."
     },

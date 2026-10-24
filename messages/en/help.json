@@ -1,0 +1,67 @@
+{
+  "meta": "Help",
+  "title": "Help",
+  "subtitle": "Launch your loyalty card, set up the counter and answer your customers.",
+  "nav": {
+    "label": "Help topics",
+    "start": "Getting started",
+    "counter": "Counter",
+    "customers": "Your customers",
+    "login": "Sign-in",
+    "contact": "Contact"
+  },
+  "start": {
+    "title": "Get started in 5 steps",
+    "step": "Step {n}",
+    "s1": {
+      "title": "Create your account",
+      "text": "Enter your email address: you receive what you need to sign in, with no password. Your {days}-day free trial starts, with no bank card."
+    },
+    "s2": {
+      "title": "Prepare your card",
+      "text": "In \"Programme\": template, colours, logo, reward and number of stamps. You can change everything later; cards already started keep their goal."
+    },
+    "s3": {
+      "title": "Set up the counter",
+      "text": "In \"Devices\", create a connection code. On the business's tablet or phone, open the Counter page and type this code. In \"Team\", give each staff member a PIN code."
+    },
+    "s4": {
+      "title": "Display the QR code",
+      "text": "Print the poster (\"QR poster to print\") and place it near the till: your customers scan it with their phone to create their card."
+    },
+    "s5": {
+      "title": "Give the first stamp",
+      "text": "The customer shows their card, the staff member scans it at the counter, types their PIN and adds the stamp: it appears on the customer's card right away."
+    }
+  },
+  "counter": {
+    "title": "Set up the counter",
+    "l1": "Add the counter to the home screen: on iPhone, Share button then \"Add to Home Screen\"; on Android, menu ⋮ then \"Install app\".",
+    "l2": "Allow the camera when the browser asks: it reads the cards' QR codes. A USB or Bluetooth barcode scanner works too.",
+    "l3": "Internet outage: stamps stay on the device (50 at most) and are sent automatically when the network returns, never counted twice. Rewards wait for the connection to come back.",
+    "l4": "Stamp given by mistake: the staff member cancels it from the counter within 5 minutes; after that, correct it from the customer's page.",
+    "l5": "Pro plan: the \"QR / NFC\" button shows a QR code the customer scans themselves, or prepares an NFC sticker to place under the screen (written from an Android tablet with Chrome).",
+    "l6": "Pro plan: the \"Gift card\" button sells a card paid at the till (the customer scans the QR code to keep it on their phone). To spend it, scan its QR code or type its code, then charge the amount."
+  },
+  "customers": {
+    "title": "Answer your customers",
+    "l1": "\"I changed phones\": on your sign-up page, \"I already have a card\"; a code arrives by email (or text message) and the card comes back with all its stamps.",
+    "l2": "\"I don't want offers any more\": \"Receive offers\" switch on their card, at any time.",
+    "l3": "\"Erase my data\": \"Delete my data\" button on their card, or from your dashboard (customer page). Their unused stamps are then lost.",
+    "l4": "\"Add to Wallet\": the Apple Wallet and Google Wallet buttons appear on the card when available; otherwise, the web card can be installed on the home screen."
+  },
+  "login": {
+    "title": "I don't receive the sign-in email",
+    "l1": "Look in spam, Promotions or Updates.",
+    "l2": "Check the address you typed, then ask for a new email: each link or code works only once and for a limited time.",
+    "l3": "Open the link on the same device and the same browser where you asked for it.",
+    "l4": "Still nothing? Write to us (Contact section)."
+  },
+  "contact": {
+    "title": "Contact us",
+    "text": "A question, a problem or an idea: write to us at {email}. We answer on working days.",
+    "report": "To report unlawful content (a business's logo, image or text), write to the same address and say which page it is on."
+  },
+  "cta": "Start the free trial",
+  "pricing": "See pricing"
+}

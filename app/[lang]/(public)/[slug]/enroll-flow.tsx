@@ -6,7 +6,7 @@ import { useCallback, useEffect, useState, type FormEvent } from "react";
 import { ExclamationTriangleIcon, GiftIcon, PeopleIcon, SignpostIcon, SparklesIcon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { LoyaltyCard } from "@/components/loyalty-card";
-import { Turnstile } from "@/components/turnstile";
+import { Turnstile, useHumanCheck } from "@/components/turnstile";
 import { Alert, Button, buttonClass, Card, EmptyState, Field, Input, Select, Skeleton } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
 import type { PublicMerchant } from "@/lib/client/card";
@@ -322,6 +322,7 @@ function RecoverForm({ slug, onSent, onBack }: { slug: string; onSent: (phone: s
   const [touched, setTouched] = useState(false);
   const [error, setError] = useState<ApiClientError | null>(null);
   const [loading, setLoading] = useState(false);
+  const human = useHumanCheck();
   const phoneIssue = error?.fieldMessage("phone") ?? (touched ? phoneError(phone, common) : null);
 
   async function submit(event: FormEvent) {
@@ -331,10 +332,11 @@ function RecoverForm({ slug, onSent, onBack }: { slug: string; onSent: (phone: s
     setLoading(true);
     setError(null);
     try {
-      await api("/api/v1/public/otp/send", { method: "POST", body: { slug, phone } });
+      await api("/api/v1/public/otp/send", { method: "POST", body: { slug, phone, turnstileToken: human.token ?? undefined } });
       onSent(phone);
     } catch (caught) {
       setError(caught instanceof ApiClientError ? caught : new ApiClientError(0, "UNKNOWN", errorText(caught)));
+      human.renew();
       setLoading(false);
     }
   }
@@ -360,7 +362,8 @@ function RecoverForm({ slug, onSent, onBack }: { slug: string; onSent: (phone: s
           />
         </Field>
         {error && !error.fieldMessage("phone") && <Alert>{errorText(error)}</Alert>}
-        <Button type="submit" size="lg" loading={loading} disabled={Boolean(phoneError(phone, common))}>
+        {human.widget}
+        <Button type="submit" size="lg" loading={loading} disabled={Boolean(phoneError(phone, common)) || !human.ready}>
           {t("enroll.sendCode")}
         </Button>
         <Button variant="ghost" onClick={onBack}>
@@ -389,6 +392,7 @@ function CodeForm({
   const [error, setError] = useState<string | null>(null);
   const [info, setInfo] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
+  const human = useHumanCheck();
 
   async function submit(event: FormEvent) {
     event.preventDefault();
@@ -408,11 +412,12 @@ function CodeForm({
     setError(null);
     setInfo(null);
     try {
-      await api("/api/v1/public/otp/send", { method: "POST", body: { slug, phone, channel } });
+      await api("/api/v1/public/otp/send", { method: "POST", body: { slug, phone, channel, turnstileToken: human.token ?? undefined } });
       setInfo(t(channel === "sms" ? "enroll.resentSms" : "enroll.resent"));
     } catch (caught) {
       setError(errorText(caught));
     }
+    human.renew(); // un jeton ne sert qu'une fois : nouveau défi pour un prochain envoi
   }
 
   return (
@@ -440,15 +445,21 @@ function CodeForm({
         <Button type="submit" size="lg" loading={loading} disabled={code.length !== 6}>
           {t("enroll.verify")}
         </Button>
+        {human.widget}
         <div className="flex justify-between">
           <Button variant="ghost" onClick={onBack}>
             {t("enroll.back")}
           </Button>
-          <Button variant="ghost" onClick={() => void resend("auto")}>
+          <Button variant="ghost" onClick={() => void resend("auto")} disabled={!human.ready}>
             {t("enroll.resend")}
           </Button>
         </div>
-        <button type="button" onClick={() => void resend("sms")} className="self-center py-1 text-sm text-muted underline underline-offset-2">
+        <button
+          type="button"
+          onClick={() => void resend("sms")}
+          disabled={!human.ready}
+          className="self-center py-1 text-sm text-muted underline underline-offset-2 disabled:opacity-50"
+        >
           {t("enroll.resendSms")}
         </button>
       </form>

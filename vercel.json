@@ -1,5 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "if [ -n \"$DATABASE_URL_DIRECT\" ]; then npm run db:migrate && npm run db:app-role && npm run db:seed; fi && npm run build",
+  "buildCommand": "if [ -n \"$DATABASE_URL_DIRECT\" ]; then npm run db:migrate && npm run db:app-role; fi && npm run build",
   "crons": [{ "path": "/api/internal/outbox/dispatch", "schedule": "0 6 * * *" }]
 }

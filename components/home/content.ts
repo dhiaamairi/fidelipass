@@ -123,10 +123,10 @@ export function notices(locale: Locale): WalletNotice[] {
   const campaign = { header: t("messages.campaignHeader"), body: t("messages.campaignBody") };
   return [
     { kind: "welcome", ...notice(auto.welcome, 1), title: t("messages.welcomeTitle"), text: t("messages.welcomeText") },
-    { kind: "near_reward", ...notice(auto.near_reward, 7), title: t("messages.nearRewardTitle"), text: t("messages.nearRewardText"), pro: true },
+    { kind: "near_reward", ...notice(auto.near_reward, 7), title: t("messages.nearRewardTitle"), text: t("messages.nearRewardText") },
     { kind: "reward", ...notice(auto.reward, 8), title: t("messages.rewardTitle"), text: t("messages.rewardText") },
-    { kind: "birthday", ...notice(auto.birthday, 3), title: t("messages.birthdayTitle"), text: t("messages.birthdayText"), pro: true },
-    { kind: "winback", ...notice(auto.winback, 5), title: t("messages.winbackTitle"), text: t("messages.winbackText"), pro: true },
+    { kind: "birthday", ...notice(auto.birthday, 3), title: t("messages.birthdayTitle"), text: t("messages.birthdayText") },
+    { kind: "winback", ...notice(auto.winback, 5), title: t("messages.winbackTitle"), text: t("messages.winbackText") },
     { kind: "campaign", ...notice(campaign, 4), title: t("messages.campaignTitle"), text: t("messages.campaignText"), pro: true },
   ];
 }

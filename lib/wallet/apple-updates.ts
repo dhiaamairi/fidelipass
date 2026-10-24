@@ -24,8 +24,10 @@ export async function pushAppleUpdate(
   }
 
   const results = await transport([...new Set(registrations.map((r) => r.pushToken))]);
-  const gone = results.filter((r) => r.status === 410).map((r) => r.pushToken); // carte retirée du téléphone
-  const failed = results.filter((r) => r.status !== 200 && r.status !== 410);
+  // 410 : carte retirée du téléphone. 400 : jeton refusé par Apple (BadDeviceToken, le signal envoyé
+  // est toujours vide et valide) ; le garder bloquerait à jamais l'événement et les envois suivants.
+  const gone = results.filter((r) => r.status === 410 || r.status === 400).map((r) => r.pushToken);
+  const failed = results.filter((r) => r.status !== 200 && r.status !== 410 && r.status !== 400);
   const removeAll = options.removeRegistrationsAfter === true && failed.length === 0;
 
   const removed = await withMerchant(merchantId, async (tx) => {

@@ -16,8 +16,11 @@
     "alerts": "Warnungen",
     "automations": "Automatisierungen",
     "campaigns": "Kampagnen",
+    "offers": "Begrenzte Angebote",
     "history": "Verlauf",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "signup": "Konto erstellen",
+    "giftCards": "Geschenkkarten"
   },
   "nav": {
     "activity": "Aktivität",
@@ -28,36 +31,72 @@
     "billing": "Abonnement",
     "label": "Dashboard-Navigation",
     "campaigns": "Kampagnen",
+    "offers": "Angebote",
     "automations": "Automatisierungen",
     "history": "Verlauf",
     "alerts": "Warnungen",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "giftCards": "Geschenkkarten"
   },
   "shell": {
     "redirecting": "Weiterleitung zur Anmeldung…",
     "unavailable": "Dashboard nicht verfügbar",
     "readOnlyPaused": "Abo pausiert: Das Dashboard ist nur lesbar. Die Kasse und die Karten Ihrer Kunden funktionieren weiter.",
     "readOnlyCanceled": "Abo gekündigt: Das Dashboard ist nur lesbar. Die Kasse und die Karten Ihrer Kunden funktionieren weiter.",
+    "trialEnded": "Ihr kostenloser Test ist beendet: Das Dashboard ist nur lesbar. Die Kasse und die Karten Ihrer Kunden funktionieren weiter.",
+    "suspended": "Ihr Konto wurde von FidéliPass gesperrt: Das Dashboard ist nur lesbar. Die Kasse und die Karten Ihrer Kunden funktionieren weiter.",
+    "contact": "Kontakt",
+    "trialLeft": {
+      "one": "Kostenloser Test: noch ein Tag (bis {date}).",
+      "other": "Kostenloser Test: noch {count} Tage (bis {date})."
+    },
     "reactivate": "Reaktivieren",
+    "chooseOffer": "Tarif wählen",
     "paymentFailed": "Die letzte Zahlung ist fehlgeschlagen.",
     "updatePayment": "Zahlungsmethode aktualisieren",
     "signOut": "Abmelden",
     "myPage": "Meine Anmeldeseite",
-    "poster": "QR-Plakat zum Drucken"
+    "poster": "QR-Plakat zum Drucken",
+    "help": "Hilfe und Kontakt"
   },
   "login": {
     "title": "Händlerbereich",
-    "subtitle": "Kein Passwort: Erhalten Sie einen Anmeldelink per E-Mail.",
-    "tooMany": "Zu viele Anfragen: Warten Sie eine Minute, bevor Sie einen neuen Link anfordern.",
+    "subtitle": "Kein Passwort: Erhalten Sie einen Anmeldecode per E-Mail.",
+    "tooMany": "Zu viele Anfragen: Warten Sie eine Minute, bevor Sie einen neuen Code anfordern.",
     "sendFailed": "Senden nicht möglich. Prüfen Sie die Adresse und versuchen Sie es erneut.",
-    "linkExpired": "Dieser Anmeldelink ist abgelaufen oder wurde bereits verwendet. Fordern Sie einen neuen an.",
+    "linkExpired": "Dieser Anmeldelink ist abgelaufen oder wurde bereits verwendet. Fordern Sie unten einen neuen Code an.",
     "notConfigured": "Anmeldung nicht verfügbar: Supabase ist nicht konfiguriert ({url} und {key}).",
     "checkInbox": "Prüfen Sie Ihr Postfach",
-    "sentTo": "Ein Anmeldelink wurde gerade an <b>{email}</b> gesendet. Öffnen Sie ihn auf diesem Gerät, in diesem Browser.",
+    "sentTo": "Code an <b>{email}</b> gesendet. Geben Sie ihn unten ein oder tippen Sie auf die Schaltfläche in der E-Mail.",
     "otherAddress": "Andere Adresse verwenden",
     "email": "E-Mail-Adresse",
-    "submit": "Meinen Anmeldelink erhalten",
-    "newHere": "Neu bei FidéliPass? Derselbe Link erstellt Ihr Konto, mit 30 Tagen kostenlosem Test."
+    "submit": "Meinen Code erhalten",
+    "notAuthorized": "E-Mails an diese Adresse können noch nicht gesendet werden. Bitte versuchen Sie es später erneut.",
+    "emailRejected": "Diese E-Mail-Adresse wird abgelehnt. Prüfen Sie sie oder verwenden Sie eine andere.",
+    "code": "Anmeldecode",
+    "codeHint": "Eine Stunde gültig. Nur der zuletzt erhaltene Code funktioniert.",
+    "verify": "Anmelden",
+    "codeInvalid": "Falscher oder abgelaufener Code. Prüfen Sie die Ziffern oder fordern Sie einen neuen Code an.",
+    "verifyFailed": "Anmeldung nicht möglich. Versuchen Sie es erneut.",
+    "tooManyTries": "Zu viele Versuche: Warten Sie einige Minuten, bevor Sie es erneut versuchen.",
+    "resend": "Neuen Code senden",
+    "resendIn": "Neuen Code senden in {seconds} s",
+    "resent": "Neuer Code gesendet.",
+    "openMail": "{app} öffnen",
+    "spamHint": "Nach einer Minute nichts erhalten? Sehen Sie im Spam-Ordner nach.",
+    "noAccount": "Noch kein Konto?",
+    "signupLink": "{days} Tage kostenlos testen"
+  },
+  "signup": {
+    "title": "Erstellen Sie Ihr Konto",
+    "subtitle": "{days} Tage kostenlos testen, ohne Kreditkarte und ohne Passwort.",
+    "step": "Schritt {current} von {total}",
+    "perk1": "Ihre Kunden installieren keine App: Die Karte ist direkt auf ihrem Handy.",
+    "perk2": "Ein Stempel mit einer Geste, per Tablet oder Handy an der Kasse.",
+    "perk3": "Sie sehen, wer wiederkommt, und holen die zurück, die nicht mehr kommen.",
+    "submit": "Mein Konto erstellen",
+    "haveAccount": "Bereits ein Konto?",
+    "loginLink": "Anmelden"
   },
   "create": {
     "welcome": "Willkommen bei FidéliPass",
@@ -68,7 +107,6 @@
     "merchantName": "Name des Geschäfts",
     "merchantNamePlaceholder": "Barbier am Markt",
     "slug": "Adresse Ihrer Seite",
-    "slugHint": "Ihre Kunden melden sich auf {url} an. Leer lassen, um sie aus dem Namen zu erstellen.",
     "slugExample": "name-des-geschaefts",
     "slugPlaceholder": "barbier-am-markt",
     "address": "Adresse des Ladens",
@@ -77,7 +115,60 @@
     "rewardPlaceholder": "Ein Gratis-Haarschnitt",
     "stamps": "Stempel",
     "acceptTerms": "Ich akzeptiere die <terms>AGB</terms> und die <dpa>Vereinbarung zur Auftragsverarbeitung</dpa> von FidéliPass.",
-    "submit": "Mein Geschäft erstellen"
+    "submit": "Mein Geschäft erstellen",
+    "kind": "Ihre Branche",
+    "kindHint": "Wir bereiten eine passende Karte vor. Alles bleibt änderbar.",
+    "slugPreview": "Ihre Kunden melden sich an auf",
+    "slugChecking": "Wird geprüft…",
+    "slugAvailable": "Verfügbar",
+    "slugTakenAuto": "Adresse bereits vergeben: Ihre Seite wird {slug}.",
+    "slugTaken": "Adresse bereits vergeben.",
+    "slugReserved": "Reservierte Adresse.",
+    "useSuggestion": "{slug} nehmen",
+    "slugEdit": "Adresse ändern",
+    "preview": "Vorschau der Karte Ihrer Kunden",
+    "previewNote": "Logo, Farben und Fotos ändern Sie später unter „Programm“.",
+    "kinds": {
+      "barber": {
+        "label": "Barbier",
+        "reward": "Ein Gratis-Haarschnitt"
+      },
+      "hair": {
+        "label": "Friseur",
+        "reward": "Eine Gratis-Föhnfrisur"
+      },
+      "beauty": {
+        "label": "Kosmetikstudio",
+        "reward": "Eine Gratis-Behandlung"
+      },
+      "cafe": {
+        "label": "Café",
+        "reward": "Ein Gratis-Kaffee"
+      },
+      "bakery": {
+        "label": "Bäckerei",
+        "reward": "Ein Gratis-Gebäck"
+      },
+      "snack": {
+        "label": "Imbiss",
+        "reward": "Ein Gratis-Menü"
+      },
+      "pizzeria": {
+        "label": "Pizzeria",
+        "reward": "Eine Gratis-Pizza"
+      },
+      "restaurant": {
+        "label": "Restaurant",
+        "reward": "Ein Gratis-Dessert"
+      },
+      "shop": {
+        "label": "Laden",
+        "reward": "Ein Gratis-Geschenk"
+      },
+      "generic": {
+        "label": "Andere"
+      }
+    }
   },
   "overview": {
     "periods": {
@@ -98,6 +189,7 @@
     "revenue": "Umsatz",
     "revenueHint": "{count} Besuche mit Betrag von {visits}",
     "revenueEmpty": "Geben Sie den Betrag an der Kasse ein, um ihn zu verfolgen",
+    "revenuePro": "Mit dem Pro-Tarif",
     "averageBasket": "Durchschnittlicher Einkauf",
     "atRisk": "Zu erinnernde Kunden",
     "seeAll": "Alle anzeigen",
@@ -126,6 +218,8 @@
     "thanks": "Danke! Ihr Abo ist gespeichert; sein Status wird in wenigen Sekunden aktualisiert.",
     "current": "Aktueller Tarif",
     "trialUntil": "Kostenloser Test bis {date}.",
+    "trialRunning": "Kostenloser Test bis {date}: Alle Funktionen des Pro-Tarifs sind freigeschaltet.",
+    "trialOver": "Ihr kostenloser Test ist beendet: Wählen Sie einen Tarif, um Ihr Programm wieder zu bearbeiten. Die Kasse und die Karten Ihrer Kunden funktionieren weiter.",
     "accessEnds": "Zugang endet: {date}",
     "nextPayment": "Nächste Zahlung: {date}",
     "manage": "Mein Abo verwalten (Zahlung, Rechnungen, Tarif)",
@@ -136,14 +230,13 @@
     "perMonth": "zzgl. MwSt. / Monat",
     "perYear": "zzgl. MwSt. / Jahr",
     "monthlyEquivalent": "Also {price} € zzgl. MwSt. pro Monat,",
-    "trialNoCard": "30 Tage Test, ohne Kreditkarte",
+    "trialKeeps": "Nichts zu zahlen vor dem {date}, ohne Kreditkarte",
     "pick": "Wählen",
     "tryFree": "Kostenlos testen",
     "paymentInfo": "Zahlung per Karte oder SEPA-Lastschrift auf der sicheren Seite von Stripe.",
     "paymentInfoTrial": "Zahlung per Karte oder SEPA-Lastschrift nach dem Test, auf der sicheren Seite von Stripe. Ohne Zahlungsmethode am Ende des Tests ist das Dashboard nur noch lesbar (die Kasse funktioniert weiter).",
     "yearlySaving": "{amount} € pro Jahr gespart",
     "paymentsMissing": "Die Online-Zahlung (Stripe) ist auf diesem Server noch nicht angebunden: Die Wahl eines Tarifs kann vorerst nicht abgeschlossen werden.",
-    "allProOpen": "Bis zu Ihrer Wahl sind alle Funktionen des Pro-Tarifs freigeschaltet.",
     "recommended": "Empfohlen",
     "included": "Enthalten",
     "notIncluded": "Nicht enthalten",
@@ -200,6 +293,14 @@
     "noAddress": "Keine Adresse angegeben",
     "name": "Name",
     "address": "Adresse",
+    "position": "Erinnerung in der Nähe des Geschäfts",
+    "positionHint": "Vor Ort, mit Ihrem Telefon: Die Apple-Wallet-Karte Ihrer Kunden erscheint auf dem Sperrbildschirm, wenn sie in der Nähe des Geschäfts sind.",
+    "locate": "Geschäft hier platzieren",
+    "relocate": "Hier neu platzieren",
+    "located": "Position wird beim Speichern übernommen",
+    "removePosition": "Position entfernen",
+    "locateError": "Position nicht verfügbar: Erlauben Sie den Standort für diese Website im Browser und versuchen Sie es erneut.",
+    "nearbyOn": "Erinnerung in der Nähe aktiv",
     "nfcUnnamed": "NFC-Aufsteller",
     "nfcRevokeConfirm": "Diesen Aufsteller deaktivieren? Sein Aufkleber funktioniert dann nicht mehr: Das Tablet bietet an, einen neuen zu beschreiben (Schaltfläche QR / NFC)."
   },
@@ -609,6 +710,16 @@
     "save": "Speichern",
     "signupTitle": "Meine Anmeldeseite",
     "signupText": "Die Adresse auf Ihrem QR-Plakat. Sie ändert sich nicht, wenn Sie das Geschäft umbenennen.",
+    "reviews": {
+      "title": "Google-Bewertungen",
+      "text": "Kunden, die mindestens zweimal wiedergekommen sind, sehen auf ihrer Karte eine Schaltfläche „Bewertung abgeben“. Es wird ihnen keine Nachricht gesendet.",
+      "label": "Link „Nach Rezensionen fragen“ Ihres Google-Profils",
+      "hint": "In Google Business Profile: „Nach Rezensionen fragen“, dann den Link kopieren.",
+      "save": "Link speichern",
+      "remove": "Entfernen",
+      "saved": "Link gespeichert.",
+      "pro": "Mit dem Pro-Tarif verfügbar."
+    },
     "poster": "QR-Plakat zum Ausdrucken",
     "stores": "Filialen und Adressen",
     "dataTitle": "Daten Ihrer Kunden",
@@ -655,9 +766,86 @@
       },
       "payments": {
         "name": "Online-Zahlung",
-        "enables": "30 Tage Test, Monats- oder Jahresabo, Rechnungen",
+        "enables": "Kostenloser Test, Monats- oder Jahresabo, Rechnungen",
         "provider": "Stripe (Schlüssel, Preise beider Tarife, Webhook)"
       }
     }
+  },
+  "offers": {
+    "title": "Begrenzte Angebote",
+    "intro": "Ein Angebot für einen Zeitraum: Es erscheint auf der Karte Ihrer Kunden und wird an der Kasse vom Personal bestätigt.",
+    "proTitle": "Begrenzte Angebote gehören zum Pro-Tarif",
+    "proText": "Erstellen Sie „-10 % dieses Wochenende“ oder „ein Kaffee gratis beim ersten Besuch“: Ihre Kunden sehen es auf ihrer Karte, das Personal bestätigt es an der Kasse.",
+    "new": "Neues Angebot",
+    "titleLabel": "Titel",
+    "titlePlaceholder": "-10 % auf alles an diesem Wochenende",
+    "details": "Bedingungen (optional)",
+    "detailsPlaceholder": "Ab 10 € Einkauf, ausgenommen Aktionen",
+    "starts": "Beginn",
+    "ends": "Ende",
+    "once": "Nur einmal pro Kunde",
+    "create": "Angebot erstellen",
+    "created": "Angebot erstellt: Es erscheint auf den Karten Ihrer Kunden.",
+    "running": "Läuft",
+    "upcoming": "Geplant",
+    "ended": "Beendet",
+    "until": "Bis {date}",
+    "from": "Vom {start} bis {end}",
+    "uses": {
+      "one": "{count} Einlösung",
+      "other": "{count} Einlösungen"
+    },
+    "onceBadge": "1-mal pro Kunde",
+    "stop": "Beenden",
+    "empty": "Noch keine Angebote.",
+    "tip": "Um Ihre Kunden zu informieren, senden Sie zusätzlich eine Kampagne."
+  },
+  "giftCards": {
+    "title": "Geschenkkarten",
+    "intro": "An der Kasse verkauft und bezahlt, werden Ihre Geschenkkarten in einem oder mehreren Schritten eingelöst. Der Kunde behält sie auf seinem Handy, ohne App.",
+    "proTitle": "Geschenkkarten gehören zum Pro-Tarif",
+    "proText": "Verkaufen Sie Geschenkkarten an der Kasse: ein QR-Code, den der Kunde auf seinem Handy behält und in mehreren Schritten einlöst. Bereits verkaufte Karten bleiben immer einlösbar.",
+    "settings": "Verkauf an der Kasse",
+    "enabled": "Geschenkkarten verkaufen",
+    "enabledHint": "Das Kassen-Tablet bietet „Geschenkkarte“ an. Ausgeschaltet bleiben bereits verkaufte Karten einlösbar.",
+    "proOnly": "Mit dem Pro-Tarif verfügbar. Bereits verkaufte Karten bleiben einlösbar.",
+    "validity": "Gültigkeit (Monate)",
+    "validityHint": "{min} bis {max} Monate. Eine verkaufte Karte behält ihr Ablaufdatum.",
+    "validityInvalid": "Geben Sie eine Anzahl Monate zwischen {min} und {max} an.",
+    "presets": "Vorgeschlagene Beträge (€)",
+    "presetsHint": "Bis zu {max} Beträge; Mitarbeitende können auch einen anderen Betrag eintippen.",
+    "presetsInvalid": "Ganze Beträge zwischen 1 und 1.000 €, höchstens {max}, durch Kommas getrennt.",
+    "save": "Speichern",
+    "saved": "Einstellungen gespeichert.",
+    "tip": "Die Karten werden an der Kasse bezahlt: FidéliPass kassiert nichts.",
+    "totals": {
+      "sold": "Verkauft",
+      "count": {
+        "zero": "Keine Karte",
+        "one": "{count} Karte",
+        "other": "{count} Karten"
+      },
+      "redeemed": "Eingelöst",
+      "redeemedHint": "An der Kasse abgebucht",
+      "outstanding": "Noch einzulösen",
+      "outstandingHint": "Auf noch gültigen Karten",
+      "expired": "Verfallen",
+      "expiredHint": "Rest auf abgelaufenen Karten"
+    },
+    "list": "Zuletzt verkaufte Karten",
+    "empty": "Noch keine Geschenkkarte verkauft.",
+    "states": {
+      "active": "Gültig",
+      "empty": "Aufgebraucht",
+      "expired": "Abgelaufen",
+      "canceled": "Storniert"
+    },
+    "row": "{balance} von {initial} · verkauft am {date}",
+    "until": "bis {date}",
+    "lastUsed": "letzter Einkauf am {date}",
+    "cancel": "Karte stornieren",
+    "cancelConfirm": "Diese Karte stornieren? Ihr Guthaben ({amount}) kann dann nicht mehr eingelöst werden.",
+    "cancelNo": "Nein",
+    "cancelYes": "Ja, stornieren"
   }
 }

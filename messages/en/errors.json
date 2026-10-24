@@ -2,6 +2,7 @@
   "INVALID_INPUT": "Invalid data",
   "IDEMPOTENCY_KEY_REQUIRED": "Idempotency-Key header (UUID) missing or invalid",
   "AMOUNT_REQUIRED": "An amount is required for this programme",
+  "AMOUNT_TOO_LOW": "Amount too low: it earns no points",
   "UNAUTHENTICATED": "Sign-in required",
   "ACCOUNT_SETUP_REQUIRED": "Create your business to continue",
   "DEVICE_UNKNOWN": "Unknown device",
@@ -10,6 +11,12 @@
   "INVALID_PIN": "Incorrect PIN",
   "DEVICE_LOCKED": "Too many attempts: device locked for a few minutes",
   "SUBSCRIPTION_INACTIVE": "Subscription inactive: dashboard is read-only",
+  "TRIAL_EXPIRED": "Free trial ended: choose a plan to make changes in the dashboard",
+  "SUBSCRIPTION_ACTIVE": "A subscription is already running: change plan with \"Manage my subscription\"",
+  "OFFER_NOT_AVAILABLE": "This offer is no longer running",
+  "OFFER_ALREADY_USED": "Offer already used by this customer",
+  "ACCOUNT_SUSPENDED": "Account suspended: contact FidéliPass",
+  "EVENT_NOT_FOUND": "Event not found or already retried",
   "FORBIDDEN": "Only the owner or a manager can do this",
   "PIN_ALREADY_USED": "This PIN is already used by another employee",
   "MERCHANT_NOT_FOUND": "Business not found",
@@ -40,5 +47,11 @@
   "CHECKIN_TOO_SOON": "Visit already recorded a few seconds ago: try again in a moment",
   "REQUEST_NOT_FOUND": "Request not found",
   "REQUEST_NOT_PENDING": "Request already handled",
-  "REQUEST_EXPIRED": "Request expired: the customer must scan the QR code again"
+  "REQUEST_EXPIRED": "Request expired: the customer must scan the QR code again",
+  "GIFT_CARD_NOT_FOUND": "Unknown gift card",
+  "GIFT_CARDS_DISABLED": "Gift card sales are turned off: turn them on in the dashboard",
+  "GIFT_CARD_EXPIRED": "Gift card expired",
+  "GIFT_CARD_CANCELED": "Gift card cancelled",
+  "GIFT_CARD_BALANCE_TOO_LOW": "Not enough balance on the gift card",
+  "GIFT_CARD_IN_USE": "This gift card has already been used: undo its purchases first"
 }

@@ -3,6 +3,11 @@
   "jsonObject": "Oggetto JSON atteso",
   "cardToken": "Token della carta non valido",
   "twoDecimals": "Massimo due decimali",
+  "pointsPositive": "Indica un numero di punti maggiore di 0",
+  "welcomeBelowGoal": "I timbri regalati all'iscrizione devono restare sotto l'obiettivo della carta",
+  "offerEndAfterStart": "La fine deve essere dopo l'inizio, e nel futuro",
+  "googleReviewUrl": "Incolla un link Google (https://g.page/… o https://search.google.com/…)",
+  "notRetryable": "SMS ed e-mail falliti non si rilanciano: il destinatario è stato cancellato",
   "slug": "Indirizzo dell'attività non valido",
   "slugTaken": "Indirizzo già in uso",
   "slugReserved": "Indirizzo riservato, scegline un altro",
@@ -36,6 +41,9 @@
   "bannerTooSmall": "Banner troppo piccolo (minimo 750 × 246 px)",
   "bannerTooBig": "Banner troppo grande (massimo 2400 × 800 px)",
   "bannerRatio": "Banner in formato 3:1 atteso",
+  "backdropTooSmall": "Foto troppo piccola (minimo 540 × 810 px)",
+  "backdropTooBig": "Foto troppo grande (massimo 1600 × 2400 px)",
+  "backdropRatio": "Serve una foto verticale in formato 2:3",
   "bannerMissing": "Banner non trovato, caricalo di nuovo",
   "logoMissing": "Logo non trovato, caricalo di nuovo",
   "backdropMissing": "Foto di sfondo non trovata, caricala di nuovo",
@@ -46,5 +54,7 @@
   "bonusEndAfterStart": "La fine deve seguire l'inizio",
   "pushEndpoint": "Indirizzo di notifica rifiutato",
   "email": "Indirizzo e-mail non valido",
-  "unsubscribeLink": "Link di disiscrizione non valido"
+  "unsubscribeLink": "Link di disiscrizione non valido",
+  "giftCode": "Codice della carta regalo non valido (10 lettere e cifre)",
+  "giftAmount": "Importo tra 1 € e 1.000 €"
 }

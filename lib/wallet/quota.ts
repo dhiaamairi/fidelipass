@@ -17,3 +17,11 @@ export async function tryConsumeNotificationQuota(tx: Tx, cardId: string): Promi
   await tx.insert(notificationQuota).values({ cardId, merchantId: sql`current_setting('app.merchant_id')::uuid` });
   return true;
 }
+
+// L'envoi à Google a échoué : la notification n'a pas eu lieu, la place est rendue. Sans cela,
+// chaque nouvel essai de l'outbox en consommerait une et la récompense finirait sans notification.
+export async function releaseNotificationQuota(tx: Tx, cardId: string): Promise<void> {
+  await tx.execute(sql`
+    DELETE FROM notification_quota
+     WHERE ctid IN (SELECT ctid FROM notification_quota WHERE card_id = ${cardId} ORDER BY sent_at DESC LIMIT 1)`);
+}

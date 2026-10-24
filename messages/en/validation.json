@@ -3,6 +3,11 @@
   "jsonObject": "JSON object expected",
   "cardToken": "Invalid card token",
   "twoDecimals": "Two decimal places maximum",
+  "pointsPositive": "Enter a number of points greater than 0",
+  "welcomeBelowGoal": "Stamps given at sign-up must stay below the card's goal",
+  "offerEndAfterStart": "The end must be after the start, and in the future",
+  "googleReviewUrl": "Paste a Google link (https://g.page/… or https://search.google.com/…)",
+  "notRetryable": "Failed text messages and emails cannot be retried: their recipient was erased",
   "slug": "Invalid business address",
   "slugTaken": "Address already taken",
   "slugReserved": "Reserved address, please choose another one",
@@ -36,6 +41,9 @@
   "bannerTooSmall": "Banner too small (750 × 246 px minimum)",
   "bannerTooBig": "Banner too large (2400 × 800 px maximum)",
   "bannerRatio": "Banner in 3:1 format expected",
+  "backdropTooSmall": "Photo too small (540 × 810 px minimum)",
+  "backdropTooBig": "Photo too large (1600 × 2400 px maximum)",
+  "backdropRatio": "Portrait photo in 2:3 format expected",
   "bannerMissing": "Banner not found, please upload it again",
   "logoMissing": "Logo not found, please upload it again",
   "backdropMissing": "Background photo not found, upload it again",
@@ -46,5 +54,7 @@
   "bonusEndAfterStart": "The end must come after the start",
   "pushEndpoint": "Notification address rejected",
   "email": "Invalid email address",
-  "unsubscribeLink": "Invalid unsubscribe link"
+  "unsubscribeLink": "Invalid unsubscribe link",
+  "giftCode": "Invalid gift card code (10 letters and digits)",
+  "giftAmount": "Amount between €1 and €1,000"
 }

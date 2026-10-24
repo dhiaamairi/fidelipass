@@ -3,6 +3,11 @@
   "jsonObject": "JSON-object verwacht",
   "cardToken": "Ongeldig kaarttoken",
   "twoDecimals": "Maximaal twee decimalen",
+  "pointsPositive": "Geef een aantal punten groter dan 0 op",
+  "welcomeBelowGoal": "Stempels bij inschrijving moeten onder het doel van de kaart blijven",
+  "offerEndAfterStart": "Het einde moet na het begin liggen, en in de toekomst",
+  "googleReviewUrl": "Plak een Google-link (https://g.page/… of https://search.google.com/…)",
+  "notRetryable": "Mislukte sms'en en e-mails worden niet opnieuw verstuurd: de ontvanger is gewist",
   "slug": "Ongeldig zaakadres",
   "slugTaken": "Adres al in gebruik",
   "slugReserved": "Gereserveerd adres, kies een ander",
@@ -36,6 +41,9 @@
   "bannerTooSmall": "Banner te klein (minimaal 750 × 246 px)",
   "bannerTooBig": "Banner te groot (maximaal 2400 × 800 px)",
   "bannerRatio": "Banner in 3:1-formaat verwacht",
+  "backdropTooSmall": "Foto te klein (minimaal 540 × 810 px)",
+  "backdropTooBig": "Foto te groot (maximaal 1600 × 2400 px)",
+  "backdropRatio": "Staande foto in formaat 2:3 verwacht",
   "bannerMissing": "Banner niet gevonden, upload hem opnieuw",
   "logoMissing": "Logo niet gevonden, upload het opnieuw",
   "backdropMissing": "Achtergrondfoto niet gevonden, upload hem opnieuw",
@@ -46,5 +54,7 @@
   "bonusEndAfterStart": "Het einde moet na het begin komen",
   "pushEndpoint": "Meldingsadres geweigerd",
   "email": "Ongeldig e-mailadres",
-  "unsubscribeLink": "Ongeldige afmeldlink"
+  "unsubscribeLink": "Ongeldige afmeldlink",
+  "giftCode": "Ongeldige cadeaukaartcode (10 letters en cijfers)",
+  "giftAmount": "Bedrag tussen € 1 en € 1.000"
 }

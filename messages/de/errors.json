@@ -2,6 +2,7 @@
   "INVALID_INPUT": "Ungültige Daten",
   "IDEMPOTENCY_KEY_REQUIRED": "Header Idempotency-Key (UUID) fehlt oder ist ungültig",
   "AMOUNT_REQUIRED": "Für dieses Programm ist ein Betrag erforderlich",
+  "AMOUNT_TOO_LOW": "Betrag zu niedrig: Er bringt keine Punkte",
   "UNAUTHENTICATED": "Anmeldung erforderlich",
   "ACCOUNT_SETUP_REQUIRED": "Legen Sie Ihr Geschäft an, um fortzufahren",
   "DEVICE_UNKNOWN": "Unbekanntes Gerät",
@@ -10,6 +11,12 @@
   "INVALID_PIN": "Falsche PIN",
   "DEVICE_LOCKED": "Zu viele Versuche: Gerät für einige Minuten gesperrt",
   "SUBSCRIPTION_INACTIVE": "Abo inaktiv: Dashboard nur lesbar",
+  "TRIAL_EXPIRED": "Kostenloser Test beendet: Wählen Sie einen Tarif, um das Dashboard zu bearbeiten",
+  "SUBSCRIPTION_ACTIVE": "Ein Abo läuft bereits: Wechseln Sie den Tarif über „Mein Abo verwalten“",
+  "OFFER_NOT_AVAILABLE": "Dieses Angebot läuft nicht mehr",
+  "OFFER_ALREADY_USED": "Angebot von diesem Kunden bereits genutzt",
+  "ACCOUNT_SUSPENDED": "Konto gesperrt: Kontaktieren Sie FidéliPass",
+  "EVENT_NOT_FOUND": "Ereignis nicht gefunden oder bereits neu gestartet",
   "FORBIDDEN": "Nur der Inhaber oder ein Manager darf das",
   "PIN_ALREADY_USED": "Diese PIN wird bereits von einem anderen Mitarbeiter verwendet",
   "MERCHANT_NOT_FOUND": "Geschäft nicht gefunden",
@@ -40,5 +47,11 @@
   "CHECKIN_TOO_SOON": "Besuch wurde vor wenigen Sekunden bereits erfasst: Versuchen Sie es gleich noch einmal",
   "REQUEST_NOT_FOUND": "Anfrage nicht gefunden",
   "REQUEST_NOT_PENDING": "Anfrage bereits bearbeitet",
-  "REQUEST_EXPIRED": "Anfrage abgelaufen: Der Kunde muss den QR-Code erneut scannen"
+  "REQUEST_EXPIRED": "Anfrage abgelaufen: Der Kunde muss den QR-Code erneut scannen",
+  "GIFT_CARD_NOT_FOUND": "Unbekannte Geschenkkarte",
+  "GIFT_CARDS_DISABLED": "Der Verkauf von Geschenkkarten ist ausgeschaltet: Aktivieren Sie ihn im Dashboard",
+  "GIFT_CARD_EXPIRED": "Geschenkkarte abgelaufen",
+  "GIFT_CARD_CANCELED": "Geschenkkarte storniert",
+  "GIFT_CARD_BALANCE_TOO_LOW": "Guthaben der Geschenkkarte reicht nicht aus",
+  "GIFT_CARD_IN_USE": "Diese Geschenkkarte wurde bereits verwendet: Stornieren Sie zuerst ihre Abbuchungen"
 }

@@ -19,7 +19,7 @@ import {
 } from "./google";
 import { createGoogleWalletHttp, googleWalletConfigured, type GoogleWalletHttp } from "./google-http";
 import { renderCardMessage, renderReferralMessage } from "./card-messages";
-import { tryConsumeNotificationQuota } from "./quota";
+import { releaseNotificationQuota, tryConsumeNotificationQuota } from "./quota";
 
 // Sans compte Google (en local, ou MVP lancé sans Wallet) : on saute. Le reste du handler (Apple,
 // notification web, e-mail) continue ; les réglages du tableau de bord disent « non branché ».
@@ -74,7 +74,12 @@ export async function updateGoogleCard(
   });
   if (!message) return;
   const notify = await withMerchant(merchantId, (tx) => tryConsumeNotificationQuota(tx, cardId));
-  await addMessage(http, cardId, { id: `evt-${eventId}`, ...message, notify }); // même identifiant si l'événement est rejoué
+  try {
+    await addMessage(http, cardId, { id: `evt-${eventId}`, ...message, notify }); // même identifiant si l'événement est rejoué
+  } catch (error) {
+    if (notify) await withMerchant(merchantId, (tx) => releaseNotificationQuota(tx, cardId));
+    throw error;
+  }
 }
 
 // Le message de bienvenue a besoin de l'objet : s'il n'est pas encore créé, l'outbox réessaiera.

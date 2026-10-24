@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { validationKey } from "@/lib/i18n/keys";
+import { GIFT_MAX_CENTS, GIFT_MIN_CENTS, isGiftCode, normalizeGiftCode } from "@/lib/loyalty/gift-code";
 
 // Contenu du QR de la carte : « fp:<qr_token> ». Le préfixe est accepté (douchette USB).
 export const cardTokenSchema = z
@@ -17,6 +18,16 @@ export const amountSchema = z
   .positive()
   .max(100_000)
   .refine((value) => Math.abs(value * 100 - Math.round(value * 100)) < 1e-6, validationKey("twoDecimals"));
+
+// Code d'une carte cadeau, saisi ou lu dans le QR (« fg:<code> ») ; tirets, espaces et minuscules tolérés.
+export const giftCodeSchema = z
+  .string()
+  .trim()
+  .transform((value) => normalizeGiftCode(value.startsWith("fg:") ? value.slice(3) : value))
+  .refine(isGiftCode, validationKey("giftCode"));
+
+// Montant d'une carte cadeau, en centimes entiers (1 € à 1 000 €).
+export const giftAmountSchema = z.int(validationKey("giftAmount")).min(GIFT_MIN_CENTS, validationKey("giftAmount")).max(GIFT_MAX_CENTS, validationKey("giftAmount"));
 
 export const slugSchema = z.string().regex(/^[a-z0-9](?:[a-z0-9-]{0,62}[a-z0-9])?$/, validationKey("slug"));
 

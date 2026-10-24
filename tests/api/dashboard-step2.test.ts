@@ -59,13 +59,17 @@ async function counterSession(): Promise<string> {
 }
 
 describe("offre en vigueur", () => {
-  it("sans abonnement : Pro ; Essentiel : sans les fonctions Pro et 3 employés", async () => {
+  it("sans abonnement : Pro ; Essentiel : messages automatiques seulement, 3 employés", async () => {
     const account = await call(getAccount);
-    expect(account.body).toMatchObject({ plan: "pro", features: ["campaigns", "automations", "segments", "alerts", "counter_qr"], staffLimit: null });
+    expect(account.body).toMatchObject({
+      plan: "pro",
+      features: ["campaigns", "automations", "segments", "alerts", "counter_qr", "referral", "revenue", "reviews", "offers", "gift_cards"],
+      staffLimit: null,
+    });
     // État des services : des booléens seulement, jamais une valeur de variable d'environnement.
     expect(Object.values(account.body.integrations as Record<string, unknown>).every((v) => typeof v === "boolean")).toBe(true);
     await essential();
-    expect((await call(getAccount)).body).toMatchObject({ plan: "essential", features: [], staffLimit: 3 });
+    expect((await call(getAccount)).body).toMatchObject({ plan: "essential", features: ["automations"], staffLimit: 3 });
   });
 
   it("Essentiel : campagnes, groupes et alertes refusés (403 PLAN_UPGRADE_REQUIRED)", async () => {
@@ -154,14 +158,14 @@ describe("automatisations", () => {
     expect((await patch({})).status).toBe(400);
   });
 
-  it("Essentiel : bienvenue et récompense réglables, les trois autres verrouillés et jamais envoyés", async () => {
+  it("Essentiel (offres du 2026-10-24) : tous les messages automatiques réglables et envoyés", async () => {
     await essential();
-    expect((await call(getAutomations)).body).toMatchObject({ plan: "essential", locked: ["near_reward", "birthday", "winback"] });
+    expect((await call(getAutomations)).body).toMatchObject({ plan: "essential", locked: [] });
     expect((await patch({ welcome: { ...DEFAULT_AUTOMATIONS.welcome, enabled: false } })).status).toBe(200);
-    expect((await patch({ birthday: { ...DEFAULT_AUTOMATIONS.birthday, enabled: false } })).body).toMatchObject({ error: { code: "PLAN_UPGRADE_REQUIRED" } });
+    expect((await patch({ birthday: { ...DEFAULT_AUTOMATIONS.birthday, enabled: true } })).status).toBe(200);
     await superDb.update(customers).set({ consentMarketingAt: new Date(), birthday: "2000-03-14", lastVisitAt: sql`now() - interval '40 days'` }).where(eq(customers.id, f.customerId));
-    expect((await runBirthdayForMerchant(f.merchantId, { month: 3, day: 14, leapYear: false })).cards).toBe(0);
-    expect((await runWinbackForMerchant(f.merchantId)).cards).toBe(0);
+    expect((await runBirthdayForMerchant(f.merchantId, { month: 3, day: 14, leapYear: false })).cards).toBe(1);
+    expect((await runWinbackForMerchant(f.merchantId)).cards).toBe(1);
   });
 
   it("bienvenue coupée : rien au dos de la carte ; texte personnalisé : rempli avec le prénom", async () => {

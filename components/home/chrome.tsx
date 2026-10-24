@@ -5,9 +5,12 @@ import type { ReactNode } from "react";
 import { ArrowRightIcon, TicketIcon } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { PRESSABLE } from "@/components/ui";
+import { TRIAL_DAYS } from "@/lib/billing/offer";
 import type { Translator } from "@/lib/i18n/translator";
 import { getT } from "@/lib/i18n/server";
 import { MobileMenu } from "./mobile-menu";
+
+const trial = { days: TRIAL_DAYS };
 
 function sections(t: Translator<"home">) {
   return [
@@ -82,8 +85,8 @@ export async function HomeHeader() {
             {t("nav.login")}
           </Link>
           <div className="hidden sm:block">
-            <CtaLink href="/dashboard" small>
-              {t("nav.try")}
+            <CtaLink href="/dashboard/inscription" small>
+              {t("nav.try", trial)}
             </CtaLink>
           </div>
           <MobileMenu links={links} labels={{ menu: t("nav.menu"), sections: t("nav.sections"), merchantArea: t("nav.merchantArea") }} />
@@ -96,6 +99,7 @@ export async function HomeHeader() {
 export async function HomeFooter() {
   const t = await getT("home");
   const legal = await getT("legal");
+  const help = await getT("help");
   const footerLinks = [
     { title: t("footer.colPage"), links: sections(t) },
     {
@@ -108,6 +112,8 @@ export async function HomeFooter() {
     {
       title: t("footer.colInfo"),
       links: [
+        { href: "/tarifs", label: t("pricingPage.meta") },
+        { href: "/aide", label: help("meta") },
         { href: "/mentions-legales", label: legal("nav.notice") },
         { href: "/conditions", label: legal("nav.terms") },
         { href: "/confidentialite", label: t("footer.privacy") },
@@ -126,8 +132,8 @@ export async function HomeFooter() {
               {t("footer.tagline2")}
             </p>
             <Link
-              href="/dashboard"
-              aria-label={t("footer.tryLabel")}
+              href="/dashboard/inscription"
+              aria-label={t("footer.tryLabel", trial)}
               className={`flex h-12 w-16 shrink-0 items-center justify-center rounded-xl bg-white text-black hover:bg-zinc-200 ${PRESSABLE}`}
             >
               <ArrowRightIcon className="size-6" />
@@ -151,8 +157,8 @@ export async function HomeFooter() {
           <div className="flex flex-col items-start gap-5">
             <Logo inverted />
             <p className="max-w-xs text-sm text-zinc-400">{t("footer.description")}</p>
-            <CtaLink href="/dashboard" onDark>
-              {t("nav.try")}
+            <CtaLink href="/dashboard/inscription" onDark>
+              {t("nav.try", trial)}
             </CtaLink>
             <LanguageSwitcher variant="dark" />
           </div>

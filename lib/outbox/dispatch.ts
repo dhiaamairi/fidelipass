@@ -2,7 +2,7 @@
 // différé (10 s, 1 min, 5 min, 30 min, 2 h, 12 h) ; au 8e échec, status failed.
 import { claimOutboxEvents, completeOutboxEvent, failOutboxEvent, type ClaimedOutboxEvent } from "@/lib/db/admin";
 import { logError } from "@/lib/log";
-import { reportError } from "@/lib/monitoring";
+import { reportError, reportMessage } from "@/lib/monitoring";
 import { maskPersonalData, safeErrorDetails } from "@/lib/privacy/redact";
 import { PermanentOutboxError } from "./errors";
 import { outboxHandlers, type OutboxHandlerContext, type OutboxHandlers } from "./handlers";
@@ -68,8 +68,10 @@ async function processEvent(handlers: OutboxHandlers, event: ClaimedOutboxEvent,
 }
 
 export async function dispatchOutbox(limit = 50, handlers: OutboxHandlers = outboxHandlers): Promise<DispatchReport> {
-  const events = await claimOutboxEvents(limit);
-  const report: DispatchReport = { claimed: events.length, done: 0, retried: 0, failed: 0 };
+  const { events, abandoned } = await claimOutboxEvents(limit, MAX_OUTBOX_ATTEMPTS);
+  // Interrompus à chaque essai (jamais passés par processEvent) : comptés et signalés comme échecs.
+  if (abandoned > 0) reportMessage("outbox_abandoned", {}, { count: abandoned });
+  const report: DispatchReport = { claimed: events.length, done: 0, retried: 0, failed: abandoned };
   const queue = [...events];
   const workers = Array.from({ length: Math.min(CONCURRENCY, queue.length) }, async () => {
     for (let event = queue.shift(); event; event = queue.shift()) await processEvent(handlers, event, report);

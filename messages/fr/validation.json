@@ -3,6 +3,11 @@
   "jsonObject": "Objet JSON attendu",
   "cardToken": "Jeton de carte invalide",
   "twoDecimals": "Deux décimales maximum",
+  "pointsPositive": "Indiquez un nombre de points supérieur à 0",
+  "welcomeBelowGoal": "Les tampons offerts à l'inscription doivent rester inférieurs à l'objectif de la carte",
+  "offerEndAfterStart": "La fin doit être après le début, et dans le futur",
+  "googleReviewUrl": "Collez un lien Google (https://g.page/… ou https://search.google.com/…)",
+  "notRetryable": "SMS et e-mails en échec ne se relancent pas : leur destinataire a été effacé",
   "slug": "Adresse de commerce invalide",
   "slugTaken": "Adresse déjà prise",
   "slugReserved": "Adresse réservée, choisissez-en une autre",
@@ -36,6 +41,9 @@
   "bannerTooSmall": "Bannière trop petite (750 × 246 px minimum)",
   "bannerTooBig": "Bannière trop grande (2400 × 800 px maximum)",
   "bannerRatio": "Bannière au format 3:1 attendue",
+  "backdropTooSmall": "Photo trop petite (540 × 810 px minimum)",
+  "backdropTooBig": "Photo trop grande (1600 × 2400 px maximum)",
+  "backdropRatio": "Photo au format portrait 2:3 attendue",
   "bannerMissing": "Bannière introuvable, envoyez-la à nouveau",
   "logoMissing": "Logo introuvable, envoyez-le à nouveau",
   "backdropMissing": "Photo de fond introuvable, envoyez-la à nouveau",
@@ -46,5 +54,7 @@
   "bonusEndAfterStart": "La fin doit suivre le début",
   "pushEndpoint": "Adresse de notification refusée",
   "email": "Adresse e-mail invalide",
-  "unsubscribeLink": "Lien de désinscription invalide"
+  "unsubscribeLink": "Lien de désinscription invalide",
+  "giftCode": "Code de carte cadeau invalide (10 lettres et chiffres)",
+  "giftAmount": "Montant entre 1 € et 1 000 €"
 }

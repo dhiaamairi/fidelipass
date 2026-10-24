@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
@@ -12,30 +13,37 @@ import {
   ExclamationTriangleIcon,
   ExitIcon,
   GearIcon,
+  GiftIcon,
   IdBadgeIcon,
   MegaphoneIcon,
   PeopleIcon,
   QrCodeIcon,
   ShieldIcon,
+  SparklesIcon,
   TabletIcon,
   TicketIcon,
 } from "@/components/icons";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { Button, EmptyState, PageSpinner, PRESSABLE } from "@/components/ui";
 import { api, ApiClientError, errorText } from "@/lib/client/api";
-import { isReadOnly, subscriptionLabel, type Account } from "@/lib/client/dashboard";
+import { formatDate, isReadOnly, subscriptionLabel, trialDaysLeft, type Account } from "@/lib/client/dashboard";
 import { supabaseBrowser } from "@/lib/client/supabase";
 import { useApiData } from "@/lib/client/use-api-data";
 import { useT } from "@/lib/i18n/client";
 import type { Locale } from "@/lib/i18n/config";
-import { CreateAccount } from "./create-account";
 import { DashboardContext } from "./dashboard-context";
+
+// Formulaire de création du commerce (aperçu de carte et modèles compris) : chargé seulement à la
+// première connexion, pas avec chaque page du tableau de bord.
+const CreateAccount = dynamic(() => import("./create-account").then((m) => m.CreateAccount), { loading: () => <PageSpinner /> });
 
 // Libellés précis plutôt qu'« Accueil » : on sait ce qu'on trouvera avant de cliquer.
 const NAV = [
   { href: "/dashboard", label: "nav.activity", Icon: ChartIcon },
   { href: "/dashboard/clients", label: "nav.customers", Icon: PeopleIcon },
   { href: "/dashboard/campagnes", label: "nav.campaigns", Icon: MegaphoneIcon },
+  { href: "/dashboard/offres", label: "nav.offers", Icon: SparklesIcon },
+  { href: "/dashboard/cartes-cadeaux", label: "nav.giftCards", Icon: GiftIcon },
   { href: "/dashboard/automatisations", label: "nav.automations", Icon: BoltIcon },
   { href: "/dashboard/historique", label: "nav.history", Icon: ClockIcon },
   { href: "/dashboard/alertes", label: "nav.alerts", Icon: ShieldIcon },
@@ -86,7 +94,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   }
 
   const data = account.data;
-  const readOnly = isReadOnly(data.subscription);
+  const readOnly = isReadOnly(data.subscription, data.trial) || data.suspended === true;
   const onAuthError = (error: unknown) => {
     if (error instanceof ApiClientError && error.status === 401) {
       account.reload();
@@ -98,13 +106,35 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   return (
     <DashboardContext value={{ account: data, readOnly, reloadAccount: account.reload, onAuthError }}>
       <div className="flex flex-1 flex-col md:flex-row">
-        <Navigation merchantName={data.merchant.name} slug={data.merchant.slug} footer={subscriptionLabel(data.subscription, common)} />
+        <Navigation merchantName={data.merchant.name} slug={data.merchant.slug} footer={subscriptionLabel(data.subscription, common, data.trial)} />
         <div className="flex min-w-0 flex-1 flex-col">
-          {readOnly && (
+          {data.suspended && (
+            <div className="bg-danger-soft px-4 py-3 text-sm text-danger print:hidden md:px-8">
+              {t("shell.suspended")}{" "}
+              <Link href="/aide#contact" className="font-semibold underline underline-offset-2">
+                {t("shell.contact")}
+              </Link>
+            </div>
+          )}
+          {readOnly && !data.suspended && (
             <div className="bg-warning-soft px-4 py-3 text-sm text-warning print:hidden md:px-8">
-              {data.subscription?.status === "paused" ? t("shell.readOnlyPaused") : t("shell.readOnlyCanceled")}{" "}
+              {data.trial?.expired
+                ? t("shell.trialEnded")
+                : data.subscription?.status === "paused"
+                  ? t("shell.readOnlyPaused")
+                  : t("shell.readOnlyCanceled")}{" "}
               <Link href="/dashboard/abonnement" className="font-semibold underline underline-offset-2">
-                {t("shell.reactivate")}
+                {data.trial?.expired ? t("shell.chooseOffer") : t("shell.reactivate")}
+              </Link>
+            </div>
+          )}
+          {data.trial && !data.trial.expired && (
+            <div
+              className={`px-4 py-3 text-sm print:hidden md:px-8 ${trialDaysLeft(data.trial) <= 3 ? "bg-warning-soft text-warning" : "bg-fill text-ink"}`}
+            >
+              {t("shell.trialLeft", { count: trialDaysLeft(data.trial), date: formatDate(data.trial.endsAt, t.locale) })}{" "}
+              <Link href="/dashboard/abonnement" className="font-semibold underline underline-offset-2">
+                {t("shell.chooseOffer")}
               </Link>
             </div>
           )}
@@ -180,6 +210,10 @@ function Navigation({ merchantName, slug, footer }: { merchantName: string; slug
           <QrCodeIcon className="size-5" />
           {t("shell.poster")}
         </Link>
+        <a href="/aide" target="_blank" rel="noreferrer" className={`flex h-10 items-center gap-2.5 rounded-xl px-3 text-sm text-muted hover:bg-fill hover:text-ink ${PRESSABLE}`}>
+          <ArrowUpRightIcon className="size-5" />
+          {t("shell.help")}
+        </a>
         <button type="button" onClick={signOut} className={`flex h-10 items-center gap-2.5 rounded-xl px-3 text-left text-sm text-muted hover:bg-fill hover:text-ink ${PRESSABLE}`}>
           <ExitIcon className="size-5" />
           {t("shell.signOut")}

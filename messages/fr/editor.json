@@ -2617,6 +2617,7 @@
   "options": {
     "title": "Options",
     "intro": "Activez seulement ce que vous voulez proposer. Tant qu'une option est coupée, rien ne change pour vos clients ni au comptoir.",
+    "proOnly": "Disponible avec l'offre Pro.",
     "referral": "Parrainage",
     "referralHint": "Vos clients partagent un lien ; au premier passage de l'ami, lui et le parrain reçoivent un bonus.",
     "amount": "Montant de l'achat au comptoir",

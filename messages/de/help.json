@@ -1,0 +1,67 @@
+{
+  "meta": "Hilfe",
+  "title": "Hilfe",
+  "subtitle": "Ihre Treuekarte starten, die Kasse einrichten und Ihren Kunden antworten.",
+  "nav": {
+    "label": "Hilfethemen",
+    "start": "Erste Schritte",
+    "counter": "Kasse",
+    "customers": "Ihre Kunden",
+    "login": "Anmeldung",
+    "contact": "Kontakt"
+  },
+  "start": {
+    "title": "In 5 Schritten starten",
+    "step": "Schritt {n}",
+    "s1": {
+      "title": "Konto erstellen",
+      "text": "Geben Sie Ihre E-Mail-Adresse ein: Sie erhalten alles, um sich ohne Passwort anzumelden. Ihr {days}-tägiger kostenloser Test beginnt, ohne Kreditkarte."
+    },
+    "s2": {
+      "title": "Karte vorbereiten",
+      "text": "Unter „Programm“: Vorlage, Farben, Logo, Prämie und Anzahl der Stempel. Sie können später alles ändern; bereits begonnene Karten behalten ihr Ziel."
+    },
+    "s3": {
+      "title": "Kasse verbinden",
+      "text": "Erstellen Sie unter „Geräte“ einen Verbindungscode. Öffnen Sie auf dem Tablet oder Telefon des Geschäfts die Seite Kasse und geben Sie diesen Code ein. Geben Sie unter „Team“ jedem Mitarbeitenden einen PIN-Code."
+    },
+    "s4": {
+      "title": "QR-Code aufhängen",
+      "text": "Drucken Sie das Plakat („QR-Plakat zum Drucken“) und stellen Sie es neben die Kasse: Ihre Kunden scannen es mit dem Telefon, um ihre Karte zu erstellen."
+    },
+    "s5": {
+      "title": "Den ersten Stempel vergeben",
+      "text": "Der Kunde zeigt seine Karte, der Mitarbeitende scannt sie an der Kasse, gibt seinen PIN ein und fügt den Stempel hinzu: Er erscheint sofort auf der Karte des Kunden."
+    }
+  },
+  "counter": {
+    "title": "Die Kasse einrichten",
+    "l1": "Fügen Sie die Kasse zum Startbildschirm hinzu: auf dem iPhone über Teilen und dann „Zum Home-Bildschirm“; auf Android über das Menü ⋮ und dann „App installieren“.",
+    "l2": "Erlauben Sie die Kamera, wenn der Browser fragt: Sie liest den QR-Code der Karten. Ein USB- oder Bluetooth-Scanner funktioniert ebenfalls.",
+    "l3": "Internetausfall: Die Stempel bleiben auf dem Gerät (höchstens 50) und werden automatisch gesendet, sobald das Netz zurück ist, ohne doppelt zu zählen. Prämien warten, bis die Verbindung wieder steht.",
+    "l4": "Versehentlich vergebener Stempel: Der Mitarbeitende storniert ihn an der Kasse innerhalb von 5 Minuten; danach korrigieren Sie ihn auf der Kundenseite.",
+    "l5": "Pro-Tarif: Die Schaltfläche „QR / NFC“ zeigt einen QR-Code, den der Kunde selbst scannt, oder bereitet einen NFC-Aufkleber für unter den Bildschirm vor (beschrieben mit einem Android-Tablet und Chrome).",
+    "l6": "Pro-Tarif: Die Schaltfläche „Geschenkkarte“ verkauft eine an der Kasse bezahlte Karte (der Kunde scannt den QR-Code, um sie auf seinem Handy zu behalten). Zum Einlösen scannen Sie ihren QR-Code oder tippen ihren Code ein und buchen dann den Betrag ab."
+  },
+  "customers": {
+    "title": "Ihren Kunden antworten",
+    "l1": "„Ich habe ein neues Telefon“: auf Ihrer Anmeldeseite „Ich habe schon eine Karte“; ein Code kommt per E-Mail (oder SMS) und die Karte kehrt mit allen Stempeln zurück.",
+    "l2": "„Ich möchte keine Angebote mehr“: Schalter „Angebote erhalten“ auf der Karte, jederzeit.",
+    "l3": "„Löschen Sie meine Daten“: Schaltfläche „Meine Daten löschen“ auf der Karte oder in Ihrem Dashboard (Kundenseite). Nicht eingelöste Stempel gehen dann verloren.",
+    "l4": "„Zum Wallet hinzufügen“: Die Schaltflächen Apple Wallet und Google Wallet erscheinen auf der Karte, wenn sie verfügbar sind; andernfalls lässt sich die Webkarte auf dem Startbildschirm installieren."
+  },
+  "login": {
+    "title": "Ich erhalte die Anmelde-E-Mail nicht",
+    "l1": "Sehen Sie im Spam-Ordner, unter Werbung oder Benachrichtigungen nach.",
+    "l2": "Prüfen Sie die eingegebene Adresse und fordern Sie dann eine neue E-Mail an: Jeder Link oder Code gilt nur einmal und für begrenzte Zeit.",
+    "l3": "Öffnen Sie den Link auf demselben Gerät und im selben Browser, in dem Sie ihn angefordert haben.",
+    "l4": "Immer noch nichts? Schreiben Sie uns (Bereich Kontakt)."
+  },
+  "contact": {
+    "title": "Kontakt",
+    "text": "Eine Frage, ein Problem oder eine Idee: Schreiben Sie uns an {email}. Wir antworten an Werktagen.",
+    "report": "Um einen rechtswidrigen Inhalt zu melden (Logo, Bild oder Text eines Geschäfts), schreiben Sie an dieselbe Adresse und nennen Sie die betroffene Seite."
+  },
+  "cta": "Kostenlosen Test starten",
+  "pricing": "Preise ansehen"
+}

@@ -20,6 +20,7 @@ import {
 import { haptic } from "@/lib/client/haptics";
 import { isNetworkError, OFFLINE_LIMIT, OfflineQueueFullError } from "@/lib/client/offline";
 import { useT } from "@/lib/i18n/client";
+import { CounterOffers } from "./counter-offers";
 import { NfcCardWriter } from "./nfc-card-writer";
 import { useIdempotencyKey } from "./use-idempotency-key";
 import { cardCache, type OfflineSync } from "./use-offline-sync";
@@ -371,6 +372,10 @@ export function CardPanel({
                   </Field>
                 )}
               </div>
+            )}
+
+            {!stale && (
+              <CounterOffers cardToken={cardToken} offers={card.offers ?? []} online={offline.online} onUsed={() => void reload()} onAuthError={onAuthError} />
             )}
 
             {card.recent.length > 0 && (

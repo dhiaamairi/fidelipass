@@ -3,6 +3,7 @@
 // INSERT transactions → solde (cache) → last_visit_at → outbox. Aucun appel externe ici.
 import { and, eq, isNull, sql } from "drizzle-orm";
 import { ApiError, validationKey } from "@/lib/api/errors";
+import { merchantPlanWithinTx, planHas } from "@/lib/billing/plans";
 import type { StaffCounterCtx } from "@/lib/api/handlers";
 import type { StaffRole } from "@/lib/auth/staff";
 import { isUniqueViolation } from "@/lib/db/errors";
@@ -188,6 +189,9 @@ export async function earnWithinTx(tx: Tx, actor: TransactionActor, input: EarnI
     { ...program, bonusRules: parseBonusRules(program.bonusRules) },
     { amount: input.amount, at: new Date(), timezone: program.timezone },
   );
+  // Points arrondis à l'entier inférieur : un petit achat (0,50 € à 1 point/€) ne donnerait rien
+  // mais consommerait le délai entre deux passages et la limite du jour.
+  if (delta <= 0) throw new ApiError(400, "AMOUNT_TOO_LOW");
   if (input.method !== "enroll") await assertEarnAllowed(tx, card.id, program);
   if (input.amount !== undefined && input.amount > HIGH_AMOUNT_ALERT) {
     await tx.insert(auditLogs).values({
@@ -278,7 +282,9 @@ async function grantReferralWithinTx(
     .select({ enabled: programs.referralEnabled, bonus: programs.referralBonus })
     .from(programs)
     .where(eq(programs.id, friendCard.programId));
-  const bonus = program?.enabled ? program.bonus : 0; // option coupée par le commerçant : rien
+  // Option coupée par le commerçant, ou parrainage hors de son offre (Pro) : rien. Le passage
+  // lui-même n'est jamais bloqué (règle 8), seul le bonus n'est pas donné.
+  const bonus = program?.enabled && planHas(await merchantPlanWithinTx(tx), "referral") ? program.bonus : 0;
   if (bonus <= 0) return null;
 
   const grant = (cardId: string, who: "friend" | "sponsor") =>

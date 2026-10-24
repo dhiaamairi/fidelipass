@@ -2,7 +2,7 @@
 import { sql } from "drizzle-orm";
 import { withMerchant } from "@/lib/db/tenant";
 import { logError } from "@/lib/log";
-import { findBalanceDiscrepancies } from "@/lib/loyalty/reconcile";
+import { findBalanceDiscrepancies, findGiftCardDiscrepancies } from "@/lib/loyalty/reconcile";
 import { reportMessage } from "@/lib/monitoring";
 import { eraseCustomer } from "@/lib/privacy/erase";
 
@@ -16,7 +16,15 @@ export async function reconcileMerchant(merchantId: string): Promise<number> {
       computed: d.computed,
     });
   }
-  return discrepancies.length;
+  const gifts = await findGiftCardDiscrepancies(merchantId);
+  for (const d of gifts) {
+    logError("balance_discrepancy", "solde de carte cadeau différent de la somme de son journal", { merchantId, giftCardId: d.giftCardId });
+    reportMessage("Écart de solde détecté", { event: "balance_discrepancy", merchantId, giftCardId: d.giftCardId }, {
+      balance: d.balanceCents,
+      computed: d.computedCents,
+    });
+  }
+  return discrepancies.length + gifts.length;
 }
 
 export const INACTIVITY_YEARS = 3;

@@ -11,6 +11,8 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { useLocale, useT } from "@/lib/i18n/client";
 import { isStandalone, resumeTokenFromHash } from "@/lib/client/card-app";
 import { CardApp } from "./card-app";
+import { CardConsent } from "./card-consent";
+import { CardOffers, CardReview } from "./card-offers";
 import { CardEmail } from "./card-email";
 import { CardReferral } from "./card-referral";
 import { NfcCheckin } from "./nfc-checkin";
@@ -148,7 +150,13 @@ export function CardView({ cardId }: { cardId: string }) {
 
       {card.referral && <CardReferral referral={card.referral} merchantName={card.merchant.name} type={card.program.type} />}
 
+      <CardOffers offers={card.offers} />
+
+      <CardReview review={card.review} merchantName={card.merchant.name} />
+
       {card.emailEnabled && <CardEmail initial={card.email} />}
+
+      <CardConsent initial={card.marketing} merchantName={card.merchant.name} />
 
       {card.lastMessage && (
         <Card>

@@ -51,7 +51,8 @@
     "s1": {
       "title": "1. Oggetto e accettazione",
       "p1": "Le presenti condizioni regolano l'accesso al servizio FidéliPass, pubblicato da {company} («FidéliPass», «noi»), da parte dei professionisti che lo usano per il proprio programma fedeltà («il Commerciante»), nonché l'uso delle carte fedeltà da parte dei clienti di queste attività («il Cliente»).",
-      "p2": "Il Commerciante accetta queste condizioni, e l'accordo sul trattamento dei dati che ne fa parte, spuntando la casella prevista alla creazione del proprio account; la versione accettata e la sua data vengono registrate. Gli articoli da 1 a 12 costituiscono un contratto tra professionisti; l'articolo 13 si rivolge ai Clienti."
+      "p2": "Il Commerciante accetta queste condizioni, e l'accordo sul trattamento dei dati che ne fa parte, spuntando la casella prevista alla creazione del proprio account; la versione accettata e la sua data vengono registrate. Gli articoli da 1 a 15 costituiscono un contratto tra professionisti; l'articolo 16 si rivolge ai Clienti.",
+      "p3": "Il Commerciante agisce per scopi professionali. Quando il contratto è concluso fuori dai locali commerciali (per esempio durante una visita nel suo negozio) con un professionista che impiega al massimo cinque dipendenti e il suo oggetto non rientra nel campo della sua attività principale, tale professionista dispone di un termine di recesso di 14 giorni (articolo L. 221-3 del Codice del consumo francese)."
     },
     "s2": {
       "title": "2. Il servizio",
@@ -65,15 +66,16 @@
     },
     "s4": {
       "title": "4. Prezzi, prova e pagamento",
-      "p1": "I prezzi in vigore sono indicati sul sito e nello spazio Abbonamento, in euro IVA esclusa. Una prova gratuita di 30 giorni è offerta una sola volta per attività. Durante una fase pilota gratuita annunciata per iscritto, non è dovuto alcun pagamento.",
+      "p1": "I prezzi in vigore sono indicati sul sito e nello spazio Abbonamento, in euro IVA esclusa. Una prova gratuita di {trialDays} giorni, senza carta di credito, inizia alla creazione dell'account; è offerta una sola volta per attività. Al termine della prova, se non è stato scelto alcun piano, la dashboard passa in sola lettura; il banco e le carte dei Clienti continuano a funzionare. Un piano scelto durante la prova viene fatturato solo a partire dalla sua fine. Durante una fase pilota gratuita annunciata per iscritto, non è dovuto alcun pagamento.",
       "p2": "L'abbonamento è mensile o annuale, pagabile in anticipo con carta o addebito diretto SEPA tramite il nostro fornitore di pagamento Stripe; FidéliPass non vede mai i dati della carta. Si rinnova automaticamente a ogni scadenza. Le fatture sono disponibili dallo spazio Abbonamento.",
-      "p3": "Ogni ritardo di pagamento comporta di diritto penali pari a tre volte il tasso di interesse legale francese e un'indennità forfettaria di 40 € per le spese di recupero (articolo L. 441-10 del Codice di commercio francese). In caso di mancato pagamento, la scrittura nella dashboard e le campagne sono sospese fino alla regolarizzazione; il banco e le carte dei Clienti continuano a funzionare."
+      "p3": "Ogni ritardo di pagamento comporta di diritto penali pari a tre volte il tasso di interesse legale francese e un'indennità forfettaria di 40 € per le spese di recupero (articolo L. 441-10 del Codice di commercio francese). In caso di mancato pagamento, la scrittura nella dashboard e le campagne sono sospese fino alla regolarizzazione; il banco e le carte dei Clienti continuano a funzionare.",
+      "p4": "Ogni modifica di prezzo è annunciata per e-mail o nella dashboard almeno 30 giorni prima di applicarsi, e vale solo per i periodi che iniziano dopo tale data. Il Commerciante che la rifiuta può disdire l'abbonamento prima che si applichi."
     },
     "s5": {
       "title": "5. Durata e recesso",
       "p1": "L'abbonamento è senza vincolo oltre il periodo in corso. Il Commerciante può disdirlo in qualsiasi momento dallo spazio Abbonamento: la disdetta ha effetto alla fine del periodo già pagato, senza rimborso del periodo iniziato.",
       "p2": "Possiamo sospendere o chiudere un account in caso di grave violazione di queste condizioni (frode, uso illecito, danno alla sicurezza del servizio), dopo una diffida rimasta senza effetto per 15 giorni, o immediatamente in caso di urgenza.",
-      "p3": "Prima della fine del contratto, il Commerciante può esportare l'elenco dei suoi clienti dalla dashboard. I dati vengono poi cancellati o anonimizzati alle condizioni dell'accordo sul trattamento dei dati."
+      "p3": "Reversibilità: per tutta la durata del contratto e fino a 30 giorni dopo la sua fine, il Commerciante può esportare gratuitamente i dati dei suoi clienti dalla dashboard, in un formato aperto e di uso comune (CSV). FidéliPass non addebita alcun costo di cambio di fornitore e risponde alle richieste ragionevoli di aiuto per questo cambio (regolamento (UE) 2023/2854 sui dati). I dati vengono poi cancellati o anonimizzati alle condizioni dell'accordo sul trattamento dei dati."
     },
     "s6": {
       "title": "6. Impegni del Commerciante",
@@ -82,7 +84,10 @@
       "l2": "rispettare le norme applicabili alla sua attività e al suo programma fedeltà, in particolare il diritto dei consumatori e la protezione dei dati;",
       "l3": "inviare offerte solo ai Clienti che le hanno accettate, e solo per la propria attività;",
       "l4": "informare i suoi Clienti sul programma e sui loro diritti, ad esempio con il poster fornito da FidéliPass e la pagina di iscrizione;",
-      "l5": "non pubblicare alcun contenuto illecito e disporre dei diritti sui nomi, loghi e immagini che aggiunge."
+      "l5": "non pubblicare alcun contenuto illecito e disporre dei diritti sui nomi, loghi e immagini che aggiunge;",
+      "l6": "inviare offerte commerciali solo ai Clienti che le hanno accettate in precedenza, rispettandone la revoca (articolo L. 34-5 del Codice francese delle poste e delle comunicazioni elettroniche), cosa che lo strumento applica per lui;",
+      "l7": "manlevare FidéliPass da qualsiasi reclamo dei suoi Clienti o di terzi relativo al suo programma, ai suoi premi o ai contenuti che pubblica.",
+      "l8": "onorare le carte regalo che vende fino alla loro data di scadenza, e informarne l'acquirente (validità, saldo non rimborsabile in contanti);"
     },
     "s7": {
       "title": "7. Dati personali",
@@ -108,14 +113,29 @@
       "p1": "Possiamo modificare queste condizioni. Il Commerciante viene avvisato via e-mail o nella dashboard almeno 30 giorni prima dell'entrata in vigore di una modifica importante; se la rifiuta, può disdire l'abbonamento prima di tale data. L'uso del servizio dopo tale data vale come accettazione."
     },
     "s12": {
-      "title": "12. Legge applicabile e controversie",
-      "p1": "Queste condizioni sono regolate dal diritto francese. In caso di controversia, le parti cercano prima una soluzione amichevole; in mancanza, la controversia è sottoposta ai tribunali competenti del luogo della sede dell'editore."
+      "title": "12. Contenuti pubblicati e segnalazioni",
+      "p1": "Il Commerciante è il solo responsabile dei contenuti che pubblica con il servizio (nome, logo, immagini, testi delle carte e dei messaggi). FidéliPass non li controlla prima della pubblicazione.",
+      "p2": "Chiunque può segnalare un contenuto che ritiene illecito a {email}, indicando l'indirizzo della pagina, il contenuto interessato e i motivi della segnalazione. FidéliPass tratta le segnalazioni con diligenza e può rimuovere o rendere inaccessibile un contenuto manifestamente illecito. Il Commerciante interessato è informato della decisione, dei suoi motivi e della possibilità di contestarla rispondendo alla stessa e-mail (regolamento (UE) 2022/2065 sui servizi digitali)."
     },
     "s13": {
-      "title": "13. Per i Clienti delle attività",
+      "title": "13. Riservatezza",
+      "p1": "Ciascuna parte mantiene riservate le informazioni non pubbliche dell'altra ricevute nell'ambito del contratto (dati di attività, condizioni particolari, elementi tecnici) e le usa solo per eseguirlo, per tutta la sua durata e per tre anni dopo la sua fine, salvo obbligo di legge o decisione giudiziaria."
+    },
+    "s14": {
+      "title": "14. Forza maggiore",
+      "p1": "Nessuna parte è responsabile di un inadempimento causato da un evento di forza maggiore ai sensi dell'articolo 1218 del Codice civile francese (in particolare guasto generale delle reti o di un fornitore essenziale, catastrofe, decisione delle autorità). Se l'impedimento dura più di 30 giorni, ciascuna parte può risolvere il contratto senza indennizzo."
+    },
+    "s15": {
+      "title": "15. Legge applicabile e controversie",
+      "p1": "Queste condizioni sono regolate dal diritto francese. In caso di controversia, le parti cercano prima una soluzione amichevole; in mancanza, la controversia è sottoposta ai tribunali competenti del luogo della sede dell'editore."
+    },
+    "s16": {
+      "title": "16. Per i Clienti delle attività",
       "p1": "La carta fedeltà è gratuita. Il programma (numero di timbri o di punti, premi, bonus, presentazione di amici) è definito dall'attività, che è l'unica a concedere i premi; FidéliPass fornisce solo lo strumento.",
       "p2": "Timbri, punti e premi non hanno valore monetario: non possono essere convertiti in denaro, ceduti né usati in un'altra attività. L'attività può modificare o interrompere il proprio programma; una carta in corso mantiene l'obiettivo fissato alla sua creazione. Un uso fraudolento può comportare l'annullamento dei timbri interessati.",
-      "p3": "Puoi eliminare i tuoi dati in qualsiasi momento dalla tua carta («Elimina i miei dati»); i timbri non utilizzati vanno allora persi. I tuoi dati sono trattati come descritto nell'informativa sulla privacy."
+      "p3": "Puoi eliminare i tuoi dati in qualsiasi momento dalla tua carta («Elimina i miei dati»); i timbri non utilizzati vanno allora persi. I tuoi dati sono trattati come descritto nell'informativa sulla privacy.",
+      "p4": "Se hai meno di 15 anni, accetta le offerte dell'attività solo con il consenso di un genitore.",
+      "p5": "Le carte regalo sono vendute e onorate dall'attività, che ne incassa il prezzo. Una carta regalo si spende in una o più volte presso quell'attività fino alla data indicata sulla sua pagina; il saldo non è rimborsabile in contanti e quanto resta a quella data va perso. Non è legata a nessuna persona: chiunque abbia il suo codice può usarla, quindi custodiscila come denaro contante."
     }
   },
   "privacy": {
@@ -146,7 +166,7 @@
       "title": "Clienti delle attività: perché e su quale base",
       "l1": "Gestire la tua carta, aggiungere i tuoi timbri e darti i tuoi premi: esecuzione del programma fedeltà a cui hai aderito.",
       "l2": "Inviarti i messaggi legati alla tua carta (premio disponibile, codice per ritrovarla): esecuzione del programma.",
-      "l3": "Inviarti offerte, promemoria o un messaggio di compleanno: il tuo consenso, che puoi revocare in qualsiasi momento.",
+      "l3": "Inviarti offerte, promemoria o un messaggio di compleanno: il tuo consenso, che puoi revocare in qualsiasi momento. Se hai meno di 15 anni, questo consenso deve essere dato insieme a uno dei tuoi genitori.",
       "l4": "Prevenire le frodi e proteggere il servizio: legittimo interesse dell'attività e di FidéliPass.",
       "l5": "Fornire all'attività statistiche sul suo programma (passaggi, fatturato, tasso di ritorno): legittimo interesse dell'attività."
     },
@@ -184,7 +204,7 @@
     },
     "s10": {
       "title": "I tuoi diritti",
-      "p1": "Hai diritto di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità dei tuoi dati, e puoi revocare in qualsiasi momento il consenso alle offerte. Dalla tua carta, «Elimina i miei dati» cancella subito la tua identità.",
+      "p1": "Hai diritto di accesso, rettifica, cancellazione, limitazione, opposizione e portabilità dei tuoi dati. Dalla tua carta, l'interruttore «Ricevi le offerte» revoca il consenso alle offerte con un gesto, con la stessa semplicità con cui l'hai dato, e «Elimina i miei dati» cancella subito la tua identità.",
       "p2": "Per esercitare i tuoi diritti, rivolgiti all'attività presso cui hai la carta, oppure scrivici a {email}: inoltreremo la tua richiesta all'attività e la aiuteremo a risponderti entro un mese.",
       "p3": "Se ritieni che i tuoi diritti non siano rispettati, puoi presentare un reclamo alla CNIL (www.cnil.fr) o all'autorità di protezione dei dati del tuo paese."
     },

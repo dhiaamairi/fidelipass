@@ -14,7 +14,7 @@ le schéma mais pas à coder maintenant.
 
 | Acteur | Comment il s'authentifie | Durée | Accès |
 | --- | --- | --- | --- |
-| Patron | Supabase Auth, lien magique, cookie de session | 30 jours | `/api/v1/dashboard/*` |
+| Patron | Supabase Auth sans mot de passe : code à 6 chiffres ou lien reçus par email (`signInWithOtp`), cookie de session | 30 jours | `/api/v1/dashboard/*` |
 | Appareil comptoir | `Authorization: Bearer <device_token>` (32 octets aléatoires, base64url) remis à l'activation ; stocké en base sous forme de SHA-256 | Jusqu'à révocation | `/api/v1/counter/*` |
 | Employé | `X-Staff-Session: <token>` obtenu par PIN, en plus du jeton d'appareil | 8 h | `/api/v1/counter/*` |
 | Client final | Cookie `fp_customer` (JWT HS256 signé avec `CUSTOMER_COOKIE_SECRET`, contient `customerId` et `merchantId`), `httpOnly`, `Secure`, `SameSite=Lax`, 1 an. Code SMS si cookie absent | 1 an | `/api/v1/public/*`, `/c/*` |
@@ -73,8 +73,10 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | `findCardByAppleSerial(serial)` | `{ cardId, merchantId }` | web service Apple (routes avec jeton `ApplePass`) |
 | `listUpdatedSerialsForDevice(deviceLibraryId, since)` | `{ serialNumbers, lastUpdated }` | web service Apple, liste des cartes modifiées (Apple n'envoie pas de jeton et un iPhone peut porter les cartes de plusieurs commerces ; la route vérifie elle-même que `passTypeId` = `APPLE_PASS_TYPE_ID`) |
 | `listMerchantIds()` | `merchantId[]` | tâches planifiées (une boucle `withMerchant` par commerce) |
-| `claimOutboxEvents(limit)`, `completeOutboxEvent(id)`, `failOutboxEvent(id, error)` | lignes de l'outbox | `dispatchOutbox` (§7.2) |
+| `claimOutboxEvents(limit, maxAttempts)` (abandonne aussi les événements interrompus à chaque essai), `completeOutboxEvent(id)`, `failOutboxEvent(id, error)` | lignes de l'outbox | `dispatchOutbox` (§7.2) |
 | `purgeTechnical()` | nombre de lignes supprimées par table | tâche `purge-technical` (§11) |
+| `adminMerchantSummaries()` | par commerce : nom, slug, e-mail du patron, dates (inscription, fin d'essai, blocage), abonnement, **nombres** de clients et de passages, dernière activité — aucune donnée de client | espace administrateur `/admin` (accord du 2026-10-24) |
+| `adminOutboxHealth(limit)` | événements en échec (id, commerce, type, essais, erreur masquée — jamais le contenu) et nombre d'événements en retard | espace administrateur `/admin` |
 
 ---
 
@@ -123,6 +125,11 @@ Connexion `DATABASE_URL_ADMIN` (rôle BYPASSRLS). Aucune logique métier. Toute 
 | PUSH_UNAVAILABLE | 503 | Abonnement aux notifications web alors que les clés VAPID ne sont pas configurées |
 | BILLING_UNAVAILABLE | 503 | Checkout ou portail Stripe demandé sans Stripe configuré (signalé à Sentry en production) |
 | MEDIA_NOT_FOUND | 404 | Image (logo, bannière) inconnue ou d'un autre commerce ; image Wallet d'un commerce sans programme actif ou sans logo |
+| GIFT_CARD_NOT_FOUND | 404 | Code de carte cadeau inconnu **ou d'un autre commerce** (comptoir, page publique, tableau de bord) |
+| GIFT_CARDS_DISABLED | 409 | Vente d'une carte cadeau alors que le commerçant a coupé la vente |
+| GIFT_CARD_EXPIRED / GIFT_CARD_CANCELED | 409 | Débit d'une carte cadeau arrivée à sa fin, ou annulée |
+| GIFT_CARD_BALANCE_TOO_LOW | 409 | Débit supérieur au solde de la carte cadeau |
+| GIFT_CARD_IN_USE | 409 | Annulation d'une vente de carte cadeau dont une partie est déjà dépensée |
 | INTERNAL_ERROR | 500 | Erreur inattendue |
 
 Note : le dossier initial prévoyait `CARD_OTHER_MERCHANT` ; on renvoie volontairement
@@ -286,6 +293,11 @@ Précisions d'implémentation (étape 5) :
 | POST | `/api/v1/counter/requests/{id}/confirm` | oui | `{ amount? }` : validation = `earn` avec la méthode de la demande (`counter_qr` ou `nfc`), dans la même transaction que la demande |
 | POST | `/api/v1/counter/requests/{id}/reject` | oui | refus (rejouable) |
 | POST | `/api/v1/counter/sync` | oui | `{ operations: [{ idempotencyKey, cardToken, amount?, method }] }` (1 à 50) : opérations faites hors ligne ; pas d'`Idempotency-Key` d'en-tête, chaque opération porte la sienne |
+| GET | `/api/v1/counter/gift-cards` | oui | `{ sell, redeemable, presets, validityMonths }` : vente proposée (réglage + offre Pro), saisie d'un code tant qu'une carte vendue peut servir |
+| POST | `/api/v1/counter/gift-cards` | oui | `{ amountCents }` (100 à 100 000) : vente d'une carte cadeau payée en caisse → `{ giftCard, path, url, replay }` (201, 200 au rejeu) |
+| GET | `/api/v1/counter/gift-cards/{code}` | oui | fiche : solde, montant vendu, fin de validité, état (`active`, `empty`, `expired`, `canceled`), 10 dernières opérations |
+| POST | `/api/v1/counter/gift-cards/{code}/redeem` | oui | `{ amountCents }` ≤ solde : débit → `{ operationId, giftCard, replay }` |
+| POST | `/api/v1/counter/gift-cards/{code}/void` | oui | `{ operationId }` : annulation d'une vente ou d'un débit (§6.4, cartes cadeaux) |
 
 QR du comptoir et demandes de tampon (`lib/counter/qr.ts`, `lib/counter/checkin.ts`) :
 - Jeton `<storeId>.<créneau>.<signature>` : créneau = `floor(epoch / 30 s)`, signature HMAC-SHA256
@@ -391,6 +403,7 @@ commerce) :
 | POST | `/api/v1/public/email/unsubscribe` | `{ token }` (lien en bas des e-mails, page `/desinscription#t=…`), 30/h par IP : `email_opt_out_at = now()` ; jeton invalide → 400 |
 | POST | `/api/v1/public/checkin` | `{ token }` (QR du comptoir scanné) ou `{ nfc }` (présentoir NFC touché), cookie obligatoire, 20/min par IP → demande de tampon en attente |
 | GET | `/api/v1/public/checkin/{id}` | suivi par le client : `pending`, `confirmed` (nouveau solde, tampons ajoutés), `rejected`, `expired` |
+| GET | `/api/v1/public/gift-cards/{slug}/{code}` | page `/g/{slug}/{code}` d'une carte cadeau, sans cookie, 30/min par IP : nom, logo et couleurs du commerce, solde, montant vendu, fin de validité, état ; rien de personnel. Commerce résolu par `findMerchantBySlug` ; code inconnu sous ce commerce → 404 `GIFT_CARD_NOT_FOUND` |
 
 ### 6.3 Web service Apple (imposé, chemins exacts)
 Base déclarée dans la carte : `webServiceURL = ${APP_URL}/api/wallet/apple`.
@@ -432,11 +445,14 @@ Précisions d'implémentation (étape 6) :
 | GET | `/api/v1/dashboard/transactions?store=&staff=&type=&cursor=&limit=` | owner, manager — historique de toutes les opérations |
 | GET/PATCH | `/api/v1/dashboard/automations` | lecture owner/manager, écriture owner — messages automatiques (voir ci-dessous) |
 | GET | `/api/v1/dashboard/alerts` | owner, manager — alertes de sécurité des 7 derniers jours (offre Pro) |
+| GET/PUT/PATCH | `/api/v1/dashboard/gift-cards` | lecture owner/manager, écriture owner — cartes cadeaux (voir ci-dessous) |
 | PATCH | `/api/v1/dashboard/account` | owner — `{ name?, ownerEmail? }` (infos du commerce) |
 | POST | `/api/v1/dashboard/billing/checkout` | owner |
 | POST | `/api/v1/dashboard/billing/portal` | owner |
-| GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent, `acceptTerms: true` obligatoire) ; GET : commerce, abonnement, offre en vigueur (`plan`, `features`, `staffLimit`), services de la plateforme branchés sur ce serveur (`integrations` : `apple_wallet`, `google_wallet`, `scheduler`, `email`, `sms`, `payments`, booléens tirés de la seule présence des variables d'environnement, jamais leur valeur) |
-| GET | `/auth/callback?code=` | retour du lien magique : session Supabase posée, redirection fixe vers `/dashboard` |
+| GET/POST | `/api/v1/dashboard/account` | POST : création du compte (session Supabase sans commerce, idempotent, `acceptTerms: true` obligatoire, `kind` facultatif = type de commerce, voir ci-dessous) ; GET : commerce, abonnement, offre en vigueur (`plan`, `features`, `staffLimit`), services de la plateforme branchés sur ce serveur (`integrations` : `apple_wallet`, `google_wallet`, `scheduler`, `email`, `sms`, `payments`, booléens tirés de la seule présence des variables d'environnement, jamais leur valeur) |
+| GET | `/api/v1/dashboard/account/slug?value=` | session Supabase (même sans commerce) — `{ slug, available, reason: invalid | reserved | taken | null, suggestion }`, vérification pendant la saisie ; 120 par 10 min et par compte (`rate_limits`) |
+| GET | `/auth/confirm?token_hash=&type=email` | lien de l'email de connexion (modèle `docs/supabase/email-connexion.html`) : vérifié par le serveur (`verifyOtp`), il marche dans n'importe quel navigateur ; session posée, redirection fixe vers `/dashboard` (sinon `/dashboard/connexion?erreur=lien`) |
+| GET | `/auth/callback?code=` | ancien lien magique (PKCE, modèle d'email par défaut) : ne marche que dans le navigateur de la demande ; gardé tant que le modèle n'est pas changé |
 
 Règles complémentaires :
 - **Précisions d'implémentation (étape 8).** Le tableau de bord n'exige pas `Idempotency-Key` ; si
@@ -454,13 +470,55 @@ Règles complémentaires :
   nombre, rien de personnel). « Revenus » : cartes livrées avec un `earn` non annulé dans les 7 jours
   suivant la livraison (calculé à la lecture). Abonnement suspendu ou résilié : 402 (écriture
   bloquée), et les relances automatiques ne partent pas non plus (règle 8).
-- **Offres (`lib/billing/plans.ts`).** Essentiel : carte, comptoir, affiche, éditeur, règles bonus,
-  messages de bienvenue et de récompense, statistiques et historique, **3 employés actifs**
+- **Offres (`lib/billing/plans.ts`, rééquilibrées le 2026-10-24).** Essentiel : carte, comptoir,
+  affiche, éditeur, règles bonus, **tous les messages automatiques** (`automations` : bienvenue,
+  presque là, récompense, anniversaire, relance), statistiques et historique, **3 employés actifs**
   (création ou réactivation au-delà → 403 `PLAN_LIMIT_REACHED`, vérifié sous le verrou des
-  employés). Pro : en plus `campaigns`, `segments`, `automations` (« presque là », anniversaire,
-  relance), `alerts`, employés illimités ; refus → 403 `PLAN_UPGRADE_REQUIRED`. L'offre choisie
-  s'applique aussi pendant l'essai ; **sans abonnement** (Checkout pas encore fait) : offre Pro.
-  Le comptoir et les cartes ne dépendent jamais de l'offre (règle 8).
+  employés). Pro : en plus `campaigns`, `segments`, `alerts`, `counter_qr`, `referral`
+  (parrainage), `revenue` (montant au comptoir pour les tampons, CA et panier moyen ; `revenue: null`
+  sinon), `reviews` (avis Google), `offers` (offres limitées), `gift_cards` (vente de cartes
+  cadeaux), employés illimités ; refus →
+  403 `PLAN_UPGRADE_REQUIRED`. Couper une option Pro reste toujours possible. L'offre choisie
+  s'applique aussi pendant l'essai ; **sans abonnement** : offre Pro jusqu'à `trial_ends_at`.
+  Le comptoir et les cartes ne dépendent jamais de l'offre (règle 8) : hors Pro, le parrainage n'est
+  simplement plus accordé, une offre limitée déjà créée reste utilisable jusqu'à sa fin, et une
+  carte cadeau déjà vendue jusqu'à sa date de fin.
+- **Avis Google (`lib/dashboard/reviews.ts`, Pro).** `GET/PUT /api/v1/dashboard/reviews` `{ url | null }` :
+  lien `https` d'un domaine Google uniquement (affiché sur les cartes). Sur la carte web, bouton
+  « Laisser un avis » après 2 passages (hors bienvenue et parrainage). Aucun message envoyé : rien à
+  voir avec la prospection, pas de consentement à demander.
+- **Offres limitées (`lib/loyalty/offers.ts`, Pro).** Tables `offers` et `offer_uses` (RLS ;
+  `offer_uses` sans UPDATE ni DELETE pour le rôle applicatif). `GET/POST/PATCH /api/v1/dashboard/offers`
+  (création Pro, 366 jours au plus, arrêt toujours permis) ; `POST /api/v1/counter/offers/use`
+  `{ cardToken, offerId }` avec Idempotency-Key, carte verrouillée (`FOR UPDATE`) : 409
+  `OFFER_NOT_AVAILABLE` (hors période, arrêtée, autre commerce) ou `OFFER_ALREADY_USED` (usage
+  unique). Offres en cours sur la fiche du comptoir et la carte web, avec « déjà utilisée ».
+- **Cartes cadeaux (`lib/loyalty/gift-cards.ts`, Pro, décision du 2026-10-22).** Vendues au comptoir,
+  payées en caisse (FidéliPass n'encaisse rien), jamais hors ligne, dépensées en une ou plusieurs fois.
+  Anonymes : le code (10 caractères parmi `ABCDEFGHJKMNPQRSTUVWXYZ23456789`, environ 49 bits, unique
+  dans le commerce, `lib/loyalty/gift-code.ts`) est leur seul secret ; QR `fg:<code>` à présenter,
+  page `/g/{slug}/{code}` (slug `g` réservé). Réglages sur `merchants` : `gift_cards_enabled` (défaut
+  **false**), `gift_card_validity_months` (3 à 36, défaut 12), `gift_card_presets` (1 à 6 montants en
+  centimes, défaut 20, 30, 50 €). Montants en centimes entiers, 1 € à 1 000 €. Fin de validité : début
+  du jour qui suit, N mois après la vente, dans le fuseau du commerce (affichée « jusqu'au … inclus »).
+  Tables `gift_cards` (`balance_cents` = cache, `CHECK 0 ≤ balance ≤ initial`, statut `active` /
+  `canceled`) et `gift_card_operations` (journal : `sell` +, `redeem` −, `void` = opposé de la ligne
+  annulée, `voids_operation_id` unique), RLS ; le rôle applicatif n'a ni UPDATE ni DELETE sur le
+  journal. Chaque écriture du comptoir : Idempotency-Key unique par commerce (rejeu = même réponse,
+  `replay: true` ; deux envois simultanés : la contrainte unique tranche), carte cadeau verrouillée
+  (`FOR UPDATE`), puis solde **recalculé** depuis le journal dans la même transaction. Débit refusé :
+  carte annulée (409 `GIFT_CARD_CANCELED`), arrivée à sa fin (`GIFT_CARD_EXPIRED`), montant > solde
+  (`GIFT_CARD_BALANCE_TOO_LOW`). Annulation au comptoir, mêmes règles que §5.3 (employé : la sienne,
+  5 minutes ; manager et patron : toutes) ; une vente ne s'annule que si rien n'est dépensé
+  (`GIFT_CARD_IN_USE`) et annule alors la carte ; audit `gift_card.void`. Vendre exige l'offre Pro
+  (403 `PLAN_UPGRADE_REQUIRED`) et la vente activée (409 `GIFT_CARDS_DISABLED`) ; une carte déjà
+  vendue reste **toujours** utilisable, hors Pro et vente coupée comprises (règle 8). Tableau de bord :
+  `GET` réglages, `allowed`, totaux (`count`, `soldCents` et `redeemedCents` hors lignes annulées,
+  `outstandingCents` = solde des cartes valables, `expiredCents` = solde des cartes arrivées à leur
+  fin) et 50 dernières cartes ; `PUT { enabled, validityMonths, presets }` (activer : Pro ; audit
+  `gift_cards.settings`) ; `PATCH { id, canceled: true }` (carte perdue ou volée, permis abonnement
+  inactif ; audit `gift_card.cancel`). Contrôle des soldes : `findGiftCardDiscrepancies`
+  (db/schema.sql §5), dans `balance-reconcile` et `npm run db:reconcile`.
 - **Groupes de clients.** Mêmes définitions que les campagnes, plus `lapsed` (absent depuis 60 j).
   Dans la liste des clients, le groupe ne demande pas l'accord marketing (c'est une liste, pas un
   envoi) ; la recherche porte toujours sur tous les clients.
@@ -529,6 +587,12 @@ Règles complémentaires :
   cochée par défaut) : sinon 400 `INVALID_INPUT` sur `acceptTerms`. `merchants.terms_accepted_at` et
   `terms_version` (`TERMS_VERSION`, `lib/legal/entity.ts`) gardent la preuve de l'acceptation. Les
   adresses des pages légales (`lib/legal/documents.ts`) sont réservées, comme les préfixes de langue.
+  Adresse demandée invalide après nettoyage (`slugify`, `lib/slug.ts`) → 400 sur `slug`. Adresse
+  tirée du nom et déjà prise : suffixe `-2` à `-9`, puis 4 caractères aléatoires (48 caractères
+  au plus). `kind` (`lib/dashboard/business-kinds.ts` : barbier, coiffure, beauté, café,
+  boulangerie, snack, pizzeria, restaurant, boutique, autre) donne à `programs.design` le modèle
+  de carte du métier ; sans type ou « autre », design par défaut (`{}`). La récompense et le
+  nombre de tampons proposés pour chaque type sont pré-remplis par le formulaire, pas par le serveur.
 
 ### 6.5 Interne
 | Méthode | Route | Rôle |
@@ -734,7 +798,7 @@ Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.
 - Produits : `essential` (29 €/mois, 288 €/an HT), `pro` (49 €/mois, 468 €/an HT). Prix lus depuis
   les variables `STRIPE_PRICE_*`.
 - Checkout : `mode: subscription`, `payment_method_collection: 'if_required'`,
-  `subscription_data: { trial_period_days: 30, trial_settings: { end_behavior: {
+  `subscription_data: { trial_period_days: TRIAL_DAYS (15), trial_settings: { end_behavior: {
   missing_payment_method: 'pause' } }, metadata: { merchant_id } }`, et `metadata.merchant_id`
   sur la session aussi. Attention : le `metadata` de la session Checkout **n'est pas recopié**
   sur l'abonnement ; seul `subscription_data.metadata` arrive dans les événements
@@ -749,11 +813,18 @@ Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.
   `customer.subscription.trial_will_end` (outbox email à `merchants.owner_email`).
 - Statuts Stripe → `sub_status` : `incomplete` → `past_due`, `unpaid` → `paused`,
   `incomplete_expired` → `canceled`. Fin de période lue sur la ligne d'abonnement (API Stripe récente).
-- Essai de 30 jours offert une seule fois (pas d'essai si le commerce a déjà eu un abonnement).
+- Essai de 15 jours (`TRIAL_DAYS` dans `lib/billing/offer.ts`, décision du 2026-10-24 : pas plus),
+  **commencé à l'inscription** : `merchants.trial_ends_at` (défaut base `now() + 15 days`, prolongeable
+  à la main pour un commerce du pilote, docs/RUNBOOK.md §9). Une offre choisie pendant l'essai le
+  termine à la même date (`subscription_data.trial_end`, s'il reste au moins 48 h, minimum Stripe) ;
+  sinon, ou si le commerce a déjà eu un abonnement, le premier paiement a lieu tout de suite. Les
+  textes affichés reçoivent la durée en variable (`{days}`, `{trialDays}` dans les conditions).
 - Webhook : marquage `processed_webhooks` et traitement dans la **même transaction** ; événement d'un
   client Stripe inconnu ou non géré → ignoré (200), pour que Stripe ne réessaie pas indéfiniment.
 - Emails au patron : Brevo `POST /v3/smtp/email` (`EMAIL_PROVIDER_API_KEY`, expéditeur `EMAIL_FROM`).
-- Commerce **sans abonnement** (Checkout pas encore fait) : écritures autorisées (à confirmer).
+- Commerce **sans abonnement** (Checkout pas encore fait) : tout est permis jusqu'à `trial_ends_at` ;
+  ensuite dashboard en lecture seule (402 `TRIAL_EXPIRED`) et relances arrêtées, comme `paused`.
+  `GET /dashboard/account` renvoie `trial: { endsAt, expired }` (null dès qu'un abonnement existe).
 - Écritures toujours permises même `paused|canceled` : facturation (pour régulariser) et
   suppression d'un client (obligation RGPD).
 - Droits : `trialing|active|past_due` → tout ; `paused|canceled` → dashboard en lecture seule,
@@ -810,6 +881,7 @@ RETURNING count`). Le téléphone et l'IP n'apparaissent jamais en clair dans le
 | `card-push:ip:<h(ip)>` | 30 / minute (abonnement et désabonnement aux notifications web) |
 | `customer-email:ip:<h(ip)>` | 20 / heure (adresse donnée ou retirée depuis la carte) |
 | `email-unsubscribe:ip:<h(ip)>` | 30 / heure |
+| `gift-card:ip:<h(ip)>` | 30 / minute (page publique d'une carte cadeau) |
 | `card-resume:ip:<h(ip)>` | 30 / minute (jeton de reprise) ; 20 / minute pour l'échange contre le cookie |
 | PIN | 5 échecs → `devices.locked_until` +15 min |
 
@@ -850,3 +922,24 @@ cartes NFC lues par la tablette sont faits), segments RFM (les groupes
 simples, les règles bonus par jour et heure, le QR du comptoir et le mode hors ligne sont faits), multi-boutiques avancé et rôle manager complet,
 intégrations caisse, WhatsApp, assistant de suggestions, langues autres que le français.
 Le schéma les prévoit déjà (tables `checkin_requests`, colonnes `nfc_*`, `feature_flags`).
+
+---
+
+## Espace administrateur de la plateforme (`/admin`, ajouté le 2026-10-24)
+
+- Accès : session Supabase (même lien magique que les patrons) **et** adresse e-mail listée dans
+  `ADMIN_EMAILS` (variable d'environnement, séparées par des virgules, casse ignorée). Sinon 401 ou
+  403. Enveloppe `adminHandler` (`lib/api/handlers.ts`), 120 requêtes par minute. Page jamais indexée.
+- `GET /api/v1/admin/overview` : totaux (commerces, en essai, essai fini sans offre, abonnés,
+  bloqués, revenu mensuel HT des abonnements actifs ou en retard, clients, passages sur 30 jours),
+  un résumé chiffré par commerce, l'état des services (`integrationStatus`) et l'outbox en échec.
+  Aucune donnée de client : FidéliPass est sous-traitant pour ces données.
+- `PATCH /api/v1/admin/merchants` `{ id, trialEndsAt?, suspended? }` : fin d'essai, blocage
+  (`merchants.suspended_at`, migration 0018). Bloqué : écritures du tableau de bord refusées
+  (403 `ACCOUNT_SUSPENDED`, sauf facturation, RGPD et sécurité comme pour un impayé), relances
+  arrêtées, bandeau dans le tableau de bord ; **comptoir et cartes intacts** (règle 8).
+- `POST /api/v1/admin/outbox/retry` `{ id, merchantId }` : remet un événement en échec en attente
+  (pas `sms.send` ni `email.send`, dont le destinataire a été effacé).
+- Chaque action passe par `withMerchant(commerce visé)` et s'inscrit dans `audit_logs` de ce
+  commerce avec l'acteur `admin:<id utilisateur>`.
+

@@ -2,6 +2,7 @@
   "INVALID_INPUT": "Dati non validi",
   "IDEMPOTENCY_KEY_REQUIRED": "Intestazione Idempotency-Key (UUID) mancante o non valida",
   "AMOUNT_REQUIRED": "Importo obbligatorio per questo programma",
+  "AMOUNT_TOO_LOW": "Importo troppo basso: non dà alcun punto",
   "UNAUTHENTICATED": "Accesso richiesto",
   "ACCOUNT_SETUP_REQUIRED": "Crea la tua attività per continuare",
   "DEVICE_UNKNOWN": "Dispositivo sconosciuto",
@@ -10,6 +11,12 @@
   "INVALID_PIN": "PIN errato",
   "DEVICE_LOCKED": "Troppi tentativi: dispositivo bloccato per qualche minuto",
   "SUBSCRIPTION_INACTIVE": "Abbonamento non attivo: dashboard in sola lettura",
+  "TRIAL_EXPIRED": "Prova gratuita terminata: scegli un piano per modificare la dashboard",
+  "SUBSCRIPTION_ACTIVE": "Un abbonamento è già attivo: cambia piano con « Gestisci il mio abbonamento »",
+  "OFFER_NOT_AVAILABLE": "Questa offerta non è più in corso",
+  "OFFER_ALREADY_USED": "Offerta già usata da questo cliente",
+  "ACCOUNT_SUSPENDED": "Account sospeso: contatta FidéliPass",
+  "EVENT_NOT_FOUND": "Evento non trovato o già rilanciato",
   "FORBIDDEN": "Azione riservata al titolare o al responsabile",
   "PIN_ALREADY_USED": "Questo PIN è già usato da un altro dipendente",
   "MERCHANT_NOT_FOUND": "Attività non trovata",
@@ -40,5 +47,11 @@
   "CHECKIN_TOO_SOON": "Visita già registrata pochi secondi fa: riprova tra un attimo",
   "REQUEST_NOT_FOUND": "Richiesta non trovata",
   "REQUEST_NOT_PENDING": "Richiesta già gestita",
-  "REQUEST_EXPIRED": "Richiesta scaduta: il cliente deve scansionare di nuovo il QR code"
+  "REQUEST_EXPIRED": "Richiesta scaduta: il cliente deve scansionare di nuovo il QR code",
+  "GIFT_CARD_NOT_FOUND": "Carta regalo sconosciuta",
+  "GIFT_CARDS_DISABLED": "Vendita di carte regalo disattivata: attivala nella dashboard",
+  "GIFT_CARD_EXPIRED": "Carta regalo scaduta",
+  "GIFT_CARD_CANCELED": "Carta regalo annullata",
+  "GIFT_CARD_BALANCE_TOO_LOW": "Saldo della carta regalo insufficiente",
+  "GIFT_CARD_IN_USE": "Questa carta regalo è già stata usata: annulla prima i suoi addebiti"
 }

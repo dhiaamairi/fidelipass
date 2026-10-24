@@ -38,7 +38,9 @@
       "phone": "Ritrova un cliente",
       "enroll": "Nuovo cliente",
       "card": "Carta del cliente",
-      "qr": "QR code e NFC cliente"
+      "qr": "QR code e NFC cliente",
+      "gifts": "Carte regalo",
+      "gift": "Carta regalo"
     },
     "qrButton": "QR / NFC",
     "hintOffline": "Offline: scansiona la carta (fotocamera o lettore), il timbro partirà al ritorno della rete",
@@ -50,7 +52,8 @@
       "other": "{count} operazioni in attesa"
     },
     "scanOnly": "solo scansione della carta",
-    "phoneToSticker": "Iscrizione o visita: appoggia il telefono sull'adesivo NFC qui sotto"
+    "phoneToSticker": "Iscrizione o visita: appoggia il telefono sull'adesivo NFC qui sotto",
+    "giftButton": "Carta regalo"
   },
   "card": {
     "unknown": "Carta sconosciuta o disattivata.",
@@ -201,5 +204,64 @@
       "io": "Adesivo allontanato troppo presto: riavvicinalo e non muoverlo.",
       "failed": "Scrittura impossibile: l'adesivo potrebbe essere bloccato o troppo piccolo."
     }
+  },
+  "offers": {
+    "title": "Offerte in corso",
+    "use": "Usa",
+    "used": "Già usata",
+    "done": "Offerta convalidata",
+    "until": "fino al {date}",
+    "offline": "Le offerte si convalidano con internet."
+  },
+  "gift": {
+    "title": "Carta regalo",
+    "loading": "Caricamento della carta regalo",
+    "unknown": "Carta regalo sconosciuta: controlla il codice.",
+    "offline": "Le carte regalo richiedono internet.",
+    "balance": "Saldo",
+    "of": "su {amount}",
+    "validUntil": "valida fino al {date}",
+    "expired": "Carta scaduta (valida fino al {date}): non si può più usare.",
+    "canceled": "Carta annullata: non si può più usare.",
+    "empty": "Saldo esaurito.",
+    "amount": "Importo da addebitare (€)",
+    "all": "Tutto il saldo ({amount})",
+    "redeem": "Addebita {amount}",
+    "redeemDefault": "Addebita",
+    "tooMuch": "L'importo supera il saldo ({amount}).",
+    "redeemed": "{amount} addebitati · restano {balance}",
+    "voided": "Operazione annullata · saldo {balance}",
+    "saleVoided": "Vendita annullata: la carta non si può più usare.",
+    "opSell": "Vendita {amount}",
+    "opRedeem": "Addebito {amount}",
+    "voidSaleConfirm": "Annullare la vendita? La carta non funzionerà più.",
+    "salesTitle": "Carte regalo",
+    "salesSubtitle": "Vendi una carta pagata alla cassa, oppure apri una carta con il suo codice.",
+    "presets": "Importi proposti",
+    "otherAmount": "Altro importo (€)",
+    "amountRange": "Tra 1 € e 1.000 €.",
+    "validity": {
+      "one": "Valida {count} mese da oggi.",
+      "other": "Valida {count} mesi da oggi."
+    },
+    "sell": "Vendi {amount}",
+    "sellDefault": "Vendi",
+    "paidQuestion": "Il cliente ha pagato {amount} alla cassa?",
+    "notYet": "Non ancora",
+    "paidConfirm": "Sì, crea la carta",
+    "offlineSell": "La vendita di una carta regalo richiede internet.",
+    "sold": "Carta regalo da {amount} creata.",
+    "qrLabel": "QR code del link della carta regalo",
+    "scanToKeep": "Il cliente scansiona questo QR con il telefono per conservare la sua carta regalo.",
+    "code": "Codice della carta",
+    "copy": "Copia il link",
+    "copied": "Link copiato",
+    "share": "Condividi",
+    "open": "Apri la carta",
+    "another": "Vendi un'altra carta",
+    "useTitle": "Usa una carta regalo",
+    "useIntro": "Scansiona il QR della carta con la fotocamera, oppure digita il suo codice.",
+    "codeInvalid": "Il codice ha 10 caratteri (lettere e cifre).",
+    "openCode": "Apri la carta"
   }
 }

@@ -16,8 +16,11 @@
     "alerts": "Alerts",
     "automations": "Automations",
     "campaigns": "Campaigns",
+    "offers": "Limited offers",
     "history": "History",
-    "settings": "Settings"
+    "settings": "Settings",
+    "signup": "Create an account",
+    "giftCards": "Gift cards"
   },
   "nav": {
     "activity": "Activity",
@@ -28,36 +31,72 @@
     "billing": "Subscription",
     "label": "Dashboard navigation",
     "campaigns": "Campaigns",
+    "offers": "Offers",
     "automations": "Automations",
     "history": "History",
     "alerts": "Alerts",
-    "settings": "Settings"
+    "settings": "Settings",
+    "giftCards": "Gift cards"
   },
   "shell": {
     "redirecting": "Redirecting to sign-in…",
     "unavailable": "Dashboard unavailable",
     "readOnlyPaused": "Subscription paused: the dashboard is read-only. The counter and your customers' cards keep working.",
     "readOnlyCanceled": "Subscription cancelled: the dashboard is read-only. The counter and your customers' cards keep working.",
+    "trialEnded": "Your free trial has ended: the dashboard is read-only. The counter and your customers' cards keep working.",
+    "suspended": "Your account has been suspended by FidéliPass: the dashboard is read-only. The counter and your customers' cards keep working.",
+    "contact": "Contact us",
+    "trialLeft": {
+      "one": "Free trial: one day left (until {date}).",
+      "other": "Free trial: {count} days left (until {date})."
+    },
     "reactivate": "Reactivate",
+    "chooseOffer": "Choose a plan",
     "paymentFailed": "The latest payment failed.",
     "updatePayment": "Update the payment method",
     "signOut": "Sign out",
     "myPage": "My sign-up page",
-    "poster": "QR poster to print"
+    "poster": "QR poster to print",
+    "help": "Help and contact"
   },
   "login": {
     "title": "Business area",
-    "subtitle": "No password: get a sign-in link by email.",
-    "tooMany": "Too many requests: wait a minute before asking for a new link.",
+    "subtitle": "No password: get a sign-in code by email.",
+    "tooMany": "Too many requests: wait a minute before asking for a new code.",
     "sendFailed": "Could not send. Check the address and try again.",
-    "linkExpired": "This sign-in link has expired or was already used. Ask for a new one.",
+    "linkExpired": "This sign-in link has expired or was already used. Ask for a new code below.",
     "notConfigured": "Sign-in unavailable: Supabase is not configured ({url} and {key}).",
     "checkInbox": "Check your inbox",
-    "sentTo": "A sign-in link has just been sent to <b>{email}</b>. Open it on this device, in this browser.",
+    "sentTo": "Code sent to <b>{email}</b>. Type it below, or tap the button in the email.",
     "otherAddress": "Use another address",
     "email": "Email address",
-    "submit": "Get my sign-in link",
-    "newHere": "New to FidéliPass? The same link creates your account, with a 30-day free trial."
+    "submit": "Get my code",
+    "notAuthorized": "Emails to this address cannot be sent yet. Please try again later.",
+    "emailRejected": "This email address is refused. Check it or use another one.",
+    "code": "Sign-in code",
+    "codeHint": "Valid for one hour. Only the latest code works.",
+    "verify": "Sign in",
+    "codeInvalid": "Wrong or expired code. Check the digits or ask for a new code.",
+    "verifyFailed": "Could not sign in. Try again.",
+    "tooManyTries": "Too many attempts: wait a few minutes before trying again.",
+    "resend": "Send a new code",
+    "resendIn": "Send a new code in {seconds} s",
+    "resent": "New code sent.",
+    "openMail": "Open {app}",
+    "spamHint": "Nothing after a minute? Check your spam folder.",
+    "noAccount": "No account yet?",
+    "signupLink": "{days}-day free trial"
+  },
+  "signup": {
+    "title": "Create your account",
+    "subtitle": "{days}-day free trial, no credit card, no password.",
+    "step": "Step {current} of {total}",
+    "perk1": "Your customers install no app: their card lives in their phone.",
+    "perk2": "One gesture for a stamp, from a tablet or phone at the counter.",
+    "perk3": "See who comes back, and win back those who stopped coming.",
+    "submit": "Create my account",
+    "haveAccount": "Already have an account?",
+    "loginLink": "Sign in"
   },
   "create": {
     "welcome": "Welcome to FidéliPass",
@@ -68,7 +107,6 @@
     "merchantName": "Business name",
     "merchantNamePlaceholder": "Downtown Barber",
     "slug": "Address of your page",
-    "slugHint": "Your customers sign up on {url}. Leave empty to create it from the name.",
     "slugExample": "business-name",
     "slugPlaceholder": "downtown-barber",
     "address": "Shop address",
@@ -77,7 +115,60 @@
     "rewardPlaceholder": "A free haircut",
     "stamps": "Stamps",
     "acceptTerms": "I accept the FidéliPass <terms>terms</terms> and <dpa>data processing agreement</dpa>.",
-    "submit": "Create my business"
+    "submit": "Create my business",
+    "kind": "Your trade",
+    "kindHint": "We prepare a card that fits. Everything can be changed.",
+    "slugPreview": "Your customers sign up on",
+    "slugChecking": "Checking…",
+    "slugAvailable": "Available",
+    "slugTakenAuto": "Address already taken: your page will be {slug}.",
+    "slugTaken": "Address already taken.",
+    "slugReserved": "Reserved address.",
+    "useSuggestion": "Use {slug}",
+    "slugEdit": "Change the address",
+    "preview": "Preview of your customers' card",
+    "previewNote": "Logo, colours and photos can be changed later in “Programme”.",
+    "kinds": {
+      "barber": {
+        "label": "Barber",
+        "reward": "A free haircut"
+      },
+      "hair": {
+        "label": "Hairdresser",
+        "reward": "A free blow-dry"
+      },
+      "beauty": {
+        "label": "Beauty salon",
+        "reward": "A free treatment"
+      },
+      "cafe": {
+        "label": "Café",
+        "reward": "A free coffee"
+      },
+      "bakery": {
+        "label": "Bakery",
+        "reward": "A free pastry"
+      },
+      "snack": {
+        "label": "Snack bar",
+        "reward": "A free meal"
+      },
+      "pizzeria": {
+        "label": "Pizzeria",
+        "reward": "A free pizza"
+      },
+      "restaurant": {
+        "label": "Restaurant",
+        "reward": "A free dessert"
+      },
+      "shop": {
+        "label": "Shop",
+        "reward": "A free gift"
+      },
+      "generic": {
+        "label": "Other"
+      }
+    }
   },
   "overview": {
     "periods": {
@@ -98,6 +189,7 @@
     "revenue": "Revenue",
     "revenueHint": "{count} visits with an amount out of {visits}",
     "revenueEmpty": "Enter the amount at the counter to track it",
+    "revenuePro": "With the Pro plan",
     "averageBasket": "Average basket",
     "atRisk": "Customers to remind",
     "seeAll": "See all",
@@ -126,6 +218,8 @@
     "thanks": "Thank you! Your subscription is recorded; its status will update in a few seconds.",
     "current": "Current plan",
     "trialUntil": "Free trial until {date}.",
+    "trialRunning": "Free trial running until {date}: all Pro plan features are open.",
+    "trialOver": "Your free trial has ended: choose a plan to edit your programme again. The counter and your customers' cards keep working.",
     "accessEnds": "Access ends: {date}",
     "nextPayment": "Next payment: {date}",
     "manage": "Manage my subscription (payment, invoices, plan)",
@@ -136,14 +230,13 @@
     "perMonth": "excl. VAT / month",
     "perYear": "excl. VAT / year",
     "monthlyEquivalent": "That is €{price} excl. VAT per month,",
-    "trialNoCard": "30-day trial, no bank card needed",
+    "trialKeeps": "Nothing to pay before {date}, no bank card needed",
     "pick": "Choose",
     "tryFree": "Try for free",
     "paymentInfo": "Payment by card or SEPA direct debit, on Stripe's secure page.",
     "paymentInfoTrial": "Payment by card or SEPA direct debit after the trial, on Stripe's secure page. Without a payment method at the end of the trial, the dashboard becomes read-only (the counter keeps working).",
     "yearlySaving": "€{amount} saved per year",
     "paymentsMissing": "Online payment (Stripe) is not connected on this server yet: choosing a plan cannot go through for now.",
-    "allProOpen": "Until you choose, all Pro plan features are open.",
     "recommended": "Recommended",
     "included": "Included",
     "notIncluded": "Not included",
@@ -200,6 +293,14 @@
     "noAddress": "No address given",
     "name": "Name",
     "address": "Address",
+    "position": "Reminder near the shop",
+    "positionHint": "On site, from your phone: your customers' Apple Wallet card appears on their lock screen when they pass near the shop.",
+    "locate": "Place the shop here",
+    "relocate": "Place here again",
+    "located": "Position saved when you save",
+    "removePosition": "Remove position",
+    "locateError": "Position unavailable: allow location for this site in the browser, then try again.",
+    "nearbyOn": "Reminder near the shop on",
     "nfcUnnamed": "NFC stand",
     "nfcRevokeConfirm": "Deactivate this stand? Its sticker will stop working: the tablet will offer to write a new one (QR / NFC button)."
   },
@@ -609,6 +710,16 @@
     "save": "Save",
     "signupTitle": "My sign-up page",
     "signupText": "The address printed on your QR poster. It does not change when you rename the business.",
+    "reviews": {
+      "title": "Google reviews",
+      "text": "Customers who have come back at least twice see a \"Leave a review\" button on their card. No message is sent to them.",
+      "label": "\"Ask for reviews\" link of your Google profile",
+      "hint": "In Google Business Profile: \"Ask for reviews\", then copy the link.",
+      "save": "Save the link",
+      "remove": "Remove",
+      "saved": "Link saved.",
+      "pro": "Available with the Pro plan."
+    },
     "poster": "Printable QR poster",
     "stores": "Shops and addresses",
     "dataTitle": "Your customers' data",
@@ -655,9 +766,86 @@
       },
       "payments": {
         "name": "Online payment",
-        "enables": "30-day trial, monthly or yearly subscription, invoices",
+        "enables": "Free trial, monthly or yearly subscription, invoices",
         "provider": "Stripe (keys, prices of both plans, webhook)"
       }
     }
+  },
+  "offers": {
+    "title": "Limited offers",
+    "intro": "An offer for a period: it appears on your customers' cards and staff validate it at the counter.",
+    "proTitle": "Limited offers are in the Pro plan",
+    "proText": "Create \"10% off this weekend\" or \"a free coffee on the first visit\": your customers see it on their card, staff validate it at the counter.",
+    "new": "New offer",
+    "titleLabel": "Title",
+    "titlePlaceholder": "10% off everything this weekend",
+    "details": "Conditions (optional)",
+    "detailsPlaceholder": "From €10 spent, excluding promotions",
+    "starts": "Start",
+    "ends": "End",
+    "once": "Only once per customer",
+    "create": "Create the offer",
+    "created": "Offer created: it appears on your customers' cards.",
+    "running": "Running",
+    "upcoming": "Upcoming",
+    "ended": "Ended",
+    "until": "Until {date}",
+    "from": "From {start} to {end}",
+    "uses": {
+      "one": "{count} use",
+      "other": "{count} uses"
+    },
+    "onceBadge": "Once per customer",
+    "stop": "Stop",
+    "empty": "No offers yet.",
+    "tip": "To let your customers know, also send a campaign."
+  },
+  "giftCards": {
+    "title": "Gift cards",
+    "intro": "Sold at the counter and paid at the till, your gift cards can be spent in one or several goes. Customers keep them on their phone, with no app.",
+    "proTitle": "Gift cards are in the Pro plan",
+    "proText": "Sell gift cards at the counter: a QR code the customer keeps on their phone and spends in several goes. Cards already sold always remain usable.",
+    "settings": "Counter sales",
+    "enabled": "Sell gift cards",
+    "enabledHint": "The counter tablet offers \"Gift card\". When turned off, cards already sold remain usable.",
+    "proOnly": "Available with the Pro plan. Cards already sold remain usable.",
+    "validity": "Validity (months)",
+    "validityHint": "From {min} to {max} months. A card already sold keeps its end date.",
+    "validityInvalid": "Enter a number of months between {min} and {max}.",
+    "presets": "Suggested amounts (€)",
+    "presetsHint": "Up to {max} amounts; staff can also type another amount.",
+    "presetsInvalid": "Whole amounts between 1 and 1,000 €, {max} at most, separated by commas.",
+    "save": "Save",
+    "saved": "Settings saved.",
+    "tip": "Cards are paid at the till: FidéliPass collects nothing.",
+    "totals": {
+      "sold": "Sold",
+      "count": {
+        "zero": "No cards",
+        "one": "{count} card",
+        "other": "{count} cards"
+      },
+      "redeemed": "Spent",
+      "redeemedHint": "Charged at the counter",
+      "outstanding": "Left to spend",
+      "outstandingHint": "On cards still valid",
+      "expired": "Expired",
+      "expiredHint": "Left on cards that reached their end"
+    },
+    "list": "Latest cards sold",
+    "empty": "No gift cards sold yet.",
+    "states": {
+      "active": "Valid",
+      "empty": "Used up",
+      "expired": "Expired",
+      "canceled": "Cancelled"
+    },
+    "row": "{balance} of {initial} · sold on {date}",
+    "until": "until {date}",
+    "lastUsed": "last purchase on {date}",
+    "cancel": "Cancel the card",
+    "cancelConfirm": "Cancel this card? Its balance ({amount}) can no longer be spent.",
+    "cancelNo": "No",
+    "cancelYes": "Yes, cancel"
   }
 }

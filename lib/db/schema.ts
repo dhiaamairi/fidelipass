@@ -12,6 +12,7 @@ import {
   customType,
   date,
   doublePrecision,
+  foreignKey,
   index,
   uniqueIndex,
   integer,
@@ -25,6 +26,7 @@ import {
   unique,
   uuid,
 } from "drizzle-orm/pg-core";
+import { TRIAL_DAYS } from "../billing/offer";
 
 // ---------------------------------------------------------------------
 // 1. Types
@@ -47,6 +49,8 @@ export const requestStatus = pgEnum("request_status", ["pending", "confirmed", "
 export const outboxStatus = pgEnum("outbox_status", ["pending", "done", "failed"]);
 export const subStatus = pgEnum("sub_status", ["trialing", "active", "past_due", "paused", "canceled"]);
 export const mediaKind = pgEnum("media_kind", ["logo", "banner", "backdrop"]);
+export const giftCardStatus = pgEnum("gift_card_status", ["active", "canceled"]);
+export const giftCardOp = pgEnum("gift_card_op", ["sell", "redeem", "void"]);
 
 // Octets bruts d'une image (bytea) : Buffer côté Node, sans conversion.
 const bytea = customType<{ data: Buffer; driverData: Buffer }>({ dataType: () => "bytea" });
@@ -72,6 +76,23 @@ export const merchants = pgTable("merchants", {
   // Acceptation des conditions générales et de l'accord de sous-traitance à la création du compte.
   termsAcceptedAt: timestamp("terms_accepted_at", { withTimezone: true }),
   termsVersion: text("terms_version"),
+  // Lien « Demander des avis » de la fiche Google du commerce (offre Pro) : bouton sur la carte des
+  // clients revenus au moins deux fois (lib/dashboard/reviews.ts).
+  googleReviewUrl: text("google_review_url"),
+  // Bloqué par l'administrateur de la plateforme (abus) : tableau de bord en lecture seule, relances
+  // arrêtées ; le comptoir et les cartes des clients continuent, comme pour un impayé (règle 8).
+  suspendedAt: timestamp("suspended_at", { withTimezone: true }),
+  // Cartes cadeaux (offre Pro) : vente coupée par défaut, durée de validité en mois, montants proposés
+  // au comptoir en centimes (lib/loyalty/gift-cards.ts).
+  giftCardsEnabled: boolean("gift_cards_enabled").notNull().default(false),
+  giftCardValidityMonths: integer("gift_card_validity_months").notNull().default(12),
+  giftCardPresets: integer("gift_card_presets").array().notNull().default(sql`'{2000,3000,5000}'::integer[]`),
+  // Fin de l'essai gratuit : TRIAL_DAYS après l'inscription, posée par la base. Prolongeable à la main
+  // pour un commerce du pilote (docs/RUNBOOK.md). Sans abonnement passé cette date : tableau de bord
+  // en lecture seule et relances arrêtées ; le comptoir et les cartes continuent (règle 8).
+  trialEndsAt: timestamp("trial_ends_at", { withTimezone: true })
+    .notNull()
+    .default(sql.raw(`now() + interval '${TRIAL_DAYS} days'`)),
   createdAt: createdAt(),
 });
 
@@ -392,6 +413,109 @@ export const campaignDeliveries = pgTable(
   (t) => [primaryKey({ columns: [t.campaignId, t.cardId] })],
 );
 
+// Offres limitées dans le temps (offre Pro) : « -10 % ce week-end », « un café offert à la première
+// visite »… Affichées sur la carte des clients pendant leur période, utilisées au comptoir.
+export const offers = pgTable(
+  "offers",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    title: text("title").notNull(),
+    details: text("details"),
+    startsAt: timestamp("starts_at", { withTimezone: true }).notNull().defaultNow(),
+    endsAt: timestamp("ends_at", { withTimezone: true }).notNull(),
+    oncePerCustomer: boolean("once_per_customer").notNull().default(true),
+    stoppedAt: timestamp("stopped_at", { withTimezone: true }), // arrêtée avant la fin par le patron
+    createdAt: createdAt(),
+  },
+  (t) => [index("offers_merchant_ends").on(t.merchantId, t.endsAt)],
+);
+
+// Chaque utilisation au comptoir (journal, jamais modifié) : une seule par client si l'offre le dit.
+export const offerUses = pgTable(
+  "offer_uses",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    offerId: uuid("offer_id")
+      .notNull()
+      .references(() => offers.id, { onDelete: "cascade" }),
+    cardId: uuid("card_id")
+      .notNull()
+      .references(() => cards.id, { onDelete: "cascade" }),
+    staffId: uuid("staff_id").references(() => staff.id),
+    idempotencyKey: text("idempotency_key").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [unique("offer_uses_idempotency").on(t.merchantId, t.idempotencyKey), index("offer_uses_offer_card").on(t.offerId, t.cardId)],
+);
+
+// Cartes cadeaux (offre Pro) : vendues au comptoir, payées en caisse, dépensées en plusieurs fois.
+// Anonymes : le code (10 caractères lisibles, unique dans le commerce) est leur seul secret.
+// balance_cents est un cache de la somme du journal gift_card_operations, recalculé à chaque écriture.
+export const giftCards = pgTable(
+  "gift_cards",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    storeId: uuid("store_id").references(() => stores.id), // boutique de la vente
+    code: text("code").notNull(),
+    initialCents: integer("initial_cents").notNull(),
+    balanceCents: integer("balance_cents").notNull(),
+    status: giftCardStatus("status").notNull().default("active"),
+    expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
+    canceledAt: timestamp("canceled_at", { withTimezone: true }),
+    createdAt: createdAt(),
+    updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [
+    unique("gift_cards_code").on(t.merchantId, t.code),
+    index("gift_cards_merchant_created").on(t.merchantId, t.createdAt),
+    check("gift_cards_amount_check", sql`${t.initialCents} > 0 AND ${t.balanceCents} BETWEEN 0 AND ${t.initialCents}`),
+  ],
+);
+
+// Journal des cartes cadeaux (jamais modifié ni supprimé par l'application) : vente (+), débit (−),
+// annulation (opposé de la ligne annulée, une seule fois par ligne).
+export const giftCardOperations = pgTable(
+  "gift_card_operations",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    merchantId: uuid("merchant_id")
+      .notNull()
+      .references(() => merchants.id, { onDelete: "cascade" }),
+    giftCardId: uuid("gift_card_id")
+      .notNull()
+      .references(() => giftCards.id, { onDelete: "cascade" }),
+    kind: giftCardOp("kind").notNull(),
+    deltaCents: integer("delta_cents").notNull(),
+    voidsOperationId: uuid("voids_operation_id"), // ligne annulée (clé étrangère nommée plus bas : 63 caractères au plus)
+    staffId: uuid("staff_id").references(() => staff.id),
+    storeId: uuid("store_id").references(() => stores.id),
+    deviceId: uuid("device_id").references(() => devices.id),
+    idempotencyKey: text("idempotency_key").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [
+    unique("gift_card_operations_idempotency").on(t.merchantId, t.idempotencyKey),
+    unique("gift_card_operations_voids").on(t.voidsOperationId),
+    foreignKey({ name: "gift_card_operations_voids_fk", columns: [t.voidsOperationId], foreignColumns: [t.id] }).onDelete("cascade"),
+    index("gift_card_operations_card").on(t.giftCardId, t.createdAt),
+    check(
+      "gift_card_operations_kind_check",
+      sql`(${t.kind} = 'sell' AND ${t.deltaCents} > 0 AND ${t.voidsOperationId} IS NULL)
+        OR (${t.kind} = 'redeem' AND ${t.deltaCents} < 0 AND ${t.voidsOperationId} IS NULL)
+        OR (${t.kind} = 'void' AND ${t.deltaCents} <> 0 AND ${t.voidsOperationId} IS NOT NULL)`,
+    ),
+  ],
+);
+
 export const subscriptions = pgTable("subscriptions", {
   merchantId: uuid("merchant_id")
     .primaryKey()
@@ -403,6 +527,9 @@ export const subscriptions = pgTable("subscriptions", {
   storesCount: integer("stores_count").notNull().default(1),
   currentPeriodEnd: timestamp("current_period_end", { withTimezone: true }),
   trialEnd: timestamp("trial_end", { withTimezone: true }),
+  // Date (côté Stripe) du dernier événement appliqué : un événement plus ancien, arrivé en retard
+  // ou rejoué, n'écrase pas un état plus récent.
+  stripeEventAt: timestamp("stripe_event_at", { withTimezone: true }),
   updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
 });
 

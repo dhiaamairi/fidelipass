@@ -1,6 +1,19 @@
 // Tableau de bord côté navigateur : statut d'abonnement, dates, différences à enregistrer.
 import { describe, expect, it } from "vitest";
-import { changedFields, daysSince, formatDate, formatDateTime, formatPhone, isReadOnly, overviewPeriod, lastVisitLabel, percent, PLANS, subscriptionLabel } from "@/lib/client/dashboard";
+import {
+  changedFields,
+  daysSince,
+  formatDate,
+  formatDateTime,
+  formatPhone,
+  isReadOnly,
+  overviewPeriod,
+  lastVisitLabel,
+  percent,
+  PLANS,
+  subscriptionLabel,
+  trialDaysLeft,
+} from "@/lib/client/dashboard";
 import { translator } from "@/lib/i18n/catalog";
 
 const common = translator("fr", "common");
@@ -14,16 +27,27 @@ const sub = (status: "trialing" | "active" | "past_due" | "paused" | "canceled")
 });
 
 describe("abonnement", () => {
-  it("lecture seule seulement en pause ou résilié (SPEC §10)", () => {
+  it("lecture seule en pause, résilié, ou essai terminé sans offre (SPEC §10)", () => {
     expect(isReadOnly(null)).toBe(false); // pas encore d'abonnement : écritures permises
+    expect(isReadOnly(null, { endsAt: "2026-11-08T12:00:00Z", expired: false })).toBe(false);
+    expect(isReadOnly(null, { endsAt: "2026-10-01T12:00:00Z", expired: true })).toBe(true);
     expect(isReadOnly(sub("trialing"))).toBe(false);
     expect(isReadOnly(sub("past_due"))).toBe(false);
     expect(isReadOnly(sub("paused"))).toBe(true);
     expect(isReadOnly(sub("canceled"))).toBe(true);
   });
 
+  it("jours d'essai restants, arrondis au jour supérieur", () => {
+    const now = Date.UTC(2026, 9, 24, 12);
+    expect(trialDaysLeft({ endsAt: new Date(now + 15 * 86_400_000).toISOString(), expired: false }, now)).toBe(15);
+    expect(trialDaysLeft({ endsAt: new Date(now + 3_600_000).toISOString(), expired: false }, now)).toBe(1);
+    expect(trialDaysLeft({ endsAt: new Date(now - 3_600_000).toISOString(), expired: true }, now)).toBe(0);
+  });
+
   it("libellé lisible", () => {
     expect(subscriptionLabel(null, common)).toBe("Pas encore d'abonnement");
+    expect(subscriptionLabel(null, common, { endsAt: "2026-11-08T12:00:00Z", expired: false })).toBe("Essai gratuit · jusqu'au 8 nov. 2026");
+    expect(subscriptionLabel(null, common, { endsAt: "2026-10-01T12:00:00Z", expired: true })).toBe("Essai gratuit terminé");
     expect(subscriptionLabel(sub("trialing"), common)).toBe("Essentiel · essai gratuit");
     expect(subscriptionLabel({ ...sub("past_due"), plan: "pro" }, common)).toBe("Pro · paiement en échec");
     expect(subscriptionLabel(sub("trialing"), translator("de", "common"))).toBe("Essenziell · kostenloser Test");

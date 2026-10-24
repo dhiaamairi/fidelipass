@@ -1,0 +1,66 @@
+{
+  "meta": "Administration",
+  "title": "FidéliPass administration",
+  "subtitle": "All businesses, trials, subscriptions and the platform's health.",
+  "signIn": "Sign in with the administrator address to access this page.",
+  "signInLink": "Sign in",
+  "forbidden": "This page is reserved for the platform administrator.",
+  "refresh": "Refresh",
+  "totals": {
+    "merchants": "Businesses",
+    "inTrial": "On trial",
+    "trialEnded": "Trial ended, no plan",
+    "paying": "Subscribers",
+    "suspended": "Suspended",
+    "mrr": "Monthly revenue",
+    "customers": "Customers",
+    "visits30d": "Visits (30 days)"
+  },
+  "mrrValue": "€{amount} excl. VAT",
+  "merchants": {
+    "title": "Businesses",
+    "search": "Search a business (name, address, email)",
+    "empty": "No businesses yet.",
+    "created": "Signed up on {date}",
+    "inTrial": "Trial until {date}",
+    "trialEnded": "Trial ended on {date}",
+    "suspended": "Suspended",
+    "customers": {
+      "one": "{count} customer",
+      "other": "{count} customers"
+    },
+    "visits": {
+      "one": "{count} visit in 30 days",
+      "other": "{count} visits in 30 days"
+    },
+    "lastActivity": "Last activity: {date}",
+    "noActivity": "No activity",
+    "open": "Business page",
+    "extend": "+15 trial days",
+    "trialDate": "Trial end",
+    "saveTrial": "Save",
+    "suspend": "Suspend",
+    "unsuspend": "Reinstate",
+    "suspendConfirm": "Suspend {name}? Their dashboard becomes read-only; the counter and their customers' cards keep working.",
+    "saved": "Saved."
+  },
+  "health": {
+    "title": "Platform health",
+    "integrations": "Services",
+    "on": "Connected",
+    "off": "To connect",
+    "outbox": "Failed messages",
+    "overdue": {
+      "one": "{count} message waiting for more than 15 minutes",
+      "other": "{count} messages waiting for more than 15 minutes"
+    },
+    "none": "No failed messages.",
+    "retry": "Retry",
+    "retried": "Retried",
+    "notRetryable": "Cannot be retried",
+    "attempts": {
+      "one": "{count} attempt",
+      "other": "{count} attempts"
+    }
+  }
+}

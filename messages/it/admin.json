@@ -1,0 +1,66 @@
+{
+  "meta": "Amministrazione",
+  "title": "Amministrazione FidéliPass",
+  "subtitle": "Tutte le attività, le prove, gli abbonamenti e lo stato della piattaforma.",
+  "signIn": "Accedi con l'indirizzo dell'amministratore per vedere questa pagina.",
+  "signInLink": "Accedi",
+  "forbidden": "Questa pagina è riservata all'amministratore della piattaforma.",
+  "refresh": "Aggiorna",
+  "totals": {
+    "merchants": "Attività",
+    "inTrial": "In prova",
+    "trialEnded": "Prova finita, senza piano",
+    "paying": "Abbonati",
+    "suspended": "Bloccate",
+    "mrr": "Ricavo mensile",
+    "customers": "Clienti",
+    "visits30d": "Passaggi (30 giorni)"
+  },
+  "mrrValue": "{amount} € IVA esclusa",
+  "merchants": {
+    "title": "Attività",
+    "search": "Cerca un'attività (nome, indirizzo, e-mail)",
+    "empty": "Nessuna attività per ora.",
+    "created": "Iscritta il {date}",
+    "inTrial": "Prova fino al {date}",
+    "trialEnded": "Prova finita il {date}",
+    "suspended": "Bloccata",
+    "customers": {
+      "one": "{count} cliente",
+      "other": "{count} clienti"
+    },
+    "visits": {
+      "one": "{count} passaggio in 30 giorni",
+      "other": "{count} passaggi in 30 giorni"
+    },
+    "lastActivity": "Ultima attività: {date}",
+    "noActivity": "Nessuna attività",
+    "open": "Pagina dell'attività",
+    "extend": "+15 giorni di prova",
+    "trialDate": "Fine della prova",
+    "saveTrial": "Salva",
+    "suspend": "Blocca",
+    "unsuspend": "Sblocca",
+    "suspendConfirm": "Bloccare {name}? La sua dashboard passa in sola lettura; la cassa e le carte dei suoi clienti continuano a funzionare.",
+    "saved": "Salvato."
+  },
+  "health": {
+    "title": "Stato della piattaforma",
+    "integrations": "Servizi",
+    "on": "Collegato",
+    "off": "Da collegare",
+    "outbox": "Messaggi falliti",
+    "overdue": {
+      "one": "{count} messaggio in attesa da più di 15 minuti",
+      "other": "{count} messaggi in attesa da più di 15 minuti"
+    },
+    "none": "Nessun messaggio fallito.",
+    "retry": "Rilancia",
+    "retried": "Rilanciato",
+    "notRetryable": "Non rilanciabile",
+    "attempts": {
+      "one": "{count} tentativo",
+      "other": "{count} tentativi"
+    }
+  }
+}

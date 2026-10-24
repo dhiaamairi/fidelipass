@@ -44,7 +44,8 @@ describe.each(LOCALES)("contenu de la page d'accueil (%s)", (locale) => {
     const items = notices(locale);
     expect(items.map((n) => n.kind).filter((k) => k !== "campaign").sort()).toEqual([...AUTOMATION_KINDS].sort());
     for (const notice of items) {
-      const pro = notice.kind === "campaign" ? !planHas("essential", "campaigns") : PRO_AUTOMATIONS.includes(notice.kind);
+      // Même règle que automationAllowed (lib/automations/store.ts) pour l'offre Essentiel.
+      const pro = notice.kind === "campaign" ? !planHas("essential", "campaigns") : PRO_AUTOMATIONS.includes(notice.kind) && !planHas("essential", "automations");
       expect(Boolean(notice.pro), notice.title).toBe(pro);
     }
   });

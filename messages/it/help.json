@@ -1,0 +1,67 @@
+{
+  "meta": "Aiuto",
+  "title": "Aiuto",
+  "subtitle": "Lancia la tua carta fedeltà, prepara la cassa e rispondi ai tuoi clienti.",
+  "nav": {
+    "label": "Argomenti dell'aiuto",
+    "start": "Iniziare",
+    "counter": "Cassa",
+    "customers": "I tuoi clienti",
+    "login": "Accesso",
+    "contact": "Contatti"
+  },
+  "start": {
+    "title": "Inizia in 5 passaggi",
+    "step": "Passaggio {n}",
+    "s1": {
+      "title": "Crea il tuo account",
+      "text": "Inserisci il tuo indirizzo e-mail: ricevi ciò che serve per accedere, senza password. La tua prova gratuita di {days} giorni inizia, senza carta di credito."
+    },
+    "s2": {
+      "title": "Prepara la tua carta",
+      "text": "In «Programma»: modello, colori, logo, premio e numero di timbri. Potrai cambiare tutto più tardi; le carte già iniziate mantengono il loro obiettivo."
+    },
+    "s3": {
+      "title": "Collega la cassa",
+      "text": "In «Dispositivi», crea un codice di collegamento. Sul tablet o sul telefono dell'attività, apri la pagina Cassa e digita questo codice. In «Team», dai un codice PIN a ogni dipendente."
+    },
+    "s4": {
+      "title": "Esponi il QR code",
+      "text": "Stampa il poster («Poster QR da stampare») e mettilo vicino alla cassa: i tuoi clienti lo scansionano con il telefono per creare la loro carta."
+    },
+    "s5": {
+      "title": "Dai il primo timbro",
+      "text": "Il cliente mostra la sua carta, il dipendente la scansiona alla cassa, digita il suo PIN e aggiunge il timbro: compare subito sulla carta del cliente."
+    }
+  },
+  "counter": {
+    "title": "Preparare la cassa",
+    "l1": "Aggiungi la cassa alla schermata Home: su iPhone, pulsante Condividi poi «Aggiungi alla schermata Home»; su Android, menu ⋮ poi «Installa app».",
+    "l2": "Autorizza la fotocamera quando il browser lo chiede: legge il QR code delle carte. Funziona anche un lettore di codici USB o Bluetooth.",
+    "l3": "Internet assente: i timbri restano sul dispositivo (50 al massimo) e partono da soli al ritorno della rete, senza mai contare due volte. I premi aspettano il ritorno di internet.",
+    "l4": "Timbro dato per errore: il dipendente lo annulla dalla cassa entro 5 minuti; dopo, correggilo dalla scheda del cliente.",
+    "l5": "Piano Pro: il pulsante «QR / NFC» mostra un QR code che il cliente scansiona da solo, oppure prepara un adesivo NFC da applicare sotto lo schermo (scritto da un tablet Android con Chrome).",
+    "l6": "Piano Pro: il pulsante «Carta regalo» vende una carta pagata alla cassa (il cliente scansiona il QR per conservarla sul telefono). Per spenderla, scansiona il suo QR o digita il suo codice, poi addebita l'importo."
+  },
+  "customers": {
+    "title": "Rispondere ai tuoi clienti",
+    "l1": "«Ho cambiato telefono»: sulla tua pagina d'iscrizione, «Ho già una carta»; arriva un codice per e-mail (o SMS) e la carta torna con tutti i suoi timbri.",
+    "l2": "«Non voglio più ricevere offerte»: interruttore «Ricevi le offerte» sulla sua carta, in qualsiasi momento.",
+    "l3": "«Cancellate i miei dati»: pulsante «Elimina i miei dati» sulla sua carta, oppure dalla tua dashboard (scheda del cliente). I timbri non utilizzati vanno allora persi.",
+    "l4": "«Aggiungi al Wallet»: i pulsanti Apple Wallet e Google Wallet compaiono sulla carta quando sono disponibili; altrimenti la carta web si installa sulla schermata Home."
+  },
+  "login": {
+    "title": "Non ricevo l'e-mail di accesso",
+    "l1": "Controlla la posta indesiderata, Promozioni o Aggiornamenti.",
+    "l2": "Verifica l'indirizzo inserito, poi chiedi un nuovo invio: ogni link o codice vale una sola volta e per un tempo limitato.",
+    "l3": "Apri il link sullo stesso dispositivo e nello stesso browser in cui l'hai richiesto.",
+    "l4": "Ancora niente? Scrivici (sezione Contatti)."
+  },
+  "contact": {
+    "title": "Contattaci",
+    "text": "Una domanda, un problema o un'idea: scrivici a {email}. Rispondiamo nei giorni lavorativi.",
+    "report": "Per segnalare un contenuto illecito (logo, immagine o testo di un'attività), scrivi allo stesso indirizzo indicando la pagina interessata."
+  },
+  "cta": "Inizia la prova gratuita",
+  "pricing": "Vedi i prezzi"
+}

@@ -1,6 +1,7 @@
-// Session du propriétaire : Supabase Auth (lien magique) via @supabase/ssr, lue dans les cookies.
+// Session du propriétaire : Supabase Auth (lien ou code reçu par email) via @supabase/ssr, lue dans les cookies.
 // Les cookies rafraîchis par Supabase sont renvoyés à l'appelant pour être posés sur la réponse.
 import { createServerClient, parseCookieHeader, serializeCookieHeader } from "@supabase/ssr";
+import type { EmailOtpType } from "@supabase/supabase-js";
 
 export type OwnerUser = { id: string; email: string | null };
 export type OwnerSession = { user: OwnerUser | null; setCookies: string[] };
@@ -29,11 +30,22 @@ export async function resolveOwnerSession(request: Request): Promise<OwnerSessio
   return { user: { id: data.user.id, email: data.user.email ?? null }, setCookies };
 }
 
-// Retour du lien magique : échange du code contre une session (cookies posés par Supabase).
+// Retour de l'ancien lien magique (PKCE) : échange du code contre une session (cookies posés par
+// Supabase). Ne marche que dans le navigateur qui a demandé le lien.
 export async function exchangeMagicLinkCode(request: Request, code: string): Promise<{ ok: boolean; setCookies: string[] }> {
   const setCookies: string[] = [];
   const supabase = supabaseFor(request, setCookies);
   if (!supabase) return { ok: false, setCookies };
   const { error } = await supabase.auth.exchangeCodeForSession(code);
+  return { ok: !error, setCookies };
+}
+
+// Lien de l'email (modèle Supabase avec {{ .TokenHash }}) : vérifié par le serveur, il marche dans
+// n'importe quel navigateur, contrairement au code PKCE qui exige celui de la demande.
+export async function verifyEmailLink(request: Request, tokenHash: string, type: EmailOtpType): Promise<{ ok: boolean; setCookies: string[] }> {
+  const setCookies: string[] = [];
+  const supabase = supabaseFor(request, setCookies);
+  if (!supabase) return { ok: false, setCookies };
+  const { error } = await supabase.auth.verifyOtp({ token_hash: tokenHash, type });
   return { ok: !error, setCookies };
 }

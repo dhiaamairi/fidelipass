@@ -3,6 +3,11 @@
   "jsonObject": "JSON-Objekt erwartet",
   "cardToken": "Ungültiger Karten-Token",
   "twoDecimals": "Höchstens zwei Nachkommastellen",
+  "pointsPositive": "Geben Sie eine Punktzahl größer als 0 an",
+  "welcomeBelowGoal": "Bei der Anmeldung geschenkte Stempel müssen unter dem Kartenziel bleiben",
+  "offerEndAfterStart": "Das Ende muss nach dem Beginn und in der Zukunft liegen",
+  "googleReviewUrl": "Fügen Sie einen Google-Link ein (https://g.page/… oder https://search.google.com/…)",
+  "notRetryable": "Fehlgeschlagene SMS und E-Mails lassen sich nicht neu senden: Der Empfänger wurde gelöscht",
   "slug": "Ungültige Geschäftsadresse",
   "slugTaken": "Adresse bereits vergeben",
   "slugReserved": "Reservierte Adresse, bitte wählen Sie eine andere",
@@ -36,6 +41,9 @@
   "bannerTooSmall": "Banner zu klein (mindestens 750 × 246 px)",
   "bannerTooBig": "Banner zu groß (höchstens 2400 × 800 px)",
   "bannerRatio": "Banner im Format 3:1 erwartet",
+  "backdropTooSmall": "Foto zu klein (mindestens 540 × 810 px)",
+  "backdropTooBig": "Foto zu groß (höchstens 1600 × 2400 px)",
+  "backdropRatio": "Hochformat-Foto im Format 2:3 erwartet",
   "bannerMissing": "Banner nicht gefunden, bitte erneut hochladen",
   "logoMissing": "Logo nicht gefunden, bitte erneut hochladen",
   "backdropMissing": "Hintergrundfoto nicht gefunden, bitte erneut hochladen",
@@ -46,5 +54,7 @@
   "bonusEndAfterStart": "Das Ende muss nach dem Beginn liegen",
   "pushEndpoint": "Benachrichtigungsadresse abgelehnt",
   "email": "Ungültige E-Mail-Adresse",
-  "unsubscribeLink": "Ungültiger Abmeldelink"
+  "unsubscribeLink": "Ungültiger Abmeldelink",
+  "giftCode": "Ungültiger Geschenkkartencode (10 Buchstaben und Ziffern)",
+  "giftAmount": "Betrag zwischen 1 € und 1.000 €"
 }

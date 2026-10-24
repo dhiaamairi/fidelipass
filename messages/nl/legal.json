@@ -51,7 +51,8 @@
     "s1": {
       "title": "1. Voorwerp en aanvaarding",
       "p1": "Deze voorwaarden regelen de toegang tot de dienst FidéliPass, uitgegeven door {company} (“FidéliPass”, “wij”), door de professionals die hem gebruiken voor hun spaarprogramma (“de Handelaar”), en het gebruik van de spaarkaarten door de klanten van die zaken (“de Klant”).",
-      "p2": "De Handelaar aanvaardt deze voorwaarden, en de verwerkersovereenkomst die er deel van uitmaakt, door bij het aanmaken van zijn account het daarvoor bedoelde vakje aan te vinken; de aanvaarde versie en de datum worden vastgelegd. De artikelen 1 tot en met 12 vormen een overeenkomst tussen professionals; artikel 13 richt zich tot de Klanten."
+      "p2": "De Handelaar aanvaardt deze voorwaarden, en de verwerkersovereenkomst die er deel van uitmaakt, door bij het aanmaken van zijn account het daarvoor bedoelde vakje aan te vinken; de aanvaarde versie en de datum worden vastgelegd. De artikelen 1 tot en met 15 vormen een overeenkomst tussen professionals; artikel 16 richt zich tot de Klanten.",
+      "p3": "De Handelaar handelt voor professionele doeleinden. Wordt de overeenkomst buiten de verkoopruimte gesloten (bijvoorbeeld tijdens een bezoek aan zijn zaak) met een professional die ten hoogste vijf werknemers heeft, en valt het voorwerp ervan buiten zijn hoofdactiviteit, dan heeft die professional een herroepingstermijn van 14 dagen (artikel L. 221-3 van het Franse Consumentenwetboek)."
     },
     "s2": {
       "title": "2. De dienst",
@@ -65,15 +66,16 @@
     },
     "s4": {
       "title": "4. Prijzen, proefperiode en betaling",
-      "p1": "De geldende prijzen staan op de website en in de omgeving Abonnement, in euro exclusief belastingen. Een gratis proefperiode van 30 dagen wordt één keer per zaak aangeboden. Tijdens een schriftelijk aangekondigde gratis pilotfase is geen betaling verschuldigd.",
+      "p1": "De geldende prijzen staan op de website en in de omgeving Abonnement, in euro exclusief belastingen. Een gratis proefperiode van {trialDays} dagen, zonder bankkaart, begint bij het aanmaken van het account; ze wordt één keer per zaak aangeboden. Is er aan het einde van de proefperiode geen formule gekozen, dan wordt het dashboard alleen-lezen; de toonbank en de kaarten van de Klanten blijven werken. Een formule die tijdens de proefperiode wordt gekozen, wordt pas vanaf het einde ervan gefactureerd. Tijdens een schriftelijk aangekondigde gratis pilotfase is geen betaling verschuldigd.",
       "p2": "Het abonnement is maandelijks of jaarlijks, vooraf te betalen met kaart of SEPA-incasso via onze betaaldienstverlener Stripe; FidéliPass ziet nooit kaartgegevens. Het wordt bij elke vervaldag automatisch verlengd. Facturen zijn beschikbaar via de omgeving Abonnement.",
-      "p3": "Bij te late betaling zijn van rechtswege boetes verschuldigd gelijk aan drie keer de Franse wettelijke rente en een forfaitaire vergoeding van € 40 voor invorderingskosten (artikel L. 441-10 van het Franse Wetboek van Koophandel). Bij een onbetaalde factuur worden wijzigingen in het dashboard en campagnes opgeschort tot betaling; de toonbank en de kaarten van de Klanten blijven werken."
+      "p3": "Bij te late betaling zijn van rechtswege boetes verschuldigd gelijk aan drie keer de Franse wettelijke rente en een forfaitaire vergoeding van € 40 voor invorderingskosten (artikel L. 441-10 van het Franse Wetboek van Koophandel). Bij een onbetaalde factuur worden wijzigingen in het dashboard en campagnes opgeschort tot betaling; de toonbank en de kaarten van de Klanten blijven werken.",
+      "p4": "Elke prijswijziging wordt ten minste 30 dagen voordat ze geldt per e-mail of in het dashboard aangekondigd, en geldt alleen voor perioden die na die datum beginnen. Een Handelaar die ze weigert, kan zijn abonnement opzeggen voordat ze geldt."
     },
     "s5": {
       "title": "5. Duur en opzegging",
       "p1": "Het abonnement heeft geen verplichting na de lopende periode. De Handelaar kan het op elk moment opzeggen via de omgeving Abonnement: de opzegging gaat in aan het einde van de reeds betaalde periode, zonder terugbetaling van de begonnen periode.",
       "p2": "We kunnen een account opschorten of sluiten bij een ernstige schending van deze voorwaarden (fraude, onrechtmatig gebruik, aantasting van de veiligheid van de dienst), na een ingebrekestelling die 15 dagen zonder gevolg is gebleven, of onmiddellijk in noodgevallen.",
-      "p3": "Vóór het einde van de overeenkomst kan de Handelaar zijn klantenlijst exporteren via zijn dashboard. De gegevens worden daarna gewist of geanonimiseerd volgens de verwerkersovereenkomst."
+      "p3": "Omkeerbaarheid: gedurende de hele overeenkomst en tot 30 dagen na het einde ervan kan de Handelaar de gegevens van zijn klanten gratis exporteren via zijn dashboard, in een open en gangbaar formaat (CSV). FidéliPass rekent geen overstapkosten aan en beantwoordt redelijke verzoeken om hulp bij het overstappen (Verordening (EU) 2023/2854, de dataverordening). De gegevens worden daarna gewist of geanonimiseerd volgens de verwerkersovereenkomst."
     },
     "s6": {
       "title": "6. Verplichtingen van de Handelaar",
@@ -82,7 +84,10 @@
       "l2": "de regels na te leven die gelden voor zijn zaak en zijn spaarprogramma, met name het consumentenrecht en de gegevensbescherming;",
       "l3": "alleen aanbiedingen te sturen naar Klanten die ermee hebben ingestemd, en alleen voor zijn eigen zaak;",
       "l4": "zijn Klanten te informeren over het programma en hun rechten, bijvoorbeeld met de affiche van FidéliPass en de inschrijfpagina;",
-      "l5": "geen onrechtmatige inhoud te publiceren en over de rechten te beschikken op de namen, logo's en afbeeldingen die hij toevoegt."
+      "l5": "geen onrechtmatige inhoud te publiceren en over de rechten te beschikken op de namen, logo's en afbeeldingen die hij toevoegt;",
+      "l6": "commerciële aanbiedingen alleen te sturen naar Klanten die ze vooraf hebben aanvaard, en hun intrekking te respecteren (artikel L. 34-5 van het Franse Wetboek van post en elektronische communicatie), wat het hulpmiddel voor hem toepast;",
+      "l7": "FidéliPass te vrijwaren tegen elke vordering van zijn Klanten of derden met betrekking tot zijn programma, zijn beloningen of de inhoud die hij publiceert.",
+      "l8": "de cadeaukaarten die hij verkoopt te honoreren tot hun einddatum, en de koper over hun voorwaarden te informeren (geldigheid, saldo niet in contanten terugbetaalbaar);"
     },
     "s7": {
       "title": "7. Persoonsgegevens",
@@ -108,14 +113,29 @@
       "p1": "We kunnen deze voorwaarden wijzigen. De Handelaar wordt per e-mail of in zijn dashboard minstens 30 dagen vóór de inwerkingtreding van een belangrijke wijziging verwittigd; als hij die weigert, kan hij zijn abonnement vóór die datum opzeggen. Gebruik van de dienst na die datum geldt als aanvaarding."
     },
     "s12": {
-      "title": "12. Toepasselijk recht en geschillen",
-      "p1": "Deze voorwaarden vallen onder het Franse recht. Bij een geschil zoeken de partijen eerst een minnelijke oplossing; lukt dat niet, dan wordt het geschil voorgelegd aan de bevoegde rechtbanken van de plaats van de zetel van de uitgever."
+      "title": "12. Gepubliceerde inhoud en meldingen",
+      "p1": "De Handelaar is als enige verantwoordelijk voor de inhoud die hij met de dienst publiceert (naam, logo, afbeeldingen, teksten van kaarten en berichten). FidéliPass controleert die niet vóór publicatie.",
+      "p2": "Iedereen kan inhoud die hij onrechtmatig acht melden aan {email}, met vermelding van het adres van de pagina, de betrokken inhoud en de redenen van de melding. FidéliPass behandelt meldingen zorgvuldig en kan kennelijk onrechtmatige inhoud verwijderen of ontoegankelijk maken. De betrokken Handelaar wordt geïnformeerd over de beslissing, de redenen ervan en de mogelijkheid om ze te betwisten door op dezelfde e-mail te antwoorden (Verordening (EU) 2022/2065 inzake digitale diensten)."
     },
     "s13": {
-      "title": "13. Voor de Klanten van de zaken",
+      "title": "13. Vertrouwelijkheid",
+      "p1": "Elke partij houdt de niet-openbare informatie van de andere die ze in het kader van de overeenkomst ontvangt (bedrijfsgegevens, bijzondere voorwaarden, technische gegevens) vertrouwelijk en gebruikt die alleen om de overeenkomst uit te voeren, gedurende de hele looptijd en drie jaar na het einde ervan, behalve bij wettelijke verplichting of rechterlijke beslissing."
+    },
+    "s14": {
+      "title": "14. Overmacht",
+      "p1": "Geen enkele partij is aansprakelijk voor een tekortkoming die wordt veroorzaakt door overmacht in de zin van artikel 1218 van het Franse Burgerlijk Wetboek (met name een algemene storing van de netwerken of van een essentiële leverancier, een ramp, een beslissing van de overheid). Duurt de verhindering langer dan 30 dagen, dan kan elke partij de overeenkomst zonder vergoeding beëindigen."
+    },
+    "s15": {
+      "title": "15. Toepasselijk recht en geschillen",
+      "p1": "Deze voorwaarden vallen onder het Franse recht. Bij een geschil zoeken de partijen eerst een minnelijke oplossing; lukt dat niet, dan wordt het geschil voorgelegd aan de bevoegde rechtbanken van de plaats van de zetel van de uitgever."
+    },
+    "s16": {
+      "title": "16. Voor de Klanten van de zaken",
       "p1": "De spaarkaart is gratis. Het programma (aantal stempels of punten, beloningen, bonussen, doorverwijzingen) wordt bepaald door de zaak, die als enige de beloningen toekent; FidéliPass levert alleen het hulpmiddel.",
       "p2": "Stempels, punten en beloningen hebben geen geldwaarde: ze kunnen niet worden ingewisseld voor geld, overgedragen of gebruikt in een andere zaak. De zaak kan haar programma wijzigen of stopzetten; een lopende kaart behoudt het doel dat bij het aanmaken werd vastgelegd. Frauduleus gebruik kan leiden tot het annuleren van de betrokken stempels.",
-      "p3": "Je kunt je gegevens op elk moment verwijderen via je kaart (“Mijn gegevens verwijderen”); niet gebruikte stempels gaan dan verloren. Je gegevens worden verwerkt zoals beschreven in de privacyverklaring."
+      "p3": "Je kunt je gegevens op elk moment verwijderen via je kaart (“Mijn gegevens verwijderen”); niet gebruikte stempels gaan dan verloren. Je gegevens worden verwerkt zoals beschreven in de privacyverklaring.",
+      "p4": "Ben je jonger dan 15, aanvaard de aanbiedingen van de zaak dan alleen met toestemming van een ouder.",
+      "p5": "Cadeaukaarten worden verkocht en gehonoreerd door de zaak, die de prijs ervan ontvangt. Een cadeaukaart wordt in één of meerdere keren in die zaak besteed tot de datum op haar pagina; het saldo wordt niet in contanten terugbetaald en wat op die datum overblijft, vervalt. Ze is aan niemand gekoppeld: wie haar code heeft, kan ze gebruiken, bewaar die dus als contant geld."
     }
   },
   "privacy": {
@@ -146,7 +166,7 @@
       "title": "Klanten van de zaken: waarom en op welke grondslag",
       "l1": "Je kaart bijhouden, je stempels toevoegen en je beloningen geven: uitvoering van het spaarprogramma waaraan je deelneemt.",
       "l2": "Je berichten sturen over je kaart (beloning beschikbaar, code om ze terug te vinden): uitvoering van het programma.",
-      "l3": "Je aanbiedingen, herinneringen of een verjaardagsbericht sturen: je toestemming, die je op elk moment kunt intrekken.",
+      "l3": "Je aanbiedingen, herinneringen of een verjaardagsbericht sturen: je toestemming, die je op elk moment kunt intrekken. Ben je jonger dan 15, dan moet die toestemming samen met een van je ouders worden gegeven.",
       "l4": "Fraude voorkomen en de dienst beschermen: gerechtvaardigd belang van de zaak en van FidéliPass.",
       "l5": "De zaak statistieken geven over haar programma (bezoeken, omzet, terugkeerpercentage): gerechtvaardigd belang van de zaak."
     },
@@ -184,7 +204,7 @@
     },
     "s10": {
       "title": "Je rechten",
-      "p1": "Je hebt recht op inzage, rectificatie, wissing, beperking, bezwaar en overdraagbaarheid van je gegevens, en je kunt je toestemming voor aanbiedingen op elk moment intrekken. Via je kaart wist “Mijn gegevens verwijderen” je identiteit meteen.",
+      "p1": "Je hebt recht op inzage, rectificatie, wissing, beperking, bezwaar en overdraagbaarheid van je gegevens. Via je kaart trekt de schakelaar 'Aanbiedingen ontvangen' je toestemming voor aanbiedingen met één tik in, even eenvoudig als je ze gaf, en wist 'Mijn gegevens verwijderen' je identiteit meteen.",
       "p2": "Om je rechten uit te oefenen, wend je je tot de zaak waar je je kaart hebt, of schrijf je ons via {email}: we sturen je verzoek door naar de zaak en helpen haar binnen een maand te antwoorden.",
       "p3": "Als je vindt dat je rechten niet worden gerespecteerd, kun je een klacht indienen bij de CNIL (www.cnil.fr) of bij de gegevensbeschermingsautoriteit van je land."
     },

@@ -99,6 +99,23 @@
       "saved": "Messaggi inviati a {address}",
       "remove": "Rimuovi"
     },
+    "consent": {
+      "label": "Ricevi le offerte di {merchant}",
+      "on": "Promemoria, auguri di compleanno e promozioni arrivano sulla tua carta. Puoi smettere in qualsiasi momento.",
+      "off": "Non ricevi nessuna offerta. I messaggi della tua carta (premio pronto) continuano."
+    },
+    "review": {
+      "title": "La tua opinione conta",
+      "text": "Un minuto per aiutare {merchant}: lascia una recensione su Google.",
+      "button": "Lascia una recensione"
+    },
+    "offers": {
+      "title": "Offerte del momento",
+      "until": "Fino al {date}",
+      "show": "Mostra la tua carta alla cassa per approfittarne.",
+      "used": "Già usata",
+      "once": "Una volta per cliente"
+    },
     "referral": {
       "title": "Invita un amico",
       "body": "+{count} {unit} per te e per il tuo amico, alla sua prima visita.",
@@ -140,5 +157,23 @@
     "doneBody": "{merchant} non ti invierà più e-mail. La tua carta resta valida.",
     "invalidTitle": "Link incompleto",
     "invalidBody": "Apri il link così come appare in fondo all'e-mail ricevuta."
+  },
+  "giftCard": {
+    "meta": "Carta regalo",
+    "title": "Carta regalo",
+    "loading": "Caricamento della carta regalo",
+    "unknownTitle": "Carta regalo non trovata",
+    "unknownBody": "Controlla il link o il QR code ricevuto alla cassa.",
+    "unavailableTitle": "Carta regalo non disponibile",
+    "balance": "Saldo disponibile",
+    "of": "su {amount}",
+    "validUntil": "Valida fino al {date}",
+    "expired": "Questa carta regalo era valida fino al {date}: non si può più usare.",
+    "canceled": "Questa carta regalo è stata annullata da {merchant}.",
+    "empty": "Il saldo di questa carta regalo è esaurito.",
+    "qrLabel": "QR code della carta regalo",
+    "show": "Mostra questo QR code alla cassa per pagare con la tua carta regalo.",
+    "keep": "Tieni questo link per te: la carta non è legata a nessuno, chiunque abbia il suo codice può usarla.",
+    "terms": "Utilizzabile in una o più volte presso {merchant} fino al {date} compreso. Il saldo non è rimborsabile in contanti; quanto resta a quella data va perso."
   }
 }

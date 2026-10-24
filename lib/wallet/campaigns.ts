@@ -12,13 +12,17 @@ import { unitsIn } from "@/lib/messaging/templates";
 import { fillMessage, type MessageContext } from "@/lib/messaging/tokens";
 import { sendCardEmails, type EmailSend } from "@/lib/notify/card-email";
 import { sendCardNotifications, type WebPushSend } from "@/lib/notify/web-push";
+import { reportError } from "@/lib/monitoring";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
 import { pushAppleUpdate } from "./apple-updates";
 import { addMessage } from "./google";
 import { createGoogleWalletHttp, googleWalletConfigured, type GoogleWalletHttp } from "./google-http";
-import { tryConsumeNotificationQuota } from "./quota";
+import { releaseNotificationQuota, tryConsumeNotificationQuota } from "./quota";
 
 const DAY_MS = 86_400_000;
+// Carte en échec dans un lot : Google repasse 15 min plus tard (lot walletOnly) ; le signal Apple
+// n'est pas rejoué, le message déjà rangé sur la carte partira avec le prochain signal.
+const RETRY_FAILED_MS = 15 * 60_000;
 
 type StoredCampaign = { kind: string; header: string; body: string };
 type Target = MessageContext & { locale: string };
@@ -84,23 +88,41 @@ export async function deliverCampaignBatch(
   if (!prepared) return { sent: 0, deferred: 0 };
 
   const deferred: string[] = [];
+  // Une carte en échec (Apple ou Google) ne bloque pas les autres : elle repasse seule plus tard,
+  // et les notifications web et e-mails ci-dessous partent pour tout le lot.
+  const failed: string[] = [];
   for (const card of prepared.targets) {
-    if (!options.walletOnly) await pushAppleUpdate(merchantId, card.id);
-    if (!googleWalletConfigured() || !card.googleObjectId) continue;
-    const allowed = await withMerchant(merchantId, (tx) => tryConsumeNotificationQuota(tx, card.id));
-    if (!allowed) {
-      deferred.push(card.id);
-      continue;
+    try {
+      if (!options.walletOnly) await pushAppleUpdate(merchantId, card.id);
+      if (!googleWalletConfigured() || !card.googleObjectId) continue;
+      const allowed = await withMerchant(merchantId, (tx) => tryConsumeNotificationQuota(tx, card.id));
+      if (!allowed) {
+        deferred.push(card.id);
+        continue;
+      }
+      try {
+        await addMessage(http, card.id, {
+          id: `campaign-${campaignId}`, // rejouable : même identifiant pour la même campagne
+          ...messageFor(prepared.campaign, card, prepared.proposed, prepared.merchantLocale),
+          notify: true,
+        });
+      } catch (error) {
+        await withMerchant(merchantId, (tx) => releaseNotificationQuota(tx, card.id));
+        throw error;
+      }
+    } catch (error) {
+      reportError(error, "campaign_card_failed", { merchantId });
+      failed.push(card.id);
     }
-    await addMessage(http, card.id, {
-      id: `campaign-${campaignId}`, // rejouable : même identifiant pour la même campagne
-      ...messageFor(prepared.campaign, card, prepared.proposed, prepared.merchantLocale),
-      notify: true,
-    });
   }
   if (deferred.length > 0) {
     await withMerchant(merchantId, (tx) =>
       enqueueOutbox(tx, "campaign.batch", { campaignId, cardIds: deferred, walletOnly: true }, { runAt: new Date(Date.now() + DAY_MS) }),
+    );
+  }
+  if (failed.length > 0) {
+    await withMerchant(merchantId, (tx) =>
+      enqueueOutbox(tx, "campaign.batch", { campaignId, cardIds: failed, walletOnly: true }, { runAt: new Date(Date.now() + RETRY_FAILED_MS) }),
     );
   }
   // Notifications web et e-mails en dernier (jamais d'exception) : un nouvel essai du lot après un
