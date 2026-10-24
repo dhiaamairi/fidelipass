@@ -214,7 +214,7 @@
     "phoneAdded": "Tampon ajouté · 3 / 10",
     "phoneUndo": "Annuler",
     "phoneAddStamp": "+ 1 tampon",
-    "chipOffline": "Marche même sans internet",
+    "chipOffline": "Tampons gardés sans internet",
     "qrTitle": "Ou bien c'est le client qui scanne",
     "qrText": "La tablette affiche un QR code qui change toutes les 30 secondes. Le client le scanne avec sa carte, la demande apparaît au comptoir et l'employé la valide d'un geste. Avec un autocollant NFC, c'est encore plus simple : le client y approche son téléphone, sans rien scanner.",
     "offlineText": "Coupure de réseau ? Les tampons sont gardés sur la tablette et partent tout seuls au retour d'internet, sans jamais compter deux fois."
@@ -274,7 +274,7 @@
     "q2": "De quel matériel ai-je besoin au comptoir ?",
     "a2": "D'une tablette ou d'un téléphone avec un navigateur. La caméra lit le QR code de la carte ; une douchette USB fonctionne aussi. Chaque employé a son code PIN.",
     "q3": "Et si un client change de téléphone ?",
-    "a3": "Il retrouve sa carte sur la page de votre commerce avec « J'ai déjà une carte » : un code lui arrive par SMS. Ses tampons sont gardés.",
+    "a3": "Il retrouve sa carte sur la page de votre commerce avec « J'ai déjà une carte » : un code lui arrive par e-mail (ou par SMS s'il n'a pas donné d'e-mail). Ses tampons sont gardés.",
     "q4": "Puis-je modifier ma carte et mes règles plus tard ?",
     "a4": "Oui, à tout moment : modèle, couleurs, récompense, nombre de tampons. Les cartes déjà en cours gardent l'objectif qu'elles avaient.",
     "q5": "Que se passe-t-il si un paiement échoue ?",
@@ -351,5 +351,27 @@
     "rewardTitle": "Le dernier tampon offre la récompense",
     "rewardText": "Le client est prévenu sur sa carte. Il n'a plus qu'à revenir la chercher."
   },
-  "proBadge": "Offre Pro"
+  "proBadge": "Offre Pro",
+  "pricingPage": {
+    "meta": "Tarifs",
+    "title": "Des tarifs simples, sans engagement",
+    "subtitle": "Un abonnement par commerce, clients et cartes illimités. {days} jours d'essai gratuit avec toutes les fonctions Pro, sans carte bancaire.",
+    "compareTitle": "Comparer les offres",
+    "feature": "Fonction",
+    "included": "Compris",
+    "notIncluded": "Non compris",
+    "faqTitle": "Questions sur l'abonnement",
+    "q1": "Quand commence l'essai gratuit ?",
+    "a1": "À la création de votre compte, pour {days} jours, avec toutes les fonctions de l'offre Pro. Aucune carte bancaire n'est demandée.",
+    "q2": "Que se passe-t-il à la fin de l'essai ?",
+    "a2": "Si vous n'avez pas choisi d'offre, votre tableau de bord passe en lecture seule. Le comptoir et les cartes de vos clients continuent de fonctionner : vous ne perdez ni clients ni tampons.",
+    "q3": "Puis-je changer d'offre ou arrêter ?",
+    "a3": "Oui, à tout moment depuis l'espace Abonnement, sans engagement : la résiliation prend effet à la fin de la période déjà payée.",
+    "q4": "Comment se passe le paiement ?",
+    "a4": "Par carte bancaire ou prélèvement SEPA, sur la page sécurisée de Stripe. Les factures sont disponibles dans votre espace Abonnement.",
+    "q5": "Les prix sont-ils hors taxes ?",
+    "a5": "Oui, les prix sont indiqués hors taxes ; chaque facture précise la TVA applicable.",
+    "q6": "Que se passe-t-il en cas d'impayé ?",
+    "a6": "Le comptoir et les cartes de vos clients ne s'arrêtent jamais. Seul le tableau de bord passe en lecture seule, le temps de mettre à jour le paiement."
+  }
 }

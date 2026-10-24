@@ -25,11 +25,19 @@ export async function SiteHeader() {
 export async function SiteFooter() {
   const t = await getT("common");
   const legal = await getT("legal");
+  const help = await getT("help");
+  const home = await getT("home");
   return (
     <footer className="mt-auto border-t border-line pb-[env(safe-area-inset-bottom)]">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-3 px-4 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-6">
         <p>{t("site.tagline")}</p>
         <nav aria-label={t("site.usefulLinks")} className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          <Link href="/tarifs" className="hover:text-ink">
+            {home("pricingPage.meta")}
+          </Link>
+          <Link href="/aide" className="hover:text-ink">
+            {help("meta")}
+          </Link>
           <Link href="/mentions-legales" className="hover:text-ink">
             {legal("nav.notice")}
           </Link>

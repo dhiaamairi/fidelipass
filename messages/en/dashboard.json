@@ -49,7 +49,8 @@
     "updatePayment": "Update the payment method",
     "signOut": "Sign out",
     "myPage": "My sign-up page",
-    "poster": "QR poster to print"
+    "poster": "QR poster to print",
+    "help": "Help and contact"
   },
   "login": {
     "title": "Business area",
@@ -208,6 +209,14 @@
     "noAddress": "No address given",
     "name": "Name",
     "address": "Address",
+    "position": "Reminder near the shop",
+    "positionHint": "On site, from your phone: your customers' Apple Wallet card appears on their lock screen when they pass near the shop.",
+    "locate": "Place the shop here",
+    "relocate": "Place here again",
+    "located": "Position saved when you save",
+    "removePosition": "Remove position",
+    "locateError": "Position unavailable: allow location for this site in the browser, then try again.",
+    "nearbyOn": "Reminder near the shop on",
     "nfcUnnamed": "NFC stand",
     "nfcRevokeConfirm": "Deactivate this stand? Its sticker will stop working: the tablet will offer to write a new one (QR / NFC button)."
   },

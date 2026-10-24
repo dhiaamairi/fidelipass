@@ -49,7 +49,8 @@
     "updatePayment": "Zahlungsmethode aktualisieren",
     "signOut": "Abmelden",
     "myPage": "Meine Anmeldeseite",
-    "poster": "QR-Plakat zum Drucken"
+    "poster": "QR-Plakat zum Drucken",
+    "help": "Hilfe und Kontakt"
   },
   "login": {
     "title": "Händlerbereich",
@@ -208,6 +209,14 @@
     "noAddress": "Keine Adresse angegeben",
     "name": "Name",
     "address": "Adresse",
+    "position": "Erinnerung in der Nähe des Geschäfts",
+    "positionHint": "Vor Ort, mit Ihrem Telefon: Die Apple-Wallet-Karte Ihrer Kunden erscheint auf dem Sperrbildschirm, wenn sie in der Nähe des Geschäfts sind.",
+    "locate": "Geschäft hier platzieren",
+    "relocate": "Hier neu platzieren",
+    "located": "Position wird beim Speichern übernommen",
+    "removePosition": "Position entfernen",
+    "locateError": "Position nicht verfügbar: Erlauben Sie den Standort für diese Website im Browser und versuchen Sie es erneut.",
+    "nearbyOn": "Erinnerung in der Nähe aktiv",
     "nfcUnnamed": "NFC-Aufsteller",
     "nfcRevokeConfirm": "Diesen Aufsteller deaktivieren? Sein Aufkleber funktioniert dann nicht mehr: Das Tablet bietet an, einen neuen zu beschreiben (Schaltfläche QR / NFC)."
   },

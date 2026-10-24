@@ -49,7 +49,8 @@
     "updatePayment": "Aggiorna il metodo di pagamento",
     "signOut": "Esci",
     "myPage": "La mia pagina di iscrizione",
-    "poster": "Poster QR da stampare"
+    "poster": "Poster QR da stampare",
+    "help": "Aiuto e contatti"
   },
   "login": {
     "title": "Area esercenti",
@@ -208,6 +209,14 @@
     "noAddress": "Indirizzo non indicato",
     "name": "Nome",
     "address": "Indirizzo",
+    "position": "Promemoria vicino al negozio",
+    "positionHint": "Sul posto, dal tuo telefono: la carta Apple Wallet dei tuoi clienti compare sulla schermata di blocco quando passano vicino al negozio.",
+    "locate": "Posiziona il negozio qui",
+    "relocate": "Riposiziona qui",
+    "located": "Posizione salvata al salvataggio",
+    "removePosition": "Rimuovi la posizione",
+    "locateError": "Posizione non disponibile: consenti la localizzazione per questo sito nel browser, poi riprova.",
+    "nearbyOn": "Promemoria vicino al negozio attivo",
     "nfcUnnamed": "Espositore NFC",
     "nfcRevokeConfirm": "Disattivare questo espositore? Il suo adesivo non funzionerà più: il tablet proporrà di scriverne uno nuovo (pulsante QR / NFC)."
   },

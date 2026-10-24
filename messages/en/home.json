@@ -214,7 +214,7 @@
     "phoneAdded": "Stamp added · 3 / 10",
     "phoneUndo": "Undo",
     "phoneAddStamp": "+ 1 stamp",
-    "chipOffline": "Works even offline",
+    "chipOffline": "Stamps kept when offline",
     "qrTitle": "Or the customer does the scanning",
     "qrText": "The tablet shows a QR code that changes every 30 seconds. The customer scans it with their card, the request appears at the counter and the employee approves it with one tap. With an NFC sticker it's even simpler: the customer just taps their phone, nothing to scan.",
     "offlineText": "Network outage? Stamps are kept on the tablet and go out on their own when the internet is back, never counted twice."
@@ -274,7 +274,7 @@
     "q2": "What equipment do I need at the counter?",
     "a2": "A tablet or phone with a browser. The camera reads the card's QR code; a USB barcode scanner works too. Each employee has their own PIN.",
     "q3": "What if a customer changes phones?",
-    "a3": "They find their card on your business's page with \"I already have a card\": a code is sent to them by text message. Their stamps are kept.",
+    "a3": "They find their card on your business's page with \"I already have a card\": a code is sent to them by email (or by text message if they gave no email). Their stamps are kept.",
     "q4": "Can I change my card and my rules later?",
     "a4": "Yes, at any time: template, colours, reward, number of stamps. Cards already in progress keep the goal they had.",
     "q5": "What happens if a payment fails?",
@@ -351,5 +351,27 @@
     "rewardTitle": "The last stamp unlocks the reward",
     "rewardText": "The customer is notified on their card. All they have to do is come back for it."
   },
-  "proBadge": "Pro plan"
+  "proBadge": "Pro plan",
+  "pricingPage": {
+    "meta": "Pricing",
+    "title": "Simple pricing, no commitment",
+    "subtitle": "One subscription per business, unlimited customers and cards. {days}-day free trial with every Pro feature, no bank card.",
+    "compareTitle": "Compare the plans",
+    "feature": "Feature",
+    "included": "Included",
+    "notIncluded": "Not included",
+    "faqTitle": "Subscription questions",
+    "q1": "When does the free trial start?",
+    "a1": "When you create your account, for {days} days, with every Pro plan feature. No bank card is required.",
+    "q2": "What happens at the end of the trial?",
+    "a2": "If you haven't chosen a plan, your dashboard becomes read-only. The counter and your customers' cards keep working: you lose neither customers nor stamps.",
+    "q3": "Can I change plan or stop?",
+    "a3": "Yes, at any time from the Subscription area, with no commitment: cancellation takes effect at the end of the period already paid.",
+    "q4": "How does payment work?",
+    "a4": "By card or SEPA direct debit, on Stripe's secure page. Invoices are available in your Subscription area.",
+    "q5": "Are prices excluding tax?",
+    "a5": "Yes, prices are shown excluding tax; each invoice states the applicable VAT.",
+    "q6": "What happens if a payment fails?",
+    "a6": "The counter and your customers' cards never stop. Only the dashboard becomes read-only while you update the payment."
+  }
 }

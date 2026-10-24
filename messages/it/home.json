@@ -214,7 +214,7 @@
     "phoneAdded": "Timbro aggiunto · 3 / 10",
     "phoneUndo": "Annulla",
     "phoneAddStamp": "+ 1 timbro",
-    "chipOffline": "Funziona anche senza internet",
+    "chipOffline": "Timbri conservati senza internet",
     "qrTitle": "Oppure è il cliente a scansionare",
     "qrText": "Il tablet mostra un QR code che cambia ogni 30 secondi. Il cliente lo scansiona con la sua carta, la richiesta compare alla cassa e il dipendente la conferma con un gesto. Con un adesivo NFC è ancora più semplice: il cliente ci avvicina il telefono, senza scansionare nulla.",
     "offlineText": "Rete assente? I timbri restano sul tablet e partono da soli al ritorno di internet, senza mai contare due volte."
@@ -274,7 +274,7 @@
     "q2": "Di quale attrezzatura ho bisogno alla cassa?",
     "a2": "Di un tablet o di un telefono con un browser. La fotocamera legge il codice QR della carta; funziona anche un lettore di codici USB. Ogni dipendente ha il suo PIN.",
     "q3": "E se un cliente cambia telefono?",
-    "a3": "Ritrova la sua carta sulla pagina della tua attività con «Ho già una carta»: gli arriva un codice via SMS. I suoi timbri restano.",
+    "a3": "Ritrova la sua carta sulla pagina della tua attività con «Ho già una carta»: gli arriva un codice via e-mail (o via SMS se non ha dato un'e-mail). I suoi timbri restano.",
     "q4": "Posso modificare la carta e le regole in seguito?",
     "a4": "Sì, in qualsiasi momento: modello, colori, premio, numero di timbri. Le carte già in corso mantengono l'obiettivo che avevano.",
     "q5": "Cosa succede se un pagamento non va a buon fine?",
@@ -351,5 +351,27 @@
     "rewardTitle": "L'ultimo timbro sblocca il premio",
     "rewardText": "Il cliente viene avvisato sulla sua carta. Deve solo tornare a ritirarlo."
   },
-  "proBadge": "Piano Pro"
+  "proBadge": "Piano Pro",
+  "pricingPage": {
+    "meta": "Prezzi",
+    "title": "Prezzi semplici, senza vincoli",
+    "subtitle": "Un abbonamento per attività, clienti e carte illimitati. {days} giorni di prova gratuita con tutte le funzioni Pro, senza carta di credito.",
+    "compareTitle": "Confronta i piani",
+    "feature": "Funzione",
+    "included": "Incluso",
+    "notIncluded": "Non incluso",
+    "faqTitle": "Domande sull'abbonamento",
+    "q1": "Quando inizia la prova gratuita?",
+    "a1": "Alla creazione del tuo account, per {days} giorni, con tutte le funzioni del piano Pro. Non serve nessuna carta di credito.",
+    "q2": "Cosa succede alla fine della prova?",
+    "a2": "Se non hai scelto un piano, la tua dashboard passa in sola lettura. La cassa e le carte dei tuoi clienti continuano a funzionare: non perdi né clienti né timbri.",
+    "q3": "Posso cambiare piano o smettere?",
+    "a3": "Sì, in qualsiasi momento dallo spazio Abbonamento, senza vincoli: la disdetta ha effetto alla fine del periodo già pagato.",
+    "q4": "Come funziona il pagamento?",
+    "a4": "Con carta o addebito diretto SEPA, sulla pagina sicura di Stripe. Le fatture sono disponibili nel tuo spazio Abbonamento.",
+    "q5": "I prezzi sono IVA esclusa?",
+    "a5": "Sì, i prezzi sono indicati IVA esclusa; ogni fattura riporta l'IVA applicabile.",
+    "q6": "Cosa succede in caso di mancato pagamento?",
+    "a6": "La cassa e le carte dei tuoi clienti non si fermano mai. Solo la dashboard passa in sola lettura, il tempo di aggiornare il pagamento."
+  }
 }

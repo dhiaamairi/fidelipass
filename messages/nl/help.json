@@ -1,0 +1,66 @@
+{
+  "meta": "Hulp",
+  "title": "Hulp",
+  "subtitle": "Je klantenkaart lanceren, de kassa instellen en je klanten antwoorden.",
+  "nav": {
+    "label": "Onderwerpen van de hulp",
+    "start": "Beginnen",
+    "counter": "Kassa",
+    "customers": "Je klanten",
+    "login": "Inloggen",
+    "contact": "Contact"
+  },
+  "start": {
+    "title": "Beginnen in 5 stappen",
+    "step": "Stap {n}",
+    "s1": {
+      "title": "Maak je account aan",
+      "text": "Vul je e-mailadres in: je ontvangt wat je nodig hebt om in te loggen, zonder wachtwoord. Je gratis proefperiode van {days} dagen begint, zonder bankkaart."
+    },
+    "s2": {
+      "title": "Bereid je kaart voor",
+      "text": "In 'Programma': sjabloon, kleuren, logo, beloning en aantal stempels. Je kunt later alles wijzigen; al begonnen kaarten houden hun doel."
+    },
+    "s3": {
+      "title": "Koppel de kassa",
+      "text": "Maak in 'Apparaten' een koppelcode aan. Open op de tablet of telefoon van de zaak de pagina Kassa en typ deze code. Geef in 'Team' elke medewerker een pincode."
+    },
+    "s4": {
+      "title": "Hang de QR-code op",
+      "text": "Druk de affiche af ('QR-affiche om te printen') en zet ze bij de kassa: je klanten scannen ze met hun telefoon om hun kaart aan te maken."
+    },
+    "s5": {
+      "title": "Geef de eerste stempel",
+      "text": "De klant toont zijn kaart, de medewerker scant ze aan de kassa, typt zijn pincode en voegt de stempel toe: die verschijnt meteen op de kaart van de klant."
+    }
+  },
+  "counter": {
+    "title": "De kassa instellen",
+    "l1": "Zet de kassa op het beginscherm: op iPhone via Deel en dan 'Zet op beginscherm'; op Android via menu ⋮ en dan 'App installeren'.",
+    "l2": "Sta de camera toe als de browser erom vraagt: die leest de QR-code van de kaarten. Een USB- of Bluetooth-scanner werkt ook.",
+    "l3": "Internetstoring: de stempels blijven op het apparaat (maximaal 50) en worden vanzelf verstuurd zodra het netwerk terug is, zonder dubbel te tellen. Beloningen wachten tot de verbinding terug is.",
+    "l4": "Stempel per vergissing gegeven: de medewerker annuleert ze binnen 5 minuten aan de kassa; daarna corrigeer je ze op de klantpagina.",
+    "l5": "Pro-abonnement: de knop 'QR / NFC' toont een QR-code die de klant zelf scant, of bereidt een NFC-sticker voor onder het scherm (beschreven met een Android-tablet en Chrome)."
+  },
+  "customers": {
+    "title": "Je klanten antwoorden",
+    "l1": "'Ik heb een nieuwe telefoon': op je inschrijfpagina 'Ik heb al een kaart'; er komt een code per e-mail (of sms) en de kaart komt terug met al haar stempels.",
+    "l2": "'Ik wil geen aanbiedingen meer': schakelaar 'Aanbiedingen ontvangen' op de kaart, op elk moment.",
+    "l3": "'Wis mijn gegevens': knop 'Mijn gegevens verwijderen' op de kaart, of via je dashboard (klantpagina). Niet gebruikte stempels gaan dan verloren.",
+    "l4": "'Toevoegen aan Wallet': de knoppen Apple Wallet en Google Wallet verschijnen op de kaart als ze beschikbaar zijn; anders kan de webkaart op het beginscherm worden gezet."
+  },
+  "login": {
+    "title": "Ik ontvang de inlogmail niet",
+    "l1": "Kijk bij spam, Reclame of Updates.",
+    "l2": "Controleer het ingevulde adres en vraag dan een nieuwe e-mail aan: elke link of code werkt maar één keer en voor beperkte tijd.",
+    "l3": "Open de link op hetzelfde apparaat en in dezelfde browser waarin je hem hebt aangevraagd.",
+    "l4": "Nog steeds niets? Schrijf ons (rubriek Contact)."
+  },
+  "contact": {
+    "title": "Contact",
+    "text": "Een vraag, een probleem of een idee: schrijf ons op {email}. We antwoorden op werkdagen.",
+    "report": "Om onrechtmatige inhoud te melden (logo, afbeelding of tekst van een zaak), schrijf je naar hetzelfde adres met vermelding van de betrokken pagina."
+  },
+  "cta": "Gratis proefperiode starten",
+  "pricing": "Prijzen bekijken"
+}

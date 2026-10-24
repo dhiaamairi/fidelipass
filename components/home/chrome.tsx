@@ -99,6 +99,7 @@ export async function HomeHeader() {
 export async function HomeFooter() {
   const t = await getT("home");
   const legal = await getT("legal");
+  const help = await getT("help");
   const footerLinks = [
     { title: t("footer.colPage"), links: sections(t) },
     {
@@ -111,6 +112,8 @@ export async function HomeFooter() {
     {
       title: t("footer.colInfo"),
       links: [
+        { href: "/tarifs", label: t("pricingPage.meta") },
+        { href: "/aide", label: help("meta") },
         { href: "/mentions-legales", label: legal("nav.notice") },
         { href: "/conditions", label: legal("nav.terms") },
         { href: "/confidentialite", label: t("footer.privacy") },

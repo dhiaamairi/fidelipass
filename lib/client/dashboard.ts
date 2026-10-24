@@ -107,7 +107,8 @@ export type Program = {
 export type { BonusRule };
 
 export type StaffMember = { id: string; name: string; role: StaffRole; storeId: string | null; active: boolean; createdAt: string };
-export type Store = { id: string; name: string; address: string | null; createdAt: string };
+// lat/lng : position de la boutique (rappel près de la boutique sur la carte Apple Wallet).
+export type Store = { id: string; name: string; address: string | null; lat: number | null; lng: number | null; createdAt: string };
 export type Device = {
   id: string;
   label: string | null;

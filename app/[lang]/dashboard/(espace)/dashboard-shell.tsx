@@ -194,6 +194,10 @@ function Navigation({ merchantName, slug, footer }: { merchantName: string; slug
           <QrCodeIcon className="size-5" />
           {t("shell.poster")}
         </Link>
+        <a href="/aide" target="_blank" rel="noreferrer" className={`flex h-10 items-center gap-2.5 rounded-xl px-3 text-sm text-muted hover:bg-fill hover:text-ink ${PRESSABLE}`}>
+          <ArrowUpRightIcon className="size-5" />
+          {t("shell.help")}
+        </a>
         <button type="button" onClick={signOut} className={`flex h-10 items-center gap-2.5 rounded-xl px-3 text-left text-sm text-muted hover:bg-fill hover:text-ink ${PRESSABLE}`}>
           <ExitIcon className="size-5" />
           {t("shell.signOut")}

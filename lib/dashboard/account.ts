@@ -38,6 +38,8 @@ const RESERVED_SLUGS = new Set<string>([
   "desinscription",
   "api",
   "auth",
+  "aide",
+  "tarifs",
 ]);
 
 async function slugTaken(slug: string): Promise<boolean> {

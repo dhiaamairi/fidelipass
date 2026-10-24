@@ -214,7 +214,7 @@
     "phoneAdded": "Stempel toegevoegd · 3 / 10",
     "phoneUndo": "Ongedaan maken",
     "phoneAddStamp": "+ 1 stempel",
-    "chipOffline": "Werkt ook zonder internet",
+    "chipOffline": "Stempels bewaard zonder internet",
     "qrTitle": "Of de klant scant zelf",
     "qrText": "De tablet toont een QR-code die elke 30 seconden verandert. De klant scant hem met zijn kaart, het verzoek verschijnt aan de kassa en de medewerker keurt het met één tik goed. Met een NFC-sticker is het nog eenvoudiger: de klant houdt gewoon zijn telefoon ertegen, zonder iets te scannen.",
     "offlineText": "Netwerk weg? De stempels blijven op de tablet en gaan vanzelf weg zodra het internet terug is, zonder ooit dubbel te tellen."
@@ -274,7 +274,7 @@
     "q2": "Welk materiaal heb ik nodig aan de kassa?",
     "a2": "Een tablet of telefoon met een browser. De camera leest de QR-code van de kaart; een USB-handscanner werkt ook. Elke medewerker heeft zijn eigen pincode.",
     "q3": "En als een klant van telefoon verandert?",
-    "a3": "Hij vindt zijn kaart terug op de pagina van je zaak via \"Ik heb al een kaart\": hij krijgt een code per sms. Zijn stempels blijven behouden.",
+    "a3": "Hij vindt zijn kaart terug op de pagina van je zaak via \"Ik heb al een kaart\": hij krijgt een code per e-mail (of per sms als hij geen e-mail gaf). Zijn stempels blijven behouden.",
     "q4": "Kan ik mijn kaart en regels later aanpassen?",
     "a4": "Ja, op elk moment: sjabloon, kleuren, beloning, aantal stempels. Kaarten die al lopen, houden het doel dat ze hadden.",
     "q5": "Wat gebeurt er als een betaling mislukt?",
@@ -351,5 +351,27 @@
     "rewardTitle": "De laatste stempel geeft de beloning",
     "rewardText": "De klant krijgt een bericht op zijn kaart. Hij hoeft ze alleen nog te komen halen."
   },
-  "proBadge": "Pro-abonnement"
+  "proBadge": "Pro-abonnement",
+  "pricingPage": {
+    "meta": "Prijzen",
+    "title": "Eenvoudige prijzen, zonder verplichting",
+    "subtitle": "Eén abonnement per zaak, onbeperkt klanten en kaarten. {days} dagen gratis proberen met alle Pro-functies, zonder bankkaart.",
+    "compareTitle": "Formules vergelijken",
+    "feature": "Functie",
+    "included": "Inbegrepen",
+    "notIncluded": "Niet inbegrepen",
+    "faqTitle": "Vragen over het abonnement",
+    "q1": "Wanneer begint de gratis proefperiode?",
+    "a1": "Bij het aanmaken van je account, voor {days} dagen, met alle functies van het Pro-abonnement. Er is geen bankkaart nodig.",
+    "q2": "Wat gebeurt er aan het einde van de proefperiode?",
+    "a2": "Heb je geen formule gekozen, dan wordt je dashboard alleen-lezen. De kassa en de kaarten van je klanten blijven werken: je verliest geen klanten en geen stempels.",
+    "q3": "Kan ik van formule veranderen of stoppen?",
+    "a3": "Ja, op elk moment via de omgeving Abonnement, zonder verplichting: de opzegging gaat in aan het einde van de al betaalde periode.",
+    "q4": "Hoe verloopt de betaling?",
+    "a4": "Met kaart of SEPA-incasso, op de beveiligde pagina van Stripe. De facturen staan in je omgeving Abonnement.",
+    "q5": "Zijn de prijzen exclusief btw?",
+    "a5": "Ja, de prijzen zijn exclusief belastingen; elke factuur vermeldt de toepasselijke btw.",
+    "q6": "Wat gebeurt er bij een onbetaalde factuur?",
+    "a6": "De kassa en de kaarten van je klanten stoppen nooit. Alleen het dashboard wordt alleen-lezen, tot de betaling is bijgewerkt."
+  }
 }

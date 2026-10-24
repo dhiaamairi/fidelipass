@@ -49,7 +49,8 @@
     "updatePayment": "Betaalmethode bijwerken",
     "signOut": "Uitloggen",
     "myPage": "Mijn inschrijfpagina",
-    "poster": "QR-affiche om te printen"
+    "poster": "QR-affiche om te printen",
+    "help": "Hulp en contact"
   },
   "login": {
     "title": "Ondernemersruimte",
@@ -208,6 +209,14 @@
     "noAddress": "Geen adres opgegeven",
     "name": "Naam",
     "address": "Adres",
+    "position": "Herinnering in de buurt van de zaak",
+    "positionHint": "Ter plaatse, met je telefoon: de Apple Wallet-kaart van je klanten verschijnt op hun vergrendelscherm als ze in de buurt van de zaak komen.",
+    "locate": "Zaak hier plaatsen",
+    "relocate": "Hier opnieuw plaatsen",
+    "located": "Positie bewaard bij opslaan",
+    "removePosition": "Positie verwijderen",
+    "locateError": "Positie niet beschikbaar: sta locatie toe voor deze site in de browser en probeer opnieuw.",
+    "nearbyOn": "Herinnering in de buurt actief",
     "nfcUnnamed": "NFC-standaard",
     "nfcRevokeConfirm": "Deze standaard uitschakelen? Zijn sticker werkt dan niet meer: de tablet stelt voor een nieuwe te schrijven (knop QR / NFC)."
   },

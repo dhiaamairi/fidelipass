@@ -7,6 +7,7 @@ import type dashboard from "@/messages/fr/dashboard.json";
 import type editor from "@/messages/fr/editor.json";
 import type errors from "@/messages/fr/errors.json";
 import type fallback from "@/messages/fr/fallback.json";
+import type help from "@/messages/fr/help.json";
 import type home from "@/messages/fr/home.json";
 import type legal from "@/messages/fr/legal.json";
 import type notifications from "@/messages/fr/notifications.json";
@@ -21,6 +22,7 @@ export type Catalog = {
   editor: typeof editor;
   errors: typeof errors;
   fallback: typeof fallback;
+  help: typeof help;
   home: typeof home;
   legal: typeof legal;
   notifications: typeof notifications;
@@ -37,6 +39,7 @@ export const NAMESPACES = [
   "editor",
   "errors",
   "fallback",
+  "help",
   "home",
   "legal",
   "notifications",

@@ -49,7 +49,8 @@
     "updatePayment": "Mettre à jour le moyen de paiement",
     "signOut": "Déconnexion",
     "myPage": "Ma page d'inscription",
-    "poster": "Affiche QR à imprimer"
+    "poster": "Affiche QR à imprimer",
+    "help": "Aide et contact"
   },
   "login": {
     "title": "Espace commerçant",
@@ -208,6 +209,14 @@
     "noAddress": "Adresse non renseignée",
     "name": "Nom",
     "address": "Adresse",
+    "position": "Rappel près de la boutique",
+    "positionHint": "Sur place, depuis votre téléphone : la carte Apple Wallet de vos clients s'affiche sur leur écran verrouillé quand ils passent près de la boutique.",
+    "locate": "Placer la boutique ici",
+    "relocate": "Replacer ici",
+    "located": "Position enregistrée à la validation",
+    "removePosition": "Retirer la position",
+    "locateError": "Position indisponible : autorisez la localisation pour ce site dans le navigateur, puis réessayez.",
+    "nearbyOn": "Rappel près de la boutique actif",
     "nfcUnnamed": "Présentoir NFC",
     "nfcRevokeConfirm": "Désactiver ce présentoir ? Son autocollant ne servira plus : la tablette proposera d'en écrire un nouveau (bouton QR / NFC)."
   },

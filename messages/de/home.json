@@ -214,7 +214,7 @@
     "phoneAdded": "Stempel hinzugefügt · 3 / 10",
     "phoneUndo": "Rückgängig",
     "phoneAddStamp": "+ 1 Stempel",
-    "chipOffline": "Funktioniert auch ohne Internet",
+    "chipOffline": "Stempel bleiben ohne Internet erhalten",
     "qrTitle": "Oder der Kunde scannt selbst",
     "qrText": "Das Tablet zeigt einen QR-Code, der alle 30 Sekunden wechselt. Der Kunde scannt ihn mit seiner Karte, die Anfrage erscheint an der Kasse und der Mitarbeiter bestätigt sie mit einem Tipp. Mit einem NFC-Aufkleber geht es noch einfacher: Der Kunde hält nur sein Telefon daran, ohne etwas zu scannen.",
     "offlineText": "Netzausfall? Die Stempel bleiben auf dem Tablet und werden automatisch gesendet, sobald das Internet zurück ist, ohne je doppelt zu zählen."
@@ -274,7 +274,7 @@
     "q2": "Welche Ausstattung brauche ich an der Kasse?",
     "a2": "Ein Tablet oder Handy mit Browser. Die Kamera liest den QR-Code der Karte; ein USB-Handscanner funktioniert auch. Jeder Mitarbeiter hat seine eigene PIN.",
     "q3": "Und wenn ein Kunde das Handy wechselt?",
-    "a3": "Er findet seine Karte auf der Seite Ihres Geschäfts über „Ich habe schon eine Karte“ wieder: Er erhält einen Code per SMS. Seine Stempel bleiben erhalten.",
+    "a3": "Er findet seine Karte auf der Seite Ihres Geschäfts über „Ich habe schon eine Karte“ wieder: Er erhält einen Code per E-Mail (oder per SMS, wenn er keine E-Mail angegeben hat). Seine Stempel bleiben erhalten.",
     "q4": "Kann ich meine Karte und meine Regeln später ändern?",
     "a4": "Ja, jederzeit: Vorlage, Farben, Prämie, Anzahl der Stempel. Bereits laufende Karten behalten ihr bisheriges Ziel.",
     "q5": "Was passiert, wenn eine Zahlung fehlschlägt?",
@@ -351,5 +351,27 @@
     "rewardTitle": "Der letzte Stempel schaltet die Prämie frei",
     "rewardText": "Der Kunde wird auf seiner Karte benachrichtigt. Er muss sie nur noch abholen."
   },
-  "proBadge": "Pro-Tarif"
+  "proBadge": "Pro-Tarif",
+  "pricingPage": {
+    "meta": "Preise",
+    "title": "Einfache Preise, ohne Bindung",
+    "subtitle": "Ein Abo pro Geschäft, unbegrenzt viele Kunden und Karten. {days} Tage kostenlos testen mit allen Pro-Funktionen, ohne Kreditkarte.",
+    "compareTitle": "Tarife vergleichen",
+    "feature": "Funktion",
+    "included": "Enthalten",
+    "notIncluded": "Nicht enthalten",
+    "faqTitle": "Fragen zum Abo",
+    "q1": "Wann beginnt der kostenlose Test?",
+    "a1": "Mit der Erstellung Ihres Kontos, für {days} Tage, mit allen Funktionen des Pro-Tarifs. Es ist keine Kreditkarte nötig.",
+    "q2": "Was passiert am Ende des Tests?",
+    "a2": "Haben Sie keinen Tarif gewählt, ist Ihr Dashboard nur noch lesbar. Die Kasse und die Karten Ihrer Kunden funktionieren weiter: Sie verlieren weder Kunden noch Stempel.",
+    "q3": "Kann ich den Tarif wechseln oder aufhören?",
+    "a3": "Ja, jederzeit im Bereich Abonnement, ohne Bindung: Die Kündigung wirkt zum Ende des bereits bezahlten Zeitraums.",
+    "q4": "Wie läuft die Zahlung?",
+    "a4": "Per Karte oder SEPA-Lastschrift auf der sicheren Seite von Stripe. Die Rechnungen finden Sie im Bereich Abonnement.",
+    "q5": "Sind die Preise ohne Steuern?",
+    "a5": "Ja, die Preise sind ohne Steuern angegeben; jede Rechnung weist die anwendbare Mehrwertsteuer aus.",
+    "q6": "Was passiert bei einem Zahlungsausfall?",
+    "a6": "Die Kasse und die Karten Ihrer Kunden halten nie an. Nur das Dashboard ist nur noch lesbar, bis die Zahlung aktualisiert ist."
+  }
 }
