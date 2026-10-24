@@ -67,12 +67,12 @@ export function CounterQrPanel({ onAuthError, children }: { onAuthError: (error:
         <div className="mx-auto flex max-w-sm flex-col items-center gap-4 text-center">
           {error ? (
             <Alert tone="warning">{error}</Alert>
-          ) : !qr || !origin ? (
+          ) : !qr || (!qr.url && !origin) ? (
             <Skeleton className="aspect-square w-full max-w-72 rounded-2xl" />
           ) : (
             <>
               <div className="w-full max-w-72">
-                <QrCode value={`${origin}${qr.path}`} label={t("qr.label")} />
+                <QrCode value={qr.url ?? `${origin}${qr.path}`} label={t("qr.label")} />
               </div>
               <div className="h-1.5 w-full max-w-72 overflow-hidden rounded-full bg-fill" aria-hidden>
                 <div className="h-full rounded-full bg-brand transition-[width] duration-1000 ease-linear" style={{ width: `${(remaining / 30) * 100}%` }} />
