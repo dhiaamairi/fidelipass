@@ -47,5 +47,11 @@
   "CHECKIN_TOO_SOON": "Passage déjà enregistré il y a quelques secondes : réessayez dans un instant",
   "REQUEST_NOT_FOUND": "Demande introuvable",
   "REQUEST_NOT_PENDING": "Demande déjà traitée",
-  "REQUEST_EXPIRED": "Demande expirée : le client doit scanner à nouveau le QR code"
+  "REQUEST_EXPIRED": "Demande expirée : le client doit scanner à nouveau le QR code",
+  "GIFT_CARD_NOT_FOUND": "Carte cadeau inconnue",
+  "GIFT_CARDS_DISABLED": "Vente de cartes cadeaux coupée : activez-la dans le tableau de bord",
+  "GIFT_CARD_EXPIRED": "Carte cadeau expirée",
+  "GIFT_CARD_CANCELED": "Carte cadeau annulée",
+  "GIFT_CARD_BALANCE_TOO_LOW": "Solde de la carte cadeau insuffisant",
+  "GIFT_CARD_IN_USE": "Cette carte cadeau a déjà servi : annulez d'abord ses débits"
 }

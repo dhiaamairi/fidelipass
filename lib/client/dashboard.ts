@@ -260,6 +260,7 @@ export const PLAN_FEATURES: { id: string; essential: boolean | number | "unlimit
   { id: "revenue", essential: false, pro: true },
   { id: "reviews", essential: false, pro: true },
   { id: "offers", essential: false, pro: true },
+  { id: "giftCards", essential: false, pro: true },
   { id: "alerts", essential: false, pro: true },
   { id: "checkin", essential: false, pro: true },
 ];
@@ -272,7 +273,7 @@ export function planFeatureLabel(id: string, t: Translator<"common">): string {
 // découpage que lib/billing/plans.ts ; le tableau PLAN_FEATURES détaille la comparaison.
 export const PLAN_HIGHLIGHTS: Record<Plan, readonly string[]> = {
   essential: ["customers", "wallet", "counter", "editor", "bonus", "messages", "stats", "staff"],
-  pro: ["campaigns", "offers", "segments", "referral", "reviews", "revenue", "alerts", "checkin", "staff"],
+  pro: ["campaigns", "offers", "giftCards", "segments", "referral", "reviews", "revenue", "alerts", "checkin", "staff"],
 };
 
 export function planHighlights(plan: Plan, t: Translator<"common">): { intro: string; items: string[] } {

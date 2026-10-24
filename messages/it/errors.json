@@ -47,5 +47,11 @@
   "CHECKIN_TOO_SOON": "Visita già registrata pochi secondi fa: riprova tra un attimo",
   "REQUEST_NOT_FOUND": "Richiesta non trovata",
   "REQUEST_NOT_PENDING": "Richiesta già gestita",
-  "REQUEST_EXPIRED": "Richiesta scaduta: il cliente deve scansionare di nuovo il QR code"
+  "REQUEST_EXPIRED": "Richiesta scaduta: il cliente deve scansionare di nuovo il QR code",
+  "GIFT_CARD_NOT_FOUND": "Carta regalo sconosciuta",
+  "GIFT_CARDS_DISABLED": "Vendita di carte regalo disattivata: attivala nella dashboard",
+  "GIFT_CARD_EXPIRED": "Carta regalo scaduta",
+  "GIFT_CARD_CANCELED": "Carta regalo annullata",
+  "GIFT_CARD_BALANCE_TOO_LOW": "Saldo della carta regalo insufficiente",
+  "GIFT_CARD_IN_USE": "Questa carta regalo è già stata usata: annulla prima i suoi addebiti"
 }

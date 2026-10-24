@@ -1,20 +1,24 @@
 "use client";
 
 import { useEffect, useEffectEvent, useRef, useState } from "react";
-import { ChevronDownIcon, NfcIcon, PersonPlusIcon, PhoneIcon, QrCodeIcon } from "@/components/icons";
+import { ChevronDownIcon, GiftIcon, NfcIcon, PersonPlusIcon, PhoneIcon, QrCodeIcon } from "@/components/icons";
 import { Sheet } from "@/components/sheet";
 import { PRESSABLE } from "@/components/ui";
 import { parseCardCode, type CounterMethod, type StaffSession } from "@/lib/client/counter";
 import { haptic } from "@/lib/client/haptics";
 import { counterTagAction, nfcWriteInProgress } from "@/lib/client/nfc";
 import { useT } from "@/lib/i18n/client";
+import { parseGiftScan } from "@/lib/loyalty/gift-code";
 import { CameraScanner } from "./camera-scanner";
 import { CardPanel } from "./card-panel";
 import { CounterQrPanel } from "./counter-qr-panel";
 import { EnrollPanel } from "./enroll-panel";
+import { GiftCardPanel } from "./gift-card-panel";
+import { GiftSalePanel } from "./gift-sale-panel";
 import { PhoneSearchPanel } from "./phone-search-panel";
 import { RequestsTray } from "./requests-tray";
 import { useCheckinRequests } from "./use-checkin-requests";
+import { useGiftSettings } from "./use-gift-settings";
 import { useNfcReader, type NfcReaderState } from "./use-nfc-reader";
 import { useNfcStand } from "./use-nfc-stand";
 import { useOfflineSync } from "./use-offline-sync";
@@ -23,7 +27,9 @@ type SheetContent =
   | { kind: "phone" }
   | { kind: "enroll" }
   | { kind: "qr" }
-  | { kind: "card"; cardToken: string; method: CounterMethod; notice?: string };
+  | { kind: "card"; cardToken: string; method: CounterMethod; notice?: string }
+  | { kind: "gifts" }
+  | { kind: "gift"; code: string };
 
 const TOAST_MS = 4000;
 
@@ -48,6 +54,9 @@ export function CounterStage({
   const checkins = useCheckinRequests(offline, onAuthError);
   const [standVersion, setStandVersion] = useState(0);
   const hasStand = useNfcStand(standVersion);
+  const [giftVersion, setGiftVersion] = useState(0);
+  const gifts = useGiftSettings(giftVersion);
+  const showGifts = gifts !== null && (gifts.sell || gifts.redeemable);
 
   // Message bref après une demande traitée ou un envoi hors ligne, puis il s'efface.
   const shownToast = toast ?? offline.notice;
@@ -71,6 +80,15 @@ export function CounterStage({
 
   function openCard(raw: string, method: "scan" | "scanner_usb" | "nfc") {
     const now = Date.now();
+    // Carte cadeau (« fg:<code> », ou l'adresse de sa page) : sa propre feuille.
+    const giftCode = method === "nfc" ? null : parseGiftScan(raw);
+    if (giftCode) {
+      if (method === "scan" && lastClosed.current?.token === giftCode && now - lastClosed.current.at < 3000) return;
+      haptic("tap");
+      setScanError(null);
+      setSheet({ kind: "gift", code: giftCode });
+      return;
+    }
     const cardToken = parseCardCode(raw);
     if (!cardToken) {
       // Le même QR étranger reste devant la caméra : un seul avertissement, pas une rafale.
@@ -92,12 +110,12 @@ export function CounterStage({
   const onKey = useEffectEvent((event: KeyboardEvent, buffer: { text: string; last: number }) => {
     const target = event.target as HTMLElement | null;
     if (target && (target.tagName === "INPUT" || target.tagName === "TEXTAREA")) return;
-    if (sheet && sheet.kind !== "card") return;
+    if (sheet && sheet.kind !== "card" && sheet.kind !== "gift") return;
     const now = performance.now();
     if (now - buffer.last > 100) buffer.text = "";
     buffer.last = now;
     if (event.key === "Enter") {
-      if (buffer.text.length >= 16) openCard(buffer.text, "scanner_usb");
+      if (buffer.text.length >= 13) openCard(buffer.text, "scanner_usb"); // « fg:<code> » : 13 caractères
       buffer.text = "";
     } else if (event.key.length === 1) {
       buffer.text += event.key;
@@ -168,7 +186,7 @@ export function CounterStage({
                 ? t(nfcOn ? "nfc.hintCameraOff" : "stage.hintCameraOff")
                 : t(nfcOn ? "nfc.hint" : "stage.hint"))}
         </p>
-        <div className="mx-auto grid max-w-md grid-cols-3 gap-3">
+        <div className={`mx-auto grid gap-3 ${showGifts ? "max-w-xl grid-cols-2 sm:grid-cols-4" : "max-w-md grid-cols-3"}`}>
           <button
             type="button"
             onClick={() => setSheet({ kind: "qr" })}
@@ -196,6 +214,17 @@ export function CounterStage({
             <PersonPlusIcon className="size-6" />
             {t("stage.newCustomer")}
           </button>
+          {showGifts && (
+            <button
+              type="button"
+              onClick={() => setSheet({ kind: "gifts" })}
+              disabled={!offline.online}
+              className={`flex h-16 flex-col items-center justify-center gap-1 rounded-2xl bg-white/15 text-sm font-semibold hover:bg-white/25 disabled:opacity-40 ${PRESSABLE}`}
+            >
+              <GiftIcon className="size-6" />
+              {t("stage.giftButton")}
+            </button>
+          )}
         </div>
         {hasStand && offline.online && (
           <p className="mx-auto mt-3 flex w-fit max-w-xl items-center justify-center gap-2 rounded-full bg-white/15 px-4 py-2 text-center text-sm font-semibold text-balance">
@@ -212,7 +241,9 @@ export function CounterStage({
           label={t(`stage.sheets.${sheet.kind}`)}
           onClosed={() => {
             if (sheet.kind === "card") lastClosed.current = { token: sheet.cardToken, at: Date.now() };
+            if (sheet.kind === "gift") lastClosed.current = { token: sheet.code, at: Date.now() };
             if (sheet.kind === "qr") setStandVersion((version) => version + 1); // présentoir peut-être créé
+            if (sheet.kind === "gifts" || sheet.kind === "gift") setGiftVersion((version) => version + 1); // carte peut-être vendue
             setSheet(null);
           }}
         >
@@ -238,6 +269,10 @@ export function CounterStage({
               onAuthError={onAuthError}
             />
           )}
+          {sheet.kind === "gifts" && gifts && (
+            <GiftSalePanel settings={gifts} online={offline.online} onOpen={(code) => setSheet({ kind: "gift", code })} onAuthError={onAuthError} />
+          )}
+          {sheet.kind === "gift" && <GiftCardPanel key={sheet.code} session={session} code={sheet.code} online={offline.online} onAuthError={onAuthError} />}
         </Sheet>
       )}
     </div>

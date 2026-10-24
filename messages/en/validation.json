@@ -54,5 +54,7 @@
   "bonusEndAfterStart": "The end must come after the start",
   "pushEndpoint": "Notification address rejected",
   "email": "Invalid email address",
-  "unsubscribeLink": "Invalid unsubscribe link"
+  "unsubscribeLink": "Invalid unsubscribe link",
+  "giftCode": "Invalid gift card code (10 letters and digits)",
+  "giftAmount": "Amount between €1 and €1,000"
 }

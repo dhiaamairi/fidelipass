@@ -40,7 +40,8 @@
     "l2": "Autorisez la caméra quand le navigateur le demande : elle lit le QR code des cartes. Une douchette USB ou Bluetooth fonctionne aussi.",
     "l3": "Coupure d'internet : les tampons restent sur l'appareil (50 au plus) et partent seuls au retour du réseau, sans compter deux fois. Les récompenses attendent le retour d'internet.",
     "l4": "Tampon donné par erreur : l'employé l'annule depuis le comptoir dans les 5 minutes ; après, corrigez-le depuis la fiche du client.",
-    "l5": "Offre Pro : le bouton « QR / NFC » affiche un QR code que le client scanne lui-même, ou prépare un autocollant NFC à coller sous l'écran (écriture depuis une tablette Android avec Chrome)."
+    "l5": "Offre Pro : le bouton « QR / NFC » affiche un QR code que le client scanne lui-même, ou prépare un autocollant NFC à coller sous l'écran (écriture depuis une tablette Android avec Chrome).",
+    "l6": "Offre Pro : le bouton « Carte cadeau » vend une carte payée en caisse (le client scanne le QR pour la garder sur son téléphone). Pour la dépenser, scannez son QR ou tapez son code, puis débitez le montant."
   },
   "customers": {
     "title": "Répondre à vos clients",

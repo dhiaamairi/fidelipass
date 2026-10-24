@@ -47,5 +47,11 @@
   "CHECKIN_TOO_SOON": "Bezoek een paar seconden geleden al geregistreerd: probeer het zo opnieuw",
   "REQUEST_NOT_FOUND": "Verzoek niet gevonden",
   "REQUEST_NOT_PENDING": "Verzoek al behandeld",
-  "REQUEST_EXPIRED": "Verzoek verlopen: de klant moet de QR-code opnieuw scannen"
+  "REQUEST_EXPIRED": "Verzoek verlopen: de klant moet de QR-code opnieuw scannen",
+  "GIFT_CARD_NOT_FOUND": "Onbekende cadeaukaart",
+  "GIFT_CARDS_DISABLED": "Verkoop van cadeaukaarten staat uit: zet die aan in het dashboard",
+  "GIFT_CARD_EXPIRED": "Cadeaukaart verlopen",
+  "GIFT_CARD_CANCELED": "Cadeaukaart geannuleerd",
+  "GIFT_CARD_BALANCE_TOO_LOW": "Onvoldoende saldo op de cadeaukaart",
+  "GIFT_CARD_IN_USE": "Deze cadeaukaart is al gebruikt: maak eerst de afschrijvingen ongedaan"
 }

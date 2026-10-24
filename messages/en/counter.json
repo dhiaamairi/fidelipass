@@ -38,7 +38,9 @@
       "phone": "Find a customer",
       "enroll": "New customer",
       "card": "Customer card",
-      "qr": "Customer QR code and NFC"
+      "qr": "Customer QR code and NFC",
+      "gifts": "Gift cards",
+      "gift": "Gift card"
     },
     "qrButton": "QR / NFC",
     "hintOffline": "Offline: scan the card (camera or barcode scanner), the stamp will be sent when the network is back",
@@ -50,7 +52,8 @@
       "other": "{count} operations waiting"
     },
     "scanOnly": "card scan only",
-    "phoneToSticker": "Sign up or check in: tap your phone on the NFC sticker just below"
+    "phoneToSticker": "Sign up or check in: tap your phone on the NFC sticker just below",
+    "giftButton": "Gift card"
   },
   "card": {
     "unknown": "Unknown or deactivated card.",
@@ -209,5 +212,56 @@
     "done": "Offer validated",
     "until": "until {date}",
     "offline": "Offers are validated with an internet connection."
+  },
+  "gift": {
+    "title": "Gift card",
+    "loading": "Loading the gift card",
+    "unknown": "Unknown gift card: check the code.",
+    "offline": "Gift cards need an internet connection.",
+    "balance": "Balance",
+    "of": "of {amount}",
+    "validUntil": "valid until {date}",
+    "expired": "Card expired (valid until {date}): it can no longer be used.",
+    "canceled": "Card cancelled: it can no longer be used.",
+    "empty": "No balance left.",
+    "amount": "Amount to charge (€)",
+    "all": "Whole balance ({amount})",
+    "redeem": "Charge {amount}",
+    "redeemDefault": "Charge",
+    "tooMuch": "The amount exceeds the balance ({amount}).",
+    "redeemed": "{amount} charged · {balance} left",
+    "voided": "Operation undone · balance {balance}",
+    "saleVoided": "Sale cancelled: the card can no longer be used.",
+    "opSell": "Sale {amount}",
+    "opRedeem": "Charge {amount}",
+    "voidSaleConfirm": "Cancel the sale? The card will no longer work.",
+    "salesTitle": "Gift cards",
+    "salesSubtitle": "Sell a card paid at the till, or open a card with its code.",
+    "presets": "Suggested amounts",
+    "otherAmount": "Other amount (€)",
+    "amountRange": "Between €1 and €1,000.",
+    "validity": {
+      "one": "Valid for {count} month from today.",
+      "other": "Valid for {count} months from today."
+    },
+    "sell": "Sell {amount}",
+    "sellDefault": "Sell",
+    "paidQuestion": "Has the customer paid {amount} at the till?",
+    "notYet": "Not yet",
+    "paidConfirm": "Yes, create the card",
+    "offlineSell": "Selling a gift card needs an internet connection.",
+    "sold": "{amount} gift card created.",
+    "qrLabel": "QR code of the gift card link",
+    "scanToKeep": "The customer scans this QR code with their phone to keep their gift card.",
+    "code": "Card code",
+    "copy": "Copy link",
+    "copied": "Link copied",
+    "share": "Share",
+    "open": "Open the card",
+    "another": "Sell another card",
+    "useTitle": "Use a gift card",
+    "useIntro": "Scan the card's QR code with the camera, or type its code.",
+    "codeInvalid": "The code has 10 characters (letters and digits).",
+    "openCode": "Open the card"
   }
 }

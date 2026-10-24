@@ -4,7 +4,7 @@ import { eq, sql } from "drizzle-orm";
 import { beforeEach, describe, expect, it } from "vitest";
 import { applyAppRole } from "@/lib/db/app-role";
 import { appDb, requireEnv } from "@/lib/db/client";
-import { cards, customers, outboxEvents, transactions } from "@/lib/db/schema";
+import { cards, customers, giftCardOperations, giftCards, outboxEvents, transactions } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { createMerchantFixture, superDb, superSql, setupTestDatabase, type MerchantFixture } from "../helpers/db";
 import { catchPgError, PG } from "../helpers/pg-error";
@@ -26,6 +26,8 @@ const TABLES: [table: string, column: string][] = [
   ["subscriptions", "merchant_id"],
   ["media", "merchant_id"],
   ["push_subscriptions", "merchant_id"],
+  ["gift_cards", "merchant_id"],
+  ["gift_card_operations", "merchant_id"],
 ];
 // Tables d'un commerce que la fixture ne remplit pas : leur RLS est tout de même vérifiée.
 const UNSEEDED = new Set([
@@ -203,6 +205,25 @@ describe("journal immuable (CLAUDE.md règle 2)", () => {
       ),
     );
     expect(code).toBe(PG.insufficientPrivilege);
+  });
+
+  it("le journal des cartes cadeaux ne se modifie ni ne se supprime ; la carte, elle, se met à jour", async () => {
+    const deleted = await catchPgError(() =>
+      withMerchant(a.merchantId, (tx) => tx.delete(giftCardOperations).where(eq(giftCardOperations.id, a.giftOperationId))),
+    );
+    const updated = await catchPgError(() =>
+      withMerchant(a.merchantId, (tx) => tx.update(giftCardOperations).set({ deltaCents: 1 }).where(eq(giftCardOperations.id, a.giftOperationId))),
+    );
+    expect([deleted, updated]).toEqual([PG.insufficientPrivilege, PG.insufficientPrivilege]);
+    const rows = await withMerchant(a.merchantId, (tx) =>
+      tx.update(giftCards).set({ status: "canceled" }).where(eq(giftCards.id, a.giftCardId)).returning({ id: giftCards.id }),
+    );
+    expect(rows).toHaveLength(1);
+    // Carte cadeau de B : invisible, donc rien n'est modifié.
+    const foreign = await withMerchant(a.merchantId, (tx) =>
+      tx.update(giftCards).set({ status: "canceled" }).where(eq(giftCards.id, b.giftCardId)).returning({ id: giftCards.id }),
+    );
+    expect(foreign).toEqual([]);
   });
 
   it("UPDATE de voided_at et voided_by est accepté", async () => {

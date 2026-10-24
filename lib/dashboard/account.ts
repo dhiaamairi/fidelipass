@@ -23,6 +23,7 @@ const RESERVED_SLUGS = new Set<string>([
   ...LOCALES,
   ...Object.values(LEGAL_DOCS).map((path) => path.slice(1)),
   "c",
+  "g", // cartes cadeaux : /g/{slug}/{code}
   "q",
   "counter",
   "dashboard",

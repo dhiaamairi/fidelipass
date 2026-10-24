@@ -54,5 +54,7 @@
   "bonusEndAfterStart": "Het einde moet na het begin komen",
   "pushEndpoint": "Meldingsadres geweigerd",
   "email": "Ongeldig e-mailadres",
-  "unsubscribeLink": "Ongeldige afmeldlink"
+  "unsubscribeLink": "Ongeldige afmeldlink",
+  "giftCode": "Ongeldige cadeaukaartcode (10 letters en cijfers)",
+  "giftAmount": "Bedrag tussen € 1 en € 1.000"
 }

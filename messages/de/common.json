@@ -139,7 +139,8 @@
       "reviews": "Google-Bewertungsanfrage auf der Karte treuer Kunden",
       "offers": "Zeitlich begrenzte Angebote (-10 % dieses Wochenende…)",
       "alerts": "Sicherheitswarnungen",
-      "checkin": "QR-Code oder NFC-Aufsteller an der Kasse: Der Kunde scannt oder tippt, der Mitarbeiter bestätigt"
+      "checkin": "QR-Code oder NFC-Aufsteller an der Kasse: Der Kunde scannt oder tippt, der Mitarbeiter bestätigt",
+      "giftCards": "Geschenkkarten, an der Kasse verkauft"
     },
     "highlights": {
       "essential": {
@@ -166,7 +167,8 @@
           "revenue": "Umsatz und Durchschnittsbon Ihrer Stammkunden",
           "alerts": "Sicherheitswarnungen: Stempel am laufenden Band, auffälliger Mitarbeiter, gesperrtes Tablet",
           "checkin": "QR-Code an der Kasse, der alle 30 s wechselt, oder NFC-Aufsteller: Der Kunde scannt oder tippt, der Mitarbeiter bestätigt",
-          "staff": "Unbegrenzt viele Mitarbeiter"
+          "staff": "Unbegrenzt viele Mitarbeiter",
+          "giftCards": "Geschenkkarten: an der Kasse verkauft, auf dem Handy des Kunden gespeichert, in mehreren Schritten eingelöst"
         }
       }
     }

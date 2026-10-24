@@ -86,7 +86,8 @@
       "l4": "inform their Customers about the programme and their rights, for example with the poster provided by FidéliPass and the sign-up page;",
       "l5": "publish no unlawful content and hold the rights to the names, logos and images they add;",
       "l6": "send commercial offers only to Customers who have accepted them beforehand, and respect their withdrawal (article L. 34-5 of the French Post and Electronic Communications Code), which the tool enforces for them;",
-      "l7": "indemnify FidéliPass against any claim by their Customers or third parties relating to their programme, their rewards or the content they publish."
+      "l7": "indemnify FidéliPass against any claim by their Customers or third parties relating to their programme, their rewards or the content they publish.",
+      "l8": "honour the gift cards they sell until their end date, and inform the buyer of their terms (validity, balance not refundable in cash);"
     },
     "s7": {
       "title": "7. Personal data",
@@ -133,7 +134,8 @@
       "p1": "The loyalty card is free. The programme (number of stamps or points, rewards, bonuses, referrals) is set by the business, which alone grants the rewards; FidéliPass only provides the tool.",
       "p2": "Stamps, points and rewards have no monetary value: they cannot be exchanged for cash, transferred or used at another business. The business may change or end its programme; a card in progress keeps the goal set when it was created. Fraudulent use may lead to the cancellation of the stamps concerned.",
       "p3": "You can delete your data at any time from your card (\"Delete my data\"); any unused stamps are then lost. Your data is processed as described in the privacy policy.",
-      "p4": "If you are under 15, only accept the business's offers with the agreement of a parent."
+      "p4": "If you are under 15, only accept the business's offers with the agreement of a parent.",
+      "p5": "Gift cards are sold and honoured by the business, which receives their price. A gift card can be spent in one or several goes at that business until the date shown on its page; its balance cannot be refunded in cash and whatever is left on that date is lost. It is not linked to any person: whoever has its code can use it, so keep it like cash."
     }
   },
   "privacy": {

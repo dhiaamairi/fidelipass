@@ -139,7 +139,8 @@
       "reviews": "Google review request on loyal customers' cards",
       "offers": "Time-limited offers (10% off this weekend…)",
       "alerts": "Security alerts",
-      "checkin": "Counter QR code or NFC stand: the customer scans or taps, the employee approves"
+      "checkin": "Counter QR code or NFC stand: the customer scans or taps, the employee approves",
+      "giftCards": "Gift cards sold at the counter"
     },
     "highlights": {
       "essential": {
@@ -166,7 +167,8 @@
           "revenue": "Revenue and average basket of your loyal customers",
           "alerts": "Security alerts: repeated stamps, unusual employee, locked tablet",
           "checkin": "Counter QR code that changes every 30 s, or NFC stand: the customer scans or taps, the employee approves",
-          "staff": "Unlimited employees"
+          "staff": "Unlimited employees",
+          "giftCards": "Gift cards: sold at the counter, kept on the customer's phone, spent in several goes"
         }
       }
     }

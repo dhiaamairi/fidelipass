@@ -19,7 +19,8 @@
     "offers": "Begrenzte Angebote",
     "history": "Verlauf",
     "settings": "Einstellungen",
-    "signup": "Konto erstellen"
+    "signup": "Konto erstellen",
+    "giftCards": "Geschenkkarten"
   },
   "nav": {
     "activity": "Aktivität",
@@ -34,7 +35,8 @@
     "automations": "Automatisierungen",
     "history": "Verlauf",
     "alerts": "Warnungen",
-    "settings": "Einstellungen"
+    "settings": "Einstellungen",
+    "giftCards": "Geschenkkarten"
   },
   "shell": {
     "redirecting": "Weiterleitung zur Anmeldung…",
@@ -797,5 +799,53 @@
     "stop": "Beenden",
     "empty": "Noch keine Angebote.",
     "tip": "Um Ihre Kunden zu informieren, senden Sie zusätzlich eine Kampagne."
+  },
+  "giftCards": {
+    "title": "Geschenkkarten",
+    "intro": "An der Kasse verkauft und bezahlt, werden Ihre Geschenkkarten in einem oder mehreren Schritten eingelöst. Der Kunde behält sie auf seinem Handy, ohne App.",
+    "proTitle": "Geschenkkarten gehören zum Pro-Tarif",
+    "proText": "Verkaufen Sie Geschenkkarten an der Kasse: ein QR-Code, den der Kunde auf seinem Handy behält und in mehreren Schritten einlöst. Bereits verkaufte Karten bleiben immer einlösbar.",
+    "settings": "Verkauf an der Kasse",
+    "enabled": "Geschenkkarten verkaufen",
+    "enabledHint": "Das Kassen-Tablet bietet „Geschenkkarte“ an. Ausgeschaltet bleiben bereits verkaufte Karten einlösbar.",
+    "proOnly": "Mit dem Pro-Tarif verfügbar. Bereits verkaufte Karten bleiben einlösbar.",
+    "validity": "Gültigkeit (Monate)",
+    "validityHint": "{min} bis {max} Monate. Eine verkaufte Karte behält ihr Ablaufdatum.",
+    "validityInvalid": "Geben Sie eine Anzahl Monate zwischen {min} und {max} an.",
+    "presets": "Vorgeschlagene Beträge (€)",
+    "presetsHint": "Bis zu {max} Beträge; Mitarbeitende können auch einen anderen Betrag eintippen.",
+    "presetsInvalid": "Ganze Beträge zwischen 1 und 1.000 €, höchstens {max}, durch Kommas getrennt.",
+    "save": "Speichern",
+    "saved": "Einstellungen gespeichert.",
+    "tip": "Die Karten werden an der Kasse bezahlt: FidéliPass kassiert nichts.",
+    "totals": {
+      "sold": "Verkauft",
+      "count": {
+        "zero": "Keine Karte",
+        "one": "{count} Karte",
+        "other": "{count} Karten"
+      },
+      "redeemed": "Eingelöst",
+      "redeemedHint": "An der Kasse abgebucht",
+      "outstanding": "Noch einzulösen",
+      "outstandingHint": "Auf noch gültigen Karten",
+      "expired": "Verfallen",
+      "expiredHint": "Rest auf abgelaufenen Karten"
+    },
+    "list": "Zuletzt verkaufte Karten",
+    "empty": "Noch keine Geschenkkarte verkauft.",
+    "states": {
+      "active": "Gültig",
+      "empty": "Aufgebraucht",
+      "expired": "Abgelaufen",
+      "canceled": "Storniert"
+    },
+    "row": "{balance} von {initial} · verkauft am {date}",
+    "until": "bis {date}",
+    "lastUsed": "letzter Einkauf am {date}",
+    "cancel": "Karte stornieren",
+    "cancelConfirm": "Diese Karte stornieren? Ihr Guthaben ({amount}) kann dann nicht mehr eingelöst werden.",
+    "cancelNo": "Nein",
+    "cancelYes": "Ja, stornieren"
   }
 }

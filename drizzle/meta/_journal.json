@@ -134,6 +134,20 @@
       "when": 1792862376189,
       "tag": "0018_merchant_suspension",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "7",
+      "when": 1792880294611,
+      "tag": "0019_gift_cards",
+      "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "7",
+      "when": 1792880305244,
+      "tag": "0020_gift_cards_rls",
+      "breakpoints": true
     }
   ]
 }

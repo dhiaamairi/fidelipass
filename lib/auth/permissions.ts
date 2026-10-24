@@ -22,6 +22,8 @@ const PERMISSIONS = {
   "merchant:update": ["owner"],
   "automations:manage": ["owner"],
   "alerts:read": ["owner", "manager"],
+  "gift_cards:read": ["owner", "manager"],
+  "gift_cards:manage": ["owner"],
 } as const satisfies Record<string, readonly Role[]>;
 
 export type Permission = keyof typeof PERMISSIONS;

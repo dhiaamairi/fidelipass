@@ -54,5 +54,7 @@
   "bonusEndAfterStart": "Das Ende muss nach dem Beginn liegen",
   "pushEndpoint": "Benachrichtigungsadresse abgelehnt",
   "email": "Ungültige E-Mail-Adresse",
-  "unsubscribeLink": "Ungültiger Abmeldelink"
+  "unsubscribeLink": "Ungültiger Abmeldelink",
+  "giftCode": "Ungültiger Geschenkkartencode (10 Buchstaben und Ziffern)",
+  "giftAmount": "Betrag zwischen 1 € und 1.000 €"
 }

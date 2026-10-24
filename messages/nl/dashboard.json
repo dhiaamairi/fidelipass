@@ -19,7 +19,8 @@
     "offers": "Tijdelijke aanbiedingen",
     "history": "Geschiedenis",
     "settings": "Instellingen",
-    "signup": "Account aanmaken"
+    "signup": "Account aanmaken",
+    "giftCards": "Cadeaukaarten"
   },
   "nav": {
     "activity": "Activiteit",
@@ -34,7 +35,8 @@
     "automations": "Automatiseringen",
     "history": "Geschiedenis",
     "alerts": "Meldingen",
-    "settings": "Instellingen"
+    "settings": "Instellingen",
+    "giftCards": "Cadeaukaarten"
   },
   "shell": {
     "redirecting": "Doorsturen naar inloggen…",
@@ -797,5 +799,53 @@
     "stop": "Stoppen",
     "empty": "Nog geen aanbiedingen.",
     "tip": "Stuur ook een campagne om je klanten te verwittigen."
+  },
+  "giftCards": {
+    "title": "Cadeaukaarten",
+    "intro": "Verkocht en betaald aan de kassa, je cadeaukaarten worden in één of meerdere keren besteed. De klant bewaart ze op de telefoon, zonder app.",
+    "proTitle": "Cadeaukaarten zitten in het Pro-abonnement",
+    "proText": "Verkoop cadeaukaarten aan de kassa: een QR-code die de klant op de telefoon bewaart en in meerdere keren besteedt. Al verkochte kaarten blijven altijd bruikbaar.",
+    "settings": "Verkoop aan de kassa",
+    "enabled": "Cadeaukaarten verkopen",
+    "enabledHint": "De tablet aan de kassa biedt 'Cadeaukaart' aan. Uitgeschakeld blijven al verkochte kaarten bruikbaar.",
+    "proOnly": "Beschikbaar met het Pro-abonnement. Al verkochte kaarten blijven bruikbaar.",
+    "validity": "Geldigheid (maanden)",
+    "validityHint": "Van {min} tot {max} maanden. Een verkochte kaart behoudt haar einddatum.",
+    "validityInvalid": "Geef een aantal maanden tussen {min} en {max} op.",
+    "presets": "Voorgestelde bedragen (€)",
+    "presetsHint": "Tot {max} bedragen; de medewerker kan ook een ander bedrag typen.",
+    "presetsInvalid": "Gehele bedragen tussen 1 en 1.000 €, hoogstens {max}, gescheiden door komma's.",
+    "save": "Opslaan",
+    "saved": "Instellingen opgeslagen.",
+    "tip": "De kaarten worden aan de kassa betaald: FidéliPass int niets.",
+    "totals": {
+      "sold": "Verkocht",
+      "count": {
+        "zero": "Geen kaarten",
+        "one": "{count} kaart",
+        "other": "{count} kaarten"
+      },
+      "redeemed": "Besteed",
+      "redeemedHint": "Afgeschreven aan de kassa",
+      "outstanding": "Nog te besteden",
+      "outstandingHint": "Op kaarten die nog geldig zijn",
+      "expired": "Vervallen",
+      "expiredHint": "Restsaldo op verlopen kaarten"
+    },
+    "list": "Laatst verkochte kaarten",
+    "empty": "Nog geen cadeaukaarten verkocht.",
+    "states": {
+      "active": "Geldig",
+      "empty": "Op",
+      "expired": "Verlopen",
+      "canceled": "Geannuleerd"
+    },
+    "row": "{balance} van {initial} · verkocht op {date}",
+    "until": "tot {date}",
+    "lastUsed": "laatste aankoop op {date}",
+    "cancel": "Kaart annuleren",
+    "cancelConfirm": "Deze kaart annuleren? Haar saldo ({amount}) kan dan niet meer besteed worden.",
+    "cancelNo": "Nee",
+    "cancelYes": "Ja, annuleren"
   }
 }

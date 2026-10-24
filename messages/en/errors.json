@@ -47,5 +47,11 @@
   "CHECKIN_TOO_SOON": "Visit already recorded a few seconds ago: try again in a moment",
   "REQUEST_NOT_FOUND": "Request not found",
   "REQUEST_NOT_PENDING": "Request already handled",
-  "REQUEST_EXPIRED": "Request expired: the customer must scan the QR code again"
+  "REQUEST_EXPIRED": "Request expired: the customer must scan the QR code again",
+  "GIFT_CARD_NOT_FOUND": "Unknown gift card",
+  "GIFT_CARDS_DISABLED": "Gift card sales are turned off: turn them on in the dashboard",
+  "GIFT_CARD_EXPIRED": "Gift card expired",
+  "GIFT_CARD_CANCELED": "Gift card cancelled",
+  "GIFT_CARD_BALANCE_TOO_LOW": "Not enough balance on the gift card",
+  "GIFT_CARD_IN_USE": "This gift card has already been used: undo its purchases first"
 }

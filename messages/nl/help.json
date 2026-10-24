@@ -40,7 +40,8 @@
     "l2": "Sta de camera toe als de browser erom vraagt: die leest de QR-code van de kaarten. Een USB- of Bluetooth-scanner werkt ook.",
     "l3": "Internetstoring: de stempels blijven op het apparaat (maximaal 50) en worden vanzelf verstuurd zodra het netwerk terug is, zonder dubbel te tellen. Beloningen wachten tot de verbinding terug is.",
     "l4": "Stempel per vergissing gegeven: de medewerker annuleert ze binnen 5 minuten aan de kassa; daarna corrigeer je ze op de klantpagina.",
-    "l5": "Pro-abonnement: de knop 'QR / NFC' toont een QR-code die de klant zelf scant, of bereidt een NFC-sticker voor onder het scherm (beschreven met een Android-tablet en Chrome)."
+    "l5": "Pro-abonnement: de knop 'QR / NFC' toont een QR-code die de klant zelf scant, of bereidt een NFC-sticker voor onder het scherm (beschreven met een Android-tablet en Chrome).",
+    "l6": "Pro-abonnement: de knop 'Cadeaukaart' verkoopt een kaart die aan de kassa betaald is (de klant scant de QR-code om ze op de telefoon te bewaren). Om ze te besteden, scan je haar QR-code of typ je haar code, en schrijf je het bedrag af."
   },
   "customers": {
     "title": "Je klanten antwoorden",

@@ -54,5 +54,7 @@
   "bonusEndAfterStart": "La fine deve seguire l'inizio",
   "pushEndpoint": "Indirizzo di notifica rifiutato",
   "email": "Indirizzo e-mail non valido",
-  "unsubscribeLink": "Link di disiscrizione non valido"
+  "unsubscribeLink": "Link di disiscrizione non valido",
+  "giftCode": "Codice della carta regalo non valido (10 lettere e cifre)",
+  "giftAmount": "Importo tra 1 € e 1.000 €"
 }

@@ -157,5 +157,23 @@
     "doneBody": "{merchant} ne vous enverra plus d'e-mails. Votre carte reste valable.",
     "invalidTitle": "Lien incomplet",
     "invalidBody": "Ouvrez le lien tel qu'il apparaît en bas de l'e-mail reçu."
+  },
+  "giftCard": {
+    "meta": "Carte cadeau",
+    "title": "Carte cadeau",
+    "loading": "Chargement de la carte cadeau",
+    "unknownTitle": "Carte cadeau introuvable",
+    "unknownBody": "Vérifiez le lien ou le QR code reçu au comptoir.",
+    "unavailableTitle": "Carte cadeau indisponible",
+    "balance": "Solde disponible",
+    "of": "sur {amount}",
+    "validUntil": "Valable jusqu'au {date}",
+    "expired": "Cette carte cadeau était valable jusqu'au {date} : elle ne peut plus servir.",
+    "canceled": "Cette carte cadeau a été annulée par {merchant}.",
+    "empty": "Le solde de cette carte cadeau est épuisé.",
+    "qrLabel": "QR code de la carte cadeau",
+    "show": "Présentez ce QR code au comptoir pour payer avec votre carte cadeau.",
+    "keep": "Gardez ce lien pour vous : la carte n'est liée à personne, quiconque a son code peut l'utiliser.",
+    "terms": "Utilisable en une ou plusieurs fois chez {merchant} jusqu'au {date} inclus. Le solde n'est pas remboursable en espèces ; ce qui reste à cette date est perdu."
   }
 }

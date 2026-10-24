@@ -159,7 +159,7 @@ describe("offres", () => {
 
   it("Essentiel : tous les messages automatiques ; ni campagnes, groupes, alertes, QR du comptoir, parrainage ni chiffre d'affaires ; 3 employés", () => {
     expect(planHas("essential", "automations")).toBe(true);
-    for (const feature of ["campaigns", "segments", "alerts", "counter_qr", "referral", "revenue"] as const) {
+    for (const feature of ["campaigns", "segments", "alerts", "counter_qr", "referral", "revenue", "gift_cards"] as const) {
       expect(planHas("essential", feature)).toBe(false);
       expect(planHas("pro", feature)).toBe(true);
     }

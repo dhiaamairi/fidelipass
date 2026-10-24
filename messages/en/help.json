@@ -40,7 +40,8 @@
     "l2": "Allow the camera when the browser asks: it reads the cards' QR codes. A USB or Bluetooth barcode scanner works too.",
     "l3": "Internet outage: stamps stay on the device (50 at most) and are sent automatically when the network returns, never counted twice. Rewards wait for the connection to come back.",
     "l4": "Stamp given by mistake: the staff member cancels it from the counter within 5 minutes; after that, correct it from the customer's page.",
-    "l5": "Pro plan: the \"QR / NFC\" button shows a QR code the customer scans themselves, or prepares an NFC sticker to place under the screen (written from an Android tablet with Chrome)."
+    "l5": "Pro plan: the \"QR / NFC\" button shows a QR code the customer scans themselves, or prepares an NFC sticker to place under the screen (written from an Android tablet with Chrome).",
+    "l6": "Pro plan: the \"Gift card\" button sells a card paid at the till (the customer scans the QR code to keep it on their phone). To spend it, scan its QR code or type its code, then charge the amount."
   },
   "customers": {
     "title": "Answer your customers",

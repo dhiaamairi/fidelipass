@@ -38,7 +38,9 @@
       "phone": "Een klant terugvinden",
       "enroll": "Nieuwe klant",
       "card": "Kaart van de klant",
-      "qr": "Klant-QR-code en NFC"
+      "qr": "Klant-QR-code en NFC",
+      "gifts": "Cadeaukaarten",
+      "gift": "Cadeaukaart"
     },
     "qrButton": "QR / NFC",
     "hintOffline": "Offline: scan de kaart (camera of handscanner), de stempel gaat weg zodra het netwerk terug is",
@@ -50,7 +52,8 @@
       "other": "{count} handelingen in de wachtrij"
     },
     "scanOnly": "alleen kaart scannen",
-    "phoneToSticker": "Inschrijven of bezoek registreren: houd je telefoon tegen de NFC-sticker hieronder"
+    "phoneToSticker": "Inschrijven of bezoek registreren: houd je telefoon tegen de NFC-sticker hieronder",
+    "giftButton": "Cadeaukaart"
   },
   "card": {
     "unknown": "Onbekende of gedeactiveerde kaart.",
@@ -209,5 +212,56 @@
     "done": "Aanbieding gevalideerd",
     "until": "tot {date}",
     "offline": "Aanbiedingen worden met internet gevalideerd."
+  },
+  "gift": {
+    "title": "Cadeaukaart",
+    "loading": "Cadeaukaart laden",
+    "unknown": "Onbekende cadeaukaart: controleer de code.",
+    "offline": "Cadeaukaarten hebben internet nodig.",
+    "balance": "Saldo",
+    "of": "van {amount}",
+    "validUntil": "geldig tot {date}",
+    "expired": "Kaart verlopen (geldig tot {date}): ze kan niet meer gebruikt worden.",
+    "canceled": "Kaart geannuleerd: ze kan niet meer gebruikt worden.",
+    "empty": "Geen saldo meer.",
+    "amount": "Af te schrijven bedrag (€)",
+    "all": "Volledig saldo ({amount})",
+    "redeem": "{amount} afschrijven",
+    "redeemDefault": "Afschrijven",
+    "tooMuch": "Het bedrag is hoger dan het saldo ({amount}).",
+    "redeemed": "{amount} afgeschreven · nog {balance}",
+    "voided": "Handeling ongedaan gemaakt · saldo {balance}",
+    "saleVoided": "Verkoop geannuleerd: de kaart kan niet meer gebruikt worden.",
+    "opSell": "Verkoop {amount}",
+    "opRedeem": "Afschrijving {amount}",
+    "voidSaleConfirm": "Verkoop annuleren? De kaart werkt dan niet meer.",
+    "salesTitle": "Cadeaukaarten",
+    "salesSubtitle": "Verkoop een kaart die aan de kassa betaald is, of open een kaart met haar code.",
+    "presets": "Voorgestelde bedragen",
+    "otherAmount": "Ander bedrag (€)",
+    "amountRange": "Tussen € 1 en € 1.000.",
+    "validity": {
+      "one": "Vanaf vandaag {count} maand geldig.",
+      "other": "Vanaf vandaag {count} maanden geldig."
+    },
+    "sell": "{amount} verkopen",
+    "sellDefault": "Verkopen",
+    "paidQuestion": "Heeft de klant {amount} aan de kassa betaald?",
+    "notYet": "Nog niet",
+    "paidConfirm": "Ja, kaart aanmaken",
+    "offlineSell": "Voor de verkoop van een cadeaukaart is internet nodig.",
+    "sold": "Cadeaukaart van {amount} aangemaakt.",
+    "qrLabel": "QR-code van de link naar de cadeaukaart",
+    "scanToKeep": "De klant scant deze QR-code met de telefoon om de cadeaukaart te bewaren.",
+    "code": "Kaartcode",
+    "copy": "Link kopiëren",
+    "copied": "Link gekopieerd",
+    "share": "Delen",
+    "open": "Kaart openen",
+    "another": "Nog een kaart verkopen",
+    "useTitle": "Een cadeaukaart gebruiken",
+    "useIntro": "Scan de QR-code van de kaart met de camera, of typ haar code.",
+    "codeInvalid": "De code heeft 10 tekens (letters en cijfers).",
+    "openCode": "Kaart openen"
   }
 }
