@@ -3,7 +3,8 @@
 // par la tablette (méthode « nfc »). Base réelle.
 import { randomUUID } from "node:crypto";
 import { eq } from "drizzle-orm";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { GET as getCheckinQr } from "@/app/api/v1/counter/checkin-qr/route";
 import { POST as confirmRoute } from "@/app/api/v1/counter/requests/[id]/confirm/route";
 import { GET as listRequests } from "@/app/api/v1/counter/requests/route";
 import { POST as login } from "@/app/api/v1/counter/staff-session/route";
@@ -37,6 +38,7 @@ vi.mock("next/server", async (importOriginal) => ({
 }));
 
 setupTestDatabase();
+afterEach(() => vi.unstubAllEnvs());
 
 let f: LoyaltyFixture;
 let session: string;
@@ -90,10 +92,10 @@ describe("jeton du présentoir", () => {
 
 describe("présentoir NFC : depuis la fenêtre QR / NFC de la tablette", () => {
   it("aucun : null ; créé par la tablette, rejouable, un seul par boutique ; listé et désactivable au tableau de bord", async () => {
-    expect((await standRequest(getStandRoute)).body).toEqual({ path: null });
+    expect((await standRequest(getStandRoute)).body).toEqual({ path: null, url: null });
     const stand = await createStand();
     expect((await createStand()).token).toBe(stand.token); // rejoué : le même présentoir
-    expect((await standRequest(getStandRoute)).body).toEqual({ path: nfcStandPath(f.slug, stand.id) });
+    expect((await standRequest(getStandRoute)).body).toEqual({ path: nfcStandPath(f.slug, stand.id), url: null }); // sans APP_URL : adresse de la tablette
     const rows = await superDb.select().from(devices).where(eq(devices.kind, "nfc_stand"));
     expect(rows).toEqual([expect.objectContaining({ id: stand.id, storeId: f.storeId, tokenHash: null, merchantId: f.merchantId })]);
     const audit = await superDb.select().from(auditLogs).where(eq(auditLogs.action, "device.nfc_stand"));
@@ -103,8 +105,18 @@ describe("présentoir NFC : depuis la fenêtre QR / NFC de la tablette", () => {
     expect(listed.find((d) => d.id === stand.id)?.kind).toBe("nfc_stand");
     expect((await call(patchDevice, { method: "PATCH", body: { id: stand.id, revoked: true } })).status).toBe(200);
     // Désactivé (autocollant perdu) : la tablette propose d'en écrire un nouveau, avec un autre lien.
-    expect((await standRequest(getStandRoute)).body).toEqual({ path: null });
+    expect((await standRequest(getStandRoute)).body).toEqual({ path: null, url: null });
     expect((await createStand()).token).not.toBe(stand.token);
+  });
+
+  it("autocollant et QR : toujours l'adresse du site officiel (APP_URL), jamais celle de la page de la tablette", async () => {
+    vi.stubEnv("APP_URL", "https://fidelipass.vercel.app/"); // barre finale tolérée
+    const created = await standRequest(ensureStandRoute, "POST");
+    const path = String(created.body.path);
+    expect(created.body.url).toBe(`https://fidelipass.vercel.app${path}`);
+    expect((await standRequest(getStandRoute)).body).toEqual({ path, url: `https://fidelipass.vercel.app${path}` });
+    const qr = await call(getCheckinQr, { headers: counterHeaders(f.deviceToken, { session, idempotencyKey: false }) });
+    expect(qr.body.url).toBe(`https://fidelipass.vercel.app${String(qr.body.path)}`);
   });
 
   it("deux tablettes de la boutique en même temps : un seul présentoir", async () => {
@@ -116,7 +128,7 @@ describe("présentoir NFC : depuis la fenêtre QR / NFC de la tablette", () => {
 
   it("chaque tablette ne voit que le présentoir de sa boutique ; employé requis ; offre Essentiel refusée", async () => {
     await insertStand(f.otherStoreId);
-    expect((await standRequest(getStandRoute)).body).toEqual({ path: null });
+    expect((await standRequest(getStandRoute)).body).toEqual({ path: null, url: null });
     expect((await standRequest(ensureStandRoute, "POST", "")).body).toMatchObject({ error: { code: "STAFF_SESSION_EXPIRED" } });
     await superDb.insert(subscriptions).values({ merchantId: f.merchantId, plan: "essential", status: "active" });
     expect((await standRequest(getStandRoute)).body).toMatchObject({ error: { code: "PLAN_UPGRADE_REQUIRED" } });

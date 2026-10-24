@@ -11,7 +11,7 @@ import { isUniqueViolation } from "@/lib/db/errors";
 import { cards, checkinRequests, customers, devices, merchants, programs, stores, transactions } from "@/lib/db/schema";
 import { withMerchant, type Tx } from "@/lib/db/tenant";
 import { cardView, earn, earnWithinTx, type OperationResult, type TransactionActor } from "@/lib/loyalty/transactions";
-import { assertCheckinAllowed, verifyNfcStandToken } from "./nfc";
+import { assertCheckinAllowed, customerUrl, verifyNfcStandToken } from "./nfc";
 import { counterQr, qrSlot, verifyCounterQr } from "./qr";
 
 const IDEMPOTENCY_CONSTRAINT = "transactions_merchant_id_idempotency_key_key";
@@ -31,7 +31,8 @@ export async function currentCounterQr(merchantId: string, storeId: string) {
     if (!merchant) throw new ApiError(404, "MERCHANT_NOT_FOUND");
     const qr = counterQr(storeId);
     // Chemin seulement : la tablette y ajoute sa propre adresse (même domaine que l'application).
-    return { path: `/q/${encodeURIComponent(merchant.slug)}?t=${qr.token}`, merchantName: merchant.name, expiresAt: qr.expiresAt.toISOString() };
+    const path = `/q/${encodeURIComponent(merchant.slug)}?t=${qr.token}`;
+    return { path, url: customerUrl(path), merchantName: merchant.name, expiresAt: qr.expiresAt.toISOString() };
   });
 }
 

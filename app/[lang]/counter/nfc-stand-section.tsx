@@ -12,6 +12,8 @@ import { useIdempotencyKey } from "./use-idempotency-key";
 
 type WritePhase = { name: "idle" } | { name: "writing" } | { name: "done" } | { name: "error"; kind: Exclude<NfcErrorKind, "aborted"> };
 
+type StandLink = { path: string; url: string | null };
+
 const noSubscribe = () => () => {};
 
 // Présentoir NFC de la boutique, sous le QR client : une seule fenêtre pour tout ce que le client
@@ -22,7 +24,8 @@ export function NfcStandSection({ onAuthError }: { onAuthError: (error: unknown)
   const t = useT("counter");
   const origin = useSyncExternalStore(noSubscribe, () => window.location.origin, () => "");
   const supported = useSyncExternalStore(noSubscribe, nfcSupported, () => false);
-  const [path, setPath] = useState<string | null | undefined>(undefined); // undefined : chargement
+  // Présentoir de la boutique (undefined : chargement) ; l'adresse vient du serveur (site officiel).
+  const [stand, setStand] = useState<StandLink | null | undefined>(undefined);
   const [error, setError] = useState<string | null>(null);
   const [creating, setCreating] = useState(false);
   const [phase, setPhase] = useState<WritePhase>({ name: "idle" });
@@ -36,8 +39,8 @@ export function NfcStandSection({ onAuthError }: { onAuthError: (error: unknown)
   const onLoadError = useEffectEvent((caught: unknown) => showError(caught));
   useEffect(() => {
     let active = true;
-    counterApi<{ path: string | null }>("/api/v1/counter/nfc-stand").then(
-      (stand) => active && setPath(stand.path),
+    counterApi<StandLink | { path: null; url: null }>("/api/v1/counter/nfc-stand").then(
+      (found) => active && setStand(found.path ? found : null),
       (caught: unknown) => active && onLoadError(caught),
     );
     return () => {
@@ -50,8 +53,7 @@ export function NfcStandSection({ onAuthError }: { onAuthError: (error: unknown)
     setCreating(true);
     setError(null);
     try {
-      const stand = await createKey.run((idempotencyKey) => counterApi<{ path: string }>("/api/v1/counter/nfc-stand", { method: "POST", idempotencyKey }));
-      setPath(stand.path);
+      setStand(await createKey.run((idempotencyKey) => counterApi<StandLink>("/api/v1/counter/nfc-stand", { method: "POST", idempotencyKey })));
     } catch (caught) {
       showError(caught);
     } finally {
@@ -85,7 +87,7 @@ export function NfcStandSection({ onAuthError }: { onAuthError: (error: unknown)
     }
   }
 
-  const url = path && origin ? `${origin}${path}` : null;
+  const url = stand ? (stand.url ?? (origin ? `${origin}${stand.path}` : null)) : null;
   return (
     <section className="flex w-full flex-col gap-3 rounded-2xl bg-fill p-4 text-left">
       <div className="flex items-start gap-3">
@@ -99,7 +101,7 @@ export function NfcStandSection({ onAuthError }: { onAuthError: (error: unknown)
       </div>
       {error ? (
         <Alert tone="warning">{error}</Alert>
-      ) : path === undefined ? (
+      ) : stand === undefined ? (
         <Skeleton className="h-11 w-full rounded-xl" />
       ) : !url ? (
         <Button onClick={create} loading={creating}>

@@ -44,10 +44,23 @@ export function verifyNfcStandToken(token: string): string | null {
   return expected.length === given.length && timingSafeEqual(expected, given) ? deviceId : null;
 }
 
-// Chemin seulement : la page qui l'affiche y ajoute sa propre adresse (même domaine que l'application).
 export function nfcStandPath(slug: string, deviceId: string): string {
   return `/q/${encodeURIComponent(slug)}?n=${nfcStandToken(deviceId)}`;
 }
+
+// Adresse complète que voit le client (autocollant, QR du comptoir) : toujours celle du site officiel
+// (APP_URL), jamais celle de la page ouverte sur la tablette. Une tablette ouverte sur une adresse de
+// prévisualisation Vercel (protégée par une connexion) écrirait sinon un autocollant inutilisable.
+// Sans APP_URL : null, la tablette garde sa propre adresse.
+export function customerUrl(path: string): string | null {
+  const base = process.env.APP_URL?.trim().replace(/\/+$/, "");
+  return base ? `${base}${path}` : null;
+}
+
+const standLink = (slug: string, deviceId: string) => {
+  const path = nfcStandPath(slug, deviceId);
+  return { path, url: customerUrl(path) };
+};
 
 // Même fonction de l'offre Pro que le QR du comptoir : le client valide son passage depuis son téléphone.
 export async function assertCheckinAllowed(tx: Tx): Promise<void> {
@@ -75,29 +88,31 @@ async function merchantSlug(tx: Tx): Promise<string> {
   return merchant.slug;
 }
 
-export async function counterNfcStand(merchantId: string, storeId: string): Promise<{ path: string | null }> {
+export type StandLink = { path: string; url: string | null };
+
+export async function counterNfcStand(merchantId: string, storeId: string): Promise<StandLink | { path: null; url: null }> {
   return withMerchant(merchantId, async (tx) => {
     await assertCheckinAllowed(tx);
     const standId = await activeStand(tx, storeId);
-    return { path: standId ? nfcStandPath(await merchantSlug(tx), standId) : null };
+    return standId ? standLink(await merchantSlug(tx), standId) : { path: null, url: null };
   });
 }
 
 // Rejouable : le présentoir déjà actif est renvoyé tel quel. Deux tablettes de la même boutique à
 // la fois : le verrou de la boutique fait attendre la seconde, qui trouve celui de la première.
-export async function ensureCounterNfcStand(actor: { merchantId: string; storeId: string; staffId: string }): Promise<{ path: string }> {
+export async function ensureCounterNfcStand(actor: { merchantId: string; storeId: string; staffId: string }): Promise<StandLink> {
   return withMerchant(actor.merchantId, async (tx) => {
     await assertCheckinAllowed(tx);
     await tx.select({ id: stores.id }).from(stores).where(eq(stores.id, actor.storeId)).for("update");
     const slug = await merchantSlug(tx);
     const existing = await activeStand(tx, actor.storeId);
-    if (existing) return { path: nfcStandPath(slug, existing) };
+    if (existing) return standLink(slug, existing);
     const [device] = await tx
       .insert(devices)
       .values({ merchantId: actor.merchantId, storeId: actor.storeId, kind: "nfc_stand" })
       .returning({ id: devices.id });
     if (!device) throw new Error("présentoir NFC non créé");
     await tx.insert(auditLogs).values({ merchantId: actor.merchantId, actor: `staff:${actor.staffId}`, action: "device.nfc_stand", target: `device:${device.id}` });
-    return { path: nfcStandPath(slug, device.id) };
+    return standLink(slug, device.id);
   });
 }

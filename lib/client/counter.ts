@@ -47,7 +47,7 @@ export type CheckinRequest = {
   rewardLabel: string;
   rewardAvailable: boolean;
 };
-export type CounterQrResponse = { path: string; merchantName: string; expiresAt: string };
+export type CounterQrResponse = { path: string; url: string | null; merchantName: string; expiresAt: string };
 
 // Même délai que le serveur (VOID_WINDOW_MINUTES) : au-delà, seul un manager ou le patron annule.
 export const VOID_WINDOW_MS = 5 * 60 * 1000;
