@@ -65,7 +65,7 @@
     },
     "s4": {
       "title": "4. Prezzi, prova e pagamento",
-      "p1": "I prezzi in vigore sono indicati sul sito e nello spazio Abbonamento, in euro IVA esclusa. Una prova gratuita di 30 giorni è offerta una sola volta per attività. Durante una fase pilota gratuita annunciata per iscritto, non è dovuto alcun pagamento.",
+      "p1": "I prezzi in vigore sono indicati sul sito e nello spazio Abbonamento, in euro IVA esclusa. Una prova gratuita di {trialDays} giorni è offerta una sola volta per attività. Durante una fase pilota gratuita annunciata per iscritto, non è dovuto alcun pagamento.",
       "p2": "L'abbonamento è mensile o annuale, pagabile in anticipo con carta o addebito diretto SEPA tramite il nostro fornitore di pagamento Stripe; FidéliPass non vede mai i dati della carta. Si rinnova automaticamente a ogni scadenza. Le fatture sono disponibili dallo spazio Abbonamento.",
       "p3": "Ogni ritardo di pagamento comporta di diritto penali pari a tre volte il tasso di interesse legale francese e un'indennità forfettaria di 40 € per le spese di recupero (articolo L. 441-10 del Codice di commercio francese). In caso di mancato pagamento, la scrittura nella dashboard e le campagne sono sospese fino alla regolarizzazione; il banco e le carte dei Clienti continuano a funzionare."
     },

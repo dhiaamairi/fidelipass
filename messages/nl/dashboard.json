@@ -57,7 +57,7 @@
     "otherAddress": "Een ander adres gebruiken",
     "email": "E-mailadres",
     "submit": "Mijn inloglink ontvangen",
-    "newHere": "Nieuw bij FidéliPass? Dezelfde link maakt je account aan, met 30 dagen gratis proefperiode."
+    "newHere": "Nieuw bij FidéliPass? Dezelfde link maakt je account aan, met {days} dagen gratis proefperiode."
   },
   "create": {
     "welcome": "Welkom bij FidéliPass",
@@ -136,7 +136,7 @@
     "perMonth": "excl. btw / maand",
     "perYear": "excl. btw / jaar",
     "monthlyEquivalent": "Dat is € {price} excl. btw per maand,",
-    "trialNoCard": "30 dagen proefperiode, zonder bankkaart",
+    "trialNoCard": "{days} dagen proefperiode, zonder bankkaart",
     "pick": "Kiezen",
     "tryFree": "Gratis proberen",
     "paymentInfo": "Betaling per kaart of SEPA-domiciliëring, op de beveiligde pagina van Stripe.",
@@ -655,7 +655,7 @@
       },
       "payments": {
         "name": "Online betalen",
-        "enables": "Proefperiode van 30 dagen, maandelijks of jaarlijks abonnement, facturen",
+        "enables": "Gratis proefperiode, maandelijks of jaarlijks abonnement, facturen",
         "provider": "Stripe (sleutels, prijzen van beide abonnementen, webhook)"
       }
     }

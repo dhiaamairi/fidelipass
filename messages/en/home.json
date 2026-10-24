@@ -8,13 +8,13 @@
     "sections": "Page sections",
     "menu": "Menu",
     "login": "Sign in",
-    "try": "Try for 30 days",
+    "try": "Try for {days} days",
     "merchantArea": "Business area"
   },
   "footer": {
     "tagline1": "Every visit",
     "tagline2": "counts.",
-    "tryLabel": "Try FidéliPass for 30 days",
+    "tryLabel": "Try FidéliPass for {days} days",
     "description": "The loyalty card in your customers' phones, with no app to install.",
     "colPage": "This page",
     "colAccess": "Access",
@@ -32,7 +32,7 @@
     "tradesLabel": "neighbourhood businesses",
     "subtitle": "Added to Apple Wallet or Google Wallet in 30 seconds, with no app. You see who comes back, and you remind those who stop coming.",
     "openCounter": "Open the counter",
-    "perk1": "30-day trial",
+    "perk1": "{days}-day trial",
     "perk2": "No bank card",
     "perk3": "Hosted in Europe"
   },
@@ -250,7 +250,7 @@
     "f6Text": "Every stamp is signed by the employee who gave it. Up to 3 employees with Essential, unlimited with Pro."
   },
   "pricing": {
-    "included1": "30-day trial, no bank card",
+    "included1": "{days}-day trial, no bank card",
     "included2": "Monthly, no commitment",
     "included3": "Card or SEPA direct debit",
     "eyebrow": "Pricing",
@@ -262,7 +262,7 @@
     "note": "A failed payment never cuts off the counter or your customers' cards.",
     "recommended": "Recommended",
     "yearlySaving": "Yearly: €{amount} saved",
-    "tryPro": "Try Pro for 30 days"
+    "tryPro": "Try Pro for {days} days"
   },
   "questions": {
     "title": "Frequently asked questions",
@@ -287,7 +287,7 @@
     "a8": "Essential covers the card, the counter, double stamps, welcome and reward messages, statistics and the Monday report, with up to 3 employees. Pro adds campaigns, automatic messages (almost there, birthday, win-back of absent customers), customer groups, security alerts, the counter QR code and unlimited employees."
   },
   "final": {
-    "trialValue": "30 days",
+    "trialValue": "{days} days",
     "trialLabel": "free trial",
     "appValue": "0 apps",
     "appLabel": "for your customers to install",

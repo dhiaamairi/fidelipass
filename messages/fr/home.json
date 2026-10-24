@@ -8,13 +8,13 @@
     "sections": "Sections de la page",
     "menu": "Menu",
     "login": "Se connecter",
-    "try": "Essayer 30 jours",
+    "try": "Essayer {days} jours",
     "merchantArea": "Espace commerçant"
   },
   "footer": {
     "tagline1": "Chaque visite",
     "tagline2": "compte.",
-    "tryLabel": "Essayer FidéliPass pendant 30 jours",
+    "tryLabel": "Essayer FidéliPass pendant {days} jours",
     "description": "La carte de fidélité dans le téléphone de vos clients, sans application à installer.",
     "colPage": "La page",
     "colAccess": "Accès",
@@ -32,7 +32,7 @@
     "tradesLabel": "commerces de quartier",
     "subtitle": "Ajoutée à Apple Wallet ou Google Wallet en 30 secondes, sans application. Vous voyez qui revient, et vous relancez ceux qui ne reviennent plus.",
     "openCounter": "Ouvrir le comptoir",
-    "perk1": "30 jours d'essai",
+    "perk1": "{days} jours d'essai",
     "perk2": "Sans carte bancaire",
     "perk3": "Hébergé en Europe"
   },
@@ -250,7 +250,7 @@
     "f6Text": "Chaque tampon est signé par l'employé qui l'a donné. Jusqu'à 3 employés en Essentiel, illimités en Pro."
   },
   "pricing": {
-    "included1": "30 jours d'essai, sans carte bancaire",
+    "included1": "{days} jours d'essai, sans carte bancaire",
     "included2": "Mensuel sans engagement",
     "included3": "Carte ou prélèvement SEPA",
     "eyebrow": "Tarifs",
@@ -262,7 +262,7 @@
     "note": "Un impayé ne coupe jamais le comptoir ni les cartes de vos clients.",
     "recommended": "Recommandé",
     "yearlySaving": "En annuel : {amount} € économisés",
-    "tryPro": "Essayer Pro 30 jours"
+    "tryPro": "Essayer Pro {days} jours"
   },
   "questions": {
     "title": "Questions fréquentes",
@@ -287,7 +287,7 @@
     "a8": "Essentiel couvre la carte, le comptoir, le double tampon, les messages de bienvenue et de récompense, les statistiques et le rapport du lundi, jusqu'à 3 employés. Pro ajoute les campagnes, les messages automatiques (presque là, anniversaire, relance des absents), les groupes de clients, les alertes de sécurité, le QR code du comptoir et les employés illimités."
   },
   "final": {
-    "trialValue": "30 jours",
+    "trialValue": "{days} jours",
     "trialLabel": "d'essai gratuit",
     "appValue": "0 appli",
     "appLabel": "à installer pour vos clients",

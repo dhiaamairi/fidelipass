@@ -57,7 +57,7 @@
     "otherAddress": "Andere Adresse verwenden",
     "email": "E-Mail-Adresse",
     "submit": "Meinen Anmeldelink erhalten",
-    "newHere": "Neu bei FidéliPass? Derselbe Link erstellt Ihr Konto, mit 30 Tagen kostenlosem Test."
+    "newHere": "Neu bei FidéliPass? Derselbe Link erstellt Ihr Konto, mit {days} Tagen kostenlosem Test."
   },
   "create": {
     "welcome": "Willkommen bei FidéliPass",
@@ -136,7 +136,7 @@
     "perMonth": "zzgl. MwSt. / Monat",
     "perYear": "zzgl. MwSt. / Jahr",
     "monthlyEquivalent": "Also {price} € zzgl. MwSt. pro Monat,",
-    "trialNoCard": "30 Tage Test, ohne Kreditkarte",
+    "trialNoCard": "{days} Tage Test, ohne Kreditkarte",
     "pick": "Wählen",
     "tryFree": "Kostenlos testen",
     "paymentInfo": "Zahlung per Karte oder SEPA-Lastschrift auf der sicheren Seite von Stripe.",
@@ -655,7 +655,7 @@
       },
       "payments": {
         "name": "Online-Zahlung",
-        "enables": "30 Tage Test, Monats- oder Jahresabo, Rechnungen",
+        "enables": "Kostenloser Test, Monats- oder Jahresabo, Rechnungen",
         "provider": "Stripe (Schlüssel, Preise beider Tarife, Webhook)"
       }
     }

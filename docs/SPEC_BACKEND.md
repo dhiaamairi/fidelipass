@@ -734,7 +734,7 @@ Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.
 - Produits : `essential` (29 €/mois, 288 €/an HT), `pro` (49 €/mois, 468 €/an HT). Prix lus depuis
   les variables `STRIPE_PRICE_*`.
 - Checkout : `mode: subscription`, `payment_method_collection: 'if_required'`,
-  `subscription_data: { trial_period_days: 30, trial_settings: { end_behavior: {
+  `subscription_data: { trial_period_days: TRIAL_DAYS (15), trial_settings: { end_behavior: {
   missing_payment_method: 'pause' } }, metadata: { merchant_id } }`, et `metadata.merchant_id`
   sur la session aussi. Attention : le `metadata` de la session Checkout **n'est pas recopié**
   sur l'abonnement ; seul `subscription_data.metadata` arrive dans les événements
@@ -749,7 +749,9 @@ Tâche mensuelle : anonymiser les clients sans visite depuis 3 ans.
   `customer.subscription.trial_will_end` (outbox email à `merchants.owner_email`).
 - Statuts Stripe → `sub_status` : `incomplete` → `past_due`, `unpaid` → `paused`,
   `incomplete_expired` → `canceled`. Fin de période lue sur la ligne d'abonnement (API Stripe récente).
-- Essai de 30 jours offert une seule fois (pas d'essai si le commerce a déjà eu un abonnement).
+- Essai de 15 jours (`TRIAL_DAYS` dans `lib/billing/offer.ts`, décision du 2026-10-24 : pas plus)
+  offert une seule fois (pas d'essai si le commerce a déjà eu un abonnement). Les textes affichés
+  reçoivent la durée en variable (`{days}`, `{trialDays}` dans les conditions).
 - Webhook : marquage `processed_webhooks` et traitement dans la **même transaction** ; événement d'un
   client Stripe inconnu ou non géré → ignoré (200), pour que Stripe ne réessaie pas indéfiniment.
 - Emails au patron : Brevo `POST /v3/smtp/email` (`EMAIL_PROVIDER_API_KEY`, expéditeur `EMAIL_FROM`).

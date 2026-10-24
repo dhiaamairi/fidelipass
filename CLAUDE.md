@@ -32,7 +32,7 @@ anglais, italien, allemand, néerlandais.
 | Cartes Google | API Google Wallet REST + `google-auth-library` + `jose` pour le lien d'ajout |
 | Tâches lentes | **Table `outbox_events` dans PostgreSQL** + `after()` de Next.js + cron Vercel chaque minute |
 | Tâches planifiées | Inngest (relance 30 jours, rapport du lundi, contrôle des soldes) |
-| Paiement | Stripe Billing (essai 30 jours, mensuel/annuel, SEPA/carte) |
+| Paiement | Stripe Billing (essai 15 jours, mensuel/annuel, SEPA/carte) |
 | Tests | Vitest + PostgreSQL local (Docker ou `supabase start`) |
 | Erreurs | Sentry |
 | Hébergement | Vercel **Pro** en production (le plan Hobby interdit l'usage commercial et limite les crons à 1 par jour) |

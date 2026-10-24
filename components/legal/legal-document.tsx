@@ -5,6 +5,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "@/components/site-chrome";
+import { TRIAL_DAYS } from "@/lib/billing/offer";
 import { getT } from "@/lib/i18n/server";
 import { LEGAL_DOCS, type LegalDoc } from "@/lib/legal/documents";
 import { LEGAL_ENTITY, LEGAL_FIELDS, TERMS_VERSION } from "@/lib/legal/entity";
@@ -23,6 +24,7 @@ export async function LegalDocument({ doc }: { doc: LegalDoc }) {
     company: LEGAL_ENTITY.name ?? missing,
     email: LEGAL_ENTITY.email ?? missing,
     address: LEGAL_ENTITY.address ?? missing,
+    trialDays: TRIAL_DAYS,
   };
   const updated = new Intl.DateTimeFormat(t.locale, { dateStyle: "long", timeZone: "Europe/Paris" }).format(new Date(`${TERMS_VERSION}T12:00:00Z`));
 

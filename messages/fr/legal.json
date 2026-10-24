@@ -65,7 +65,7 @@
     },
     "s4": {
       "title": "4. Prix, essai et paiement",
-      "p1": "Les prix en vigueur sont affichés sur le site et dans l'espace Abonnement, en euros hors taxes. Un essai gratuit de 30 jours est offert une seule fois par commerce. Pendant une phase pilote gratuite annoncée par écrit, aucun paiement n'est dû.",
+      "p1": "Les prix en vigueur sont affichés sur le site et dans l'espace Abonnement, en euros hors taxes. Un essai gratuit de {trialDays} jours est offert une seule fois par commerce. Pendant une phase pilote gratuite annoncée par écrit, aucun paiement n'est dû.",
       "p2": "L'abonnement est mensuel ou annuel, payable d'avance par carte bancaire ou prélèvement SEPA via notre prestataire de paiement Stripe ; FidéliPass ne voit jamais les données de carte bancaire. Il se renouvelle automatiquement à chaque échéance. Les factures sont accessibles depuis l'espace Abonnement.",
       "p3": "Tout retard de paiement entraîne de plein droit des pénalités égales à trois fois le taux d'intérêt légal et une indemnité forfaitaire de 40 € pour frais de recouvrement (article L. 441-10 du Code de commerce). En cas d'impayé, l'écriture dans le tableau de bord et les campagnes sont suspendues jusqu'à régularisation ; le comptoir et les cartes des Clients continuent de fonctionner."
     },

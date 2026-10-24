@@ -8,13 +8,13 @@
     "sections": "Secties van de pagina",
     "menu": "Menu",
     "login": "Inloggen",
-    "try": "30 dagen proberen",
+    "try": "{days} dagen proberen",
     "merchantArea": "Ondernemersruimte"
   },
   "footer": {
     "tagline1": "Elk bezoek",
     "tagline2": "telt.",
-    "tryLabel": "FidéliPass 30 dagen proberen",
+    "tryLabel": "FidéliPass {days} dagen proberen",
     "description": "De klantenkaart in de telefoon van je klanten, zonder app te installeren.",
     "colPage": "Deze pagina",
     "colAccess": "Toegang",
@@ -32,7 +32,7 @@
     "tradesLabel": "buurtzaken",
     "subtitle": "In 30 seconden toegevoegd aan Apple Wallet of Google Wallet, zonder app. Je ziet wie terugkomt, en je herinnert wie niet meer komt.",
     "openCounter": "De kassa openen",
-    "perk1": "30 dagen proefperiode",
+    "perk1": "{days} dagen proefperiode",
     "perk2": "Zonder bankkaart",
     "perk3": "Gehost in Europa"
   },
@@ -250,7 +250,7 @@
     "f6Text": "Elke stempel is ondertekend door de medewerker die hem gaf. Tot 3 medewerkers met Essentieel, onbeperkt met Pro."
   },
   "pricing": {
-    "included1": "30 dagen proefperiode, zonder bankkaart",
+    "included1": "{days} dagen proefperiode, zonder bankkaart",
     "included2": "Maandelijks, zonder verplichting",
     "included3": "Kaart of SEPA-incasso",
     "eyebrow": "Prijzen",
@@ -262,7 +262,7 @@
     "note": "Een mislukte betaling legt nooit de kassa of de kaarten van je klanten stil.",
     "recommended": "Aanbevolen",
     "yearlySaving": "Jaarlijks: € {amount} bespaard",
-    "tryPro": "Pro 30 dagen proberen"
+    "tryPro": "Pro {days} dagen proberen"
   },
   "questions": {
     "title": "Veelgestelde vragen",
@@ -287,7 +287,7 @@
     "a8": "Essentieel omvat de kaart, de kassa, dubbele stempels, welkomst- en beloningsberichten, statistieken en het maandagrapport, met tot 3 medewerkers. Pro voegt campagnes toe, automatische berichten (bijna zover, verjaardag, herinnering voor afwezigen), klantgroepen, beveiligingsmeldingen, de QR-code aan de kassa en onbeperkt medewerkers."
   },
   "final": {
-    "trialValue": "30 dagen",
+    "trialValue": "{days} dagen",
     "trialLabel": "gratis proefperiode",
     "appValue": "0 apps",
     "appLabel": "te installeren voor je klanten",

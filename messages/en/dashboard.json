@@ -57,7 +57,7 @@
     "otherAddress": "Use another address",
     "email": "Email address",
     "submit": "Get my sign-in link",
-    "newHere": "New to FidéliPass? The same link creates your account, with a 30-day free trial."
+    "newHere": "New to FidéliPass? The same link creates your account, with a {days}-day free trial."
   },
   "create": {
     "welcome": "Welcome to FidéliPass",
@@ -136,7 +136,7 @@
     "perMonth": "excl. VAT / month",
     "perYear": "excl. VAT / year",
     "monthlyEquivalent": "That is €{price} excl. VAT per month,",
-    "trialNoCard": "30-day trial, no bank card needed",
+    "trialNoCard": "{days}-day trial, no bank card needed",
     "pick": "Choose",
     "tryFree": "Try for free",
     "paymentInfo": "Payment by card or SEPA direct debit, on Stripe's secure page.",
@@ -655,7 +655,7 @@
       },
       "payments": {
         "name": "Online payment",
-        "enables": "30-day trial, monthly or yearly subscription, invoices",
+        "enables": "Free trial, monthly or yearly subscription, invoices",
         "provider": "Stripe (keys, prices of both plans, webhook)"
       }
     }

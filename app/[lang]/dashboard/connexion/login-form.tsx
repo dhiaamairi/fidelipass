@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { Alert, Button, Card, Field, Input } from "@/components/ui";
+import { TRIAL_DAYS } from "@/lib/billing/offer";
 import { supabaseBrowser } from "@/lib/client/supabase";
 import { LanguageSwitcher } from "@/components/language-switcher";
 import { emailError } from "@/lib/client/validation";
@@ -75,7 +76,7 @@ export function LoginForm({ linkError }: { linkError: boolean }) {
             <Button type="submit" size="lg" loading={loading} disabled={!supabase || Boolean(emailError(email, common))}>
               {t("login.submit")}
             </Button>
-            <p className="text-center text-xs text-muted">{t("login.newHere")}</p>
+            <p className="text-center text-xs text-muted">{t("login.newHere", { days: TRIAL_DAYS })}</p>
           </form>
         )}
       </Card>

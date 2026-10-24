@@ -8,13 +8,13 @@
     "sections": "Abschnitte der Seite",
     "menu": "Menü",
     "login": "Anmelden",
-    "try": "30 Tage testen",
+    "try": "{days} Tage testen",
     "merchantArea": "Händlerbereich"
   },
   "footer": {
     "tagline1": "Jeder Besuch",
     "tagline2": "zählt.",
-    "tryLabel": "FidéliPass 30 Tage testen",
+    "tryLabel": "FidéliPass {days} Tage testen",
     "description": "Die Treuekarte im Handy Ihrer Kunden, ohne App-Installation.",
     "colPage": "Diese Seite",
     "colAccess": "Zugang",
@@ -32,7 +32,7 @@
     "tradesLabel": "Geschäfte im Viertel",
     "subtitle": "In 30 Sekunden zu Apple Wallet oder Google Wallet hinzugefügt, ohne App. Sie sehen, wer wiederkommt, und erinnern die, die nicht mehr kommen.",
     "openCounter": "Kasse öffnen",
-    "perk1": "30 Tage Test",
+    "perk1": "{days} Tage Test",
     "perk2": "Ohne Kreditkarte",
     "perk3": "Gehostet in Europa"
   },
@@ -250,7 +250,7 @@
     "f6Text": "Jeder Stempel ist von dem Mitarbeiter signiert, der ihn vergeben hat. Bis zu 3 Mitarbeiter mit Essenziell, unbegrenzt mit Pro."
   },
   "pricing": {
-    "included1": "30 Tage Test, ohne Kreditkarte",
+    "included1": "{days} Tage Test, ohne Kreditkarte",
     "included2": "Monatlich, ohne Bindung",
     "included3": "Karte oder SEPA-Lastschrift",
     "eyebrow": "Preise",
@@ -262,7 +262,7 @@
     "note": "Ein Zahlungsausfall legt nie die Kasse oder die Karten Ihrer Kunden lahm.",
     "recommended": "Empfohlen",
     "yearlySaving": "Jährlich: {amount} € gespart",
-    "tryPro": "Pro 30 Tage testen"
+    "tryPro": "Pro {days} Tage testen"
   },
   "questions": {
     "title": "Häufige Fragen",
@@ -287,7 +287,7 @@
     "a8": "Essenziell umfasst die Karte, die Kasse, den doppelten Stempel, Willkommens- und Prämiennachrichten, Statistiken und den Montagsbericht, mit bis zu 3 Mitarbeitern. Pro bietet zusätzlich Kampagnen, automatische Nachrichten (fast geschafft, Geburtstag, Erinnerung an Abwesende), Kundengruppen, Sicherheitswarnungen, den QR-Code an der Kasse und unbegrenzt viele Mitarbeiter."
   },
   "final": {
-    "trialValue": "30 Tage",
+    "trialValue": "{days} Tage",
     "trialLabel": "kostenloser Test",
     "appValue": "0 Apps",
     "appLabel": "für Ihre Kunden zu installieren",

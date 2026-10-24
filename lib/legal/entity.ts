@@ -17,4 +17,4 @@ export const LEGAL_ENTITY: Record<LegalField, string | null> = {
 
 // Version des conditions générales et de l'accord de sous-traitance : enregistrée avec
 // l'acceptation du commerçant (merchants.terms_version). À changer à chaque modification.
-export const TERMS_VERSION = "2026-10-23";
+export const TERMS_VERSION = "2026-10-24";

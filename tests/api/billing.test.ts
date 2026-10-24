@@ -66,7 +66,7 @@ afterEach(() => {
 });
 
 describe("Checkout et portail", () => {
-  it("premier abonnement : client Stripe créé et enregistré, essai de 30 jours, metadata sur l'abonnement", async () => {
+  it("premier abonnement : client Stripe créé et enregistré, essai de 15 jours, metadata sur l'abonnement", async () => {
     const res = await call(checkout, { method: "POST", body: { plan: "pro", interval: "year" } });
     expect(res.status).toBe(200);
     expect(res.body).toEqual({ url: "https://checkout.stripe.com/c/pay/test" });
@@ -85,7 +85,7 @@ describe("Checkout et portail", () => {
         locale: "fr",
         metadata: { merchant_id: f.merchantId },
         subscription_data: {
-          trial_period_days: 30,
+          trial_period_days: 15,
           trial_settings: { end_behavior: { missing_payment_method: "pause" } },
           metadata: { merchant_id: f.merchantId, plan: "pro", interval: "year" },
         },

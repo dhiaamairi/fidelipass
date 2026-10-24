@@ -12,6 +12,7 @@ import { reportMessage } from "@/lib/monitoring";
 import { DEFAULT_LOCALE, isLocale, type Locale } from "@/lib/i18n/config";
 import { formatDate } from "@/lib/i18n/format";
 import { enqueueOutbox } from "@/lib/outbox/enqueue";
+import { TRIAL_DAYS } from "./offer";
 import { stripeClient } from "./stripe-client";
 
 export type Plan = "essential" | "pro";
@@ -70,11 +71,11 @@ export async function createCheckoutSession(
     payment_method_collection: "if_required", // essai sans carte bancaire
     locale,
     subscription_data: {
-      // L'essai de 30 jours n'est offert qu'une fois par commerce. Sans moyen de paiement à la
+      // L'essai (TRIAL_DAYS) n'est offert qu'une fois par commerce. Sans moyen de paiement à la
       // fin de l'essai, l'abonnement passe en pause (comptoir et cartes restent actifs).
       ...(hadSubscription
         ? {}
-        : { trial_period_days: 30, trial_settings: { end_behavior: { missing_payment_method: "pause" as const } } }),
+        : { trial_period_days: TRIAL_DAYS, trial_settings: { end_behavior: { missing_payment_method: "pause" as const } } }),
       // Le metadata de la session n'est PAS recopié sur l'abonnement : celui-ci l'est.
       metadata: { merchant_id: merchantId, plan: input.plan, interval: input.interval },
     },

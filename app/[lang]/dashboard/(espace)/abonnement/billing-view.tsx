@@ -4,6 +4,7 @@ import { useEffect, useEffectEvent, useState } from "react";
 import { CheckIcon, XMarkIcon } from "@/components/icons";
 import { SegmentedControl } from "@/components/segmented-control";
 import { Alert, Button, Card } from "@/components/ui";
+import { TRIAL_DAYS } from "@/lib/billing/offer";
 import { api, errorText } from "@/lib/client/api";
 import {
   formatDate,
@@ -118,7 +119,7 @@ export function BillingView({ checkoutDone }: { checkoutDone: boolean }) {
                 {!subscription && (
                   <p className="flex items-center gap-2 text-sm text-muted">
                     <CheckIcon className="size-4 text-success" strokeWidth={2.5} />
-                    {t("billing.trialNoCard")}
+                    {t("billing.trialNoCard", { days: TRIAL_DAYS })}
                   </p>
                 )}
                 <div className="flex flex-col gap-2 border-t border-line pt-4">

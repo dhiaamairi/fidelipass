@@ -39,9 +39,12 @@ import {
   SignpostIcon,
 } from "@/components/icons";
 import { LoyaltyCard, QrCode } from "@/components/loyalty-card";
+import { TRIAL_DAYS } from "@/lib/billing/offer";
 import { CARD_TEMPLATES } from "@/lib/card-design/templates";
 import { planHighlights, planName, planPitch, PLANS, yearlySaving } from "@/lib/client/dashboard";
 import { getT } from "@/lib/i18n/server";
+
+const trial = { days: TRIAL_DAYS };
 
 // Accueil public de FidéliPass (vitrine) : fond chaud, grande carte noire, titres serrés en
 // minuscules, blocs de chiffres, téléphones qui montrent les vraies cartes et le vrai comptoir.
@@ -138,14 +141,14 @@ async function Hero() {
                 href="/dashboard"
                 className="inline-flex h-11 items-center rounded-[10px] bg-white px-5 text-[15px] font-semibold text-zinc-900 transition-colors hover:bg-zinc-200 active:scale-[0.97]"
               >
-                {t("nav.try")}
+                {t("nav.try", trial)}
               </Link>
               <CtaLink href="/counter" onDark>
                 {t("hero.openCounter")}
               </CtaLink>
             </div>
             <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-zinc-400">
-              {[t("hero.perk1"), t("hero.perk2"), t("hero.perk3")].map((item) => (
+              {[t("hero.perk1", trial), t("hero.perk2"), t("hero.perk3")].map((item) => (
                 <li key={item} className="flex items-center gap-1.5">
                   <CheckIcon className="size-4 text-highlight" />
                   {item}
@@ -629,7 +632,7 @@ async function Dashboard() {
 async function Pricing() {
   const t = await getT("home");
   const common = await getT("common");
-  const terms = [t("pricing.included1"), t("pricing.included2"), t("pricing.included3")];
+  const terms = [t("pricing.included1", trial), t("pricing.included2"), t("pricing.included3")];
   return (
     <section id="tarifs" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 pt-24 sm:px-6 sm:pt-32">
       <SectionTitle eyebrow={t("pricing.eyebrow")} title={t("pricing.title")} text={t("pricing.text")} />
@@ -675,10 +678,10 @@ async function Pricing() {
                     href="/dashboard"
                     className="inline-flex h-11 items-center rounded-[10px] bg-white px-5 text-[15px] font-semibold text-zinc-900 transition-colors hover:bg-zinc-200 active:scale-[0.97]"
                   >
-                    {t("pricing.tryPro")}
+                    {t("pricing.tryPro", trial)}
                   </Link>
                 ) : (
-                  <CtaLink href="/dashboard">{t("nav.try")}</CtaLink>
+                  <CtaLink href="/dashboard">{t("nav.try", trial)}</CtaLink>
                 )}
               </div>
               <div className={`relative flex flex-col gap-3 border-t pt-6 ${dark ? "border-white/10" : "border-line"}`}>
@@ -726,7 +729,7 @@ async function Questions() {
         <div className="flex w-full flex-col items-start gap-4 rounded-[1.75rem] bg-surface p-7 shadow-[var(--elevation-card)]">
           <h3 className="text-2xl font-medium tracking-[-0.02em]">{t("questions.helpTitle")}</h3>
           <p className="text-muted">{t("questions.helpText")}</p>
-          <CtaLink href="/dashboard">{t("nav.try")}</CtaLink>
+          <CtaLink href="/dashboard">{t("nav.try", trial)}</CtaLink>
         </div>
       </div>
       <div className="reveal divide-y divide-line border-y border-line">
@@ -752,7 +755,7 @@ async function FinalCall() {
   const t = await getT("home");
   const cards = showcase(t);
   const tiles = [
-    { value: t("final.trialValue"), label: t("final.trialLabel") },
+    { value: t("final.trialValue", trial), label: t("final.trialLabel") },
     { value: t("final.appValue"), label: t("final.appLabel") },
     { value: String(CARD_TEMPLATES.length), label: t("final.templatesLabel") },
   ];

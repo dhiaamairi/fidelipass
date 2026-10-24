@@ -8,13 +8,13 @@
     "sections": "Sezioni della pagina",
     "menu": "Menu",
     "login": "Accedi",
-    "try": "Prova 30 giorni",
+    "try": "Prova {days} giorni",
     "merchantArea": "Area esercenti"
   },
   "footer": {
     "tagline1": "Ogni visita",
     "tagline2": "conta.",
-    "tryLabel": "Prova FidéliPass per 30 giorni",
+    "tryLabel": "Prova FidéliPass per {days} giorni",
     "description": "La carta fedeltà nel telefono dei tuoi clienti, senza app da installare.",
     "colPage": "La pagina",
     "colAccess": "Accesso",
@@ -32,7 +32,7 @@
     "tradesLabel": "negozi di quartiere",
     "subtitle": "Aggiunta ad Apple Wallet o Google Wallet in 30 secondi, senza app. Vedi chi torna e ricontatti chi non torna più.",
     "openCounter": "Apri la cassa",
-    "perk1": "30 giorni di prova",
+    "perk1": "{days} giorni di prova",
     "perk2": "Senza carta di credito",
     "perk3": "Ospitato in Europa"
   },
@@ -250,7 +250,7 @@
     "f6Text": "Ogni timbro è firmato dal dipendente che l'ha dato. Fino a 3 dipendenti con Essenziale, illimitati con Pro."
   },
   "pricing": {
-    "included1": "30 giorni di prova, senza carta di credito",
+    "included1": "{days} giorni di prova, senza carta di credito",
     "included2": "Mensile senza vincoli",
     "included3": "Carta o addebito SEPA",
     "eyebrow": "Prezzi",
@@ -262,7 +262,7 @@
     "note": "Un mancato pagamento non blocca mai la cassa né le carte dei tuoi clienti.",
     "recommended": "Consigliato",
     "yearlySaving": "Annuale: {amount} € risparmiati",
-    "tryPro": "Prova Pro per 30 giorni"
+    "tryPro": "Prova Pro per {days} giorni"
   },
   "questions": {
     "title": "Domande frequenti",
@@ -287,7 +287,7 @@
     "a8": "Essenziale comprende la carta, la cassa, il timbro doppio, i messaggi di benvenuto e di premio, le statistiche e il report del lunedì, fino a 3 dipendenti. Pro aggiunge le campagne, i messaggi automatici (quasi fatto, compleanno, promemoria per gli assenti), i gruppi di clienti, gli avvisi di sicurezza, il QR code della cassa e i dipendenti illimitati."
   },
   "final": {
-    "trialValue": "30 giorni",
+    "trialValue": "{days} giorni",
     "trialLabel": "di prova gratuita",
     "appValue": "0 app",
     "appLabel": "da installare per i tuoi clienti",
