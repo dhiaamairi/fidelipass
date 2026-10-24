@@ -220,6 +220,14 @@ describe("services de la plateforme", () => {
     vi.stubEnv("INNGEST_SIGNING_KEY", "y");
     vi.stubEnv("EMAIL_PROVIDER_API_KEY", "z");
     expect(server.integrationStatus()).toMatchObject({ scheduler: true, email: true });
+    // Google Wallet : branché seulement une fois l'accès en publication accordé par Google.
+    vi.stubEnv("GOOGLE_WALLET_ISSUER_ID", "3388000000012345678");
+    vi.stubEnv("GOOGLE_SA_EMAIL", "wallet@test.iam.gserviceaccount.com");
+    vi.stubEnv("GOOGLE_SA_PRIVATE_KEY", "clé-de-test");
+    vi.stubEnv("GOOGLE_WALLET_PUBLISHED", "");
+    expect(server.integrationStatus()).toMatchObject({ google_wallet: false });
+    vi.stubEnv("GOOGLE_WALLET_PUBLISHED", "1");
+    expect(server.integrationStatus()).toMatchObject({ google_wallet: true });
     vi.unstubAllEnvs();
   });
 });

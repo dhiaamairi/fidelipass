@@ -631,7 +631,7 @@
       "google_wallet": {
         "name": "Google Wallet",
         "enables": "Carte dans Android, notifications",
-        "provider": "Compte Google Wallet (émetteur) et compte de service Google Cloud"
+        "provider": "Compte Google Wallet (émetteur, accès en publication) et compte de service Google Cloud"
       },
       "web_push": {
         "name": "Notifications web",

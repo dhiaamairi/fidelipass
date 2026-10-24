@@ -3,7 +3,7 @@
 // existe et est testé, mais la fonction ne peut pas marcher en vrai : le tableau de bord le dit.
 import { appleWalletConfigured } from "@/lib/wallet/apple";
 import { webPushConfigured } from "@/lib/notify/web-push";
-import { googleWalletConfigured } from "@/lib/wallet/google-http";
+import { googleWalletPublished } from "@/lib/wallet/google-http";
 
 export const INTEGRATIONS = ["apple_wallet", "google_wallet", "web_push", "scheduler", "email", "sms", "payments"] as const;
 export type Integration = (typeof INTEGRATIONS)[number];
@@ -13,7 +13,8 @@ const has = (...names: string[]) => names.every((name) => Boolean(process.env[na
 export function integrationStatus(): Record<Integration, boolean> {
   return {
     apple_wallet: appleWalletConfigured(),
-    google_wallet: googleWalletConfigured(),
+    // Configuré ET accès en publication accordé par Google (sinon seuls les testeurs ont la carte).
+    google_wallet: googleWalletPublished(),
     // Clés VAPID : notifications de la carte web, gratuites, sans Wallet.
     web_push: webPushConfigured(),
     // Inngest : anniversaire, relance des absents, rapport du lundi, contrôle des soldes.

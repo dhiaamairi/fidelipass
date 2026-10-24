@@ -54,7 +54,25 @@ soldes. Aujourd'hui `https://fidelipass.vercel.app/api/inngest` répond 500 : ri
 Fichier `fidelipass-cles-vercel.txt` sur le Bureau → Vercel : `VAPID_PUBLIC_KEY`,
 `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` = `mailto:` + ton e-mail de contact.
 
-## 5. Sauvegardes de la base (gratuites, chaque nuit, 30 jours)
+## 5. Google Wallet
+
+Les clés sont posées sur Vercel (`GOOGLE_WALLET_ISSUER_ID`, `GOOGLE_SA_EMAIL`, `GOOGLE_SA_PRIVATE_KEY`,
+celle-ci en type **Secret**). Tant que Google n'a pas accordé l'accès en publication, l'émetteur est en mode
+démo : seuls les comptes testeurs de la console peuvent ajouter la carte (mention « TEST ONLY »),
+donc le bouton est caché aux clients.
+
+1. Google Pay & Wallet Console → **Fiche de l'établissement** : tout remplir, choisir ou créer un
+   profil de paiement (un profil de particulier suffit, rien n'est facturé).
+2. **API Google Wallet** → **Demander l'accès en publication**, puis attendre l'e-mail de Google.
+3. Une fois accordé : Vercel → `GOOGLE_WALLET_PUBLISHED` = `1` (Production), puis redéployer.
+   Le bouton « Ajouter à Google Wallet » apparaît sur la carte web, et le tableau de bord affiche
+   Google Wallet « Branché ».
+
+Pour tester avant l'accord : ajouter son compte Google comme testeur dans la console, s'inscrire sur
+la page d'un commerce, puis ouvrir `/api/v1/public/cards/{id}/google` (id = fin de l'adresse de la
+carte web) dans le même navigateur : le lien d'ajout reste ouvert aux testeurs.
+
+## 6. Sauvegardes de la base (gratuites, chaque nuit, 30 jours)
 
 Le plan gratuit de Supabase n'a pas de sauvegarde ; le workflow GitHub
 `.github/workflows/backup.yml` s'en charge (procédure complète : `docs/RUNBOOK.md` §5).
@@ -69,7 +87,7 @@ Le plan gratuit de Supabase n'a pas de sauvegarde ; le workflow GitHub
    `fidelipass-…` doit apparaître. Ensuite, ça tourne seul chaque nuit (GitHub prévient par
    e-mail en cas d'échec).
 
-## 6. Avant de faire payer (pas nécessaire pour le pilote gratuit)
+## 7. Avant de faire payer (pas nécessaire pour le pilote gratuit)
 
 - Nom définitif (FidelPass existe déjà) puis nom de domaine, branché sur Vercel et Brevo.
 - Ce qui distingue Essentiel et Pro, puis Stripe : `STRIPE_*` (6 variables) + webhook
