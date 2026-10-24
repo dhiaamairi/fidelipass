@@ -17,7 +17,8 @@
     "automations": "Automatisations",
     "campaigns": "Campagnes",
     "history": "Historique",
-    "settings": "Réglages"
+    "settings": "Réglages",
+    "signup": "Créer un compte"
   },
   "nav": {
     "activity": "Activité",
@@ -47,17 +48,42 @@
   },
   "login": {
     "title": "Espace commerçant",
-    "subtitle": "Pas de mot de passe : recevez un lien de connexion par email.",
-    "tooMany": "Trop de demandes : patientez une minute avant de redemander un lien.",
+    "subtitle": "Pas de mot de passe : recevez un code de connexion par email.",
+    "tooMany": "Trop de demandes : patientez une minute avant de redemander un code.",
     "sendFailed": "Envoi impossible. Vérifiez l'adresse et réessayez.",
-    "linkExpired": "Ce lien de connexion a expiré ou a déjà servi. Demandez-en un nouveau.",
+    "linkExpired": "Ce lien de connexion a expiré ou a déjà servi. Demandez un nouveau code ci-dessous.",
     "notConfigured": "Connexion indisponible : Supabase n'est pas configuré ({url} et {key}).",
     "checkInbox": "Vérifiez votre boîte mail",
-    "sentTo": "Un lien de connexion vient d'être envoyé à <b>{email}</b>. Ouvrez-le sur cet appareil, dans ce navigateur.",
+    "sentTo": "Code envoyé à <b>{email}</b>. Tapez-le ci-dessous, ou touchez le bouton de l'email.",
     "otherAddress": "Utiliser une autre adresse",
     "email": "Adresse email",
-    "submit": "Recevoir mon lien de connexion",
-    "newHere": "Nouveau sur FidéliPass ? Le même lien crée votre compte, 30 jours d'essai offerts."
+    "submit": "Recevoir mon code",
+    "notAuthorized": "L'envoi d'emails vers cette adresse n'est pas encore ouvert. Réessayez plus tard.",
+    "emailRejected": "Cette adresse email est refusée. Vérifiez-la ou utilisez-en une autre.",
+    "code": "Code de connexion",
+    "codeHint": "Valable une heure. Seul le dernier code reçu fonctionne.",
+    "verify": "Me connecter",
+    "codeInvalid": "Code incorrect ou expiré. Vérifiez les chiffres ou demandez un nouveau code.",
+    "verifyFailed": "Connexion impossible. Réessayez.",
+    "tooManyTries": "Trop d'essais : patientez quelques minutes avant de réessayer.",
+    "resend": "Renvoyer un code",
+    "resendIn": "Renvoyer un code dans {seconds} s",
+    "resent": "Nouveau code envoyé.",
+    "openMail": "Ouvrir {app}",
+    "spamHint": "Rien reçu après une minute ? Regardez dans les courriers indésirables.",
+    "noAccount": "Pas encore de compte ?",
+    "signupLink": "Essai gratuit de {days} jours"
+  },
+  "signup": {
+    "title": "Créez votre compte",
+    "subtitle": "{days} jours d'essai gratuit, sans carte bancaire ni mot de passe.",
+    "step": "Étape {current} sur {total}",
+    "perk1": "Vos clients n'installent aucune application : leur carte tient dans leur téléphone.",
+    "perk2": "Un tampon en un geste, depuis une tablette ou un téléphone au comptoir.",
+    "perk3": "Vous voyez qui revient, et vous relancez ceux qui ne reviennent plus.",
+    "submit": "Créer mon compte",
+    "haveAccount": "Déjà un compte ?",
+    "loginLink": "Se connecter"
   },
   "create": {
     "welcome": "Bienvenue sur FidéliPass",
@@ -68,7 +94,6 @@
     "merchantName": "Nom du commerce",
     "merchantNamePlaceholder": "Barbier du Centre",
     "slug": "Adresse de votre page",
-    "slugHint": "Vos clients s'inscrivent sur {url}. Laissez vide pour la créer à partir du nom.",
     "slugExample": "nom-du-commerce",
     "slugPlaceholder": "barbier-du-centre",
     "address": "Adresse de la boutique",
@@ -77,7 +102,60 @@
     "rewardPlaceholder": "Une coupe offerte",
     "stamps": "Tampons",
     "acceptTerms": "J'accepte les <terms>conditions générales</terms> et l'<dpa>accord de sous-traitance des données</dpa> de FidéliPass.",
-    "submit": "Créer mon commerce"
+    "submit": "Créer mon commerce",
+    "kind": "Votre métier",
+    "kindHint": "Nous préparons une carte adaptée. Tout reste modifiable.",
+    "slugPreview": "Vos clients s'inscrivent sur",
+    "slugChecking": "Vérification…",
+    "slugAvailable": "Disponible",
+    "slugTakenAuto": "Adresse déjà prise : votre page sera {slug}.",
+    "slugTaken": "Adresse déjà prise.",
+    "slugReserved": "Adresse réservée.",
+    "useSuggestion": "Prendre {slug}",
+    "slugEdit": "Modifier l'adresse",
+    "preview": "Aperçu de la carte de vos clients",
+    "previewNote": "Logo, couleurs et photos se changent ensuite dans « Programme ».",
+    "kinds": {
+      "barber": {
+        "label": "Barbier",
+        "reward": "Une coupe offerte"
+      },
+      "hair": {
+        "label": "Coiffeur",
+        "reward": "Un brushing offert"
+      },
+      "beauty": {
+        "label": "Institut de beauté",
+        "reward": "Un soin offert"
+      },
+      "cafe": {
+        "label": "Café",
+        "reward": "Un café offert"
+      },
+      "bakery": {
+        "label": "Boulangerie",
+        "reward": "Une viennoiserie offerte"
+      },
+      "snack": {
+        "label": "Snack",
+        "reward": "Un menu offert"
+      },
+      "pizzeria": {
+        "label": "Pizzeria",
+        "reward": "Une pizza offerte"
+      },
+      "restaurant": {
+        "label": "Restaurant",
+        "reward": "Un dessert offert"
+      },
+      "shop": {
+        "label": "Boutique",
+        "reward": "Un cadeau offert"
+      },
+      "generic": {
+        "label": "Autre"
+      }
+    }
   },
   "overview": {
     "periods": {

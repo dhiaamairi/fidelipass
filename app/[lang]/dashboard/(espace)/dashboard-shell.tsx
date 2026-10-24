@@ -1,5 +1,6 @@
 "use client";
 
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
@@ -28,8 +29,11 @@ import { supabaseBrowser } from "@/lib/client/supabase";
 import { useApiData } from "@/lib/client/use-api-data";
 import { useT } from "@/lib/i18n/client";
 import type { Locale } from "@/lib/i18n/config";
-import { CreateAccount } from "./create-account";
 import { DashboardContext } from "./dashboard-context";
+
+// Formulaire de création du commerce (aperçu de carte et modèles compris) : chargé seulement à la
+// première connexion, pas avec chaque page du tableau de bord.
+const CreateAccount = dynamic(() => import("./create-account").then((m) => m.CreateAccount), { loading: () => <PageSpinner /> });
 
 // Libellés précis plutôt qu'« Accueil » : on sait ce qu'on trouvera avant de cliquer.
 const NAV = [

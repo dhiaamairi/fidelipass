@@ -7,6 +7,7 @@ import { POST as login } from "@/app/api/v1/counter/staff-session/route";
 import { POST as counterEarn } from "@/app/api/v1/counter/transactions/route";
 import { PUT as putLocale } from "@/app/api/v1/dashboard/account/locale/route";
 import { GET as getAccount, POST as createAccount } from "@/app/api/v1/dashboard/account/route";
+import { GET as checkSlug } from "@/app/api/v1/dashboard/account/slug/route";
 import { GET as atRisk } from "@/app/api/v1/dashboard/customers/at-risk/route";
 import { GET as exportCsv } from "@/app/api/v1/dashboard/customers/export/route";
 import { POST as adjustRoute } from "@/app/api/v1/dashboard/customers/[id]/adjustments/route";
@@ -22,6 +23,7 @@ import { GET as listStaff, PATCH as patchStaff, POST as createStaff } from "@/ap
 import { PATCH as patchStore, POST as createStore } from "@/app/api/v1/dashboard/stores/route";
 import { hashPin, verifyPin } from "@/lib/auth/hashing";
 import { DEFAULT_DESIGN } from "@/lib/card-design/schema";
+import { CARD_TEMPLATES } from "@/lib/card-design/templates";
 import { auditLogs, cards, customers, merchants, outboxEvents, programs, staff, subscriptions, transactions } from "@/lib/db/schema";
 import { TERMS_VERSION } from "@/lib/legal/entity";
 import { earn, redeem } from "@/lib/loyalty/transactions";
@@ -96,7 +98,17 @@ describe("création du compte commerçant", () => {
     await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Café Atlas" } });
     owner.user = { id: randomUUID(), email: "b@exemple.fr" };
     const second = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Café Atlas" } });
-    expect(second.body.slug).toMatch(/^cafe-atlas-[0-9a-f]{4}$/);
+    expect(second.body.slug).toBe("cafe-atlas-2");
+    owner.user = { id: randomUUID(), email: "b2@exemple.fr" };
+    expect((await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Café Atlas" } })).body.slug).toBe("cafe-atlas-3");
+    // Nom très long : l'adresse suffixée tient dans les 48 caractères.
+    const long = "Boulangerie Pâtisserie du Grand Marché Central de la Ville";
+    for (const email of ["l1@exemple.fr", "l2@exemple.fr"]) {
+      owner.user = { id: randomUUID(), email };
+      const res = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: long } });
+      expect(String(res.body.slug).length).toBeLessThanOrEqual(48);
+    }
+    expect((await superDb.select({ slug: merchants.slug }).from(merchants)).map((m) => m.slug)).toContain("boulangerie-patisserie-du-grand-marche-central-2");
     owner.user = { id: randomUUID(), email: "c@exemple.fr" };
     const explicit = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Autre café", slug: "cafe-atlas" } });
     expect(explicit.body).toMatchObject({ error: { code: "INVALID_INPUT", fields: [{ path: "slug" }] } });
@@ -117,12 +129,50 @@ describe("création du compte commerçant", () => {
     expect(refused.body).toMatchObject({ error: { code: "INVALID_INPUT", message: "Ongeldige gegevens" } });
   });
 
+  it("type de commerce : la carte part du modèle du métier ; sans type, design par défaut", async () => {
+    owner.user = { id: randomUUID(), email: "barbier@exemple.fr" };
+    const barber = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Barbier Atlas", kind: "barber", rewardLabel: "Une coupe offerte" } });
+    expect(barber.status).toBe(201);
+    const [program] = await superDb.select().from(programs).where(eq(programs.merchantId, String(barber.body.merchantId)));
+    expect(program?.design).toEqual(CARD_TEMPLATES.find((tpl) => tpl.id === "barbier")?.design);
+    expect(program).toMatchObject({ rewardLabel: "Une coupe offerte", goal: 10 });
+
+    owner.user = { id: randomUUID(), email: "autre@exemple.fr" };
+    const other = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Atelier Atlas", kind: "generic" } });
+    const [plain] = await superDb.select().from(programs).where(eq(programs.merchantId, String(other.body.merchantId)));
+    expect(plain?.design).toEqual({});
+
+    owner.user = { id: randomUUID(), email: "inconnu@exemple.fr" };
+    const unknown = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Garage Atlas", kind: "garage-spatial" } });
+    expect(unknown.body).toMatchObject({ error: { code: "INVALID_INPUT", fields: [{ path: "kind" }] } });
+  });
+
+  it("vérification de l'adresse pendant la saisie : libre, prise (avec proposition), réservée, invalide", async () => {
+    owner.user = null;
+    expect((await call(checkSlug, { path: "/?value=cafe" })).body).toMatchObject({ error: { code: "UNAUTHENTICATED" } });
+
+    // Patron connecté sans commerce : la vérification marche déjà.
+    owner.user = { id: randomUUID(), email: "neuf@exemple.fr" };
+    expect((await call(checkSlug, { path: "/?value=Caf%C3%A9%20Atlas" })).body).toEqual({ slug: "cafe-atlas", available: true, reason: null, suggestion: null });
+    const [existing] = await superDb.select({ slug: merchants.slug }).from(merchants).where(eq(merchants.id, f.merchantId));
+    expect((await call(checkSlug, { path: `/?value=${existing?.slug}` })).body).toEqual({ slug: existing?.slug, available: false, reason: "taken", suggestion: `${existing?.slug}-2` });
+    expect((await call(checkSlug, { path: "/?value=dashboard" })).body).toEqual({ slug: "dashboard", available: false, reason: "reserved", suggestion: "dashboard-2" });
+    expect((await call(checkSlug, { path: "/?value=%C3%A9" })).body).toMatchObject({ available: false, reason: "invalid" });
+    expect((await call(checkSlug, { path: "/" })).body).toMatchObject({ error: { code: "INVALID_INPUT" } });
+  });
+
+  it("une adresse demandée qui ne donne rien d'utilisable est refusée", async () => {
+    owner.user = { id: randomUUID(), email: "tiret@exemple.fr" };
+    const res = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Café tiret", slug: "--" } });
+    expect(res.body).toMatchObject({ error: { code: "INVALID_INPUT", fields: [{ path: "slug", message: "Adresse de commerce invalide" }] } });
+  });
+
   it("les préfixes de langue et les pages de FidéliPass ne peuvent pas servir d'adresse de commerce", async () => {
     owner.user = { id: randomUUID(), email: "en@exemple.fr" };
     const res = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "English Café", slug: "en" } });
     expect(res.body).toMatchObject({ error: { code: "INVALID_INPUT", fields: [{ path: "slug", message: "Adresse réservée, choisissez-en une autre" }] } });
     const auto = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Dashboard" } });
-    expect(auto.body.slug).toMatch(/^dashboard-[0-9a-f]{4}$/);
+    expect(auto.body.slug).toBe("dashboard-2");
     for (const slug of ["mentions-legales", "conditions", "sous-traitance", "confidentialite"]) {
       owner.user = { id: randomUUID(), email: `${slug}@exemple.fr` };
       const legal = await call(createAccount, { method: "POST", body: { acceptTerms: true, merchantName: "Café légal", slug } });

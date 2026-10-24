@@ -17,7 +17,8 @@
     "automations": "Automazioni",
     "campaigns": "Campagne",
     "history": "Cronologia",
-    "settings": "Impostazioni"
+    "settings": "Impostazioni",
+    "signup": "Crea un account"
   },
   "nav": {
     "activity": "Andamento",
@@ -47,17 +48,42 @@
   },
   "login": {
     "title": "Area esercenti",
-    "subtitle": "Nessuna password: ricevi un link di accesso via email.",
-    "tooMany": "Troppe richieste: attendi un minuto prima di chiedere un nuovo link.",
+    "subtitle": "Nessuna password: ricevi un codice di accesso via email.",
+    "tooMany": "Troppe richieste: attendi un minuto prima di chiedere un nuovo codice.",
     "sendFailed": "Invio non riuscito. Controlla l'indirizzo e riprova.",
-    "linkExpired": "Questo link di accesso è scaduto o è già stato usato. Chiedine uno nuovo.",
+    "linkExpired": "Questo link di accesso è scaduto o è già stato usato. Chiedi un nuovo codice qui sotto.",
     "notConfigured": "Accesso non disponibile: Supabase non è configurato ({url} e {key}).",
     "checkInbox": "Controlla la tua casella email",
-    "sentTo": "Un link di accesso è appena stato inviato a <b>{email}</b>. Aprilo su questo dispositivo, in questo browser.",
+    "sentTo": "Codice inviato a <b>{email}</b>. Digitalo qui sotto, oppure tocca il pulsante nell'email.",
     "otherAddress": "Usa un altro indirizzo",
     "email": "Indirizzo email",
-    "submit": "Ricevi il mio link di accesso",
-    "newHere": "Nuovo su FidéliPass? Lo stesso link crea il tuo account, con 30 giorni di prova gratuita."
+    "submit": "Ricevi il mio codice",
+    "notAuthorized": "Non è ancora possibile inviare email a questo indirizzo. Riprova più tardi.",
+    "emailRejected": "Questo indirizzo email è rifiutato. Controllalo o usane un altro.",
+    "code": "Codice di accesso",
+    "codeHint": "Valido un'ora. Funziona solo l'ultimo codice ricevuto.",
+    "verify": "Accedi",
+    "codeInvalid": "Codice errato o scaduto. Controlla le cifre o chiedi un nuovo codice.",
+    "verifyFailed": "Accesso non riuscito. Riprova.",
+    "tooManyTries": "Troppi tentativi: attendi qualche minuto prima di riprovare.",
+    "resend": "Invia un nuovo codice",
+    "resendIn": "Invia un nuovo codice tra {seconds} s",
+    "resent": "Nuovo codice inviato.",
+    "openMail": "Apri {app}",
+    "spamHint": "Niente dopo un minuto? Controlla nella cartella spam.",
+    "noAccount": "Non hai ancora un account?",
+    "signupLink": "Prova gratuita di {days} giorni"
+  },
+  "signup": {
+    "title": "Crea il tuo account",
+    "subtitle": "{days} giorni di prova gratuita, senza carta di credito né password.",
+    "step": "Passo {current} di {total}",
+    "perk1": "I tuoi clienti non installano nessuna app: la carta sta nel loro telefono.",
+    "perk2": "Un timbro con un gesto, da un tablet o un telefono alla cassa.",
+    "perk3": "Vedi chi torna e richiami chi non torna più.",
+    "submit": "Crea il mio account",
+    "haveAccount": "Hai già un account?",
+    "loginLink": "Accedi"
   },
   "create": {
     "welcome": "Benvenuto su FidéliPass",
@@ -68,7 +94,6 @@
     "merchantName": "Nome dell'attività",
     "merchantNamePlaceholder": "Barbiere del Centro",
     "slug": "Indirizzo della tua pagina",
-    "slugHint": "I tuoi clienti si iscrivono su {url}. Lascia vuoto per crearlo dal nome.",
     "slugExample": "nome-attivita",
     "slugPlaceholder": "barbiere-del-centro",
     "address": "Indirizzo del negozio",
@@ -77,7 +102,60 @@
     "rewardPlaceholder": "Un taglio in omaggio",
     "stamps": "Timbri",
     "acceptTerms": "Accetto le <terms>condizioni generali</terms> e l'<dpa>accordo sul trattamento dei dati</dpa> di FidéliPass.",
-    "submit": "Crea la mia attività"
+    "submit": "Crea la mia attività",
+    "kind": "Il tuo mestiere",
+    "kindHint": "Prepariamo una carta su misura. Tutto resta modificabile.",
+    "slugPreview": "I tuoi clienti si iscrivono su",
+    "slugChecking": "Verifica…",
+    "slugAvailable": "Disponibile",
+    "slugTakenAuto": "Indirizzo già in uso: la tua pagina sarà {slug}.",
+    "slugTaken": "Indirizzo già in uso.",
+    "slugReserved": "Indirizzo riservato.",
+    "useSuggestion": "Usa {slug}",
+    "slugEdit": "Cambia indirizzo",
+    "preview": "Anteprima della carta dei tuoi clienti",
+    "previewNote": "Logo, colori e foto si cambiano poi in «Programma».",
+    "kinds": {
+      "barber": {
+        "label": "Barbiere",
+        "reward": "Un taglio in omaggio"
+      },
+      "hair": {
+        "label": "Parrucchiere",
+        "reward": "Una piega in omaggio"
+      },
+      "beauty": {
+        "label": "Centro estetico",
+        "reward": "Un trattamento in omaggio"
+      },
+      "cafe": {
+        "label": "Caffè",
+        "reward": "Un caffè in omaggio"
+      },
+      "bakery": {
+        "label": "Panetteria",
+        "reward": "Una brioche in omaggio"
+      },
+      "snack": {
+        "label": "Snack bar",
+        "reward": "Un menù in omaggio"
+      },
+      "pizzeria": {
+        "label": "Pizzeria",
+        "reward": "Una pizza in omaggio"
+      },
+      "restaurant": {
+        "label": "Ristorante",
+        "reward": "Un dolce in omaggio"
+      },
+      "shop": {
+        "label": "Negozio",
+        "reward": "Un regalo in omaggio"
+      },
+      "generic": {
+        "label": "Altro"
+      }
+    }
   },
   "overview": {
     "periods": {

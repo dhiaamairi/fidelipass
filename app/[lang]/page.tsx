@@ -135,7 +135,7 @@ async function Hero() {
             <p className="max-w-xl text-lg text-zinc-300 sm:text-xl">{t("hero.subtitle")}</p>
             <div className="flex flex-wrap gap-3">
               <Link
-                href="/dashboard"
+                href="/dashboard/inscription"
                 className="inline-flex h-11 items-center rounded-[10px] bg-white px-5 text-[15px] font-semibold text-zinc-900 transition-colors hover:bg-zinc-200 active:scale-[0.97]"
               >
                 {t("nav.try")}
@@ -672,13 +672,13 @@ async function Pricing() {
               <div className="relative">
                 {dark ? (
                   <Link
-                    href="/dashboard"
+                    href="/dashboard/inscription"
                     className="inline-flex h-11 items-center rounded-[10px] bg-white px-5 text-[15px] font-semibold text-zinc-900 transition-colors hover:bg-zinc-200 active:scale-[0.97]"
                   >
                     {t("pricing.tryPro")}
                   </Link>
                 ) : (
-                  <CtaLink href="/dashboard">{t("nav.try")}</CtaLink>
+                  <CtaLink href="/dashboard/inscription">{t("nav.try")}</CtaLink>
                 )}
               </div>
               <div className={`relative flex flex-col gap-3 border-t pt-6 ${dark ? "border-white/10" : "border-line"}`}>
@@ -726,7 +726,7 @@ async function Questions() {
         <div className="flex w-full flex-col items-start gap-4 rounded-[1.75rem] bg-surface p-7 shadow-[var(--elevation-card)]">
           <h3 className="text-2xl font-medium tracking-[-0.02em]">{t("questions.helpTitle")}</h3>
           <p className="text-muted">{t("questions.helpText")}</p>
-          <CtaLink href="/dashboard">{t("nav.try")}</CtaLink>
+          <CtaLink href="/dashboard/inscription">{t("nav.try")}</CtaLink>
         </div>
       </div>
       <div className="reveal divide-y divide-line border-y border-line">
@@ -781,7 +781,7 @@ async function FinalCall() {
               </div>
             ))}
           </div>
-          <CtaLink href="/dashboard">{t("final.cta")}</CtaLink>
+          <CtaLink href="/dashboard/inscription">{t("final.cta")}</CtaLink>
           <p className="max-w-md text-sm text-muted">{t("final.note")}</p>
         </div>
       </div>

@@ -14,17 +14,8 @@ import { DEFAULT_LOCALE, LOCALES, type Locale } from "@/lib/i18n/config";
 import { LEGAL_DOCS } from "@/lib/legal/documents";
 import { TERMS_VERSION } from "@/lib/legal/entity";
 import { notifyProgramChanged } from "@/lib/loyalty/programs";
-
-export function slugify(name: string): string {
-  return name
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 48)
-    .replace(/-+$/g, "");
-}
+import { SLUG_PATTERN, slugify } from "@/lib/slug";
+import { kindDesign, type BusinessKind } from "./business-kinds";
 
 // Adresses déjà prises par l'application : préfixes de langue (/en, /it…) et pages de FidéliPass.
 const RESERVED_SLUGS = new Set<string>([
@@ -43,14 +34,34 @@ async function slugTaken(slug: string): Promise<boolean> {
   return RESERVED_SLUGS.has(slug) || (await findMerchantBySlug(slug)) !== null;
 }
 
+// Suffixe lisible d'abord (barbier-du-centre-2…), puis aléatoire. La racine est raccourcie pour que
+// l'adresse suffixée tienne dans les 48 caractères.
+const withSuffix = (root: string, suffix: string) => `${root.slice(0, 47 - suffix.length).replace(/-+$/g, "")}-${suffix}`;
+
 async function availableSlug(base: string): Promise<string> {
   const root = base || "commerce";
   if (!(await slugTaken(root))) return root;
+  for (let n = 2; n <= 9; n++) {
+    const candidate = withSuffix(root, String(n));
+    if (!(await slugTaken(candidate))) return candidate;
+  }
   for (let i = 0; i < 5; i++) {
-    const candidate = `${root}-${randomBytes(2).toString("hex")}`;
+    const candidate = withSuffix(root, randomBytes(2).toString("hex"));
     if (!(await slugTaken(candidate))) return candidate;
   }
   throw new Error("aucun slug disponible");
+}
+
+export type SlugCheck = { slug: string; available: boolean; reason: "invalid" | "reserved" | "taken" | null; suggestion: string | null };
+
+// Vérification pendant la saisie (formulaire de création) : l'adresse est-elle libre, et sinon
+// laquelle proposer. La création revérifie : deux patrons peuvent viser la même adresse en même temps.
+export async function checkSlug(value: string): Promise<SlugCheck> {
+  const slug = slugify(value);
+  if (!SLUG_PATTERN.test(slug)) return { slug, available: false, reason: "invalid", suggestion: null };
+  const reason = RESERVED_SLUGS.has(slug) ? "reserved" : (await findMerchantBySlug(slug)) ? "taken" : null;
+  if (!reason) return { slug, available: true, reason: null, suggestion: null };
+  return { slug, available: false, reason, suggestion: await availableSlug(slug) };
 }
 
 export type AccountInput = {
@@ -60,6 +71,7 @@ export type AccountInput = {
   address?: string;
   rewardLabel?: string; // vide : « Récompense offerte » dans la langue du patron
   goal: number;
+  kind?: BusinessKind; // type de commerce : modèle de carte de départ
   acceptTerms: boolean; // conditions générales et accord de sous-traitance (case à cocher)
 };
 
@@ -79,6 +91,9 @@ export async function createMerchantAccount(
   if (!input.acceptTerms) throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "acceptTerms", message: validationKey("acceptTerms") }] });
 
   const requested = input.slug ? slugify(input.slug) : slugify(input.merchantName);
+  if (input.slug && !SLUG_PATTERN.test(requested)) {
+    throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "slug", message: validationKey("slug") }] });
+  }
   if (input.slug && RESERVED_SLUGS.has(requested)) {
     throw new ApiError(400, "INVALID_INPUT", { fields: [{ path: "slug", message: validationKey("slugReserved") }] });
   }
@@ -89,6 +104,7 @@ export async function createMerchantAccount(
   // L'identifiant est connu AVANT l'insertion : la politique RLS de merchants l'exige.
   const merchantId = randomUUID();
   const t = translator(locale, "dashboard");
+  const design = kindDesign(input.kind);
   try {
     await withMerchant(merchantId, async (tx) => {
       await tx.insert(merchants).values({
@@ -111,6 +127,7 @@ export async function createMerchantAccount(
           goal: input.goal,
           rewardLabel: input.rewardLabel ?? t("defaults.rewardLabel"),
           welcomeStamps: 1,
+          ...(design ? { design } : {}),
         })
         .returning({ id: programs.id });
       if (!program) throw new Error("programme non créé");
