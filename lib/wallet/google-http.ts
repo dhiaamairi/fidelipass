@@ -17,6 +17,14 @@ export function googleWalletConfigured(): boolean {
   return Boolean(process.env.GOOGLE_WALLET_ISSUER_ID && process.env.GOOGLE_SA_EMAIL && process.env.GOOGLE_SA_PRIVATE_KEY);
 }
 
+// Bouton « Ajouter à Google Wallet » proposé aux clients seulement quand Google a accordé l'accès
+// en publication (GOOGLE_WALLET_PUBLISHED=1). En mode démo, Google refuse la carte à tout compte qui
+// n'est pas testeur de l'émetteur ; les objets sont quand même créés en arrière-plan, et le lien
+// d'ajout reste ouvert pour les testeurs.
+export function googleWalletPublished(): boolean {
+  return googleWalletConfigured() && process.env.GOOGLE_WALLET_PUBLISHED === "1";
+}
+
 let client: JWT | undefined;
 
 // Les réponses 4xx/5xx ne lèvent pas d'exception : l'appelant décide (409 = déjà créé, etc.).

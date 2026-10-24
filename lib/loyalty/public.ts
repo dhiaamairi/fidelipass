@@ -9,7 +9,7 @@ import { findMerchantBySlug } from "@/lib/db/admin";
 import { cards, customers, devices, merchants, programs } from "@/lib/db/schema";
 import { withMerchant } from "@/lib/db/tenant";
 import { appleWalletConfigured } from "@/lib/wallet/apple";
-import { googleWalletConfigured } from "@/lib/wallet/google-http";
+import { googleWalletPublished } from "@/lib/wallet/google-http";
 import { webPushPublicKey } from "@/lib/notify/web-push";
 import { customerEmailConfigured } from "@/lib/notify/card-email";
 import { maskEmail } from "./card-app";
@@ -125,8 +125,8 @@ export async function getCustomerCard(session: CustomerSession, cardId: string, 
       rewardAvailable: rewardAvailable(row),
       qrCode: `fp:${row.qrToken}`,
       lastMessage: row.lastMessage,
-      // Boutons d'ajout proposés seulement si le Wallet correspondant est configuré.
-      wallets: { apple: appleWalletConfigured(), google: googleWalletConfigured() },
+      // Boutons d'ajout proposés seulement si le Wallet est configuré (Google : et publié, hors mode démo).
+      wallets: { apple: appleWalletConfigured(), google: googleWalletPublished() },
       // Notifications web (carte sans Wallet) : clé publique pour s'abonner, null si non branchées.
       push: pushKey === null ? null : { publicKey: pushKey },
       // E-mail du client, masqué ; `optedOut` : désinscrit des messages par e-mail.

@@ -631,7 +631,7 @@
       "google_wallet": {
         "name": "Google Wallet",
         "enables": "Kaart in Android, meldingen",
-        "provider": "Google Wallet-account (uitgever) en Google Cloud-serviceaccount"
+        "provider": "Google Wallet-account (uitgever, publicatietoegang) en Google Cloud-serviceaccount"
       },
       "web_push": {
         "name": "Webmeldingen",
