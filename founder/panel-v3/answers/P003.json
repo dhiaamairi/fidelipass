@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Ma carte papier marche très bien et ne me coûte presque rien, alors payer 19 € par mois (228 € par an) pour la remplacer, je ne vois pas ce que ça me rapporte de plus. Je suis à l'aise avec le digital, donc je jetterais peut-être un oeil à l'essai gratuit, mais je ne sortirais pas la carte tant que je n'ai pas vu des clients revenir.",
+  "objection": "Je paie tous les mois pour une chose que mon papier fait déjà gratuitement, et rien ne me prouve que ça me fait revenir plus de clients. En plus je dois demander leur numéro à mes clients, et certains habitués ne vont pas aimer ça.",
+  "would_change_my_mind": "Un barbier à Liège qui me montre ses chiffres : combien de clients absents sont revenus grâce au message automatique. Ou un prix autour de 10 € par mois.",
+  "price_too_cheap": 5,
+  "price_cheap": 9,
+  "price_expensive": 14,
+  "price_too_expensive": 19
+}

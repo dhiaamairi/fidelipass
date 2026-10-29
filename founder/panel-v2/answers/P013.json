@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Entre 11h30 et 14h j'ai la file jusqu'à la porte, et mes clients de bureau veulent leur sandwich et repartir. Un code personnel et un scan à chaque tampon, c'est du temps en plus à chaque commande, et je n'ai pas le temps d'apprendre ça à mon équipe. Ma carte papier marche, elle ne me coûte rien.",
+  "objection": "Ça va ralentir le service au pire moment, et je vais encore devoir m'en occuper moi-même : former l'employé, expliquer aux clients, regarder un rapport le lundi. Je n'ai pas le temps.",
+  "would_change_my_mind": "Que quelqu'un vienne chez moi montrer à mon employé, une fois, en cinq minutes, et que le tampon se donne en un geste sans code pendant le coup de feu. Ou que je voie un autre snack du quartier qui s'en sert déjà et qui me dise que ça n'a pas ralenti sa file.",
+  "price_too_cheap": 8,
+  "price_cheap": 15,
+  "price_expensive": 35,
+  "price_too_expensive": 60
+}

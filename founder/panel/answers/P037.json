@@ -1,0 +1,13 @@
+{
+  "id": "P037",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Ma boutique est près de la gare, j'ai surtout des clientes de passage et très peu d'habituées : une carte de fidélité n'est pas ce qui me remplit le salon. Ma carte papier marche et me coûte quelques centimes, alors 29 € par mois, ça fait presque 350 € par an pour un truc dont je n'ai pas vraiment besoin.",
+  "objection": "J'ai peu d'habituées, donc je ne vois pas ce que ça me rapporterait pour 29 € par mois, et je n'ai pas une minute pour créer la carte, former les employées et gérer un code personnel en plus.",
+  "would_change_my_mind": "Une preuve chiffrée, venue d'un commerce de passage comme le mien, que ça fait revenir des clientes, et un prix autour de 10 € par mois avec une carte déjà prête à afficher en cinq minutes, sans rien configurer.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

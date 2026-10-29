@@ -1,0 +1,13 @@
+{
+  "id": "P024",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier me coûtent trois fois rien et mes habitués les aiment comme ça. Payer 29 € par mois, soit près de 350 € par an, pour remplacer un bout de carton, non.",
+  "objection": "Je paie déjà presque rien pour mes cartes papier, et ma caisse fait peut-être déjà la fidélité. Pourquoi mettre 29 € tous les mois pour la même chose, avec en plus des clients qui doivent scanner une affiche et donner leur numéro ?",
+  "would_change_my_mind": "Que ma caisse ne le fasse pas déjà, et un prix autour de 10 € par mois ou une formule gratuite pour commencer, avec la preuve chez un autre barbier que ça ramène vraiment des clients.",
+  "price_too_cheap": 2,
+  "price_cheap": 7,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

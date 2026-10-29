@@ -1,0 +1,13 @@
+{
+  "id": "P055",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € par mois, ça fait 348 € par an pour un truc que mes cartes papier font déjà pour quelques centimes. Et j'ai le réflexe de me demander si ma caisse ne fait pas déjà de la fidélité avant de payer un abonnement de plus.",
+  "objection": "Je n'ai aucune preuve que ça me fait revenir plus de clients que mes tampons papier, et à chaque fois qu'on m'a vendu un abonnement (terminal, site, annuaire) j'ai fini par payer pour rien. Même sans engagement affiché, je ne signe plus rien qui prélève tous les mois.",
+  "would_change_my_mind": "Un tarif autour de 10 € par mois, résiliable en un clic, ou un café voisin qui me montre des chiffres de clients revenus grâce à ça.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

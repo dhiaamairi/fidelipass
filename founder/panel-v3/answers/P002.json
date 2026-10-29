@@ -1,0 +1,13 @@
+{
+  "id": "P002",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier à tampons marchent depuis des années, ça me coûte presque rien et mes habitués les aiment. Payer plus de 200 € par an pour remplacer un bout de carton, non merci.",
+  "objection": "Une partie de mes clients, surtout les anciens, n'a pas de smartphone ou ne sait pas ce qu'est un Wallet. La carte NFC en plus, c'est encore un truc à expliquer au comptoir, et tout ça pour 19 € par mois alors que mon carton fait le travail.",
+  "would_change_my_mind": "Un prix sous 8 € par mois, ou voir un barbier d'une petite ville comme la mienne me montrer que ça lui a ramené des clients que le carton ne ramenait pas.",
+  "price_too_cheap": 3,
+  "price_cheap": 6,
+  "price_expensive": 12,
+  "price_too_expensive": 18
+}

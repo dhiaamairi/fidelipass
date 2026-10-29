@@ -1,0 +1,13 @@
+{
+  "id": "P021",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes en papier à tampons marchent très bien avec mes habitués, qui sont surtout des anciens, et je n'ai pas envie de payer 29 € par mois pour un truc dans le téléphone. Je n'ai entendu aucun collègue ou mon fournisseur m'en parler, donc je ne bouge pas.",
+  "objection": "La moitié de mes clients n'ont même pas un téléphone récent, ils ne vont pas scanner une affiche et donner leur numéro. Et 29 € tous les mois, je les sens passer, surtout que ma caisse fait peut-être déjà la fidélité.",
+  "would_change_my_mind": "Que le barbier ou le boulanger d'à côté me dise qu'il l'utilise depuis des mois et que ça a ramené des clients, ou que mon fournisseur me le recommande à un prix nettement plus bas.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

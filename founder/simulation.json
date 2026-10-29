@@ -1,0 +1,1297 @@
+{
+ "_lisez_moi": "Hypothèses de la simulation 5 ans. Mois 1 = janvier 2027 (pilotes gratuits en nov.-déc. 2026, hors modèle). Montants HT en euros. Les sources sont dans founder/cfo-sources.md ; tout ce qui n'y est pas est une estimation.",
+ "panel_answers": "founder/panel/answers",
+ "price_elasticity_damping": 0.5,
+ "base": {
+  "start": "2027-01",
+  "months": 60,
+  "target": 10000,
+  "market": {
+   "sam_fr": 191000,
+   "sam_other": 55000,
+   "expansion_month": 19,
+   "max_share": 0.25
+  },
+  "prices": {
+   "ess_m": 29,
+   "pro_m": 49,
+   "ess_a": 24,
+   "pro_a": 39,
+   "increase_pct": 0.03,
+   "increase_from_year": 3
+  },
+  "mix": {
+   "pro_share0": 0.3,
+   "pro_share_max": 0.5,
+   "upgrade_rate": 0.004,
+   "annual_share": 0.25,
+   "sites_factor": 1.03
+  },
+  "churn": {
+   "early": 0.05,
+   "early_months": 4,
+   "mature": 0.025,
+   "annual_reduction": 0.4
+  },
+  "acquisition": {
+   "trial_conv": 0.2,
+   "organic_trials": [
+    [
+     1,
+     6
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     24,
+     35
+    ],
+    [
+     60,
+     80
+    ]
+   ],
+   "organic_mult": 1.0,
+   "referral_k": 0.005,
+   "founder_visits": [
+    [
+     1,
+     60
+    ],
+    [
+     12,
+     60
+    ],
+    [
+     24,
+     40
+    ],
+    [
+     36,
+     20
+    ],
+    [
+     60,
+     10
+    ]
+   ],
+   "visit_to_paid": 0.04,
+   "reps": [
+    [
+     1,
+     0
+    ]
+   ],
+   "rep_paid_month": 12,
+   "rep_ramp": [
+    0.3,
+    0.6,
+    1.0
+   ],
+   "ads_budget": [
+    [
+     1,
+     0
+    ]
+   ],
+   "cost_per_trial": 50,
+   "ads_conv": 0.15,
+   "partners": {
+    "start": 999,
+    "ramp_months": 18,
+    "trials_max": 0,
+    "conv": 0.35,
+    "commission": 0.25
+   },
+   "wallet_ready_month": 3,
+   "wallet_penalty": 0.7,
+   "conversion_boost": [
+    [
+     1,
+     1.0
+    ]
+   ],
+   "rep_visits_month": 160,
+   "rep_skill": 1.0
+  },
+  "costs": {
+   "payment_pct": 0.0145,
+   "payment_fixed": 0.3,
+   "bad_debt": 0.01,
+   "infra_tiers": [
+    [
+     0,
+     60
+    ],
+    [
+     500,
+     150
+    ],
+    [
+     2000,
+     400
+    ],
+    [
+     5000,
+     900
+    ],
+    [
+     8000,
+     1600
+    ]
+   ],
+   "infra_per_merchant": 0.12,
+   "sms_per_merchant": 0.1,
+   "apple_dev_yearly": 99,
+   "onboarding_per_new": 12,
+   "founder_pay": [
+    [
+     1,
+     0
+    ],
+    [
+     13,
+     3000
+    ],
+    [
+     25,
+     5500
+    ]
+   ],
+   "support_per": 900,
+   "support_start": 400,
+   "support_cost": 3000,
+   "dev_thresholds": [
+    1500,
+    4000,
+    7000
+   ],
+   "dev_cost": 5800,
+   "growth_threshold": 2500,
+   "growth_cost": 5000,
+   "rep_cost": 4800,
+   "sales_mgr_per_reps": 6,
+   "sales_mgr_cost": 6500,
+   "admin_threshold": 4000,
+   "admin_cost": 4300,
+   "tools_base": 250,
+   "tools_per_head": 80,
+   "office_per_head": 250,
+   "office_from_heads": 4,
+   "accounting": [
+    [
+     1,
+     60
+    ],
+    [
+     13,
+     450
+    ],
+    [
+     37,
+     900
+    ]
+   ],
+   "insurance": [
+    [
+     1,
+     40
+    ],
+    [
+     13,
+     120
+    ],
+    [
+     37,
+     250
+    ]
+   ],
+   "marketing_fixed": [
+    [
+     1,
+     300
+    ],
+    [
+     13,
+     1000
+    ],
+    [
+     25,
+     2500
+    ],
+    [
+     37,
+     4000
+    ]
+   ],
+   "visit_cost": 3,
+   "hire_cost": 1500,
+   "one_offs": [
+    [
+     1,
+     1100,
+     "Nouveau nom : dépôt INPI + EUIPO, domaine"
+    ],
+    [
+     1,
+     800,
+     "Présentoirs et affiches des 10 pilotes"
+    ],
+    [
+     2,
+     1500,
+     "Relecture juridique CGV, DPA, confidentialité"
+    ],
+    [
+     13,
+     2500,
+     "Passage en SAS + mise en place comptable"
+    ]
+   ],
+   "roles": [
+    [
+     1000,
+     4000,
+     "Chargé(e) de succès client"
+    ],
+    [
+     3000,
+     7500,
+     "Responsable technique"
+    ],
+    [
+     5000,
+     4500,
+     "Marketing contenu et SEO"
+    ],
+    [
+     6000,
+     5000,
+     "Finance et RH"
+    ],
+    [
+     8000,
+     4000,
+     "Chargé(e) de succès client n°2"
+    ]
+   ]
+  },
+  "tax": {
+   "micro_social": 0.212,
+   "micro_ceiling": 83600,
+   "company_month": 13,
+   "low_rate": 0.15,
+   "low_cap": 42500,
+   "rate": 0.25
+  },
+  "cash": {
+   "start": 5000,
+   "funding": []
+  },
+  "end_customers": {
+   "cards_per_merchant": 350,
+   "stamps_per_day": 30,
+   "outbox_per_stamp": 2.5
+  }
+ },
+ "scenarios": {
+  "solo": {
+   "title": "A. Solo prudent (fondateur seul, sans levée, sans commercial)",
+   "story": "Le fondateur vend seul sur le terrain et en ligne, sans publicité payante ni commercial, et reste en micro-entreprise tant que le plafond n'est pas atteint ; il se rémunère avec le bénéfice. Conversion et résiliation au niveau bas des repères SMB.",
+   "params": {
+    "churn": {
+     "early": 0.06,
+     "mature": 0.03
+    },
+    "acquisition": {
+     "trial_conv": 0.15,
+     "referral_k": 0.003,
+     "visit_to_paid": 0.03,
+     "organic_trials": [
+      [
+       1,
+       4
+      ],
+      [
+       12,
+       12
+      ],
+      [
+       24,
+       20
+      ],
+      [
+       60,
+       40
+      ]
+     ]
+    },
+    "costs": {
+     "founder_pay": [
+      [
+       1,
+       0
+      ]
+     ],
+     "accounting": [
+      [
+       1,
+       60
+      ]
+     ],
+     "marketing_fixed": [
+      [
+       1,
+       200
+      ]
+     ],
+     "one_offs": [
+      [
+       1,
+       1100,
+       "Nouveau nom : dépôt INPI + EUIPO, domaine"
+      ],
+      [
+       1,
+       800,
+       "Présentoirs et affiches des 10 pilotes"
+      ],
+      [
+       2,
+       1500,
+       "Relecture juridique CGV, DPA, confidentialité"
+      ]
+     ]
+    },
+    "tax": {
+     "company_month": 999
+    }
+   }
+  },
+  "autofinance": {
+   "title": "B. Réaliste autofinancé (prêt d'honneur, embauches payées par le chiffre d'affaires)",
+   "story": "Prêt d'honneur de 30 000 € au mois 2 (demandé pendant les pilotes). Règles d'autofinancement : un commercial de plus par an au maximum, et seulement si la trésorerie dépasse 25 000 € ; publicité plafonnée à 12 % du revenu mensuel ; le fondateur ne se paie que si la trésorerie dépasse 10 000 €. Un petit partenaire de distribution à partir du mois 24.",
+   "params": {
+    "acquisition": {
+     "reps": [
+      [
+       1,
+       0
+      ],
+      [
+       13,
+       1
+      ],
+      [
+       25,
+       2
+      ],
+      [
+       37,
+       3
+      ],
+      [
+       49,
+       4
+      ]
+     ],
+     "ads_budget": [
+      [
+       1,
+       0
+      ],
+      [
+       7,
+       300
+      ],
+      [
+       13,
+       800
+      ],
+      [
+       25,
+       1500
+      ],
+      [
+       37,
+       2500
+      ]
+     ],
+     "partners": {
+      "start": 24,
+      "ramp_months": 12,
+      "trials_max": 30,
+      "conv": 0.3,
+      "commission": 0.2
+     }
+    },
+    "cash": {
+     "start": 5000,
+     "funding": [
+      {
+       "month": 2,
+       "amount": 30000,
+       "kind": "loan",
+       "grace": 12,
+       "term": 48,
+       "label": "Prêt d'honneur (0 %)"
+      },
+      {
+       "month": 18,
+       "amount": 30000,
+       "kind": "loan",
+       "grace": 6,
+       "term": 60,
+       "label": "Prêt bancaire garanti Bpifrance"
+      }
+     ]
+    },
+    "bootstrap": {
+     "rep_cash_buffer": 25000,
+     "ads_mrr_share": 0.12,
+     "founder_cash_buffer": 10000
+    },
+    "costs": {
+     "founder_pay": [
+      [
+       1,
+       0
+      ],
+      [
+       13,
+       2000
+      ],
+      [
+       25,
+       3500
+      ],
+      [
+       37,
+       5000
+      ]
+     ]
+    }
+   }
+  },
+  "objectif": {
+   "title": "C. Objectif 10 000 (levées de fonds, force de vente, partenaires)",
+   "story": "Après 6 mois de preuve sur le terrain, une offre améliorée (+20 % de conversion), une force de vente terrain qui monte à 34 commerciaux, de la publicité, un partenaire de distribution à partir du mois 15, un pré-amorçage de 500 k€ (mois 10) et un amorçage de 2 M€ (mois 22).",
+   "params": {
+    "mix": {
+     "pro_share0": 0.35
+    },
+    "churn": {
+     "early": 0.045,
+     "mature": 0.02
+    },
+    "acquisition": {
+     "trial_conv": 0.25,
+     "referral_k": 0.008,
+     "organic_trials": [
+      [
+       1,
+       8
+      ],
+      [
+       12,
+       40
+      ],
+      [
+       24,
+       100
+      ],
+      [
+       36,
+       160
+      ],
+      [
+       60,
+       260
+      ]
+     ],
+     "reps": [
+      [
+       1,
+       0
+      ],
+      [
+       7,
+       1
+      ],
+      [
+       10,
+       2
+      ],
+      [
+       13,
+       4
+      ],
+      [
+       19,
+       8
+      ],
+      [
+       25,
+       13
+      ],
+      [
+       31,
+       18
+      ],
+      [
+       37,
+       23
+      ],
+      [
+       43,
+       27
+      ],
+      [
+       49,
+       31
+      ],
+      [
+       55,
+       34
+      ]
+     ],
+     "ads_budget": [
+      [
+       1,
+       0
+      ],
+      [
+       7,
+       1500
+      ],
+      [
+       13,
+       5000
+      ],
+      [
+       19,
+       10000
+      ],
+      [
+       25,
+       16000
+      ],
+      [
+       37,
+       24000
+      ],
+      [
+       49,
+       30000
+      ]
+     ],
+     "partners": {
+      "start": 15,
+      "ramp_months": 18,
+      "trials_max": 150,
+      "conv": 0.35,
+      "commission": 0.25
+     },
+     "conversion_boost": [
+      [
+       1,
+       1.0
+      ],
+      [
+       7,
+       1.2
+      ]
+     ]
+    },
+    "costs": {
+     "founder_pay": [
+      [
+       1,
+       0
+      ],
+      [
+       10,
+       3500
+      ],
+      [
+       22,
+       6000
+      ]
+     ],
+     "marketing_fixed": [
+      [
+       1,
+       300
+      ],
+      [
+       7,
+       2000
+      ],
+      [
+       13,
+       5000
+      ],
+      [
+       25,
+       9000
+      ],
+      [
+       37,
+       12000
+      ]
+     ],
+     "company_month": 10
+    },
+    "tax": {
+     "company_month": 10
+    },
+    "cash": {
+     "start": 5000,
+     "funding": [
+      {
+       "month": 2,
+       "amount": 30000,
+       "kind": "loan",
+       "grace": 12,
+       "term": 48,
+       "label": "Prêt d'honneur (0 %)"
+      },
+      {
+       "month": 10,
+       "amount": 500000,
+       "kind": "equity",
+       "label": "Pré-amorçage"
+      },
+      {
+       "month": 22,
+       "amount": 2000000,
+       "kind": "equity",
+       "label": "Amorçage"
+      }
+     ]
+    }
+   }
+  },
+  "optimiste": {
+   "title": "D. Optimiste (partenariat caisse + bouche-à-oreille fort, une levée)",
+   "story": "Comme B, plus un accord de distribution avec un éditeur de caisse au mois 18, une résiliation basse (1,5 %), un parrainage fort et une levée de 1 M€ au mois 18.",
+   "params": {
+    "churn": {
+     "early": 0.035,
+     "mature": 0.015
+    },
+    "acquisition": {
+     "trial_conv": 0.28,
+     "referral_k": 0.012,
+     "reps": [
+      [
+       1,
+       0
+      ],
+      [
+       13,
+       1
+      ],
+      [
+       19,
+       4
+      ],
+      [
+       25,
+       8
+      ],
+      [
+       37,
+       12
+      ],
+      [
+       49,
+       15
+      ]
+     ],
+     "ads_budget": [
+      [
+       1,
+       0
+      ],
+      [
+       7,
+       500
+      ],
+      [
+       13,
+       1500
+      ],
+      [
+       19,
+       6000
+      ],
+      [
+       25,
+       10000
+      ],
+      [
+       37,
+       14000
+      ]
+     ],
+     "partners": {
+      "start": 18,
+      "ramp_months": 18,
+      "trials_max": 400,
+      "conv": 0.4,
+      "commission": 0.3
+     }
+    },
+    "cash": {
+     "start": 5000,
+     "funding": [
+      {
+       "month": 2,
+       "amount": 30000,
+       "kind": "loan",
+       "grace": 12,
+       "term": 48,
+       "label": "Prêt d'honneur (0 %)"
+      },
+      {
+       "month": 18,
+       "amount": 1000000,
+       "kind": "equity",
+       "label": "Amorçage"
+      }
+     ]
+    }
+   }
+  }
+ },
+ "variants_of": "autofinance",
+ "variants": [
+  {
+   "title": "Apple Wallet en retard de 6 mois",
+   "params": {
+    "acquisition": {
+     "wallet_ready_month": 9
+    }
+   }
+  },
+  {
+   "title": "Essai de 30 jours (+15 % de conversion, estimation)",
+   "params": {
+    "acquisition": {
+     "trial_conv": 0.23
+    }
+   }
+  },
+  {
+   "title": "Essai de 7 jours (−10 % de conversion, estimation)",
+   "params": {
+    "acquisition": {
+     "trial_conv": 0.18
+    }
+   }
+  },
+  {
+   "title": "50 % des abonnés en annuel",
+   "params": {
+    "mix": {
+     "annual_share": 0.5
+    }
+   }
+  },
+  {
+   "title": "Pro à 60 % des ventes",
+   "params": {
+    "mix": {
+     "pro_share0": 0.6,
+     "pro_share_max": 0.7
+    }
+   }
+  },
+  {
+   "title": "Une seule offre à 29 € (pas de Pro)",
+   "params": {
+    "mix": {
+     "pro_share0": 0.0,
+     "upgrade_rate": 0.0
+    }
+   }
+  },
+  {
+   "title": "SMS inclus (100 par mois et par commerce, 0,045 €)",
+   "params": {
+    "costs": {
+     "sms_per_merchant": 4.6
+    }
+   }
+  },
+  {
+   "title": "Résiliation basse (1,5 % par mois)",
+   "params": {
+    "churn": {
+     "early": 0.035,
+     "mature": 0.015
+    }
+   }
+  },
+  {
+   "title": "Résiliation haute (4 % par mois)",
+   "params": {
+    "churn": {
+     "early": 0.07,
+     "mature": 0.04
+    }
+   }
+  },
+  {
+   "title": "Fermetures de commerces (+0,5 point de résiliation)",
+   "params": {
+    "churn": {
+     "mature": 0.03
+    }
+   }
+  },
+  {
+   "title": "Pas de parrainage",
+   "params": {
+    "acquisition": {
+     "referral_k": 0.0
+    }
+   }
+  },
+  {
+   "title": "Parrainage fort (×2)",
+   "params": {
+    "acquisition": {
+     "referral_k": 0.01
+    }
+   }
+  },
+  {
+   "title": "Partenaire de distribution dès le mois 12",
+   "params": {
+    "acquisition": {
+     "partners": {
+      "start": 12,
+      "ramp_months": 12,
+      "trials_max": 150,
+      "conv": 0.35,
+      "commission": 0.25
+     }
+    }
+   }
+  },
+  {
+   "title": "Un concurrent casse les prix (nos prix −20 %)",
+   "params": {
+    "prices": {
+     "ess_m": 23.2,
+     "pro_m": 39.2,
+     "ess_a": 19.2,
+     "pro_a": 31.2
+    }
+   }
+  },
+  {
+   "title": "Prix +10 % sans perte de clients (32 € / 54 €)",
+   "params": {
+    "prices": {
+     "ess_m": 32,
+     "pro_m": 54,
+     "ess_a": 26.5,
+     "pro_a": 43
+    }
+   }
+  },
+  {
+   "title": "Renommage forcé au mois 9 (mise en demeure)",
+   "params": {
+    "acquisition": {
+     "conversion_boost": [
+      [
+       1,
+       1.0
+      ],
+      [
+       9,
+       0.5
+      ],
+      [
+       12,
+       1.0
+      ]
+     ]
+    },
+    "costs": {
+     "one_offs": [
+      [
+       1,
+       1100,
+       "nom"
+      ],
+      [
+       1,
+       800,
+       "pilotes"
+      ],
+      [
+       2,
+       1500,
+       "juridique"
+      ],
+      [
+       9,
+       15000,
+       "renommage forcé"
+      ],
+      [
+       13,
+       2500,
+       "SAS"
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "title": "Fondateur deux fois plus sur le terrain",
+   "params": {
+    "acquisition": {
+     "founder_visits": [
+      [
+       1,
+       120
+      ],
+      [
+       12,
+       120
+      ],
+      [
+       24,
+       80
+      ],
+      [
+       36,
+       40
+      ],
+      [
+       60,
+       20
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "title": "Aucune visite terrain (100 % en ligne)",
+   "params": {
+    "acquisition": {
+     "founder_visits": [
+      [
+       1,
+       0
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "title": "Publicité ×3",
+   "params": {
+    "acquisition": {
+     "ads_budget": [
+      [
+       1,
+       0
+      ],
+      [
+       7,
+       900
+      ],
+      [
+       13,
+       2400
+      ],
+      [
+       25,
+       4500
+      ],
+      [
+       37,
+       7500
+      ]
+     ]
+    }
+   }
+  },
+  {
+   "title": "Belgique, Luxembourg, Suisse dès le mois 7",
+   "params": {
+    "market": {
+     "expansion_month": 7
+    }
+   }
+  },
+  {
+   "title": "France seulement",
+   "params": {
+    "market": {
+     "expansion_month": 999
+    }
+   }
+  },
+  {
+   "title": "Infrastructure deux fois plus chère",
+   "params": {
+    "costs": {
+     "infra_tiers": [
+      [
+       0,
+       120
+      ],
+      [
+       500,
+       300
+      ],
+      [
+       2000,
+       800
+      ],
+      [
+       5000,
+       1800
+      ],
+      [
+       8000,
+       3200
+      ]
+     ],
+     "infra_per_merchant": 0.24
+    }
+   }
+  },
+  {
+   "title": "Prix 19 € / 39 € sans gain de conversion (re-test du panel : 1/20 à 29 € comme à 19 €)",
+   "params": {
+    "prices": {
+     "ess_m": 19,
+     "pro_m": 39,
+     "ess_a": 15.8,
+     "pro_a": 31.2
+    }
+   }
+  },
+  {
+   "title": "Cible recentrée barbiers + cafés (marché /2, conversion ×1,5 d'après le panel)",
+   "params": {
+    "market": {
+     "sam_fr": 95000,
+     "sam_other": 27000
+    },
+    "acquisition": {
+     "trial_conv": 0.3,
+     "visit_to_paid": 0.06
+    }
+   }
+  },
+  {
+   "title": "Inscription sans numéro de téléphone (objection n°4 du panel, +15 % de conversion, estimation)",
+   "params": {
+    "acquisition": {
+     "trial_conv": 0.23,
+     "visit_to_paid": 0.046
+    }
+   }
+  }
+ ],
+ "price_tests": [
+  [
+   10,
+   25
+  ],
+  [
+   15,
+   29
+  ],
+  [
+   19,
+   39
+  ],
+  [
+   24,
+   44
+  ],
+  [
+   29,
+   49
+  ],
+  [
+   35,
+   55
+  ],
+  [
+   39,
+   59
+  ]
+ ],
+ "monte_carlo": {
+  "scenario": "objectif",
+  "also": "autofinance",
+  "n": 4000,
+  "seed": 2026,
+  "spec": [
+   {
+    "path": "churn.mature",
+    "low": 0.012,
+    "high": 0.04
+   },
+   {
+    "path": "churn.early",
+    "low": 0.03,
+    "high": 0.08
+   },
+   {
+    "path": "acquisition.trial_conv",
+    "low": 0.1,
+    "high": 0.35
+   },
+   {
+    "path": "acquisition.referral_k",
+    "low": 0.0,
+    "high": 0.015
+   },
+   {
+    "path": "acquisition.rep_skill",
+    "low": 0.5,
+    "high": 1.5,
+    "mode": 1.0
+   },
+   {
+    "path": "acquisition.cost_per_trial",
+    "low": 30,
+    "high": 100
+   },
+   {
+    "path": "acquisition.ads_conv",
+    "low": 0.08,
+    "high": 0.25
+   },
+   {
+    "path": "acquisition.visit_to_paid",
+    "low": 0.02,
+    "high": 0.09
+   },
+   {
+    "path": "organic",
+    "kind": "mult",
+    "apply": [
+     "acquisition.organic_trials"
+    ],
+    "low": 0.4,
+    "high": 1.6,
+    "mode": 1.0
+   },
+   {
+    "path": "partners",
+    "kind": "mult",
+    "apply": [
+     "acquisition.partners.trials_max"
+    ],
+    "low": 0.0,
+    "high": 1.5,
+    "mode": 1.0
+   },
+   {
+    "path": "mix.pro_share0",
+    "low": 0.15,
+    "high": 0.5
+   }
+  ]
+ },
+ "tornado": [
+  {
+   "name": "Résiliation mensuelle (après 4 mois)",
+   "path": "churn.mature",
+   "low": 0.012,
+   "high": 0.04
+  },
+  {
+   "name": "Efficacité d'un commercial (× 6,4 signatures par mois)",
+   "path": "acquisition.rep_skill",
+   "low": 0.5,
+   "high": 1.5
+  },
+  {
+   "name": "Conversion essai → payant",
+   "path": "acquisition.trial_conv",
+   "low": 0.12,
+   "high": 0.35
+  },
+  {
+   "name": "Coût d'un essai par la publicité (€)",
+   "path": "acquisition.cost_per_trial",
+   "low": 30,
+   "high": 100
+  },
+  {
+   "name": "Conversion des essais publicitaires",
+   "path": "acquisition.ads_conv",
+   "low": 0.08,
+   "high": 0.25
+  },
+  {
+   "name": "Essais apportés par le partenaire (×)",
+   "kind": "mult",
+   "apply": [
+    "acquisition.partners.trials_max"
+   ],
+   "low": 0.0,
+   "high": 1.5
+  },
+  {
+   "name": "Parrainage (essais par commerçant actif et par mois)",
+   "path": "acquisition.referral_k",
+   "low": 0.0,
+   "high": 0.015
+  },
+  {
+   "name": "Trafic organique (×)",
+   "kind": "mult",
+   "apply": [
+    "acquisition.organic_trials"
+   ],
+   "low": 0.4,
+   "high": 1.6
+  },
+  {
+   "name": "Part de Pro à la signature",
+   "path": "mix.pro_share0",
+   "low": 0.15,
+   "high": 0.5
+  },
+  {
+   "name": "Résiliation des 4 premiers mois",
+   "path": "churn.early",
+   "low": 0.03,
+   "high": 0.08
+  },
+  {
+   "name": "Signature par visite terrain (fondateur et commerciaux)",
+   "path": "acquisition.visit_to_paid",
+   "low": 0.02,
+   "high": 0.08
+  }
+ ],
+ "solve_for": [
+  "solo",
+  {
+   "scenario": "autofinance",
+   "drop_bootstrap": true,
+   "title": "B sans les règles d'autofinancement (avec levée)"
+  },
+  "objectif"
+ ],
+ "infra_of": "objectif"
+}

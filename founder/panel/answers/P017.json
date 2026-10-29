@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Mon problème, ce n'est pas la carte, c'est que mes employés oublient le tampon ou le donnent à leurs copains, et rien ici ne me dit comment je le vois. Et 29 € par mois pour remplacer un bout de carton qui me coûte trois centimes, je ne le sens pas, je me suis déjà fait avoir par des abonnements qu'on ne peut plus arrêter.",
+  "objection": "Les employés qui oublient ou trichent : un code personnel, c'est bien, mais si je ne peux pas vérifier qui a donné quoi, je n'ai rien gagné. Et derrière l'essai gratuit je me retrouve avec une mensualité de plus que je ne retrouverai pas dans ma caisse.",
+  "would_change_my_mind": "Que je voie, sur un vrai exemple, la liste de chaque tampon avec le nom de l'employé et l'heure, plus une alerte si quelqu'un en donne trop, et un prix autour de 15 € par mois, résiliable en un clic sans paperasse.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 20,
+  "price_too_expensive": 35
+}

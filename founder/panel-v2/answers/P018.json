@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Chez moi près de la gare, il passe plein de monde mais j'ai très peu d'habitués, et c'est exactement ça que je veux changer avant d'ouvrir un deuxième point de vente. 15 jours gratuits sans carte bancaire, sans engagement, et remboursé si ça ne ramène pas 30 clients : je n'ai rien à perdre à essayer, donc je teste.",
+  "objection": "Mes employés vont oublier de proposer le tampon ou le saisir en vitesse, et au coup de feu du matin je ne veux pas de file qui ralentit parce qu'il faut un code et un scan. Et je ne sais pas si des clients de passage vont vraiment donner leur numéro pour une baguette.",
+  "would_change_my_mind": "Si pendant l'essai donner un tampon prend plus de quelques secondes au comptoir à l'heure de pointe, ou si mes employés ne s'en servent pas, j'arrête avant la fin des 15 jours.",
+  "price_too_cheap": 8,
+  "price_cheap": 18,
+  "price_expensive": 45,
+  "price_too_expensive": 70
+}

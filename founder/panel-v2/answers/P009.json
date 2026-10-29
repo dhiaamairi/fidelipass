@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Ma carte papier me coûte presque rien et mes clientes la comprennent tout de suite ; payer 29 € chaque mois, c'est plus de 340 € par an quand je gagne à peine 1 300 € par mois. Je ne vois pas ce que ça me rapporte de concret en plus, et j'ai déjà 60 heures de travail par semaine sans ajouter un outil à surveiller.",
+  "objection": "Une partie de mes clientes n'a pas de smartphone ou ne sait pas ce qu'est un Wallet, et je n'ai pas le temps de les faire s'inscrire une par une pendant qu'elles sont dans le fauteuil. Si ça ralentit l'encaissement ou que ça demande un code à chaque tampon, ça ne tiendra pas une semaine.",
+  "would_change_my_mind": "Que quelqu'un d'autre dans mon quartier, dans un institut comme le mien, me montre que ça a fait revenir ses clientes, avec un prix autour de 15 € par mois.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 17,
+  "price_too_expensive": 25
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P013",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "convenience",
+  "reason": "À midi j'ai dix bureaux qui font la queue et trois minutes par client, je ne vais pas demander aux gens de scanner un QR ni à mon employé de taper un code à chaque tampon. Même si c'est installé pour moi, après je dois m'en occuper et je n'ai pas le temps.",
+  "objection": "Le coup de feu de midi : si ça ralentit la file d'une seconde ou si l'employé se trompe de code, mes clients de bureau vont râler et je reviens au carnet papier. Et je ne sais pas si ça me ramène vraiment du monde ou si ça ne fait que remplacer le carton.",
+  "would_change_my_mind": "Voir chez un autre snack comme le mien que le tampon se donne en deux secondes sans code ni explication, et que ça a ramené des clients en un mois, avec quelqu'un qui gère tout à ma place.",
+  "price_too_cheap": 5,
+  "price_cheap": 12,
+  "price_expensive": 29,
+  "price_too_expensive": 49
+}

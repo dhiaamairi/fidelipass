@@ -1,0 +1,13 @@
+{
+  "id": "P087",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne connais pas cette marque et je n'ai aucune idée si elle sera encore là dans deux ans, donc je ne vais pas mettre mes clients dessus. Mes cartes papier me coûtent trois centimes, et 29 € par mois, ça fait presque 350 € par an pour quelque chose que je n'ai jamais manqué.",
+  "objection": "Si la boîte ferme, je me retrouve avec des clients qui ont une carte morte dans leur téléphone et je dois tout refaire. Et je n'ai pas dix minutes de calme dans ma semaine pour monter ça, ni le temps de faire scanner une affiche à des clients pressés au comptoir.",
+  "would_change_my_mind": "Un autre café ou un commerçant de mon centre commercial que je connais qui l'utilise depuis un an et qui me dit que ça marche, avec un prix nettement plus bas.",
+  "price_too_cheap": 4,
+  "price_cheap": 10,
+  "price_expensive": 25,
+  "price_too_expensive": 40
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P008",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Ma caisse fait peut-être déjà la fidélité, et à 29 € par mois pour un snack avec cinq concurrents dans ma rue, je ne vois pas ce que ça me rapporte de plus que mes cartes papier. Aux heures de rush, je n'ai pas le temps de demander le prénom et le téléphone à chaque client.",
+  "objection": "Je ne sais pas si ça ramène vraiment des clients chez moi ou si ça me rajoute juste une tâche pour mes employés pendant le coup de feu, pour 35 € par mois que je dois sortir de ma poche.",
+  "would_change_my_mind": "Que ma caisse ne fasse vraiment pas la fidélité, et qu'un autre snack comme le mien me montre en vrai, avec des chiffres, que ça fait revenir des clients sans ralentir le comptoir.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

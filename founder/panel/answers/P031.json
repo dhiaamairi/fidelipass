@@ -1,0 +1,13 @@
+{
+  "id": "P031",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ma carte papier marche très bien et ne me coûte presque rien, alors payer 29 € par mois pour la remplacer, non. Je bosse 60 heures par semaine, je n'ai pas le temps de monter un outil, d'afficher une affiche et de former mon équipe.",
+  "objection": "Je paye déjà quasi rien pour mes cartes papier. 29 € par mois, c'est plus de 340 € par an, et je ne vois pas ce que ça me rapporte de plus en euros sur ma caisse. Et créer ma carte en une dizaine de minutes, c'est du temps que je n'ai pas.",
+  "would_change_my_mind": "Une preuve chiffrée venue d'un café comme le mien (par exemple tant de clients revenus en plus par mois), ou un prix autour de 10 à 15 € par mois avec quelqu'un qui installe tout à ma place.",
+  "price_too_cheap": 5,
+  "price_cheap": 10,
+  "price_expensive": 20,
+  "price_too_expensive": 35
+}

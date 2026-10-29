@@ -1,0 +1,13 @@
+{
+  "id": "P032",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € HT par mois, soit plus de 350 € par an, pour remplacer des cartes en papier qui me coûtent presque rien, ça ne passe pas. Mes clients prennent une baguette ou un croissant à quelques euros, je ne vois pas comment je rentabilise ça.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher, et je paierais tous les mois pour un outil qui ne change rien si le comptoir ne joue pas le jeu. Et rien ne me prouve que ça ramène des clients de plus.",
+  "would_change_my_mind": "Un tarif autour de 10 à 15 € par mois, ou une preuve chiffrée venant d'une boulangerie comparable que ça ramène assez de clients pour payer l'abonnement.",
+  "price_too_cheap": 3,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

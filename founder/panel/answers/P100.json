@@ -1,0 +1,13 @@
+{
+  "id": "P100",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mes tampons papier me coûtent trois fois rien et mes habitués, souvent âgés, n'ont même pas tous un smartphone ou ne savent pas ce qu'est un Wallet. 29 € par mois, soit 348 € par an, pour remplacer un carton, ça ne se justifie pas chez moi.",
+  "objection": "Est-ce que ça sert à mes clients à moi ? La moitié ont plus de 60 ans, ils ne vont pas scanner une affiche. Et je me demande si ma caisse ne fait pas déjà la fidélité pour rien.",
+  "would_change_my_mind": "Que ma caisse ne fasse vraiment pas de fidélité, et que quelqu'un me montre que ça marche avec des clients âgés (carte imprimée avec QR, inscription faite par moi au comptoir) pour moins de 15 € par mois.",
+  "price_too_cheap": 5,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 30
+}

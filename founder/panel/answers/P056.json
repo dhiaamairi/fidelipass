@@ -1,0 +1,13 @@
+{
+  "id": "P056",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ma carte papier à tampons marche depuis des années, mes habitués l'aiment et elle me coûte quasi rien. Payer 29 € par mois pour remplacer ça, je ne vois pas ce que ça me rapporte de plus.",
+  "objection": "29 € par mois, c'est plus de 340 € par an pour quelque chose que je fais déjà pour trois fois rien avec du papier. Je ne sais pas si ça me ramène un seul client de plus.",
+  "would_change_my_mind": "Une preuve chiffrée, chez un snack comme le mien à Genève, que ça ramène assez de clients pour couvrir l'abonnement, ou un prix autour de 10 € par mois.",
+  "price_too_cheap": 3,
+  "price_cheap": 8,
+  "price_expensive": 18,
+  "price_too_expensive": 28
+}

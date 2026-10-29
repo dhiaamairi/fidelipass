@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier à tampons me coûtent presque rien et mes habitués les aiment. Chez moi, à côté de la gare, il y a surtout du passage, donc 29 € par mois pour fidéliser peu de monde, je ne vois pas ce que ça me rapporte.",
+  "objection": "Encore un abonnement de plus chaque mois, pour remplacer un truc qui me coûte quelques euros de cartons par an. Et avec une clientèle de passage, je ne suis pas sûre que ça serve vraiment.",
+  "would_change_my_mind": "Une version gratuite ou autour de 10 € par mois, ou la preuve chiffrée qu'un commerce de passage comme le mien a gagné des clients qui reviennent.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

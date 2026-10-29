@@ -1,0 +1,13 @@
+{
+  "id": "P039",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "J'ai déjà la caisse, l'agenda en ligne, Instagram... et chacun me coûte un abonnement. 29 € par mois, c'est 348 € par an pour remplacer un carton de tampons qui me coûte quasi rien, et chez moi le client prend son sandwich et repart, il ne va pas scanner une affiche et donner son numéro dans la file.",
+  "objection": "Encore un abonnement de plus chaque mois, et je ne suis pas sûr que mes clients de snack s'inscrivent vraiment au comptoir. Si personne ne scanne, je paie 29 € pour rien.",
+  "would_change_my_mind": "Un prix autour de 10 à 15 € par mois, ou la preuve avec des chiffres que des snacks comme le mien font revenir leurs clients, ou un branchement direct avec ma caisse tactile pour ne pas ajouter une tablette de plus.",
+  "price_too_cheap": 4,
+  "price_cheap": 10,
+  "price_expensive": 19,
+  "price_too_expensive": 27
+}

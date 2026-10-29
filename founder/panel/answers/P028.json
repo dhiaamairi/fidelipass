@@ -1,0 +1,13 @@
+{
+  "id": "P028",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "timing",
+  "reason": "Je n'ai pas le temps de m'en occuper : entre les rendez-vous, les fournisseurs et les cinq concurrents de ma rue, je ne vais pas monter une carte, afficher une affiche et former quelqu'un au tampon numérique. 29 € par mois, c'est 348 € par an, et je coupe déjà tout ce qui n'est pas indispensable.",
+  "objection": "29 € HT tous les mois pour un truc qui ne me ramène rien de prouvé, alors que mon carnet de tampons papier me coûte quelques centimes. Et il faut encore que mes clientes acceptent de s'inscrire avec leur numéro, ce que je ne sais pas si elles feront.",
+  "would_change_my_mind": "Un tarif bien plus bas (autour de 10 € par mois) ou la preuve chiffrée, chez un institut comme le mien, que ça ramène des clientes qui reviennent plus souvent, avec une carte déjà créée à ma place.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

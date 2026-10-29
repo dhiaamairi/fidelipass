@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Encore un abonnement, et tous les vendeurs me disent \"sans engagement\" avant de me coincer. Mes cartes papier ne me coûtent presque rien et mes clients les connaissent, donc je n'ai aucune raison de sortir 19 € par mois pour un truc que je ne peux pas vérifier.",
+  "objection": "Je ne crois pas au \"résiliable en un clic\" : je me suis déjà fait piéger par un contrat qui disait la même chose, et je ne vois pas ce que ça me rapporte vraiment à moi, dans mon centre commercial, par rapport à mes cartes papier.",
+  "would_change_my_mind": "Un autre boulanger de Toulouse qui l'utilise depuis six mois et qui me confirme devant moi qu'il a pu résilier sans histoire.",
+  "price_too_cheap": 3,
+  "price_cheap": 7,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

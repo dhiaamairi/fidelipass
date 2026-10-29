@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà ma fidélité dans ma caisse, mes clientes la connaissent et ça marche. Je ne vais pas changer pour 29 € de plus par mois alors que je compte chaque euro.",
+  "objection": "Je ne connais pas cette marque, est-ce qu'elle existera encore dans deux ans ? Et mes habituées âgées, elles ne vont pas scanner une affiche avec leur téléphone.",
+  "would_change_my_mind": "Une personne que je connais, un autre institut de la région, qui l'utilise depuis un an et qui me dit que ses clientes s'en servent vraiment, avec un prix plus bas que ce que je paie déjà.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 18,
+  "price_too_expensive": 25
+}

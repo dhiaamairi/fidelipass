@@ -1,0 +1,13 @@
+{
+  "id": "P076",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier à tampons, ça me coûte presque rien et mes habitués les aiment. Payer 29 € par mois pour ça, ça fait presque 350 € par an, et en plus j'aurais un truc de plus à gérer.",
+  "objection": "Je n'ai pas le temps de m'en occuper : créer la carte, former l'équipe, faire scanner les clients... Pour un résultat que j'ai déjà avec mes tampons à 0 €.",
+  "would_change_my_mind": "Que quelqu'un d'autre monte tout chez moi en 10 minutes, et que ça soit gratuit ou autour de 10 € par mois, avec la preuve que mes clients reviennent plus souvent.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

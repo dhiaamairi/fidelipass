@@ -1,0 +1,13 @@
+{
+  "id": "P069",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "La moitié de mes habitués ont plus de 60 ans, ils ne vont pas scanner une affiche et s'inscrire avec leur numéro pour avoir un tampon, alors je paierais 29 € par mois pour la minorité qui le ferait. Ma carte papier me coûte quelques centimes, donc je ne vois pas comment je rentre dans mes frais.",
+  "objection": "Je ne connais pas cette marque, est-ce qu'elle existera encore dans deux ans ? Et si elle ferme, mes clients se retrouvent avec une carte qui ne marche plus et c'est moi qui passe pour le sérieux.",
+  "would_change_my_mind": "Voir un snack ou une boulangerie d'une petite ville du Nord qui s'en sert depuis un an, avec des chiffres sur le nombre de clients, anciens compris, qui l'utilisent vraiment.",
+  "price_too_cheap": 6,
+  "price_cheap": 12,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

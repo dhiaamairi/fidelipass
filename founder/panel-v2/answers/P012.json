@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne connais pas cette société et personne parmi mes voisins commerçants, mon comptable ou mon fournisseur ne me l'a recommandée, donc je ne signe pas, même gratuit 15 jours. Et mes employés qui oublient les tampons ou trichent, ce n'est pas un code personnel qui va me convaincre que ça change quelque chose.",
+  "objection": "Personne que je connais ne l'utilise. Je ne mets pas ça dans mon comptoir sur la parole d'un inconnu, et j'ai peur que mon équipe oublie de tamponner ou fasse n'importe quoi avec les codes.",
+  "would_change_my_mind": "Qu'un café ou un commerçant de Liège que je connais me dise qu'il l'utilise depuis des mois et que ça lui a ramené des clients, ou que mon comptable me le conseille.",
+  "price_too_cheap": 5,
+  "price_cheap": 12,
+  "price_expensive": 29,
+  "price_too_expensive": 45
+}

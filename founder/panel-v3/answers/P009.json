@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Ma carte papier marche déjà et mes clientes la comprennent. 19 € par mois, c'est cher pour moi, et je n'ai pas le temps d'apprendre un truc de plus entre deux poses.",
+  "objection": "Une partie de mes clientes n'a pas de smartphone ou ne sait pas ce qu'est un Wallet. Et mes employées devraient taper un code à chaque tampon, ça ralentit le comptoir quand je suis déjà débordée.",
+  "would_change_my_mind": "Voir pendant l'essai gratuit au moins 30 clientes inscrites sans que j'aie rien à faire ni à expliquer, avec la carte NFC pour celles sans smartphone comprise dans le prix.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 20,
+  "price_too_expensive": 35
+}

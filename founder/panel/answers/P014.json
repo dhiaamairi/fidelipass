@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes clients, c'est des étudiants et des jeunes actifs qui passent vite fait, ils donnent pas leur numéro à un barbier pour un tampon. Ma carte papier me coûte trois centimes, 29 € par mois je les sens passer, et j'ai pas 60 heures de boulot par semaine pour en plus aller créer une carte en ligne.",
+  "objection": "Mes clients ne vont pas s'inscrire avec leur numéro de téléphone, donc la carte restera vide et je paierai 29 € par mois pour rien.",
+  "would_change_my_mind": "Un essai où des clients s'inscrivent sans donner leur numéro (juste un scan, sans rien saisir), ou un client barbier de Lyon qui me montre que ses clients le font vraiment et que ça les fait revenir.",
+  "price_too_cheap": 5,
+  "price_cheap": 12,
+  "price_expensive": 20,
+  "price_too_expensive": 35
+}

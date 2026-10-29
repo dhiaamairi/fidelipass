@@ -1,0 +1,13 @@
+{
+  "id": "P034",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier à tampons me coûtent presque rien et mes habitués les aiment, donc payer 29 € par mois, soit près de 350 € par an, pour faire pareil dans un téléphone, ça ne me parle pas. Et mes clients, des étudiants et des jeunes actifs qui passent en coup de vent, ne vont pas donner leur numéro de téléphone pour une coupe.",
+  "objection": "Mes clients ne vont pas s'inscrire avec leur numéro de téléphone, et moi je paierais chaque mois pour un truc que personne n'utilise alors que mes cartes papier ne me coûtent rien.",
+  "would_change_my_mind": "Que je voie chez un autre barbier de ma rue que les clients s'inscrivent vraiment sans râler, avec un tarif sous les 10 € par mois ou gratuit tant que ça ne prouve pas que ça me ramène des clients.",
+  "price_too_cheap": 2,
+  "price_cheap": 6,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

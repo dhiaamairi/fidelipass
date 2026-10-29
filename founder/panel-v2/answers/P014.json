@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mes habitués viennent déjà tous les jours chercher leur pain, la plupart ont plus de 60 ans et n'ont pas envie de sortir leur téléphone pour un tampon. 29 € par mois, ça fait presque 350 € par an pour un truc dont je ne vois pas ce que ça me rapporte en plus, et je n'ai pas le temps de m'en occuper.",
+  "objection": "Je ne vois pas pourquoi je paierais 29 € par mois pour faire revenir des gens qui reviennent déjà, et avec une clientèle âgée, la moitié n'utilisera jamais ça. Et le jour où ça ne marche pas au comptoir, c'est moi qui perds du temps avec la queue devant.",
+  "would_change_my_mind": "Que ce soit à moins de 15 € par mois, ou que quelqu'un d'autre dans ma région me montre que ça a ramené des clients dans une boulangerie comme la mienne, avec une carte physique pour les anciens et rien à faire de mon côté.",
+  "price_too_cheap": 3,
+  "price_cheap": 8,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

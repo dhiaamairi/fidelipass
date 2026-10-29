@@ -1,0 +1,13 @@
+{
+  "id": "P040",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà ma fidélité qui tourne, je la paie déjà, et mes clients du quartier reviennent de toute façon. Changer de système pour 29 € de plus par mois, je n'en vois pas l'intérêt.",
+  "objection": "Je ne connais pas cette marque, est-ce qu'elle existera encore dans deux ans ? Si je change tout et que ça ferme, je perds mes clients dans le téléphone.",
+  "would_change_my_mind": "Un confrère de mon quartier à Marseille qui l'utilise depuis un an et qui me le montre, avec un prix nettement en dessous de ce que je paie déjà.",
+  "price_too_cheap": 5,
+  "price_cheap": 10,
+  "price_expensive": 18,
+  "price_too_expensive": 25
+}

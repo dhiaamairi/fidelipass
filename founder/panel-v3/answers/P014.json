@@ -1,0 +1,13 @@
+{
+  "id": "P014",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mes clients, c'est surtout des habitués âgés qui viennent tous les jours de toute façon, la plupart n'ont même pas un smartphone qui marche bien. 228 € par an pour un truc que mon personnel devra gérer au comptoir en plein coup de feu du matin, non merci, ma carte papier ne me coûte presque rien.",
+  "objection": "Je n'ai pas le temps de m'en occuper, et mes clients n'iront pas scanner un QR code. Je vais payer tous les mois pour trois clients qui l'utilisent.",
+  "would_change_my_mind": "Que ce soit gratuit ou à moins de 10 € par mois, et qu'un boulanger de ma région m'explique que ça lui a ramené des clients sans que son personnel ait à y toucher.",
+  "price_too_cheap": 3,
+  "price_cheap": 7,
+  "price_expensive": 12,
+  "price_too_expensive": 18
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P062",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne connais pas cette marque et je ne vais pas payer 29 € par mois, ni mettre mes clients dessus, pour un outil dont je ne sais pas s'il sera encore là dans deux ans. L'essai gratuit ne me coûte rien, mais je ne passerais pas à l'abonnement sur la seule base de cette présentation.",
+  "objection": "Si la boîte ferme ou change ses prix, mes clients se retrouvent avec une carte morte dans leur téléphone et j'ai perdu tout l'historique que j'ai construit. Je n'ai aucune raison de croire que vous serez encore là.",
+  "would_change_my_mind": "Voir d'autres commerces en Suisse romande qui l'utilisent depuis plus d'un an (que je peux aller voir ou appeler), et la garantie de pouvoir exporter ma liste de clients à tout moment.",
+  "price_too_cheap": 9,
+  "price_cheap": 19,
+  "price_expensive": 39,
+  "price_too_expensive": 69
+}

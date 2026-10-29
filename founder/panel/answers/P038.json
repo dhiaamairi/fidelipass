@@ -1,0 +1,13 @@
+{
+  "id": "P038",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € HT tous les mois pour remplacer un carton à tampons qui me coûte presque rien, c'est trop quand je compte chaque euro et que je bosse 60 heures par semaine. Je ne vois pas ce que ça me rapporte de concret, et je n'ai pas le temps de former l'équipe ni de vérifier derrière.",
+  "objection": "Mes employées vont oublier de donner les tampons, ou tricher, et moi je n'ai pas le temps de surveiller. Un code personnel ne change pas grand-chose si personne ne contrôle.",
+  "would_change_my_mind": "Un prix autour de 12-15 € par mois, ou une preuve que ça ramène des clientes qui reviennent (par exemple une salonnière de mon quartier qui me montre ses chiffres), avec une installation vraiment faite en 5 minutes.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 16,
+  "price_too_expensive": 25
+}

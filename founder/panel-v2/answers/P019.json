@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "Mes clients du quartier sont déjà fidèles, ils reviennent avec ou sans carte. Payer 29 € par mois, soit plus de 350 € par an, pour remplacer un carnet de tampons qui me coûte quelques centimes, je ne le justifie pas.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher, et même avec un code personnel je paie 29 € par mois pour surveiller ça alors que mon problème n'est pas de faire revenir les gens, ils reviennent déjà.",
+  "would_change_my_mind": "Un tarif autour de 10 à 15 € par mois, ou une preuve chiffrée chez un café de quartier comparable que ça ramène assez de clients en plus pour rembourser l'abonnement.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

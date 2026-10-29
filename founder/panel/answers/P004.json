@@ -1,0 +1,13 @@
+{
+  "id": "P004",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € par mois, ça fait presque 350 € par an pour remplacer des cartes en papier qui me coûtent quelques euros d'impression. Avec ce que je gagne, je coupe ce genre d'abonnement, je ne le prends pas.",
+  "objection": "Je n'ai pas le temps de m'en occuper : créer la carte, former l'équipe, gérer les codes personnels, et tout ça pour payer chaque mois alors que mes cartes papier marchent déjà. Rien ne me prouve que ça me ramène des clients en plus.",
+  "would_change_my_mind": "Un prix autour de 10 € par mois, ou une formule gratuite, avec la carte déjà installée pour moi et la preuve chiffrée que ça fait revenir des clients.",
+  "price_too_cheap": 2,
+  "price_cheap": 6,
+  "price_expensive": 12,
+  "price_too_expensive": 20
+}

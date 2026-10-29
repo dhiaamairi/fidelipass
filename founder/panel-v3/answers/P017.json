@@ -1,0 +1,13 @@
+{
+  "id": "P017",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier marchent très bien, ça me coûte quelques centimes et mes habituées, souvent âgées, n'ont pas toutes un smartphone. Payer 19 € tous les mois pour remplacer ça, non.",
+  "objection": "Un abonnement de plus. On m'a déjà vendu des contrats qu'on ne peut plus arrêter, et quand c'est écrit sans engagement je me méfie quand même. Et mes clientes âgées ne vont pas scanner un QR code.",
+  "would_change_my_mind": "Que ce soit une carte physique pour toutes mes clientes, sans smartphone, avec un tarif sous 10 € par mois, et une personne que je connais dans ma ville qui l'utilise déjà et me le recommande.",
+  "price_too_cheap": 4,
+  "price_cheap": 8,
+  "price_expensive": 12,
+  "price_too_expensive": 20
+}

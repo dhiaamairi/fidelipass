@@ -1,0 +1,13 @@
+{
+  "id": "P005",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € par mois, ça fait 348 € par an pour un truc que mes cartes papier font pour presque rien, et je coupe déjà tout ce qui n'est pas indispensable. Ma caisse fait peut-être déjà de la fidélité, et mes clients passent surtout pour la coupe, pas pour une carte dans leur téléphone.",
+  "objection": "Je paie 29 € HT chaque mois sans aucune preuve que ça me ramène un seul client de plus, alors que j'ai cinq concurrents dans ma rue et une marge serrée.",
+  "would_change_my_mind": "Un prix autour de 9 à 10 € par mois, ou un palier gratuit jusqu'à un petit nombre de clients, ou la preuve chiffrée chez un autre barbier que ça fait revenir des clients.",
+  "price_too_cheap": 2,
+  "price_cheap": 7,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

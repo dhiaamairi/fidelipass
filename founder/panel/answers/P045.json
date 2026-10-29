@@ -1,0 +1,13 @@
+{
+  "id": "P045",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier à tampons, ça fait des années que je les donne, ça coûte presque rien et mes habitués les aiment. Payer 29 € par mois pour remplacer un carton à quelques centimes, non.",
+  "objection": "29 € par mois, ça fait plus de 340 € par an pour un truc que je fais déjà gratuitement avec un tampon. Et je ne suis pas sûr que mes clients étudiants vont scanner une affiche et donner leur numéro pour ça.",
+  "would_change_my_mind": "Un prix autour de 9 à 10 € par mois, ou la preuve chez un autre barbier de Lyon que ça ramène vraiment des clients qui ne reviendraient pas sans ça.",
+  "price_too_cheap": 3,
+  "price_cheap": 8,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

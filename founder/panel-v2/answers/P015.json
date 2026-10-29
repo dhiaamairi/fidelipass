@@ -1,0 +1,13 @@
+{
+  "id": "P015",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Tout le monde écrit 'sans engagement' et moi je me suis déjà fait avoir avec un contrat qui disait pareil. 29 € de plus par mois, ça fait presque 350 € par an pour une carte que mes clients ne demandent pas, donc non.",
+  "objection": "Le 'sans engagement, résiliable en un clic', je l'ai déjà entendu pour mon terminal de paiement et ça s'est fini en contrat piège. Je ne signe pas un abonnement de plus sur la parole d'une pub, et la garantie des 30 clients ne me protège de rien : je les aurais facilement.",
+  "would_change_my_mind": "Qu'un autre boulanger près de chez moi me dise que ça marche chez lui et qu'il a pu arrêter sans histoire, avec la résiliation écrite noir sur blanc, ou un prix autour de 15 € par mois.",
+  "price_too_cheap": 5,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

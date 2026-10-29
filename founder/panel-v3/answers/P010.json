@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai deja la fidelite dans ma caisse et je paie deja un abonnement tous les mois, donc je ne vais pas en ajouter un deuxieme et tout refaire pour un truc que mes clients n'utiliseront peut-etre pas. Au snack, les gens commandent vite, personne ne va sortir son telephone pour s'inscrire.",
+  "objection": "Mes clients ne vont pas s'inscrire avec leur numero de telephone. Dans mon centre commercial, les gens passent, mangent, repartent ; ils n'ont pas envie de donner leur numero pour un tampon, et mes employes n'ont pas le temps de leur expliquer pendant le coup de feu.",
+  "would_change_my_mind": "Que ca remplace ce que je paie deja (meme prix ou moins, sans payer les deux) et qu'on me prouve sur un snack comme le mien que la majorite des clients s'inscrivent vraiment sans que ca ralentisse la file.",
+  "price_too_cheap": 5,
+  "price_cheap": 10,
+  "price_expensive": 25,
+  "price_too_expensive": 40
+}

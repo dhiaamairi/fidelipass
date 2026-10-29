@@ -1,0 +1,13 @@
+{
+  "id": "P059",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier marchent depuis des années et me coûtent presque rien, alors 29 € par mois, soit 348 € par an, pour faire la même chose sur un téléphone, non. Mes clients, beaucoup de frontaliers qui passent en semaine, ne vont pas forcément vouloir donner leur numéro pour un sandwich.",
+  "objection": "Je paie quasiment rien aujourd'hui, donc je ne vois pas ce que 29 € par mois me rapportent de plus. Et je dois faire scanner et saisir son numéro à chaque client au comptoir, alors qu'il y a la queue à midi.",
+  "would_change_my_mind": "Une version gratuite ou à moins de 10 € par mois, ou la preuve chiffrée, chez un snack comme le mien, que ça ramène des clients en plus et rembourse l'abonnement.",
+  "price_too_cheap": 3,
+  "price_cheap": 8,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}
