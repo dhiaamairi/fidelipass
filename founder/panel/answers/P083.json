@@ -1,0 +1,13 @@
+{
+  "id": "P083",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € par mois, c'est plus de 340 € par an pour remplacer un carton à tampons qui me coûte quelques euros d'impression. Je suis à l'aise avec le digital, mais là je paie surtout pour un gadget de plus, pas pour des clients en plus.",
+  "objection": "Ma carte papier marche très bien et coûte presque rien ; je ne vois pas ce que ça me rapporte en plus pour justifier 29 € chaque mois, sachant que mes clients étudiants ne vont pas forcément scanner une affiche et donner leur numéro.",
+  "would_change_my_mind": "Un prix autour de 10 à 15 € par mois, ou une preuve chiffrée (chez un autre barbier) que ça ramène des clients qui reviennent plus souvent, ou que ça se branche directement sur mon outil de prise de rendez-vous.",
+  "price_too_cheap": 3,
+  "price_cheap": 9,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

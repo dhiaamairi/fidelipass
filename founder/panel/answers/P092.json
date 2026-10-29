@@ -1,0 +1,13 @@
+{
+  "id": "P092",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "J'ai déjà assez d'abonnements (caisse, prise de rendez-vous, outils divers) et 29 € HT par mois, soit près de 350 € à l'année, pour une carte à tampons, c'est cher pour une boulangerie où le client achète une baguette et un croissant à 3 €. Je ne vois pas de quoi me convaincre que ça rapporte plus que ça ne coûte.",
+  "objection": "Aux heures de pointe, j'ai la queue jusqu'à la porte : je ne vais pas demander à chaque client de scanner une affiche et de donner son numéro, et je ne sais pas combien de clients de plus ça me ramènerait pour payer 29 € chaque mois.",
+  "would_change_my_mind": "Un prix autour de 15 € HT par mois, ou la preuve chiffrée, chez une boulangerie comme la mienne, que ça ramène assez de clients pour couvrir l'abonnement.",
+  "price_too_cheap": 4,
+  "price_cheap": 10,
+  "price_expensive": 20,
+  "price_too_expensive": 35
+}

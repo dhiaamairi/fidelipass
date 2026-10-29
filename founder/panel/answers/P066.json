@@ -1,0 +1,13 @@
+{
+  "id": "P066",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Chez moi, près de la gare, ce sont surtout des clients de passage qui ne reviennent pas, donc une carte de fidélité sert à pas grand-chose. Et 29 € par mois, c'est 348 € par an : à mon niveau de revenus, je ne le sors pas pour un truc dont je ne vois pas le retour.",
+  "objection": "Une partie de mes clients n'a pas de smartphone ou ne sait pas ce qu'est un Wallet, et j'ai peu d'habitués : je paierais tous les mois pour fidéliser des gens qui ne reviennent de toute façon pas.",
+  "would_change_my_mind": "Qu'un barbier du quartier que je connais me dise qu'il l'utilise depuis des mois et que ça lui a fait revenir des clients, avec un prix plus proche de 10 à 15 € par mois.",
+  "price_too_cheap": 5,
+  "price_cheap": 10,
+  "price_expensive": 20,
+  "price_too_expensive": 35
+}

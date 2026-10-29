@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes à tampons papier me coûtent presque rien et mes habituées les aiment, donc je ne vois pas pourquoi je paierais 228 € par an pour les remplacer. Beaucoup de mes clientes sont âgées et je ne suis pas sûre qu'elles s'y retrouvent avec une carte dans le téléphone.",
+  "objection": "Encore un abonnement de plus chaque mois, pour remplacer un truc qui marche déjà et qui ne me coûte rien. Et chez nous, beaucoup de clientes âgées n'ont pas de smartphone ou n'iront pas scanner un QR.",
+  "would_change_my_mind": "Un prix autour de 5 € par mois, ou la preuve qu'une onglerie dans une petite ville comme la mienne a vu ses clientes revenir plus souvent, avec les chiffres.",
+  "price_too_cheap": 3,
+  "price_cheap": 6,
+  "price_expensive": 12,
+  "price_too_expensive": 19
+}

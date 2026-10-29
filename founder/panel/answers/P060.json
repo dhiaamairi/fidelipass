@@ -1,0 +1,13 @@
+{
+  "id": "P060",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes clients prennent leur café en vitesse, ils ne vont pas donner leur numéro de téléphone au comptoir, et moi je n'ai pas le temps de les y pousser. 29 € par mois pour remplacer une carte papier qui me coûte presque rien, non.",
+  "objection": "Mes clients ne vont pas s'inscrire avec leur numéro de téléphone. Si personne ne scanne l'affiche, je paie 29 € pour un outil vide, et je n'ai pas le temps de former mon équipe ni de faire la promo au comptoir.",
+  "would_change_my_mind": "Voir dans un café comme le mien, dans mon quartier, que la majorité des clients s'inscrivent vraiment sans que je les relance, et pouvoir tout installer en moins de cinq minutes. Ou un prix en dessous de 15 € par mois.",
+  "price_too_cheap": 3,
+  "price_cheap": 8,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

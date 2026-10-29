@@ -1,0 +1,13 @@
+{
+  "id": "P001",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Ma caisse tactile a probablement déjà un module fidélité, et la moitié de mes habitués ont plus de 60 ans, ils ne vont pas scanner un QR pour s'inscrire. J'ai déjà Instagram et le reste, je ne vais pas rajouter 19 euros par mois pour un outil de plus.",
+  "objection": "Je n'ai aucune preuve que mes clients âgés vont s'en servir, et je paie déjà un abonnement pour ma caisse qui fait peut-être la même chose.",
+  "would_change_my_mind": "Que mon éditeur de caisse me confirme qu'il n'a rien de équivalent, et voir un snack comme le mien dans une petite ville qui a des clients qui reviennent vraiment avec ça.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 20,
+  "price_too_expensive": 35
+}

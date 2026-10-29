@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € par mois, ça fait 348 € par an pour remplacer des cartes papier qui me coûtent presque rien. Et je me dis que ma caisse fait peut-être déjà de la fidélité, donc je ne vais pas payer deux fois pour la même chose.",
+  "objection": "Je paie 29 € HT chaque mois pour un truc que ma caisse ou un carnet de tampons à 15 € fait déjà. Je ne vois pas ce que ça me rapporte en plus de ce que je dépense, et mes clients frontaliers passent en semaine sans forcément revenir.",
+  "would_change_my_mind": "Vérifier que ma caisse ne fait pas déjà la fidélité, et un prix autour de 10 à 12 € par mois, ou une preuve chiffrée qu'un autre commerce comme le mien a récupéré plus de clients que l'abonnement ne coûte.",
+  "price_too_cheap": 3,
+  "price_cheap": 8,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

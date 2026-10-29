@@ -1,0 +1,13 @@
+{
+  "id": "P029",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Chez moi, près de la gare, ce sont surtout des gens de passage et j'ai peu d'habitués, donc une carte de fidélité ne sert pas à grand-chose. Payer 29 € par mois pour ça, non.",
+  "objection": "Une partie de mes clients n'a pas de smartphone ou ne sait pas ce qu'est un Wallet, et ceux qui passent une seule fois ne reviendront pas pour un tampon. Je paierais pour un outil qui ne touche qu'une petite part de ma clientèle.",
+  "would_change_my_mind": "Un prix autour de 15 € par mois, ou une preuve chiffrée venant d'un café de gare comparable que ça ramène vraiment les gens de passage.",
+  "price_too_cheap": 3,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

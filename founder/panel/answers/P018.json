@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Chez moi près de la gare, c'est surtout du passage, j'ai très peu d'habitués, donc une carte de fidélité ne me rapporte pas grand-chose. Et 29 € de plus par mois, ça fait presque 350 € par an, c'est beaucoup pour mon chiffre.",
+  "objection": "Encore un abonnement de plus chaque mois, pour des clients qui ne reviennent déjà pas souvent. Je ne vois pas ce que ça me rapporte en vrai.",
+  "would_change_my_mind": "Qu'une voisine commerçante ou mon fournisseur me dise qu'elle l'utilise et que ça a ramené des clientes, avec un tarif autour de 10 € par mois.",
+  "price_too_cheap": 3,
+  "price_cheap": 8,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

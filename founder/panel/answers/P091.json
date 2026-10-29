@@ -1,0 +1,13 @@
+{
+  "id": "P091",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je me suis déjà fait avoir par un contrat, alors un abonnement de plus, même « sans engagement », je ne le sens pas. Et à midi, avec la queue de gens de bureau, mes employés n'auront pas le temps de taper un code pour chaque tampon, ou ils oublieront, ou ils en donneront à leurs copains.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher, et moi je paie 29 € par mois pour une carte qui ne sera pas tenue, alors qu'une carte papier ne me coûte presque rien.",
+  "would_change_my_mind": "Voir chez une boulangerie que je connais, à Bruxelles, que ça marche vraiment à l'heure de pointe sans ralentir la file, avec une résiliation en un clic et zéro prélèvement automatique tant que je n'ai pas dit oui.",
+  "price_too_cheap": 5,
+  "price_cheap": 10,
+  "price_expensive": 20,
+  "price_too_expensive": 30
+}

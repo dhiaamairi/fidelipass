@@ -1,0 +1,13 @@
+{
+  "id": "P003",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mes clients reviennent déjà toutes les trois ou quatre semaines et ma carte papier me coûte quasiment rien. Payer 29 € par mois, plus la TVA, pour faire pareil en numérique, je ne vois pas ce que ça me rapporte de plus.",
+  "objection": "Je paie déjà ma caisse, mon outil de rendez-vous, et là on me demande encore 29 € HT par mois pour remplacer un carton qui ne coûte presque rien. Je n'ai aucune preuve que ça me ramène des clients que je n'aurais pas déjà.",
+  "would_change_my_mind": "Un prix autour de 12 à 15 € par mois, ou une preuve chiffrée venue d'un barbier de ma région que le message des 30 jours ramène vraiment des clients.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 16,
+  "price_too_expensive": 25
+}

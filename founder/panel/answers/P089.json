@@ -1,0 +1,13 @@
+{
+  "id": "P089",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mes habitués ont 70 ans et plus, la moitié n'a même pas de smartphone récent, et ma carte à tampons papier me coûte trois centimes pièce. Payer 29 € par mois, plus de 340 € TTC par an, pour un truc qui n'est pas indispensable, ce n'est pas pour moi.",
+  "objection": "Mes clients âgés ne vont pas scanner une affiche pour s'inscrire avec leur numéro, donc je paie 29 € par mois pour une carte que presque personne n'utilisera, alors que ma caisse fait peut-être déjà la fidélité.",
+  "would_change_my_mind": "Que ce soit inclus dans ma caisse sans abonnement en plus, ou autour de 10 € par mois avec la preuve qu'une boulangerie de petite ville avec une clientèle âgée y gagne vraiment.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

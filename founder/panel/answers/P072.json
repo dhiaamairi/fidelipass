@@ -1,0 +1,13 @@
+{
+  "id": "P072",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Avec cinq concurrents dans ma rue, j'ai besoin d'une raison de faire revenir les gens, et une carte dans le téléphone sans appli à installer colle bien à ma façon de travailler. 15 jours gratuits sans carte bancaire, ça ne me coûte rien d'essayer, et si ça marche je prendrais l'Essentiel à 29 € au mois, pas l'annuel.",
+  "objection": "Je ne connais pas cette marque : si elle disparaît dans deux ans, les cartes de mes clients disparaissent avec elle, et c'est moi qui passe pour l'idiot au comptoir.",
+  "would_change_my_mind": "Si au bout des 15 jours mes clients ne s'inscrivent pas (moins d'une trentaine de cartes créées), je ne paie pas, quelle que soit la marque.",
+  "price_too_cheap": 9,
+  "price_cheap": 19,
+  "price_expensive": 35,
+  "price_too_expensive": 50
+}

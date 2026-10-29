@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ma carte papier, je l'imprime pour trois sous et mes habitués la comprennent tout de suite. Je fais 60 heures par semaine, je n'ai pas le temps de m'occuper d'un nouvel outil avec des codes pour les employés et des téléphones.",
+  "objection": "Mes clients sont surtout des personnes âgées de la petite ville, ils ne vont pas scanner un QR ni mettre leur téléphone dans un Wallet. Je paierais 19 € par mois pour une carte que la moitié de mes clients n'utiliserait pas, alors que le papier ne me coûte presque rien.",
+  "would_change_my_mind": "Que quelqu'un vienne me l'installer au comptoir, que ça marche tout de suite pour mes clients âgés avec une carte physique, et que je voie sur un autre snack de ma région que ça ramène du monde, pour moins de 10 € par mois.",
+  "price_too_cheap": 2,
+  "price_cheap": 5,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P084",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne connais pas cette marque et je ne sais pas si elle sera encore là dans deux ans. Ma carte papier me coûte quelques centimes, je ne vais pas mettre 29 € par mois pour ça, et les abonnements, j'ai déjà été piégée.",
+  "objection": "Un abonnement de plus avec une boîte inconnue. Si elle disparaît, mes clients perdent leurs cartes et moi je fais quoi ? Et 29 € par mois pour des tampons, ça me paraît cher.",
+  "would_change_my_mind": "Voir un autre snack ou kebab de Toulouse qui l'utilise depuis un an et qui me dit que ça marche, avec un prix fixe écrit noir sur blanc, résiliable en un clic et possibilité de récupérer la liste de mes clients si ça s'arrête.",
+  "price_too_cheap": 5,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 35
+}

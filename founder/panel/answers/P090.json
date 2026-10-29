@@ -1,0 +1,13 @@
+{
+  "id": "P090",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mes clients du quartier sont déjà très fidèles et ma carte papier marche très bien pour presque rien. Payer 29 € HT par mois, soit plus de 340 € par an, pour faire la même chose en digital, je n'en vois pas le besoin.",
+  "objection": "Je paie tous les mois pour résoudre un problème que je n'ai pas : mes habitués reviennent déjà, et ça ne me ramène pas plus de monde que mes tampons.",
+  "would_change_my_mind": "Un prix autour de 15 € par mois, ou une preuve chiffrée avec des commerces comparables que ça fait revenir assez de clients en plus pour rembourser l'abonnement dès les premiers mois.",
+  "price_too_cheap": 3,
+  "price_cheap": 8,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

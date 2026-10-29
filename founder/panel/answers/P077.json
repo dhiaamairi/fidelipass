@@ -1,0 +1,13 @@
+{
+  "id": "P077",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mes clients du quartier sont fidèles de toute façon, et ma carte papier me coûte quelques centimes. Payer 29 € par mois, plus la TVA, pour faire la même chose dans un téléphone, je n'y vois pas de gain.",
+  "objection": "29 € HT par mois, ça fait plus de 350 € par an pour remplacer un truc qui me coûte presque rien et qui marche déjà. Chez moi les gens viennent de toute façon, et beaucoup n'ont pas envie de donner leur numéro ou de scanner une affiche pour un café.",
+  "would_change_my_mind": "Un prix autour de 10 € par mois, ou une preuve chiffrée chez un café de quartier comme le mien que ça fait revenir des clients en plus, pas seulement que ça remplace le papier.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 30
+}

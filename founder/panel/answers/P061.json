@@ -1,0 +1,13 @@
+{
+  "id": "P061",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Chez moi une bonne partie des clients n'a pas de smartphone ou ne sait même pas ce qu'est un Wallet, et mes cartes papier me coûtent trois fois rien. Payer 29 € par mois pour ça, non, ça ne se justifie pas dans mon quartier.",
+  "objection": "Une partie de mes clients n'a pas de smartphone ou ne sait pas ce qu'est un Wallet, et je me suis déjà fait piéger par un contrat : 29 € qui partent chaque mois, même sans engagement affiché, je n'y crois pas trop.",
+  "would_change_my_mind": "Un tarif autour de 10 à 15 € par mois, et une vraie carte physique avec QR pour les clients sans smartphone, que je peux tamponner quand même.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P094",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne connais pas cette marque et personne autour de moi ne m'en a parlé, donc je ne vais pas payer 29 € par mois comme ça. Mes cartes papier me coûtent trois fois rien, et mes clients ici veulent leur kebab vite, pas scanner une affiche.",
+  "objection": "Je ne connais pas cette marque, est-ce qu'elle existera encore dans deux ans ? Si ça ferme, mes clients perdent leurs cartes et c'est moi qui passe pour l'andouille.",
+  "would_change_my_mind": "Qu'un commerçant voisin ou mon fournisseur me dise qu'il l'utilise depuis un an et que ça a ramené des clients.",
+  "price_too_cheap": 5,
+  "price_cheap": 12,
+  "price_expensive": 25,
+  "price_too_expensive": 45
+}

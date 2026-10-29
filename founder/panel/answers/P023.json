@@ -1,0 +1,13 @@
+{
+  "id": "P023",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne connais pas cette marque et je n'ai pas le temps de tester un outil de plus. Mes clientes ont déjà mon numéro et ma carte papier marche, donc 29 € par mois pour un truc qui peut disparaître dans deux ans, non.",
+  "objection": "Je ne connais pas FidéliPass, est-ce que ça existera encore dans deux ans ? Si j'y mets les numéros de mes clientes et que ça ferme, j'ai perdu mon temps et mes données. Et dix minutes pour créer la carte, ce sera plutôt une heure avec moi.",
+  "would_change_my_mind": "Voir une autre onglerie ou un institut de mon quartier qui l'utilise depuis un an et me dire que ça marche, ou que quelqu'un me monte la carte à ma place en cinq minutes.",
+  "price_too_cheap": 8,
+  "price_cheap": 15,
+  "price_expensive": 30,
+  "price_too_expensive": 50
+}

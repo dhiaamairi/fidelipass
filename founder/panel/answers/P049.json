@@ -1,0 +1,13 @@
+{
+  "id": "P049",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je n'achète pas un outil que personne autour de moi n'utilise : aucun voisin, ni mon comptable, ni mon fournisseur ne m'en a parlé. Et ma carte papier me coûte quasi rien, alors 29 € par mois, je ne vois pas ce que ça me rapporte.",
+  "objection": "Une partie de mes clients n'a pas de smartphone ou ne sait pas ce qu'est un Wallet, donc je paierais pour une carte que seule une partie de ma clientèle utiliserait, et je devrais garder le papier à côté.",
+  "would_change_my_mind": "Qu'un autre commerçant du quartier, ou mon comptable, me dise qu'il l'utilise depuis quelques mois, que ses clients s'y sont mis et que ça lui a fait revenir du monde.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 30
+}

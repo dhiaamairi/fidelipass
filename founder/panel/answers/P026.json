@@ -1,0 +1,13 @@
+{
+  "id": "P026",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € HT par mois, soit près de 350 € par an, pour remplacer une carte papier qui me coûte quelques centimes, ça ne passe pas. Mes clients frontaliers viennent déjà en semaine avec ou sans carte, je ne vois pas ce que ça me rapporte de plus.",
+  "objection": "Ma carte papier marche très bien et coûte presque rien, alors payer un abonnement chaque mois pour la même chose dans le téléphone, je ne vois pas d'où viendrait le gain.",
+  "would_change_my_mind": "Un prix autour de 10 € par mois, ou une version gratuite qui me laisse tenir les cartes de base et ne faire payer que les relances, avec la preuve chiffrée que ça ramène des clients absents.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 15,
+  "price_too_expensive": 24
+}

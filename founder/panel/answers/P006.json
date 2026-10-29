@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà la fidélité dans ma caisse, ça marche et je ne vais pas payer 29 € de plus chaque mois pour refaire la même chose. Encore un abonnement, non merci.",
+  "objection": "Je paie déjà pour ma caisse et mon système de fidélité. Là je paierais deux fois pour un truc que j'ai déjà, et mes clients frontaliers passent en semaine et n'ont pas envie de scanner une affiche et de donner leur numéro.",
+  "would_change_my_mind": "Que ça remplace ce que je paie déjà, sans que je paie les deux, et que ça me coûte clairement moins cher que ce que j'ai maintenant.",
+  "price_too_cheap": 5,
+  "price_cheap": 10,
+  "price_expensive": 20,
+  "price_too_expensive": 35
+}

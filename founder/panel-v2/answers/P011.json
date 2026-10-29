@@ -1,0 +1,13 @@
+{
+  "id": "P011",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ma carte papier marche très bien et ne me coûte presque rien, et la moitié de mes habitués sont des anciens qui n'ont même pas de smartphone. Je fais 60 heures par semaine, je n'ai pas le temps de former l'équipe sur un nouvel outil pour 29 € par mois.",
+  "objection": "29 € HT par mois, ça fait près de 350 € par an pour remplacer un truc qui me coûte quelques centimes. Mes clients sont des habitués âgés du coin, ils reviennent déjà. Je ne vois pas ce que ça me rapporte de plus.",
+  "would_change_my_mind": "Un prix autour de 10 € par mois, ou voir un commerçant comme moi, dans une petite ville comme la mienne, qui me montre chiffres à l'appui que ça lui a ramené des clients, et que mes vieux clients sans smartphone s'en servent sans que j'aie rien à expliquer.",
+  "price_too_cheap": 3,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

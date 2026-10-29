@@ -1,0 +1,13 @@
+{
+  "id": "P007",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier à tampons marchent depuis des années et ça me coûte presque rien, mes habitués les aiment. Payer 29 € par mois, soit près de 350 € par an, pour remplacer un truc qui fonctionne déjà, non.",
+  "objection": "Mes clients, surtout les frontaliers qui passent en semaine, ne vont pas donner leur numéro de téléphone pour un café. S'ils ne s'inscrivent pas, je paie pour une carte que personne n'utilise.",
+  "would_change_my_mind": "Voir un autre café de Luxembourg-Ville où la moitié des clients s'est vraiment inscrite, ou une inscription sans numéro de téléphone, avec un prix en dessous de 10 € par mois.",
+  "price_too_cheap": 5,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

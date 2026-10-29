@@ -1,0 +1,13 @@
+{
+  "id": "P050",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € par mois, ça fait presque 350 € par an pour remplacer des cartes en carton qui me coûtent quelques euros. Et je ne connais pas la marque, je ne vais pas payer un abonnement à une boîte qui aura peut-être disparu dans deux ans.",
+  "objection": "Je paie un abonnement tous les mois pour quelque chose que mon carton fait déjà à presque zéro. Je ne vois pas ce que ça me rapporte en plus pour 29 €, et je ne sais pas si la boîte sera encore là l'an prochain.",
+  "would_change_my_mind": "Une offre gratuite ou autour de 10 € par mois qui fait juste les tampons, ou un institut de beauté à Bruxelles que je peux appeler et qui me dit que ça lui ramène des clientes.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

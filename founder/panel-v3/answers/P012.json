@@ -1,0 +1,13 @@
+{
+  "id": "P012",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne connais pas ça, aucun voisin ni mon comptable ne m'en a parlé, et moi je n'achète que ce qu'on me recommande. Mes cartes papier marchent depuis des années, je ne vais pas m'embarquer là-dedans sur un coup de pub.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher, et avec un code et un téléphone en plus ce sera encore plus compliqué au comptoir quand il y a la queue le matin. Et mes clients, beaucoup ne sont pas à l'aise avec ça.",
+  "would_change_my_mind": "Qu'un commerçant que je connais bien à Liège (le boulanger ou le café d'à côté) me dise qu'il l'utilise depuis des mois, que ses clients reviennent et que ça ne lui donne pas de travail en plus.",
+  "price_too_cheap": 5,
+  "price_cheap": 10,
+  "price_expensive": 25,
+  "price_too_expensive": 45
+}

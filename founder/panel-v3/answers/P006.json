@@ -1,0 +1,13 @@
+{
+  "id": "P006",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Je suis près de la gare, les gens passent une fois et je ne les revois pas, donc une carte de fidélité ne me sert pas à grand-chose. Ma carte papier coûte quelques centimes, et 19 € par mois pour ça, je les garde.",
+  "objection": "J'ai très peu d'habitués, alors payer 228 € par an pour fidéliser des gens qui ne reviennent de toute façon pas, ça ne vaut pas le coup face à une carte papier qui ne me coûte presque rien.",
+  "would_change_my_mind": "Un prix autour de 5 à 8 € par mois, ou un gratuit tant que je n'ai pas au moins 30 clients qui reviennent vraiment, sans rien payer avant d'avoir vu un résultat.",
+  "price_too_cheap": 2,
+  "price_cheap": 5,
+  "price_expensive": 12,
+  "price_too_expensive": 19
+}

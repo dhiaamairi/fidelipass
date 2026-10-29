@@ -1,0 +1,100 @@
+{
+ "business": "FidéliPass — prix testé (19 € / 39 €)",
+ "unit": "abonnement payant (par mois)",
+ "price": 24.57,
+ "variable": [
+  {
+   "label": "Frais Stripe (1,45 % + 0,30 € par facture)",
+   "cost": 0.59
+  },
+  {
+   "label": "Impayés (1 % du CA, estimation)",
+   "cost": 0.25
+  },
+  {
+   "label": "Hébergement et e-mails par commerçant (estimation)",
+   "cost": 0.12
+  },
+  {
+   "label": "SMS de récupération de carte (estimation)",
+   "cost": 0.1
+  },
+  {
+   "label": "Cotisations sociales micro-entreprise (21,2 % du CA)",
+   "cost": 5.21
+  },
+  {
+   "label": "Kit d'installation 12 € amorti sur 12 mois (estimation)",
+   "cost": 1.0
+  }
+ ],
+ "fixed_monthly": [
+  {
+   "label": "Infrastructure de base (Vercel Pro, Supabase Pro, domaine)",
+   "cost": 60
+  },
+  {
+   "label": "Apple Developer (99 € par an)",
+   "cost": 8.25
+  },
+  {
+   "label": "Outils (CRM, comptabilité, bureautique)",
+   "cost": 330
+  },
+  {
+   "label": "Expert-comptable micro",
+   "cost": 60
+  },
+  {
+   "label": "Assurance RC Pro",
+   "cost": 40
+  },
+  {
+   "label": "Marketing local (affiches, impressions)",
+   "cost": 300
+  },
+  {
+   "label": "Déplacements terrain (60 visites × 3 €)",
+   "cost": 180
+  },
+  {
+   "label": "Publicité en ligne (moyenne de l'année 1)",
+   "cost": 70
+  },
+  {
+   "label": "Rémunération du fondateur (en micro : il vit du bénéfice)",
+   "cost": 0
+  }
+ ],
+ "startup": [
+  {
+   "label": "Nouveau nom : dépôt INPI + EUIPO, domaine",
+   "cost": 1100
+  },
+  {
+   "label": "Présentoirs et affiches des 10 pilotes",
+   "cost": 800
+  },
+  {
+   "label": "Relecture juridique CGV, DPA, confidentialité",
+   "cost": 1500
+  }
+ ],
+ "days_per_month": 1,
+ "capacity_per_day": 400,
+ "plan_per_day": 51,
+ "ramp_per_day": [
+  3,
+  5,
+  9,
+  13,
+  17,
+  21,
+  26,
+  30,
+  35,
+  40,
+  45,
+  51
+ ]
+}

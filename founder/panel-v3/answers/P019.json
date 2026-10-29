@@ -1,0 +1,13 @@
+{
+  "id": "P019",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mes clients du quartier reviennent déjà tous les jours, je n'ai pas besoin d'un outil pour les faire revenir. Et 19 € par mois, soit plus de 270 € par an, pour remplacer des cartes papier qui me coûtent trois fois rien, c'est une dépense que je coupe, pas que j'ajoute.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher. Le code personnel et le journal, c'est bien joli, mais ça me fait encore une chose à surveiller, et mes clients n'ont pas tous envie de sortir leur téléphone pour un café.",
+  "would_change_my_mind": "Un prix autour de 9 ou 10 € par mois, et la preuve par un commerçant de mon quartier que ça a fait revenir des clients qui ne venaient plus, pas juste ceux qui venaient déjà.",
+  "price_too_cheap": 3,
+  "price_cheap": 6,
+  "price_expensive": 10,
+  "price_too_expensive": 15
+}

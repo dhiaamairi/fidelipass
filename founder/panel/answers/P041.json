@@ -1,0 +1,13 @@
+{
+  "id": "P041",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ma carte papier marche très bien et ne me coûte presque rien, alors que là c'est 29 € par mois, soit plus de 340 € par an, pour un truc de plus à gérer. Je bosse 60 heures par semaine, je n'ai pas le temps de monter ça.",
+  "objection": "29 € HT tous les mois pour remplacer des cartons qui me coûtent trois fois rien, et encore un outil à apprendre à mes employés alors que je suis déjà débordé.",
+  "would_change_my_mind": "Que quelqu'un me le mette en place entièrement à ma place, sans que j'y passe plus de cinq minutes, et à un prix de l'ordre de 10 € par mois, avec la preuve que des clients reviennent plus souvent.",
+  "price_too_cheap": 3,
+  "price_cheap": 8,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

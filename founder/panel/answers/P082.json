@@ -1,0 +1,13 @@
+{
+  "id": "P082",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Mes clients du quartier sont déjà fidèles, ils viennent tous les jours pour le pain, et ma caisse tactile fait peut-être déjà de la fidélité. Payer 29 € par mois (348 € par an) pour une carte que personne ne m'a demandée, non merci.",
+  "objection": "Je ne vois pas ce que ça me rapporte de plus que ce que j'ai déjà : mes habitués reviennent sans carte, et sur une baguette à 1 € ou un croissant la marge est trop petite pour payer un abonnement chaque mois. Et dans mon quartier, tout le monde n'a pas forcément un smartphone à jour pour scanner une affiche.",
+  "would_change_my_mind": "Que mon éditeur de caisse me dise que sa fidélité ne fait pas ça, et qu'un autre commerçant comme moi, une boulangerie de quartier, me montre des chiffres : des clients qui reviennent plus souvent ou dépensent plus grâce à la carte. Avec un prix sous 15 € par mois, j'essaierais.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P036",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Chez moi c'est surtout du passage près de la gare, très peu d'habitués, donc une carte de fidélité ne sert pas à grand-chose et je ne vais pas payer 29 € par mois pour ça. Et je n'ai pas le temps de monter un truc de plus, j'ai déjà 60 heures de boulot par semaine.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher. Et avec peu de clients qui reviennent, je paie tous les mois pour un outil qui servira à presque personne.",
+  "would_change_my_mind": "Que quelqu'un me montre que ça me ramène vraiment des clientes de passage qui reviennent (des chiffres chez un institut comme le mien), avec un contrôle simple contre la triche des employés, et un prix plus bas, autour de 15 € par mois.",
+  "price_too_cheap": 5,
+  "price_cheap": 12,
+  "price_expensive": 25,
+  "price_too_expensive": 40
+}

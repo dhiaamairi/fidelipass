@@ -1,0 +1,274 @@
+{
+ "business": "FidéliPass (carte de fidélité digitale pour commerces indépendants)",
+ "seed": 2026,
+ "dealt": 100,
+ "answered": 100,
+ "skipped": [],
+ "buys": 2,
+ "passes": 98,
+ "buy_rate": 0.02,
+ "by_segment": [
+  [
+   "Café, coffee shop ou salon de thé",
+   20,
+   0.05
+  ],
+  [
+   "Barbier ou coiffeur indépendant",
+   25,
+   0.04
+  ],
+  [
+   "Snack, fast-food, kebab ou pizzeria",
+   25,
+   0.0
+  ],
+  [
+   "Boulangerie ou pâtisserie artisanale",
+   15,
+   0.0
+  ],
+  [
+   "Institut de beauté ou onglerie",
+   15,
+   0.0
+  ]
+ ],
+ "by_behaviour": [
+  [
+   "Ambitieux, veut grandir",
+   5,
+   0.2
+  ],
+  [
+   "Fan du digital",
+   12,
+   0.08333333333333333
+  ],
+  [
+   "Méfiant des abonnements",
+   12,
+   0.0
+  ],
+  [
+   "Content de sa carte papier",
+   20,
+   0.0
+  ],
+  [
+   "Débordé, zéro temps",
+   18,
+   0.0
+  ],
+  [
+   "Chasseur de prix",
+   15,
+   0.0
+  ],
+  [
+   "Déjà équipé",
+   8,
+   0.0
+  ],
+  [
+   "Suit le bouche-à-oreille",
+   10,
+   0.0
+  ]
+ ],
+ "by_income": [
+  [
+   "$33,000 to $42,000",
+   33,
+   0.030303030303030304
+  ],
+  [
+   "$42,000 and up",
+   34,
+   0.029411764705882353
+  ],
+  [
+   "under $33,000",
+   33,
+   0.0
+  ]
+ ],
+ "why_not": [
+  [
+   "habit",
+   31,
+   [
+    "Mes cartes papier à tampons marchent très bien, ça me coûte presque rien et mes habitués les aiment. Payer 29 € par mois, plus de 340 € par an, pour faire la même chose dans un téléphone, je ne vois pas ce que ça me rapporte.",
+    "J'ai déjà la fidélité dans ma caisse, ça marche et je ne vais pas payer 29 € de plus chaque mois pour refaire la même chose. Encore un abonnement, non merci."
+   ],
+   [
+    "P002",
+    "P006"
+   ]
+  ],
+  [
+   "need",
+   24,
+   [
+    "Mes clients du quartier sont déjà fidèles, ils reviennent sans carte, et ma carte à tampons papier ne me coûte presque rien. Payer 29 € par mois, plus de 340 € par an, pour un truc que mes clients n'ont pas demandé, non.",
+    "Mes clientes sont déjà fidèles, elles prennent rendez-vous et reviennent, et une partie n'a pas de smartphone ou ne sait pas ce qu'est un Wallet. Je ne vais pas payer 29 € par mois pour un truc de plus à gérer alors que je travaille déjà 60 heures par semaine."
+   ],
+   [
+    "P001",
+    "P007"
+   ]
+  ],
+  [
+   "trust",
+   20,
+   [
+    "Je ne connais pas cette marque et je n'ai pas le temps de parier sur un outil qui peut disparaître dans deux ans, avec les cartes de mes clients dedans. À 29 € par mois pour quelque chose que je n'ai pas encore vu marcher chez un autre boulanger, je laisse passer.",
+    "Je ne connais pas la marque et je ne sais pas si elle sera encore là dans deux ans, donc je ne vais pas lier ma carte de fidélité à un abonnement de 29 € par mois. Mes cartes papier me coûtent quasi rien, et 350 € par an, je les coupe plutôt que de les ajouter."
+   ],
+   [
+    "P003",
+    "P010"
+   ]
+  ],
+  [
+   "price",
+   20,
+   [
+    "29 € par mois, ça fait presque 350 € par an pour remplacer des cartes en papier qui me coûtent quelques euros d'impression. Avec ce que je gagne, je coupe ce genre d'abonnement, je ne le prends pas.",
+    "29 € par mois, ça fait 348 € par an pour un truc que mes cartes papier font pour presque rien, et je coupe déjà tout ce qui n'est pas indispensable. Ma caisse fait peut-être déjà de la fidélité, et mes clients passent surtout pour la coupe, pas pour une carte dans leur téléphone."
+   ],
+   [
+    "P004",
+    "P005"
+   ]
+  ],
+  [
+   "timing",
+   3,
+   [
+    "Je n'ai pas le temps de m'en occuper : entre les rendez-vous, les fournisseurs et les cinq concurrents de ma rue, je ne vais pas monter une carte, afficher une affiche et former quelqu'un au tampon numérique. 29 € par mois, c'est 348 € par an, et je coupe déjà tout ce qui n'est pas indispensable.",
+    "Je fais 60 heures par semaine, je n'ai pas dix minutes pour créer une carte en ligne, ni le temps de former mes employés à un nouvel outil. Et 29 € de plus chaque mois pour remplacer des tampons qui me coûtent presque rien, non."
+   ],
+   [
+    "P028",
+    "P071"
+   ]
+  ]
+ ],
+ "why_yes": [
+  [
+   "need",
+   2,
+   [
+    "Mes clients reviennent toutes les 3-4 semaines et la relance des absents après 30 jours, c'est exactement ce qui me manque pour les faire revenir. 29 € par mois, c'est à peu près une coupe et demie, sans engagement et sans carte bancaire pour tester : je ne risque rien à essayer, et je paie si je vois des clients s'inscrire.",
+    "Avec cinq concurrents dans ma rue, j'ai besoin d'une raison de faire revenir les gens, et une carte dans le téléphone sans appli à installer colle bien à ma façon de travailler. 15 jours gratuits sans carte bancaire, ça ne me coûte rien d'essayer, et si ça marche je prendrais l'Essentiel à 29 € au mois, pas l'annuel."
+   ],
+   [
+    "P009",
+    "P072"
+   ]
+  ]
+ ],
+ "flip": [
+  "Que des clients s'inscrivent sans donner leur numéro (juste le prénom, ou en scannant l'affiche), et un prix autour de 10 à 15 € par mois, sans aucun engagement, avec résiliation en un clic.",
+  "Un barbier ou un commerçant de Bruxelles que je connais qui l'utilise depuis un an et qui me montre que ça lui a fait revenir des clients, avec un prix nettement plus bas, autour de 10 à 15 € par mois.",
+  "Voir que des boulangeries à Luxembourg l'utilisent déjà depuis un moment, avec quelqu'un que je peux appeler, et que quelqu'un me prépare ma carte pour que je n'aie rien à faire.",
+  "Un prix autour de 10 € par mois, ou une formule gratuite, avec la carte déjà installée pour moi et la preuve chiffrée que ça fait revenir des clients.",
+  "Un prix autour de 9 à 10 € par mois, ou un palier gratuit jusqu'à un petit nombre de clients, ou la preuve chiffrée chez un autre barbier que ça fait revenir des clients.",
+  "Que ça remplace ce que je paie déjà, sans que je paie les deux, et que ça me coûte clairement moins cher que ce que j'ai maintenant.",
+  "Que quelqu'un me montre en vrai, chez un institut comme le mien, que ça marche en cinq minutes sans formation et que ça fait revenir des clientes qui ne reviendraient pas, avec une carte papier ou un QR imprimé pour celles qui n'ont pas de smartphone, et un prix autour de 15 € par mois.",
+  "Un prix autour de 10 € par mois, ou un confrère barbier du coin qui me montre que ça ramène vraiment des clients en plus.",
+  "Un prix autour de 15 € par mois, ou un café voisin que je connais qui l'utilise depuis un an et qui me montre que ça ramène des clients.",
+  "Que ça coûte à peine plus qu'un paquet de cartes papier, autour de 10 € par mois, et que mes clientes puissent l'avoir en scannant sans devoir donner leur numéro.",
+  "Une version gratuite ou autour de 10 € par mois, ou la preuve chiffrée qu'un commerce de passage comme le mien a gagné des clients qui reviennent.",
+  "Un tarif autour de 15 € par mois, ou la preuve d'un barbier à Bruxelles qui a regagné plus que ça en clients revenus, avec une carte prête en cinq minutes.",
+  "Un essai où des clients s'inscrivent sans donner leur numéro (juste un scan, sans rien saisir), ou un client barbier de Lyon qui me montre que ses clients le font vraiment et que ça les fait revenir.",
+  "Voir une autre onglerie ou un autre institut de Lyon qui s'en sert depuis plus d'un an et qui me confirme qu'on peut arrêter en un clic et repartir avec sa liste de clientes.",
+  "Vérifier que ma caisse ne fait pas déjà la fidélité, et un prix autour de 10 à 12 € par mois, ou une preuve chiffrée qu'un autre commerce comme le mien a récupéré plus de clients que l'abonnement ne coûte.",
+  "Que je voie, sur un vrai exemple, la liste de chaque tampon avec le nom de l'employé et l'heure, plus une alerte si quelqu'un en donne trop, et un prix autour de 15 € par mois, résiliable en un clic sans paperasse.",
+  "Qu'une voisine commerçante ou mon fournisseur me dise qu'elle l'utilise et que ça a ramené des clientes, avec un tarif autour de 10 € par mois.",
+  "Une personne que je connais, un autre institut de la région, qui l'utilise depuis un an et qui me dit que ses clientes s'en servent vraiment, avec un prix plus bas que ce que je paie déjà.",
+  "Un prix autour de 10 à 12 € par mois, ou la preuve par un café comme le mien à Lille que ça fait revenir des clients de passage, avec un vrai nom et un vrai téléphone à appeler.",
+  "Que le barbier ou le boulanger d'à côté me dise qu'il l'utilise depuis des mois et que ça a ramené des clients, ou que mon fournisseur me le recommande à un prix nettement plus bas.",
+  "Un forfait autour de 10 € par mois, sans engagement, avec la preuve chez un commerce comparable près d'une gare que ça ramène vraiment des clients.",
+  "Voir une autre onglerie ou un institut de mon quartier qui l'utilise depuis un an et me dire que ça marche, ou que quelqu'un me monte la carte à ma place en cinq minutes.",
+  "Que ma caisse ne le fasse pas déjà, et un prix autour de 10 € par mois ou une formule gratuite pour commencer, avec la preuve chez un autre barbier que ça ramène vraiment des clients.",
+  "Un prix autour de 10 à 12 € par mois, ou une preuve chiffrée venant d'un autre barbier que les clients reviennent plus souvent, avec une carte déjà prête à imprimer sans que j'aie à m'en occuper.",
+  "Un prix autour de 10 € par mois, ou une version gratuite qui me laisse tenir les cartes de base et ne faire payer que les relances, avec la preuve chiffrée que ça ramène des clients absents.",
+  "Si c'était réellement prêt en deux minutes sans que j'aie rien à gérer, et si je voyais chez un autre café près d'une gare que ça ramène des clients de passage une deuxième fois, avec un prix plus proche de 10 € par mois.",
+  "Un tarif bien plus bas (autour de 10 € par mois) ou la preuve chiffrée, chez un institut comme le mien, que ça ramène des clientes qui reviennent plus souvent, avec une carte déjà créée à ma place.",
+  "Un prix autour de 15 € par mois, ou une preuve chiffrée venant d'un café de gare comparable que ça ramène vraiment les gens de passage.",
+  "Que mon système actuel ou la caisse me lâche, ou qu'un confrère que je connais, dans un café comme le mien, me dise qu'il l'utilise depuis un an sans problème et que ça a fait revenir des clients.",
+  "Une preuve chiffrée venue d'un café comme le mien (par exemple tant de clients revenus en plus par mois), ou un prix autour de 10 à 15 € par mois avec quelqu'un qui installe tout à ma place.",
+  "Un tarif autour de 10 à 15 € par mois, ou une preuve chiffrée venant d'une boulangerie comparable que ça ramène assez de clients pour payer l'abonnement.",
+  "Que ce soit déjà inclus dans ma caisse ou à moins de 10 € par mois, et que ça marche tout seul en cinq minutes sans que j'aie rien à configurer ni à former quelqu'un.",
+  "Que je voie chez un autre barbier de ma rue que les clients s'inscrivent vraiment sans râler, avec un tarif sous les 10 € par mois ou gratuit tant que ça ne prouve pas que ça me ramène des clients.",
+  "Un autre commerçant de Liège que je connais, qui l'utilise depuis un an et qui me dit que ça marche et qu'on peut arrêter d'un clic sans rien devoir, ou un prix beaucoup plus bas payé au mois sans rien d'autre à signer.",
+  "Que quelqu'un me montre que ça me ramène vraiment des clientes de passage qui reviennent (des chiffres chez un institut comme le mien), avec un contrôle simple contre la triche des employés, et un prix plus bas, autour de 15 € par mois.",
+  "Une preuve chiffrée, venue d'un commerce de passage comme le mien, que ça fait revenir des clientes, et un prix autour de 10 € par mois avec une carte déjà prête à afficher en cinq minutes, sans rien configurer.",
+  "Un prix autour de 12-15 € par mois, ou une preuve que ça ramène des clientes qui reviennent (par exemple une salonnière de mon quartier qui me montre ses chiffres), avec une installation vraiment faite en 5 minutes.",
+  "Un prix autour de 10 à 15 € par mois, ou la preuve avec des chiffres que des snacks comme le mien font revenir leurs clients, ou un branchement direct avec ma caisse tactile pour ne pas ajouter une tablette de plus.",
+  "Un confrère de mon quartier à Marseille qui l'utilise depuis un an et qui me le montre, avec un prix nettement en dessous de ce que je paie déjà.",
+  "Que quelqu'un me le mette en place entièrement à ma place, sans que j'y passe plus de cinq minutes, et à un prix de l'ordre de 10 € par mois, avec la preuve que des clients reviennent plus souvent.",
+  "Un autre boulanger ou commerçant de Liège que je connais me dit qu'il l'utilise depuis des mois et que ses clients reviennent plus, ou mon comptable ou mon fournisseur me le conseille.",
+  "Si ma caisse ne faisait pas déjà la fidélité et que c'était autour de 10 € par mois, ou si on me montrait avec des chiffres que ça ramène des clients de passage à revenir.",
+  "Un prix autour de 10 à 12 € par mois, ou une offre gratuite limitée à un petit nombre de clients, pour que je teste sans risque avec mes clients actuels.",
+  "Un prix autour de 9 à 10 € par mois, ou la preuve chez un autre barbier de Lyon que ça ramène vraiment des clients qui ne reviendraient pas sans ça.",
+  "Un prix autour de 10 € par mois, ou une preuve chiffrée venant d'un snack comme le mien que ça ramène des clients (et pas juste une démo). Je testerais peut-être les 15 jours gratuits, mais je n'ai pas dit que je paierais ensuite.",
+  "Que quelqu'un me l'installe entièrement à ma place et que ce soit nettement moins cher (une dizaine d'euros par mois), avec la preuve que ça fait revenir des clients de passage.",
+  "Un prix autour de 10 à 15 € par mois, et quelqu'un qui s'occupe de tout installer à ma place, avec une carte papier toujours possible pour les clients qui n'ont pas de smartphone.",
+  "Qu'un autre commerçant du quartier, ou mon comptable, me dise qu'il l'utilise depuis quelques mois, que ses clients s'y sont mis et que ça lui a fait revenir du monde.",
+  "Une offre gratuite ou autour de 10 € par mois qui fait juste les tampons, ou un institut de beauté à Bruxelles que je peux appeler et qui me dit que ça lui ramène des clientes.",
+  "Qu'une commerçante d'Ixelles que je connais me dise qu'elle l'utilise depuis des mois et que ça ramène des clientes, ou que l'abonnement tombe autour de 15 € par mois.",
+  "Que ça remplace ce que je paie déjà en coûtant clairement moins cher, ou que ça se branche sur ma caisse sans que je change rien.",
+  "Qu'un boulanger ou un commerçant du quartier que je connais me montre que ça marche chez lui, avec beaucoup de clients inscrits, et que ça coûte nettement moins cher.",
+  "Un confrère de Genève ou mon comptable qui l'utilise depuis un an et me dit que ça marche, que les clients s'en servent et que l'on peut récupérer ses données si ça s'arrête.",
+  "Un tarif autour de 10 € par mois, résiliable en un clic, ou un café voisin qui me montre des chiffres de clients revenus grâce à ça.",
+  "Une preuve chiffrée, chez un snack comme le mien à Genève, que ça ramène assez de clients pour couvrir l'abonnement, ou un prix autour de 10 € par mois.",
+  "Si ma caisse n'avait vraiment aucune fidélité et que je voyais chez une boulangerie voisine que ça ramène des clients, avec un prix autour de 10 à 15 € par mois.",
+  "Que quelqu'un me monte tout, carte, affiche, tablette, en vingt minutes chez moi, sans que j'aie rien à faire, et que je voie clairement dans le rapport du lundi qui a donné combien de tampons, avec une alerte si un employé en donne trop.",
+  "Une version gratuite ou à moins de 10 € par mois, ou la preuve chiffrée, chez un snack comme le mien, que ça ramène des clients en plus et rembourse l'abonnement.",
+  "Voir dans un café comme le mien, dans mon quartier, que la majorité des clients s'inscrivent vraiment sans que je les relance, et pouvoir tout installer en moins de cinq minutes. Ou un prix en dessous de 15 € par mois.",
+  "Un tarif autour de 10 à 15 € par mois, et une vraie carte physique avec QR pour les clients sans smartphone, que je peux tamponner quand même.",
+  "Voir d'autres commerces en Suisse romande qui l'utilisent depuis plus d'un an (que je peux aller voir ou appeler), et la garantie de pouvoir exporter ma liste de clients à tout moment.",
+  "Une carte qui marche sans numéro de téléphone (juste un prénom ou un QR) et un paiement à l'usage ou un prix très bas, sans aucun prélèvement automatique.",
+  "Un prix autour de 15 € par mois maximum, résiliable en un clic sans aucun frais, avec la liste de chaque tampon donné par chaque employé pour que je puisse vérifier moi-même.",
+  "Que je vérifie que ma caisse ne fait rien, et une preuve chiffrée chez un snack comparable (par exemple tant de clients revenus en plus) qui rembourse largement 29 € par mois, avec un tarif de départ autour de 10 à 15 € par mois.",
+  "Qu'un barbier du quartier que je connais me dise qu'il l'utilise depuis des mois et que ça lui a fait revenir des clients, avec un prix plus proche de 10 à 15 € par mois.",
+  "Voir un institut ou une onglerie qui a fait revenir ses clientes avec, et être sûre que ma caisse ne fait pas déjà la même chose. Ou un prix autour de 15 € par mois.",
+  "Un prix autour de 10 € par mois, ou la preuve chez un commerce comme le mien à Lyon que ça ramène des clients en plus et que ça paie l'abonnement.",
+  "Voir un snack ou une boulangerie d'une petite ville du Nord qui s'en sert depuis un an, avec des chiffres sur le nombre de clients, anciens compris, qui l'utilisent vraiment.",
+  "Voir que chaque tampon est lié à l'employé qui l'a donné avec une alerte si ça sent la triche, et un commerçant comme moi, dans un snack, qui montre combien de clients sont revenus grâce à ça, avec un prix plus bas pour démarrer.",
+  "Que quelqu'un me monte la carte à ma place en cinq minutes, et un prix nettement plus bas, autour de 10 à 15 € par mois, avec la preuve que mes clients reviennent plus souvent.",
+  "Un autre snack ou mon fournisseur qui me dit qu'il l'utilise depuis des mois et que ça a ramené des clients qui reviennent, avec un prix sous les 15 € par mois.",
+  "Que ça se branche sur ma caisse actuelle sans que je repaie quelque chose en double, ou que ça remplace mon abonnement actuel pour moins cher, avec une preuve que mes clientes reviennent plus.",
+  "Que ce soit inclus dans mon logiciel de réservation ou ma caisse, ou à 15 € HT par mois maximum avec un essai assez long pour voir au moins un cycle de retour de mes clientes.",
+  "Que quelqu'un d'autre monte tout chez moi en 10 minutes, et que ça soit gratuit ou autour de 10 € par mois, avec la preuve que mes clients reviennent plus souvent.",
+  "Un prix autour de 10 € par mois, ou une preuve chiffrée chez un café de quartier comme le mien que ça fait revenir des clients en plus, pas seulement que ça remplace le papier.",
+  "Un prix autour de 9 à 10 € par mois, ou une preuve chiffrée chez un barbier comparable que ça ramène assez de clients pour payer l'abonnement plusieurs fois.",
+  "Voir que je peux contrôler chaque tampon par employé (qui l'a donné, à quelle heure) avec une alerte si ça sent la triche, et un exemple concret d'un snack ou kebab qui a fait revenir ses clients avec ça. Un prix autour de 19 € m'aiderait aussi à tester sans réfléchir.",
+  "Quelqu'un qui me monte la carte à ma place et une preuve chiffrée, chez un autre barbier, que les clients reviennent plus souvent, avec un tarif à 15-20 € par mois.",
+  "Que ma caisse ne fasse pas déjà la fidélité, et un prix autour de 15 € par mois, ou un commerçant de mon quartier à Liège qui me montre que ça lui a fait revenir des clients, avec la possibilité d'arrêter en un clic et de repartir avec ma liste de clients.",
+  "Que mon éditeur de caisse me dise que sa fidélité ne fait pas ça, et qu'un autre commerçant comme moi, une boulangerie de quartier, me montre des chiffres : des clients qui reviennent plus souvent ou dépensent plus grâce à la carte. Avec un prix sous 15 € par mois, j'essaierais.",
+  "Un prix autour de 10 à 15 € par mois, ou une preuve chiffrée (chez un autre barbier) que ça ramène des clients qui reviennent plus souvent, ou que ça se branche directement sur mon outil de prise de rendez-vous.",
+  "Voir un autre snack ou kebab de Toulouse qui l'utilise depuis un an et qui me dit que ça marche, avec un prix fixe écrit noir sur blanc, résiliable en un clic et possibilité de récupérer la liste de mes clients si ça s'arrête.",
+  "Voir pendant l'essai un journal des tampons par employé avec une alerte quand quelqu'un en donne trop ou à la même personne, et un café d'un quartier comme le mien qui s'en sert déjà.",
+  "Qu'il remplace mon abonnement actuel à prix égal ou moindre, que mes clients actuels soient repris sans rien refaire, et que je voie les tampons donnés par employé avec un blocage clair contre la triche.",
+  "Un autre café ou un commerçant de mon centre commercial que je connais qui l'utilise depuis un an et qui me dit que ça marche, avec un prix nettement plus bas.",
+  "Que quelqu'un me montre, chez un autre boulanger, que des clients s'inscrivent vraiment et reviennent plus souvent, et que ça se branche sur ma caisse sans que j'aie à tout gérer moi-même.",
+  "Que ce soit inclus dans ma caisse sans abonnement en plus, ou autour de 10 € par mois avec la preuve qu'une boulangerie de petite ville avec une clientèle âgée y gagne vraiment.",
+  "Un prix autour de 15 € par mois, ou une preuve chiffrée avec des commerces comparables que ça fait revenir assez de clients en plus pour rembourser l'abonnement dès les premiers mois.",
+  "Voir chez une boulangerie que je connais, à Bruxelles, que ça marche vraiment à l'heure de pointe sans ralentir la file, avec une résiliation en un clic et zéro prélèvement automatique tant que je n'ai pas dit oui.",
+  "Un prix autour de 15 € HT par mois, ou la preuve chiffrée, chez une boulangerie comme la mienne, que ça ramène assez de clients pour couvrir l'abonnement.",
+  "Une preuve concrète que ça fait revenir des clients de passage, chez une boulangerie comme la mienne, et un tarif très bas que je peux arrêter d'un clic sans rien devoir.",
+  "Qu'un commerçant voisin ou mon fournisseur me dise qu'il l'utilise depuis un an et que ça a ramené des clients.",
+  "Si ma caisse ne fait pas déjà la fidélité et que je vois un autre barbier de mon quartier avec des chiffres clairs (clients revenus en plus) qui paie moins de 15 € par mois.",
+  "Que quelqu'un me monte tout, carte, affiche, formation de l'équipe, et que ça coûte moins de 10 € par mois, avec une carte papier qui reste possible pour les anciens.",
+  "Un prix autour de 10 € par mois, et la preuve qu'un café de petite ville avec des clients âgés s'en sert vraiment, avec quelqu'un qui m'aide à tout installer et qui garde aussi la carte papier pour ceux qui n'ont pas de smartphone.",
+  "Un prix autour de 15 € par mois, ou la preuve chiffrée, avec un café comme le mien, que ça ramène des clients, et une mise en route vraiment en cinq minutes sans que j'aie à créer la carte moi-même.",
+  "Que quelqu'un me l'installe entièrement à ma place et que ça coûte moins de 10 € par mois, avec la preuve que des snacks comme le mien ont vu leurs clients revenir plus souvent. Ou une carte papier avec un QR, pour que les anciens gardent leur tampon.",
+  "Que ma caisse ne fasse vraiment pas de fidélité, et que quelqu'un me montre que ça marche avec des clients âgés (carte imprimée avec QR, inscription faite par moi au comptoir) pour moins de 15 € par mois."
+ ],
+ "purchases_first_month_per_buyer": 1.0,
+ "price_answers": 100
+}

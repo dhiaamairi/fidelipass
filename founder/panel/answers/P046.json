@@ -1,0 +1,13 @@
+{
+  "id": "P046",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € HT par mois, ça fait 348 € par an pour remplacer un carnet de tampons qui me coûte quasiment rien. Dans mon snack je coupe déjà tout ce qui n'est pas indispensable, et un abonnement de plus je n'en veux pas.",
+  "objection": "Rien ne me prouve que ça fait revenir un seul client de plus, et moi je paie 29 € chaque mois que ça marche ou pas. Avec cinq concurrents dans ma rue, mes clients ont déjà dix cartes, pas sûr qu'ils prennent celle-là sur leur téléphone.",
+  "would_change_my_mind": "Un prix autour de 10 € par mois, ou une preuve chiffrée venant d'un snack comme le mien que ça ramène des clients (et pas juste une démo). Je testerais peut-être les 15 jours gratuits, mais je n'ai pas dit que je paierais ensuite.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 18,
+  "price_too_expensive": 25
+}

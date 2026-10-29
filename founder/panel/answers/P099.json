@@ -1,0 +1,13 @@
+{
+  "id": "P099",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Ma carte papier marche très bien et ne me coûte presque rien, alors que là c'est 29 € par mois, plus de 340 € par an, pour un snack de petite ville. Et la moitié de mes habitués ont plus de 60 ans, ils ne vont pas scanner une affiche pour ranger une carte dans leur téléphone.",
+  "objection": "Mes clients âgés ne vont pas l'utiliser, et moi je n'ai pas le temps de monter ça : dix minutes pour créer la carte, puis former les employés au PIN, puis expliquer aux clients. Je paierais 29 € pour un truc que la moitié de ma clientèle ignorera.",
+  "would_change_my_mind": "Que quelqu'un me l'installe entièrement à ma place et que ça coûte moins de 10 € par mois, avec la preuve que des snacks comme le mien ont vu leurs clients revenir plus souvent. Ou une carte papier avec un QR, pour que les anciens gardent leur tampon.",
+  "price_too_cheap": 3,
+  "price_cheap": 8,
+  "price_expensive": 19,
+  "price_too_expensive": 30
+}

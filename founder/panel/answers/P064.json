@@ -1,0 +1,13 @@
+{
+  "id": "P064",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € par mois, ça fait plus de 350 € par an pour remplacer des cartes en carton qui me coûtent presque rien. Et j'ai déjà été piégé par un contrat une fois, je ne veux plus d'un abonnement de plus dans mes charges.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher. Un code personnel ne change rien s'ils tamponnent pour leurs copains, et moi je paie 29 € tous les mois pour ça.",
+  "would_change_my_mind": "Un prix autour de 15 € par mois maximum, résiliable en un clic sans aucun frais, avec la liste de chaque tampon donné par chaque employé pour que je puisse vérifier moi-même.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 18,
+  "price_too_expensive": 29
+}

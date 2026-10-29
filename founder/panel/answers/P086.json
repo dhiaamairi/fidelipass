@@ -1,0 +1,13 @@
+{
+  "id": "P086",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà une fidélité dans ma caisse, et je paie déjà un abonnement tous les mois pour ça. Changer de système pour 29 € de plus par mois, avec le temps de tout reconfigurer et de réexpliquer aux clients, je ne vois pas ce que ça me rapporte.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher. Si un tampon est donné à la main depuis un téléphone avec un simple code, qu'est-ce qui m'empêche d'avoir des tampons fantômes pour les copains ? Et à l'heure de midi, avec la queue de bureaux devant le comptoir, personne ne va sortir une tablette.",
+  "would_change_my_mind": "Qu'il remplace mon abonnement actuel à prix égal ou moindre, que mes clients actuels soient repris sans rien refaire, et que je voie les tampons donnés par employé avec un blocage clair contre la triche.",
+  "price_too_cheap": 8,
+  "price_cheap": 15,
+  "price_expensive": 30,
+  "price_too_expensive": 45
+}

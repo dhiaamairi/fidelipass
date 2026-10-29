@@ -1,0 +1,13 @@
+{
+  "id": "P009",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "Mes clients reviennent toutes les 3-4 semaines et la relance des absents après 30 jours, c'est exactement ce qui me manque pour les faire revenir. 29 € par mois, c'est à peu près une coupe et demie, sans engagement et sans carte bancaire pour tester : je ne risque rien à essayer, et je paie si je vois des clients s'inscrire.",
+  "objection": "Ma caisse fait peut-être déjà la fidélité, et je ne veux pas payer deux fois. Et surtout : est-ce que mes clients étudiants vont vraiment scanner l'affiche et donner leur numéro, ou est-ce que ça va rester vide et que je paie pour rien ?",
+  "would_change_my_mind": "Si ma caisse fait déjà de la fidélité avec relance par SMS, je ne prends pas. Et si au bout des 15 jours d'essai j'ai moins d'une trentaine de clients inscrits, je ne passe pas au payant.",
+  "price_too_cheap": 7,
+  "price_cheap": 15,
+  "price_expensive": 39,
+  "price_too_expensive": 59
+}

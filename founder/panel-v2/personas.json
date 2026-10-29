@@ -1,0 +1,222 @@
+[
+ {
+  "id": "P001",
+  "name": "Mason",
+  "age": 57,
+  "segment": "Snack, fast-food, kebab ou pizzeria",
+  "income": 58000,
+  "behaviour": "Fan du digital",
+  "behaviour_how": "A déjà une caisse tactile, un compte Instagram actif et une prise de rendez-vous en ligne ; aime les outils modernes.",
+  "objection": "Ma caisse fait peut-être déjà la fidélité",
+  "habit": "ton commerce est dans une petite ville de 15 000 habitants dans le Nord, beaucoup d'habitués âgés"
+ },
+ {
+  "id": "P002",
+  "name": "Elle",
+  "age": 23,
+  "segment": "Barbier ou coiffeur indépendant",
+  "income": 27000,
+  "behaviour": "Content de sa carte papier",
+  "behaviour_how": "Utilise des cartes papier à tampons depuis des années, ça coûte presque rien et les habitués les aiment.",
+  "objection": "Une partie de mes clients n'a pas de smartphone ou ne sait pas ce qu'est un Wallet",
+  "habit": "ton commerce est dans une petite ville de 15 000 habitants dans le Nord, beaucoup d'habitués âgés"
+ },
+ {
+  "id": "P003",
+  "name": "Dana",
+  "age": 57,
+  "segment": "Barbier ou coiffeur indépendant",
+  "income": 25000,
+  "behaviour": "Fan du digital",
+  "behaviour_how": "A déjà une caisse tactile, un compte Instagram actif et une prise de rendez-vous en ligne ; aime les outils modernes.",
+  "objection": "Ma carte papier marche très bien et coûte presque rien",
+  "habit": "ton commerce est à Liège, clientèle locale, tu parles français et un peu néerlandais"
+ },
+ {
+  "id": "P004",
+  "name": "Noah",
+  "age": 55,
+  "segment": "Barbier ou coiffeur indépendant",
+  "income": 27000,
+  "behaviour": "Suit le bouche-à-oreille",
+  "behaviour_how": "N'achète que ce que des commerçants voisins, son comptable ou son fournisseur lui recommandent.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher",
+  "habit": "ton commerce est dans une petite ville de 15 000 habitants dans le Nord, beaucoup d'habitués âgés"
+ },
+ {
+  "id": "P005",
+  "name": "Ana",
+  "age": 31,
+  "segment": "Café, coffee shop ou salon de thé",
+  "income": 43000,
+  "behaviour": "Déjà équipé",
+  "behaviour_how": "A déjà une fidélité dans sa caisse ou une application concurrente qu'il paie tous les mois.",
+  "objection": "Je ne connais pas cette marque, est-ce qu'elle existera encore dans deux ans ?",
+  "habit": "ton commerce est à Lille près de la gare, beaucoup de passage et peu d'habitués"
+ },
+ {
+  "id": "P006",
+  "name": "Nadia",
+  "age": 49,
+  "segment": "Barbier ou coiffeur indépendant",
+  "income": 30000,
+  "behaviour": "Chasseur de prix",
+  "behaviour_how": "Compare chaque abonnement à la ligne près et coupe tout ce qui n'est pas indispensable.",
+  "objection": "Ma carte papier marche très bien et coûte presque rien",
+  "habit": "ton commerce est à Lille près de la gare, beaucoup de passage et peu d'habitués"
+ },
+ {
+  "id": "P007",
+  "name": "Isla",
+  "age": 35,
+  "segment": "Café, coffee shop ou salon de thé",
+  "income": 29000,
+  "behaviour": "Content de sa carte papier",
+  "behaviour_how": "Utilise des cartes papier à tampons depuis des années, ça coûte presque rien et les habitués les aiment.",
+  "objection": "Mes clients ne vont pas s'inscrire avec leur numéro de téléphone",
+  "habit": "ton commerce est à Luxembourg-Ville, beaucoup de frontaliers qui passent en semaine"
+ },
+ {
+  "id": "P008",
+  "name": "Tariq",
+  "age": 27,
+  "segment": "Snack, fast-food, kebab ou pizzeria",
+  "income": 22000,
+  "behaviour": "Débordé, zéro temps",
+  "behaviour_how": "Travaille 60 heures par semaine ; n'adopte un outil que s'il marche en cinq minutes sans formation.",
+  "objection": "Ma caisse fait peut-être déjà la fidélité",
+  "habit": "ton commerce est à Paris 11e, il y a cinq concurrents dans ta rue"
+ },
+ {
+  "id": "P009",
+  "name": "Caleb",
+  "age": 24,
+  "segment": "Institut de beauté ou onglerie",
+  "income": 16000,
+  "behaviour": "Débordé, zéro temps",
+  "behaviour_how": "Travaille 60 heures par semaine ; n'adopte un outil que s'il marche en cinq minutes sans formation.",
+  "objection": "Une partie de mes clients n'a pas de smartphone ou ne sait pas ce qu'est un Wallet",
+  "habit": "ton commerce est à Paris 11e, il y a cinq concurrents dans ta rue"
+ },
+ {
+  "id": "P010",
+  "name": "Freya",
+  "age": 42,
+  "segment": "Snack, fast-food, kebab ou pizzeria",
+  "income": 38000,
+  "behaviour": "Déjà équipé",
+  "behaviour_how": "A déjà une fidélité dans sa caisse ou une application concurrente qu'il paie tous les mois.",
+  "objection": "Mes clients ne vont pas s'inscrire avec leur numéro de téléphone",
+  "habit": "ton commerce est dans un centre commercial en périphérie de Toulouse"
+ },
+ {
+  "id": "P011",
+  "name": "Sara",
+  "age": 52,
+  "segment": "Snack, fast-food, kebab ou pizzeria",
+  "income": 43000,
+  "behaviour": "Débordé, zéro temps",
+  "behaviour_how": "Travaille 60 heures par semaine ; n'adopte un outil que s'il marche en cinq minutes sans formation.",
+  "objection": "Ma carte papier marche très bien et coûte presque rien",
+  "habit": "ton commerce est dans une petite ville de 15 000 habitants dans le Nord, beaucoup d'habitués âgés"
+ },
+ {
+  "id": "P012",
+  "name": "Aria",
+  "age": 60,
+  "segment": "Café, coffee shop ou salon de thé",
+  "income": 34000,
+  "behaviour": "Suit le bouche-à-oreille",
+  "behaviour_how": "N'achète que ce que des commerçants voisins, son comptable ou son fournisseur lui recommandent.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher",
+  "habit": "ton commerce est à Liège, clientèle locale, tu parles français et un peu néerlandais"
+ },
+ {
+  "id": "P013",
+  "name": "Jordan",
+  "age": 44,
+  "segment": "Snack, fast-food, kebab ou pizzeria",
+  "income": 38000,
+  "behaviour": "Débordé, zéro temps",
+  "behaviour_how": "Travaille 60 heures par semaine ; n'adopte un outil que s'il marche en cinq minutes sans formation.",
+  "objection": "Je n'ai pas le temps de m'en occuper",
+  "habit": "ton commerce est à Bruxelles (Ixelles), clientèle de bureaux le midi"
+ },
+ {
+  "id": "P014",
+  "name": "Rafael",
+  "age": 58,
+  "segment": "Boulangerie ou pâtisserie artisanale",
+  "income": 42000,
+  "behaviour": "Chasseur de prix",
+  "behaviour_how": "Compare chaque abonnement à la ligne près et coupe tout ce qui n'est pas indispensable.",
+  "objection": "Je n'ai pas le temps de m'en occuper",
+  "habit": "ton commerce est dans une petite ville de 15 000 habitants dans le Nord, beaucoup d'habitués âgés"
+ },
+ {
+  "id": "P015",
+  "name": "Liam",
+  "age": 25,
+  "segment": "Boulangerie ou pâtisserie artisanale",
+  "income": 54000,
+  "behaviour": "Méfiant des abonnements",
+  "behaviour_how": "S'est déjà fait piéger par un contrat (terminal de paiement, site web, annuaire) et refuse tout engagement.",
+  "objection": "Encore un abonnement de plus chaque mois",
+  "habit": "ton commerce est dans un centre commercial en périphérie de Toulouse"
+ },
+ {
+  "id": "P016",
+  "name": "Sofia",
+  "age": 35,
+  "segment": "Institut de beauté ou onglerie",
+  "income": 28000,
+  "behaviour": "Content de sa carte papier",
+  "behaviour_how": "Utilise des cartes papier à tampons depuis des années, ça coûte presque rien et les habitués les aiment.",
+  "objection": "Encore un abonnement de plus chaque mois",
+  "habit": "ton commerce est dans une petite ville de 15 000 habitants dans le Nord, beaucoup d'habitués âgés"
+ },
+ {
+  "id": "P017",
+  "name": "Poppy",
+  "age": 56,
+  "segment": "Institut de beauté ou onglerie",
+  "income": 21000,
+  "behaviour": "Méfiant des abonnements",
+  "behaviour_how": "S'est déjà fait piéger par un contrat (terminal de paiement, site web, annuaire) et refuse tout engagement.",
+  "objection": "Ma carte papier marche très bien et coûte presque rien",
+  "habit": "ton commerce est dans une petite ville de 15 000 habitants dans le Nord, beaucoup d'habitués âgés"
+ },
+ {
+  "id": "P018",
+  "name": "Yara",
+  "age": 34,
+  "segment": "Boulangerie ou pâtisserie artisanale",
+  "income": 42000,
+  "behaviour": "Ambitieux, veut grandir",
+  "behaviour_how": "Pense à ouvrir un deuxième point de vente et cherche activement à faire revenir ses clients.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher",
+  "habit": "ton commerce est à Lille près de la gare, beaucoup de passage et peu d'habitués"
+ },
+ {
+  "id": "P019",
+  "name": "Lena",
+  "age": 49,
+  "segment": "Café, coffee shop ou salon de thé",
+  "income": 46000,
+  "behaviour": "Chasseur de prix",
+  "behaviour_how": "Compare chaque abonnement à la ligne près et coupe tout ce qui n'est pas indispensable.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher",
+  "habit": "ton commerce est dans un quartier populaire de Marseille, clientèle de quartier très fidèle"
+ },
+ {
+  "id": "P020",
+  "name": "Pablo",
+  "age": 34,
+  "segment": "Barbier ou coiffeur indépendant",
+  "income": 28000,
+  "behaviour": "Content de sa carte papier",
+  "behaviour_how": "Utilise des cartes papier à tampons depuis des années, ça coûte presque rien et les habitués les aiment.",
+  "objection": "Je ne connais pas cette marque, est-ce qu'elle existera encore dans deux ans ?",
+  "habit": "ton commerce est dans un centre commercial en périphérie de Toulouse"
+ }
+]

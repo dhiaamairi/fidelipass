@@ -1,0 +1,13 @@
+{
+  "id": "P096",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes à tampons papier me coûtent presque rien et mes habitués, souvent âgés, les aiment comme ça. Je n'ai pas le temps de m'occuper d'un abonnement, d'un affichage et d'une tablette en plus de la fournée.",
+  "objection": "29 € par mois, c'est plus de 300 € par an pour remplacer un truc qui me coûte quelques euros et qui marche. Et la moitié de mes clients n'ont pas envie de donner leur numéro ni de sortir leur téléphone au comptoir.",
+  "would_change_my_mind": "Que quelqu'un me monte tout, carte, affiche, formation de l'équipe, et que ça coûte moins de 10 € par mois, avec une carte papier qui reste possible pour les anciens.",
+  "price_too_cheap": 3,
+  "price_cheap": 8,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P065",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "price",
+  "reason": "29 € HT par mois, ça fait presque 350 € par an pour des tampons que mes clients prennent déjà gratuitement sur du papier, et je crois que ma caisse sait peut-être déjà faire de la fidélité. Chez moi ça passe en 3 minutes entre deux frontaliers, je coupe tout ce qui n'est pas indispensable.",
+  "objection": "Je paie 29 € par mois pour quelque chose que ma caisse fait peut-être déjà, ou que ma carte papier fait pour quelques centimes. Et la moitié de mes clients sont des frontaliers de passage en semaine qui ne vont pas sortir leur téléphone pour s'inscrire avec leur numéro.",
+  "would_change_my_mind": "Que je vérifie que ma caisse ne fait rien, et une preuve chiffrée chez un snack comparable (par exemple tant de clients revenus en plus) qui rembourse largement 29 € par mois, avec un tarif de départ autour de 10 à 15 € par mois.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 29
+}

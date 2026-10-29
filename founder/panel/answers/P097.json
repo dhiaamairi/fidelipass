@@ -1,0 +1,13 @@
+{
+  "id": "P097",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier à tampons, ça fait des années que ça marche et ça me coûte quelques euros d'imprimerie. Mes habitués ont 70 ans et plus, ils ne vont pas scanner une affiche avec leur téléphone, et 29 € par mois c'est plus de 340 € par an pour remplacer un truc qui ne me coûte presque rien.",
+  "objection": "Mes clients âgés n'ont pas envie de sortir leur téléphone pour un tampon, et je ne vais pas payer 29 € chaque mois alors que ma carte papier marche très bien.",
+  "would_change_my_mind": "Un prix autour de 10 € par mois, et la preuve qu'un café de petite ville avec des clients âgés s'en sert vraiment, avec quelqu'un qui m'aide à tout installer et qui garde aussi la carte papier pour ceux qui n'ont pas de smartphone.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

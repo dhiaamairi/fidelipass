@@ -1,0 +1,13 @@
+{
+  "id": "P088",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "need",
+  "reason": "Ma caisse fait peut-être déjà de la fidélité, et je n'ai aucune raison de payer 29 € par mois avant d'avoir vérifié ça. Chez moi, le matin, il y a la queue pour les baguettes : personne ne va sortir son téléphone pour s'inscrire pendant que 6 personnes attendent derrière.",
+  "objection": "Mes clients sont pressés et achètent du pain tous les jours, ils ne vont pas scanner une affiche et taper leur numéro. Et 348 € par an pour remplacer une carte papier qui me coûte presque rien, je ne vois pas ce que ça me rapporte en plus.",
+  "would_change_my_mind": "Que quelqu'un me montre, chez un autre boulanger, que des clients s'inscrivent vraiment et reviennent plus souvent, et que ça se branche sur ma caisse sans que j'aie à tout gérer moi-même.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 19,
+  "price_too_expensive": 30
+}

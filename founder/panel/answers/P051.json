@@ -1,0 +1,13 @@
+{
+  "id": "P051",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je n'achète rien que mes voisins commerçants, mon comptable ou mon fournisseur ne m'ont pas recommandé, et là je ne connais personne qui l'utilise. 29 € par mois pour un truc inconnu, ça fait 348 € par an que je ne sens pas gagner en retour.",
+  "objection": "Une partie de mes clientes n'a pas de smartphone ou ne sait pas ce qu'est un Wallet, et je ne vais pas payer tous les mois pour un outil que la moitié de mon salon n'utilisera pas.",
+  "would_change_my_mind": "Qu'une commerçante d'Ixelles que je connais me dise qu'elle l'utilise depuis des mois et que ça ramène des clientes, ou que l'abonnement tombe autour de 15 € par mois.",
+  "price_too_cheap": 5,
+  "price_cheap": 10,
+  "price_expensive": 20,
+  "price_too_expensive": 30
+}

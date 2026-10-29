@@ -1,0 +1,13 @@
+{
+  "id": "P016",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier me coûtent presque rien et mes habitués les aiment, alors payer environ 35 € TTC par mois pour les remplacer, non. Je vis déjà avec assez d'abonnements chaque mois.",
+  "objection": "Ici beaucoup de mes clientes sont âgées, certaines n'ont même pas de smartphone ou ne savent pas s'en servir. Je paierais tous les mois pour une carte que la moitié de mes habituées n'utiliseront pas, alors que le tampon papier marche très bien.",
+  "would_change_my_mind": "Un prix autour de 10 € par mois, ou de voir un institut d'une petite ville comme la mienne, avec une clientèle âgée, qui a vraiment gagné des clientes qui reviennent.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}

@@ -1,0 +1,13 @@
+{
+  "id": "P010",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "J'ai déjà une fidélité qui tourne et que je paie chaque mois, mes clients la connaissent. Changer pour 29 € de plus ou de moins, ça ne me rapporte rien si mes clients ne s'inscrivent pas.",
+  "objection": "Dans mon snack au centre commercial, les gens ne vont pas donner leur numéro de téléphone pour un sandwich ou un kebab. Ils sont pressés, ils veulent manger, pas remplir un formulaire. Si personne ne s'inscrit, je paie pour rien.",
+  "would_change_my_mind": "Qu'on me montre un snack comme le mien, en centre commercial, où la majorité des clients s'inscrivent vraiment, et que ça marche sans obliger à donner le numéro de téléphone.",
+  "price_too_cheap": 9,
+  "price_cheap": 15,
+  "price_expensive": 35,
+  "price_too_expensive": 55
+}

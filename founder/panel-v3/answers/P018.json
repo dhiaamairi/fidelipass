@@ -1,0 +1,13 @@
+{
+  "id": "P018",
+  "buys": true,
+  "purchases_first_month": 1,
+  "reason_code": "need",
+  "reason": "J'ai plein de passage près de la gare mais presque pas d'habitués, et 19 € HT sans engagement, avec 15 jours d'essai sans carte, c'est le prix de quelques baguettes par jour : je teste, je n'ai rien à perdre. Je paierai le premier mois si je vois des clients s'inscrire pour de bon.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher. Le code perso et le journal par employé, c'est bien sur le papier, mais au coup de feu du matin avec la queue jusqu'à la porte, personne n'aura 20 secondes pour faire scanner et taper un PIN, et les gens de passage ne vont pas donner leur téléphone.",
+  "would_change_my_mind": "Si au bout de la première semaine mes employés disent que le PIN ralentit la queue ou qu'ils zappent les tampons, et que moins d'une vingtaine de clients se sont inscrits, j'arrête à la fin de l'essai.",
+  "price_too_cheap": 5,
+  "price_cheap": 12,
+  "price_expensive": 35,
+  "price_too_expensive": 55
+}

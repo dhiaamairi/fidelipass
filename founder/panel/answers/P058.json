@@ -1,0 +1,13 @@
+{
+  "id": "P058",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je n'ai pas une minute et mes employés oublient déjà un tas de choses au comptoir : s'ils ne donnent pas le tampon ou s'ils en donnent à leurs copains, l'outil ne sert à rien et je paie 29 € pour rien. Et créer ma carte en ligne en dix minutes, puis former l'équipe, ce n'est pas dans ma semaine.",
+  "objection": "Mes employés vont oublier de donner les tampons, ou tricher, et moi je n'ai pas le temps de vérifier. Un code personnel, c'est bien joli, mais je ne vois pas comment je saurais qui a fait quoi sans passer mon temps dessus.",
+  "would_change_my_mind": "Que quelqu'un me monte tout, carte, affiche, tablette, en vingt minutes chez moi, sans que j'aie rien à faire, et que je voie clairement dans le rapport du lundi qui a donné combien de tampons, avec une alerte si un employé en donne trop.",
+  "price_too_cheap": 9,
+  "price_cheap": 15,
+  "price_expensive": 30,
+  "price_too_expensive": 50
+}

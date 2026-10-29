@@ -1,0 +1,13 @@
+{
+  "id": "P054",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "trust",
+  "reason": "Je ne connais pas cette marque et aucun commerçant que je connais ne m'en a parlé. Je ne mets pas le fichier de mes clients dans un outil dont j'ignore s'il sera encore là dans deux ans.",
+  "objection": "Si la boîte disparaît ou change ses tarifs, je me retrouve avec des clients qui ont une carte dans leur téléphone qui ne marche plus, et c'est moi qui passe pour le fautif. Et avec ma clientèle de passage, je ne suis pas sûr que beaucoup reviennent assez pour remplir une carte.",
+  "would_change_my_mind": "Un confrère de Genève ou mon comptable qui l'utilise depuis un an et me dit que ça marche, que les clients s'en servent et que l'on peut récupérer ses données si ça s'arrête.",
+  "price_too_cheap": 8,
+  "price_cheap": 15,
+  "price_expensive": 35,
+  "price_too_expensive": 55
+}

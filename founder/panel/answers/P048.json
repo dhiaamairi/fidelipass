@@ -1,0 +1,13 @@
+{
+  "id": "P048",
+  "buys": false,
+  "purchases_first_month": 0,
+  "reason_code": "habit",
+  "reason": "Mes cartes papier à tampons me coûtent presque rien et mes habitués, souvent âgés, les aiment comme ça. Payer 29 € par mois pour ça, non, et je n'ai pas le temps de m'occuper d'un nouveau truc en plus du service.",
+  "objection": "Ça fait 348 € par an pour remplacer un carton qui ne me coûte quasiment rien, et la moitié de mes clients n'ira jamais scanner une affiche avec son téléphone.",
+  "would_change_my_mind": "Un prix autour de 10 à 15 € par mois, et quelqu'un qui s'occupe de tout installer à ma place, avec une carte papier toujours possible pour les clients qui n'ont pas de smartphone.",
+  "price_too_cheap": 4,
+  "price_cheap": 9,
+  "price_expensive": 15,
+  "price_too_expensive": 25
+}
